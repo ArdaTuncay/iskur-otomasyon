@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Personel Genel Bakış</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+table.t{width:100%;border-collapse:collapse;min-width:640px}
+table.t th{text-align:left;font-size:12px;font-weight:600;color:#56626D;padding:10px 12px;border-bottom:1px solid #DDE2DD}
+table.t td{font-size:14px;padding:12px;border-bottom:1px solid #EAEDE8}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:900px;background:#F3F5F2;color:#15212B;font-family:'IBM Plex Sans',system-ui,sans-serif">
+  <aside style="flex:1 1 232px;max-width:260px;background:#12303F;color:#E8EFF1;padding:28px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+      <div style="width:36px;height:36px;border-radius:8px;background:#0B6E65;display:flex;align-items:center;justify-content:center;color:#fff">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>
+      </div>
+      <div style="display:flex;flex-direction:column;font-size:15px;font-weight:600;line-height:1.2;color:#fff">Çalışma Takip<span style="font-weight:400;font-size:12px;color:#B9CBD1">Personel Paneli</span></div>
+    </div>
+    <nav aria-label="Ana menü" style="display:flex;flex-direction:column;gap:4px">
+      <a href="Personel-Dashboard.dc.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,0.14)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg>Genel Bakış</a>
+      <a href="Personel-Ogrenciler.dc.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:#C9D8DD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c2 .7 3.5 2.6 3.5 5.5"/></svg>Öğrenciler</a>
+      <a href="Personel-Birimler.dc.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:#C9D8DD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 011-1h8a1 1 0 011 1v16M14 9h5a1 1 0 011 1v11M3 21h18M8 8h2M8 12h2M8 16h2"/></svg>Birimler</a>
+      <a href="Personel-Onay.dc.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:#C9D8DD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Onaylar</a>
+      <a href="Personel-QR.dc.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:#C9D8DD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>QR Ekranı</a>
+      <a href="Personel-Rapor.dc.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:#C9D8DD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V4M17 20v-6M3 20h18"/></svg>Raporlar</a>
+      <a href="Personel-Ayarlar.dc.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:#C9D8DD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ayarlar</a>
+    </nav>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:6px;padding:0 8px">
+      <span style="font-size:13px;color:#B9CBD1">Personel Girişi</span>
+      <a href="Main.dc.html" style="font-size:14px;font-weight:500;color:#fff;text-decoration:underline">Çıkış Yap</a>
+    </div>
+  </aside>
+
+  <main style="flex:999 1 560px;min-width:0;padding:32px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+    <header style="display:flex;flex-direction:column;gap:4px">
+      <h1 style="margin:0;font-size:30px;font-weight:600">Genel Bakış</h1>
+      <p style="margin:0;font-size:14px;color:#56626D">Salı, 13 Ekim · Tüm birimler</p>
+    </header>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px">
+      <div style="background:#fff;border:1px solid #DDE2DD;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#56626D">Bugün çalışacak</span><span style="font-size:36px;font-weight:600;line-height:1.1">117</span><span style="font-size:12px;color:#56626D">Toplam kontenjan 139</span></div>
+      <div style="background:#fff;border:1px solid #DDE2DD;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#56626D">Çalışıyor</span><span style="font-size:36px;font-weight:600;line-height:1.1;color:#0B6E65">96</span><span style="font-size:12px;color:#56626D">QR ile giriş yaptı</span></div>
+      <div style="background:#fff;border:1px solid #DDE2DD;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#56626D">Henüz gelmedi</span><span style="font-size:36px;font-weight:600;line-height:1.1;color:#7A4106">21</span><span style="font-size:12px;color:#56626D">3 mazeret bildirimi var</span></div>
+      <div style="background:#fff;border:1px solid #DDE2DD;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#56626D">Bekleyen onay</span><span style="font-size:36px;font-weight:600;line-height:1.1">14</span><span style="font-size:12px;color:#56626D">9 gün seçimi, 5 talep</span></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+      <section style="flex:999 1 520px;min-width:0;background:#fff;border:1px solid #DDE2DD;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-size:18px;font-weight:600">Bugünün çalışma listesi</h2>
+        <div style="overflow-x:auto">
+          <table class="t">
+            <thead><tr><th>Öğrenci</th><th>Bölüm</th><th>Birim</th><th>Giriş</th><th>Durum</th></tr></thead>
+            <tbody>
+              <tr><td style="font-weight:600">Mert Yıldız</td><td>Metalurji ve Malzeme Müh.</td><td>Dekanlık</td><td>08:58</td><td><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#DCEFEA;color:#0B5E56">Çalışıyor</span></td></tr>
+              <tr><td style="font-weight:600">Zeynep Aydın</td><td>Bilgisayar Müh.</td><td>Bilgi İşlem</td><td>09:07</td><td><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#DCEFEA;color:#0B5E56">Çalışıyor</span></td></tr>
+              <tr><td style="font-weight:600">Burak Çelik</td><td>Elektrik-Elektronik Müh.</td><td>TÜBİTAK</td><td>09:01</td><td><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#DCEFEA;color:#0B5E56">Çalışıyor</span></td></tr>
+              <tr><td style="font-weight:600">Ece Doğan</td><td>Makine Müh.</td><td>Tahakkuk</td><td>08:55</td><td><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#DCEFEA;color:#0B5E56">Çalışıyor</span></td></tr>
+              <tr><td style="font-weight:600">Elif Kaya</td><td>Bilgisayar Müh.</td><td>Öğrenci İşleri</td><td>—</td><td><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#FCEBD0;color:#7A4106">Bekleniyor</span></td></tr>
+              <tr><td style="font-weight:600">Selin Arslan</td><td>Mekatronik Müh.</td><td>Mekatronik Müh.</td><td>—</td><td><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#FDE8E5;color:#9B2518">Mazeret bildirdi</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:24px">
+        <section style="background:#fff;border:1px solid #DDE2DD;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px">
+          <h2 style="margin:0;font-size:18px;font-weight:600">Bekleyen onaylar</h2>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-top:1px solid #EAEDE8"><span>Gün seçimi</span><span style="font-weight:600">9</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-top:1px solid #EAEDE8"><span>İzin talebi</span><span style="font-weight:600">3</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-top:1px solid #EAEDE8"><span>Mazeret bildirimi</span><span style="font-weight:600">2</span></div>
+          <a href="Personel-Onay.dc.html" style="display:flex;align-items:center;justify-content:center;height:44px;border-radius:10px;background:#0B6E65;color:#fff;font-size:14px;font-weight:600">Onaylara git</a>
+        </section>
+        <section style="background:#fff;border:1px solid #DDE2DD;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px">
+          <h2 style="margin:0;font-size:18px;font-weight:600">Kısayollar</h2>
+          <a href="Personel-QR.dc.html" style="display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #8B968E;border-radius:10px;font-size:14px;font-weight:600">QR ekranını aç</a>
+          <a href="Personel-Rapor.dc.html" style="display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #8B968E;border-radius:10px;font-size:14px;font-weight:600">Aylık rapor al</a>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

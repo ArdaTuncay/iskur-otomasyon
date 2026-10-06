@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Personel Birimler ve Kontenjan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button:disabled{cursor:not-allowed}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:2500px;background:#F3F5F2;color:#15212B;font-family:'IBM Plex Sans',system-ui,sans-serif">
+  <aside style="flex:1 1 232px;max-width:260px;background:#12303F;color:#E8EFF1;padding:28px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;align-items:center;gap:10px;padding:0 8px">
+      <div style="width:36px;height:36px;border-radius:8px;background:#0B6E65;display:flex;align-items:center;justify-content:center;color:#fff">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>
+      </div>
+      <div style="display:flex;flex-direction:column;font-size:15px;font-weight:600;line-height:1.2;color:#fff">Çalışma Takip<span style="font-weight:400;font-size:12px;color:#B9CBD1">Personel Paneli</span></div>
+    </div>
+    <nav aria-label="Ana menü" style="display:flex;flex-direction:column;gap:4px">
+      <a href="Personel-Dashboard.dc.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:#C9D8DD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg>Genel Bakış</a>
+      <a href="Personel-Ogrenciler.dc.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:#C9D8DD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c2 .7 3.5 2.6 3.5 5.5"/></svg>Öğrenciler</a>
+      <a href="Personel-Birimler.dc.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,0.14)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a1 1 0 011-1h8a1 1 0 011 1v16M14 9h5a1 1 0 011 1v11M3 21h18M8 8h2M8 12h2M8 16h2"/></svg>Birimler</a>
+      <a href="Personel-Onay.dc.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:#C9D8DD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>Onaylar</a>
+      <a href="Personel-QR.dc.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:#C9D8DD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>QR Ekranı</a>
+      <a href="Personel-Rapor.dc.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:#C9D8DD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M11 20V4M17 20v-6M3 20h18"/></svg>Raporlar</a>
+      <a href="Personel-Ayarlar.dc.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;font-size:14px;font-weight:500;color:#C9D8DD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ayarlar</a>
+    </nav>
+    <div style="margin-top:auto;display:flex;flex-direction:column;gap:6px;padding:0 8px">
+      <span style="font-size:13px;color:#B9CBD1">Personel Girişi</span>
+      <a href="Main.dc.html" style="font-size:14px;font-weight:500;color:#fff;text-decoration:underline">Çıkış Yap</a>
+    </div>
+  </aside>
+  <main style="flex:999 1 560px;min-width:0;padding:32px 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+    <header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <h1 style="margin:0;font-size:30px;font-weight:600">Birimler ve Kontenjan</h1>
+        <p style="margin:0;font-size:14px;color:#56626D">Her birim için aynı gün çalışabilecek en fazla öğrenci sayısını belirleyin.</p>
+      </div>
+      <button style="min-height:44px;padding:0 18px;border:2px solid #0B6E65;border-radius:10px;background:#fff;color:#0B6E65;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">Yeni birim ekle</button>
+    </header>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px">
+      <div style="background:#fff;border:1px solid #DDE2DD;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#56626D">Birim sayısı</span><span style="font-size:32px;font-weight:600;line-height:1.1">{{ unitCount }}</span></div>
+      <div style="background:#fff;border:1px solid #DDE2DD;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#56626D">Çalışan öğrenci</span><span style="font-size:32px;font-weight:600;line-height:1.1">{{ totalStudents }}</span></div>
+      <div style="background:#fff;border:1px solid #DDE2DD;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;color:#56626D">Toplam günlük kontenjan</span><span style="font-size:32px;font-weight:600;line-height:1.1;color:#0B6E65">{{ totalQuota }}</span></div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+      <section style="flex:999 1 520px;min-width:0;background:#fff;border:1px solid #DDE2DD;border-radius:16px;overflow:hidden">
+        <div style="padding:18px 20px;border-bottom:1px solid #EAEDE8"><h2 style="margin:0;font-size:18px;font-weight:600">Birim listesi</h2></div>
+        <sc-for list="{{ units }}" as="u" hint-placeholder-count="22">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:14px 20px;border-bottom:1px solid #EAEDE8">
+            <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:16px;font-weight:600">{{ u.name }}</span>
+            </div>
+            <div style="flex:0 0 96px;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:13px;color:#56626D">Öğrenci</span>
+              <span style="font-size:16px;font-weight:600">{{ u.students }}</span>
+            </div>
+            <div style="flex:0 0 auto;display:flex;flex-direction:column;gap:6px">
+              <span style="font-size:13px;color:#56626D">Günlük kontenjan</span>
+              <div style="display:flex;align-items:center;gap:8px">
+                <button onClick="{{ u.dec }}" disabled="{{ u.decOff }}" aria-label="{{ u.decLabel }}" style="width:44px;height:44px;border:1px solid #8B968E;border-radius:10px;background:#fff;color:#15212B;font-family:inherit;font-size:20px;font-weight:600;cursor:pointer;opacity:{{ u.decOpacity }}">−</button>
+                <span style="min-width:32px;text-align:center;font-size:18px;font-weight:600">{{ u.quota }}</span>
+                <button onClick="{{ u.inc }}" disabled="{{ u.incOff }}" aria-label="{{ u.incLabel }}" style="width:44px;height:44px;border:1px solid #8B968E;border-radius:10px;background:#fff;color:#15212B;font-family:inherit;font-size:20px;font-weight:600;cursor:pointer;opacity:{{ u.incOpacity }}">+</button>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px">
+          <sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#DCEFEA;color:#0B5E56">Kontenjanlar kaydedildi</span>
+          </sc-if>
+          <sc-if value="{{ notSaved }}" hint-placeholder-val="{{ true }}">
+            <span style="font-size:13px;color:#56626D">Değişiklikler kaydedilene kadar öğrenci ekranlarına yansımaz.</span>
+          </sc-if>
+          <button onClick="{{ save }}" style="min-height:44px;padding:0 20px;border:0;border-radius:10px;background:#0B6E65;color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">Değişiklikleri kaydet</button>
+        </div>
+      </section>
+
+      <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:24px">
+        <section style="background:#fff;border:1px solid #DDE2DD;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px">
+          <h2 style="margin:0;font-size:18px;font-weight:600">Kontenjan nasıl çalışır?</h2>
+          <p style="margin:0;font-size:14px;line-height:1.55;color:#56626D">Bir günün kontenjanı dolduğunda, o günü seçmek isteyen diğer öğrenciler "Limit doldu" uyarısı görür. Personel onay ekranında her gün için doluluk oranını görebilir.</p>
+        </section>
+        <section style="background:#fff;border:1px solid #DDE2DD;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px">
+          <h2 style="margin:0;font-size:18px;font-weight:600">Genel kurallar</h2>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-top:1px solid #EAEDE8"><span style="color:#56626D">Haftalık gün sayısı</span><span style="font-weight:600">1 – 3</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-top:1px solid #EAEDE8"><span style="color:#56626D">Çalışma saati</span><span style="font-weight:600">09:00–16:00</span></div>
+          <a href="Personel-Ayarlar.dc.html" style="font-size:14px;font-weight:600;color:#0B6E65;text-decoration:underline;display:flex;align-items:center;min-height:44px">Kuralları ayarlardan değiştir</a>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const base = [
+      { id: 'eem', name: 'Elektrik Elektronik Müh.', students: 30, quota: 14 },
+      { id: 'mek', name: 'Mekatronik Müh.', students: 24, quota: 12 },
+      { id: 'mal', name: 'Malzeme Müh.', students: 12, quota: 6 },
+      { id: 'bil', name: 'Bilgisayar Müh.', students: 28, quota: 13 },
+      { id: 'mak', name: 'Makina Müh.', students: 26, quota: 12 },
+      { id: 'bis', name: 'Bilgi İşlem', students: 14, quota: 7 },
+      { id: 'dek', name: 'Dekanlık', students: 22, quota: 10 },
+      { id: 'ois', name: 'Öğrenci İşleri', students: 18, quota: 8 },
+      { id: 'tub', name: 'TÜBİTAK', students: 14, quota: 7 },
+      { id: 'isk', name: 'İŞKUR', students: 8, quota: 4 },
+      { id: 'tek', name: 'Teknisyen', students: 10, quota: 5 },
+      { id: 'tah', name: 'Tahakkuk', students: 8, quota: 4 },
+      { id: 'tas', name: 'Taşınır', students: 6, quota: 3 },
+      { id: 'evr', name: 'Evrak Kayıt', students: 6, quota: 3 },
+      { id: 'per', name: 'Personel', students: 8, quota: 4 },
+      { id: 'dvm', name: 'Dijital Veri Merkezi', students: 12, quota: 6 },
+      { id: 'egk', name: 'Eğitim Komisyonu', students: 8, quota: 4 },
+      { id: 'isg', name: 'İş Sağlığı Güvenliği', students: 4, quota: 2 },
+      { id: 'sak', name: 'Sağlık Kültür', students: 8, quota: 4 },
+      { id: 'ard', name: 'ARDEK', students: 8, quota: 4 },
+      { id: 'ilt', name: 'İLTEK', students: 4, quota: 2 },
+      { id: 'ssg', name: 'Sosyal Medya ve Siber Güvenlik', students: 10, quota: 5 }
+    ];
+    const st = this.state || {};
+    const q = st.q || {};
+    const val = (b) => (q[b.id] === undefined ? b.quota : q[b.id]);
+    const change = (b, delta) => {
+      const cur = Object.assign({}, (this.state && this.state.q) || {});
+      const v = cur[b.id] === undefined ? b.quota : cur[b.id];
+      cur[b.id] = Math.max(1, Math.min(30, v + delta));
+      this.setState({ q: cur, saved: false });
+    };
+    const units = base.map((b) => {
+      const v = val(b);
+      return {
+        name: b.name, students: b.students, quota: v,
+        decOff: v <= 1, incOff: v >= 30,
+        decOpacity: v <= 1 ? 0.4 : 1, incOpacity: v >= 30 ? 0.4 : 1,
+        decLabel: b.name + ' kontenjanını azalt', incLabel: b.name + ' kontenjanını artır',
+        dec: () => change(b, -1), inc: () => change(b, 1)
+      };
+    });
+    const saved = !!st.saved;
+    return {
+      units: units,
+      unitCount: base.length,
+      totalStudents: base.reduce((a, b) => a + b.students, 0),
+      totalQuota: units.reduce((a, u) => a + u.quota, 0),
+      saved: saved,
+      notSaved: !saved,
+      save: () => this.setState({ saved: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

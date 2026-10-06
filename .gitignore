@@ -1,0 +1,19 @@
+# Derleme çıktıları
+bin/
+obj/
+publish/
+
+# Visual Studio / VS Code / kullanıcıya özel dosyalar
+.vs/
+*.user
+*.suo
+
+# Gizli ayarlar: demo şifreleri ve yerel bağlantı bilgisi burada durur
+appsettings.Development.json
+
+# Yerel veritabanı dosyaları
+*.mdf
+*.ldf
+
+# Claude Code yerel ayarları
+.claude/settings.local.json

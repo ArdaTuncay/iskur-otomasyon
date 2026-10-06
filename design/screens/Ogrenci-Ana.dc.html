@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Öğrenci Ana Sayfa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F3F5F2;color:#15212B;font-family:'IBM Plex Sans',system-ui,sans-serif;overflow:hidden">
+  <main style="flex:1;min-height:0;overflow:auto;padding:24px 20px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:13px;color:#56626D">Çalışma Takip</span>
+        <h1 style="margin:0;font-size:28px;font-weight:600;line-height:1.15">Merhaba, Elif</h1>
+      </div>
+      <a href="Ogrenci-Profil.dc.html" aria-label="Profil" style="width:44px;height:44px;border-radius:50%;background:#DCEFEA;color:#0B6E65;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">EK</a>
+    </div>
+    <p style="margin:-8px 0 0;font-size:14px;color:#56626D">Bilgisayar Mühendisliği · Öğrenci İşleri Birimi</p>
+
+    <section style="background:#12303F;color:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px">
+      <span style="font-size:12px;letter-spacing:0.04em;color:#B9CBD1">BUGÜN · SALI, 13 EKİM</span>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:24px;font-weight:600">Çalışma günü</span>
+        <span style="font-size:15px;color:#C9D8DD">09:00 – 16:00 · Öğrenci İşleri</span>
+      </div>
+      <span style="align-self:flex-start;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#FCEBD0;color:#7A4106">Giriş yapılmadı</span>
+      <a href="Ogrenci-QR.dc.html" style="display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:12px;background:#fff;color:#12303F;font-size:16px;font-weight:600">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>
+        QR ile Giriş Yap
+      </a>
+    </section>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between">
+        <h2 style="margin:0;font-size:16px;font-weight:600">Bu haftanın çalışma günleri</h2>
+        <span style="font-size:13px;color:#56626D">2 / 3 gün</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:10px;background:#EEF1EC;color:#56626D"><span style="font-size:14px;font-weight:600">Pzt</span><span style="font-size:12px">Yoğun</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:10px;background:#0B6E65;color:#fff"><span style="font-size:14px;font-weight:600">Sal</span><span style="font-size:12px">Onaylı</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:10px;background:#EEF1EC;color:#56626D"><span style="font-size:14px;font-weight:600">Çar</span><span style="font-size:12px">Yoğun</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:10px;background:#0B6E65;color:#fff"><span style="font-size:14px;font-weight:600">Per</span><span style="font-size:12px">Onaylı</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:10px;border:1px solid #8B968E;color:#15212B"><span style="font-size:14px;font-weight:600">Cum</span><span style="font-size:12px">Açık</span></div>
+      </div>
+      <a href="Ogrenci-Secim.dc.html" style="font-size:14px;font-weight:600;color:#0B6E65;text-decoration:underline">Günleri düzenle</a>
+    </section>
+
+    <div style="display:flex;gap:12px">
+      <div style="flex:1;background:#fff;border:1px solid #DDE2DD;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:13px;color:#56626D">Bu ay çalışılan</span>
+        <span style="font-size:26px;font-weight:600">28 sa</span>
+      </div>
+      <div style="flex:1;background:#fff;border:1px solid #DDE2DD;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:13px;color:#56626D">Kalan seçim hakkı</span>
+        <span style="font-size:26px;font-weight:600">1 gün</span>
+      </div>
+    </div>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:4px">
+      <h2 style="margin:0 0 8px;font-size:16px;font-weight:600">Son hareketler</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;min-height:48px;border-top:1px solid #DDE2DD"><span style="font-size:15px;font-weight:500">Çıkış</span><span style="font-size:14px;color:#56626D">Per, 8 Ekim · 16:01</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;min-height:48px;border-top:1px solid #DDE2DD"><span style="font-size:15px;font-weight:500">Giriş</span><span style="font-size:14px;color:#56626D">Per, 8 Ekim · 09:02</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;min-height:48px;border-top:1px solid #DDE2DD"><span style="font-size:15px;font-weight:500">Çıkış</span><span style="font-size:14px;color:#56626D">Sal, 6 Ekim · 16:00</span></div>
+    </section>
+  </main>
+  <nav aria-label="Ana menü" style="flex:none;display:flex;height:68px;background:#fff;border-top:1px solid #DDE2DD">
+    <a href="Ogrenci-Ana.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;color:#0B6E65"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Ana Sayfa</a>
+    <a href="Ogrenci-Secim.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:500;color:#56626D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Günlerim</a>
+    <a href="Ogrenci-QR.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:500;color:#56626D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>QR</a>
+    <a href="Ogrenci-Talep.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:500;color:#56626D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Talepler</a>
+    <a href="Ogrenci-Profil.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:500;color:#56626D"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profil</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

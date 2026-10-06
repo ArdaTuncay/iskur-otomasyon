@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Öğrenci Paneli</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button:disabled{cursor:not-allowed}
+</style>
+</helmet>
+<div style="width:1280px;height:1000px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#E6E9E4;font-family:'IBM Plex Sans',system-ui,sans-serif;color:#15212B">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center">
+    <h2 style="margin:0;font-size:22px;font-weight:600">Öğrenci Paneli · Tıklanabilir Prototip</h2>
+    <p style="margin:0;font-size:14px;color:#56626D">Alt menüden ekranlar arasında geçin, gün seçimini ve QR ile giriş / çıkışı deneyin.</p>
+  </div>
+  <div style="padding:12px;border-radius:52px;background:#15212B;box-sizing:border-box">
+    <div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F3F5F2;color:#15212B;overflow:hidden;border-radius:40px">
+      <sc-if value="{{ isAna }}" hint-placeholder-val="{{ true }}">
+<main style="flex:1;min-height:0;overflow:auto;padding:24px 20px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:13px;color:#56626D">Çalışma Takip</span>
+        <h1 style="margin:0;font-size:28px;font-weight:600;line-height:1.15">Merhaba, Elif</h1>
+      </div>
+      <button onClick="{{ goProfil }}" aria-label="Profil" style="appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;text-align:left;cursor:pointer;width:44px;height:44px;border-radius:50%;background:#DCEFEA;color:#0B6E65;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">EK</button>
+    </div>
+    <p style="margin:-8px 0 0;font-size:14px;color:#56626D">Bilgisayar Mühendisliği · Öğrenci İşleri Birimi</p>
+
+    <section style="background:#12303F;color:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px">
+      <span style="font-size:12px;letter-spacing:0.04em;color:#B9CBD1">BUGÜN · SALI, 13 EKİM</span>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:24px;font-weight:600">Çalışma günü</span>
+        <span style="font-size:15px;color:#C9D8DD">09:00 – 16:00 · Öğrenci İşleri</span>
+      </div>
+      <span style="align-self:flex-start;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#FCEBD0;color:#7A4106">Giriş yapılmadı</span>
+      <button onClick="{{ goQr }}" style="appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:12px;background:#fff;color:#12303F;font-size:16px;font-weight:600">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>
+        QR ile Giriş Yap
+      </button>
+    </section>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between">
+        <h2 style="margin:0;font-size:16px;font-weight:600">Bu haftanın çalışma günleri</h2>
+        <span style="font-size:13px;color:#56626D">2 / 3 gün</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:10px;background:#EEF1EC;color:#56626D"><span style="font-size:14px;font-weight:600">Pzt</span><span style="font-size:12px">Yoğun</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:10px;background:#0B6E65;color:#fff"><span style="font-size:14px;font-weight:600">Sal</span><span style="font-size:12px">Onaylı</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:10px;background:#EEF1EC;color:#56626D"><span style="font-size:14px;font-weight:600">Çar</span><span style="font-size:12px">Yoğun</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:10px;background:#0B6E65;color:#fff"><span style="font-size:14px;font-weight:600">Per</span><span style="font-size:12px">Onaylı</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;border-radius:10px;border:1px solid #8B968E;color:#15212B"><span style="font-size:14px;font-weight:600">Cum</span><span style="font-size:12px">Açık</span></div>
+      </div>
+      <button onClick="{{ goSecim }}" style="appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;text-align:left;cursor:pointer;font-size:14px;font-weight:600;color:#0B6E65;text-decoration:underline">Günleri düzenle</button>
+    </section>
+
+    <div style="display:flex;gap:12px">
+      <div style="flex:1;background:#fff;border:1px solid #DDE2DD;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:13px;color:#56626D">Bu ay çalışılan</span>
+        <span style="font-size:26px;font-weight:600">28 sa</span>
+      </div>
+      <div style="flex:1;background:#fff;border:1px solid #DDE2DD;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:2px">
+        <span style="font-size:13px;color:#56626D">Kalan seçim hakkı</span>
+        <span style="font-size:26px;font-weight:600">1 gün</span>
+      </div>
+    </div>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:4px">
+      <h2 style="margin:0 0 8px;font-size:16px;font-weight:600">Son hareketler</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;min-height:48px;border-top:1px solid #DDE2DD"><span style="font-size:15px;font-weight:500">Çıkış</span><span style="font-size:14px;color:#56626D">Per, 8 Ekim · 16:01</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;min-height:48px;border-top:1px solid #DDE2DD"><span style="font-size:15px;font-weight:500">Giriş</span><span style="font-size:14px;color:#56626D">Per, 8 Ekim · 09:02</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;min-height:48px;border-top:1px solid #DDE2DD"><span style="font-size:15px;font-weight:500">Çıkış</span><span style="font-size:14px;color:#56626D">Sal, 6 Ekim · 16:00</span></div>
+    </section>
+  </main>
+      </sc-if>
+      <sc-if value="{{ isSecim }}" hint-placeholder-val="{{ false }}">
+<main style="flex:1;min-height:0;overflow:auto;padding:24px 20px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <h1 style="margin:0;font-size:26px;font-weight:600;line-height:1.15">Çalışma Günü Seçimi</h1>
+      <p style="margin:0;font-size:14px;color:#56626D">12 – 16 Ekim haftası</p>
+    </div>
+    <div style="background:#fff;border:1px solid #DDE2DD;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between">
+        <span style="font-size:15px;font-weight:600">{{ count }} / 3 gün seçildi</span>
+        <span style="font-size:13px;color:#56626D">En az 1, en fazla 3</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        <div style="flex:1;height:8px;border-radius:4px;background:{{ seg1 }}"></div>
+        <div style="flex:1;height:8px;border-radius:4px;background:{{ seg2 }}"></div>
+        <div style="flex:1;height:8px;border-radius:4px;background:{{ seg3 }}"></div>
+      </div>
+      <span style="font-size:13px;color:#56626D">Çalışma saati sabittir: 09:00–16:00. Bu saatlerde dersi olan günler kilitlidir.</span>
+      <button onClick="{{ goProgram }}" style="appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;min-height:44px;font-size:13px;font-weight:600;color:#0B6E65;text-decoration:underline">Ders programımı gör</button>
+    </div>
+    <sc-for list="{{ days }}" as="d" hint-placeholder-count="5">
+      <button onClick="{{ d.pick }}" disabled="{{ d.disabled }}" aria-pressed="{{ d.selected }}" style="display:flex;align-items:center;gap:14px;width:100%;min-height:88px;padding:14px 16px;box-sizing:border-box;border-radius:14px;border:2px solid {{ d.border }};background:{{ d.bg }};text-align:left;font-family:inherit;color:#15212B;cursor:pointer">
+        <span style="flex:none;width:28px;height:28px;box-sizing:border-box;border-radius:8px;border:2px solid {{ d.boxBorder }};background:{{ d.boxBg }};display:flex;align-items:center;justify-content:center">
+          <sc-if value="{{ d.selected }}" hint-placeholder-val="{{ false }}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </sc-if>
+          <sc-if value="{{ d.locked }}" hint-placeholder-val="{{ false }}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#56626D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+          </sc-if>
+        </span>
+        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+          <span style="font-size:16px;font-weight:600">{{ d.name }} <span style="font-weight:400;color:#56626D;font-size:14px">· {{ d.date }}</span></span>
+          <span style="font-size:13px;color:#56626D">{{ d.lesson }}</span>
+          <span style="font-size:13px;font-weight:500;color:{{ d.noteColor }}">{{ d.note }}</span>
+        </span>
+        <span style="flex:none;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:{{ d.chipBg }};color:{{ d.chipColor }}">{{ d.chip }}</span>
+      </button>
+    </sc-for>
+  </main>
+  <div style="flex:none;padding:12px 20px;background:#F3F5F2;border-top:1px solid #DDE2DD;display:flex;flex-direction:column;gap:10px">
+    <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#DCEFEA;color:#0B5E56;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:500">Seçiminiz personele gönderildi. Onay bekleniyor.</div>
+    </sc-if>
+    <button onClick="{{ submit }}" disabled="{{ submitDisabled }}" style="height:52px;border:0;border-radius:12px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;background:{{ submitBg }};color:{{ submitColor }}">Seçimi Onaya Gönder</button>
+  </div>
+      </sc-if>
+      <sc-if value="{{ isQr }}" hint-placeholder-val="{{ false }}">
+<main style="flex:1;min-height:0;overflow:auto;padding:24px 20px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <h1 style="margin:0;font-size:26px;font-weight:600;line-height:1.15">QR ile Giriş / Çıkış</h1>
+      <p style="margin:0;font-size:14px;color:#56626D">Birimdeki ekranda görünen kodu okutun.</p>
+    </div>
+    <div style="display:flex;gap:4px;padding:4px;border:1px solid #8B968E;border-radius:12px;background:#fff">
+      <button onClick="{{ pickIn }}" aria-pressed="{{ isIn }}" style="flex:1;min-height:44px;border:0;border-radius:9px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;background:{{ inBg }};color:{{ inColor }}">Giriş Yap</button>
+      <button onClick="{{ pickOut }}" aria-pressed="{{ isOut }}" style="flex:1;min-height:44px;border:0;border-radius:9px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;background:{{ outBg }};color:{{ outColor }}">Çıkış Yap</button>
+    </div>
+
+    <sc-if value="{{ notScanned }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:14px">
+        <div style="position:relative;width:300px;height:300px;border-radius:20px;background:#0E2430">
+          <div style="position:absolute;left:28px;top:28px;width:48px;height:48px;border-top:4px solid #fff;border-left:4px solid #fff;border-radius:14px 0 0 0"></div>
+          <div style="position:absolute;right:28px;top:28px;width:48px;height:48px;border-top:4px solid #fff;border-right:4px solid #fff;border-radius:0 14px 0 0"></div>
+          <div style="position:absolute;left:28px;bottom:28px;width:48px;height:48px;border-bottom:4px solid #fff;border-left:4px solid #fff;border-radius:0 0 0 14px"></div>
+          <div style="position:absolute;right:28px;bottom:28px;width:48px;height:48px;border-bottom:4px solid #fff;border-right:4px solid #fff;border-radius:0 0 14px 0"></div>
+          <div style="position:absolute;left:44px;right:44px;top:50%;height:2px;background:#7FD6C9"></div>
+        </div>
+        <p style="margin:0;font-size:14px;line-height:1.5;color:#56626D;text-align:center;max-width:300px">QR kodu çerçeveye hizalayın. Kod her 30 saniyede bir yenilendiği için ekran görüntüsü geçerli olmaz.</p>
+        <button onClick="{{ scan }}" style="width:100%;height:52px;border:0;border-radius:12px;background:#0B6E65;color:#fff;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer">Kodu okut (demo)</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ scanned }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border:1px solid #DDE2DD;border-radius:18px;padding:28px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+        <div style="width:64px;height:64px;border-radius:50%;background:#0B6E65;display:flex;align-items:center;justify-content:center">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </div>
+        <h2 style="margin:0;font-size:22px;font-weight:600">{{ doneTitle }}</h2>
+        <p style="margin:0;font-size:15px;color:#56626D">09:04 · Öğrenci İşleri Birimi</p>
+        <button onClick="{{ reset }}" style="margin-top:8px;width:100%;height:48px;border:2px solid #0B6E65;border-radius:12px;background:#fff;color:#0B6E65;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">Tamam</button>
+      </div>
+    </sc-if>
+
+    <div style="background:#FCEBD0;color:#7A4106;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5">Çalışma saatiniz 09:00–16:00. Ders saatine denk gelen girişler uyarı üretir.</div>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:4px">
+      <h2 style="margin:0 0 8px;font-size:16px;font-weight:600">Son hareketler</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;min-height:48px;border-top:1px solid #DDE2DD"><span style="font-size:15px;font-weight:500">Çıkış</span><span style="font-size:14px;color:#56626D">Per, 8 Ekim · 16:01</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;min-height:48px;border-top:1px solid #DDE2DD"><span style="font-size:15px;font-weight:500">Giriş</span><span style="font-size:14px;color:#56626D">Per, 8 Ekim · 09:02</span></div>
+    </section>
+  </main>
+      </sc-if>
+      <sc-if value="{{ isTalep }}" hint-placeholder-val="{{ false }}">
+<main style="flex:1;min-height:0;overflow:auto;padding:24px 20px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <h1 style="margin:0;font-size:26px;font-weight:600;line-height:1.15">İzin / Mazeret Talebi</h1>
+      <p style="margin:0;font-size:14px;color:#56626D">Talebiniz personel tarafından onaylanır.</p>
+    </div>
+    <div style="display:flex;gap:4px;padding:4px;border:1px solid #8B968E;border-radius:12px;background:#fff">
+      <button onClick="{{ pickLeave }}" aria-pressed="{{ isLeave }}" style="flex:1;min-height:44px;border:0;border-radius:9px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;background:{{ leaveBg }};color:{{ leaveColor }}">İzin</button>
+      <button onClick="{{ pickExcuse }}" aria-pressed="{{ isExcuse }}" style="flex:1;min-height:44px;border:0;border-radius:9px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;background:{{ excuseBg }};color:{{ excuseColor }}">Mazeret</button>
+    </div>
+    <p style="margin:0;font-size:13px;line-height:1.5;color:#56626D">{{ helper }}</p>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;gap:12px">
+        <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+          <label for="bas" style="font-size:14px;font-weight:600">{{ startLabel }}</label>
+          <input id="bas" type="date" style="height:48px;box-sizing:border-box;padding:0 10px;border:1px solid #8B968E;border-radius:10px;font-family:inherit;font-size:15px;background:#fff;color:#15212B">
+        </div>
+        <sc-if value="{{ isLeave }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+            <label for="bit" style="font-size:14px;font-weight:600">Bitiş</label>
+            <input id="bit" type="date" style="height:48px;box-sizing:border-box;padding:0 10px;border:1px solid #8B968E;border-radius:10px;font-family:inherit;font-size:15px;background:#fff;color:#15212B">
+          </div>
+        </sc-if>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <label for="acik" style="font-size:14px;font-weight:600">Açıklama</label>
+        <textarea id="acik" rows="3" placeholder="Kısaca nedenini yazın" style="box-sizing:border-box;padding:12px 14px;border:1px solid #8B968E;border-radius:10px;font-family:inherit;font-size:15px;background:#fff;color:#15212B;resize:none"></textarea>
+      </div>
+      <button style="min-height:48px;border:1px dashed #8B968E;border-radius:10px;background:#fff;color:#15212B;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer">Belge ekle (isteğe bağlı)</button>
+      <sc-if value="{{ tSubmitted }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#DCEFEA;color:#0B5E56;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:500">Talebiniz personele iletildi.</div>
+      </sc-if>
+      <button onClick="{{ tSubmit }}" style="height:52px;border:0;border-radius:12px;background:#0B6E65;color:#fff;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer">Talebi Gönder</button>
+    </section>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:4px">
+      <h2 style="margin:0 0 8px;font-size:16px;font-weight:600">Taleplerim</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;border-top:1px solid #DDE2DD">
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">Mazeret</span><span style="font-size:13px;color:#56626D">8 Ekim</span></div>
+        <span style="font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#DCEFEA;color:#0B5E56">Onaylandı</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;border-top:1px solid #DDE2DD">
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">İzin</span><span style="font-size:13px;color:#56626D">19 – 23 Ekim</span></div>
+        <span style="font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#FCEBD0;color:#7A4106">Bekliyor</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;border-top:1px solid #DDE2DD">
+        <div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px;font-weight:500">Mazeret</span><span style="font-size:13px;color:#56626D">1 Ekim</span></div>
+        <span style="font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#FDE8E5;color:#9B2518">Reddedildi</span>
+      </div>
+    </section>
+  </main>
+      </sc-if>
+      <sc-if value="{{ isProgram }}" hint-placeholder-val="{{ false }}">
+<main style="flex:1;min-height:0;overflow:auto;padding:20px 20px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+    <button onClick="{{ goProfil }}" style="appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:#0B6E65">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Profil</button>
+    <div style="display:flex;flex-direction:column;gap:4px;margin-top:-8px">
+      <h1 style="margin:0;font-size:26px;font-weight:600;line-height:1.15">Ders Programım</h1>
+      <p style="margin:0;font-size:14px;color:#56626D">2026–2027 Güz · Bilgisayar Mühendisliği</p>
+    </div>
+    <div style="background:#DCEFEA;color:#0B5E56;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5">Çalışma saati sabittir: 09:00–16:00. Bu saatlerde dersi olan günler çalışma günü olarak seçilemez.</div>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+        <h2 style="margin:0;font-size:16px;font-weight:600">Pazartesi</h2>
+        <span style="font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#FCEBD0;color:#7A4106">Yoğun gün · 7 saat</span>
+      </div>
+      <div style="display:flex;gap:12px;padding-top:10px;border-top:1px solid #EAEDE8;font-size:14px"><span style="flex:none;width:96px;color:#56626D">09:00–11:00</span><span style="font-weight:500">Veri Yapıları ve Algoritmalar</span></div>
+      <div style="display:flex;gap:12px;padding-top:10px;border-top:1px solid #EAEDE8;font-size:14px"><span style="flex:none;width:96px;color:#56626D">11:00–13:00</span><span style="font-weight:500">Veritabanı Yönetim Sistemleri</span></div>
+      <div style="display:flex;gap:12px;padding-top:10px;border-top:1px solid #EAEDE8;font-size:14px"><span style="flex:none;width:96px;color:#56626D">13:00–16:00</span><span style="font-weight:500">Nesneye Yönelik Programlama</span></div>
+    </section>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+        <h2 style="margin:0;font-size:16px;font-weight:600">Salı</h2>
+        <span style="font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#DCEFEA;color:#0B5E56">Seçilebilir · 2 saat</span>
+      </div>
+      <div style="display:flex;gap:12px;padding-top:10px;border-top:1px solid #EAEDE8;font-size:14px"><span style="flex:none;width:96px;color:#56626D">16:00–18:00</span><span style="font-weight:500">Mesleki İngilizce</span></div>
+      <span style="font-size:13px;color:#56626D">Çalışma saatiyle çakışma yok.</span>
+    </section>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+        <h2 style="margin:0;font-size:16px;font-weight:600">Çarşamba</h2>
+        <span style="font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#FCEBD0;color:#7A4106">Yoğun gün · 6 saat</span>
+      </div>
+      <div style="display:flex;gap:12px;padding-top:10px;border-top:1px solid #EAEDE8;font-size:14px"><span style="flex:none;width:96px;color:#56626D">09:00–12:00</span><span style="font-weight:500">Bilgisayar Organizasyonu</span></div>
+      <div style="display:flex;gap:12px;padding-top:10px;border-top:1px solid #EAEDE8;font-size:14px"><span style="flex:none;width:96px;color:#56626D">12:00–15:00</span><span style="font-weight:500">İşletim Sistemleri</span></div>
+    </section>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+        <h2 style="margin:0;font-size:16px;font-weight:600">Perşembe</h2>
+        <span style="font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#DCEFEA;color:#0B5E56">Seçilebilir · Ders yok</span>
+      </div>
+      <span style="font-size:13px;color:#56626D;padding-top:10px;border-top:1px solid #EAEDE8">Bu gün için ders kaydı yok.</span>
+    </section>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+        <h2 style="margin:0;font-size:16px;font-weight:600">Cuma</h2>
+        <span style="font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:#DCEFEA;color:#0B5E56">Seçilebilir · 2 saat</span>
+      </div>
+      <div style="display:flex;gap:12px;padding-top:10px;border-top:1px solid #EAEDE8;font-size:14px"><span style="flex:none;width:96px;color:#56626D">16:00–18:00</span><span style="font-weight:500">Atatürk İlkeleri ve İnkılap Tarihi</span></div>
+      <span style="font-size:13px;color:#56626D">Çalışma saatiyle çakışma yok.</span>
+    </section>
+
+    <button style="min-height:52px;border:1px dashed #8B968E;border-radius:12px;background:#fff;color:#15212B;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">Ders programını yükle (Excel / PDF)</button>
+    <button onClick="{{ goSecim }}" style="appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:center;height:52px;border-radius:12px;background:#0B6E65;color:#fff;font-size:16px;font-weight:600">Çalışma günlerini seç</button>
+  </main>
+      </sc-if>
+      <sc-if value="{{ isProfil }}" hint-placeholder-val="{{ false }}">
+<main style="flex:1;min-height:0;overflow:auto;padding:24px 20px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+    <h1 style="margin:0;font-size:26px;font-weight:600;line-height:1.15">Profil</h1>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:18px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+      <div style="width:72px;height:72px;border-radius:50%;background:#DCEFEA;color:#0B6E65;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:24px">EK</div>
+      <span style="font-size:20px;font-weight:600;margin-top:6px">Elif Kaya</span>
+      <span style="font-size:14px;color:#56626D">Öğrenci no: 2401018</span>
+    </section>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:18px;padding:6px 18px;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 0;font-size:14px"><span style="color:#56626D">Bölüm</span><span style="font-weight:600;text-align:right">Bilgisayar Mühendisliği</span></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #EAEDE8;font-size:14px"><span style="color:#56626D">Çalıştığı birim</span><span style="font-weight:600;text-align:right">Öğrenci İşleri</span></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #EAEDE8;font-size:14px"><span style="color:#56626D">Öğrenim türü</span><span style="font-weight:600;text-align:right">1. Öğretim</span></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #EAEDE8;font-size:14px"><span style="color:#56626D">Dönem</span><span style="font-weight:600;text-align:right">2026–2027 Güz</span></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #EAEDE8;font-size:14px"><span style="color:#56626D">Çalışma saati</span><span style="font-weight:600;text-align:right">09:00–16:00</span></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid #EAEDE8;font-size:14px"><span style="color:#56626D">Seçili günler</span><span style="font-weight:600;text-align:right">Salı · Perşembe</span></div>
+    </section>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:18px;padding:6px 18px;display:flex;flex-direction:column">
+      <button onClick="{{ goProgram }}" style="appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:15px;font-weight:600">Ders programım
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56626D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button onClick="{{ goTalep }}" style="appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:56px;border-top:1px solid #EAEDE8;font-size:15px;font-weight:600">İzin / mazeret taleplerim
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#56626D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </section>
+
+    <section style="background:#fff;border:1px solid #DDE2DD;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px">
+      <h2 style="margin:0 0 4px;font-size:16px;font-weight:600">Bildirimler</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-top:1px solid #EAEDE8">
+        <span style="font-size:14px">Çalışma günü hatırlatması</span>
+        <button onClick="{{ toggleRemind }}" aria-pressed="{{ remind }}" aria-label="Çalışma günü hatırlatması" style="flex:none;width:52px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center">
+          <span style="display:block;width:48px;height:28px;border-radius:14px;background:{{ remindBg }};position:relative"><span style="position:absolute;top:3px;left:{{ remindLeft }};width:22px;height:22px;border-radius:50%;background:#fff"></span></span>
+        </button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;border-top:1px solid #EAEDE8">
+        <span style="font-size:14px">Onay sonucu bildirimi</span>
+        <button onClick="{{ toggleApprove }}" aria-pressed="{{ approve }}" aria-label="Onay sonucu bildirimi" style="flex:none;width:52px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center">
+          <span style="display:block;width:48px;height:28px;border-radius:14px;background:{{ approveBg }};position:relative"><span style="position:absolute;top:3px;left:{{ approveLeft }};width:22px;height:22px;border-radius:50%;background:#fff"></span></span>
+        </button>
+      </div>
+    </section>
+
+    <a href="Main.dc.html" style="display:flex;align-items:center;justify-content:center;height:52px;border:2px solid #9B2518;border-radius:12px;background:#fff;color:#9B2518;font-size:16px;font-weight:600">Çıkış Yap</a>
+  </main>
+      </sc-if>
+    <nav aria-label="Ana menü" style="flex:none;display:flex;height:68px;background:#fff;border-top:1px solid #DDE2DD">
+      <button onClick="{{ goAna }}" aria-label="Ana Sayfa" style="appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:{{ navAnaW }};color:{{ navAnaC }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Ana Sayfa</button>
+      <button onClick="{{ goSecim }}" aria-label="Günlerim" style="appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:{{ navSecimW }};color:{{ navSecimC }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Günlerim</button>
+      <button onClick="{{ goQr }}" aria-label="QR" style="appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:{{ navQrW }};color:{{ navQrC }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>QR</button>
+      <button onClick="{{ goTalep }}" aria-label="Talepler" style="appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:{{ navTalepW }};color:{{ navTalepC }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Talepler</button>
+      <button onClick="{{ goProfil }}" aria-label="Profil" style="appearance:none;border:0;background:none;padding:0;margin:0;font-family:inherit;cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:{{ navProfilW }};color:{{ navProfilC }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Profil</button>
+    </nav>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const screen = st.screen || 'ana';
+    const go = (s) => () => this.setState({ screen: s });
+    const out = {
+      isAna: screen === 'ana', isSecim: screen === 'secim', isQr: screen === 'qr',
+      isTalep: screen === 'talep', isProgram: screen === 'program', isProfil: screen === 'profil',
+      goAna: go('ana'), goSecim: go('secim'), goQr: go('qr'),
+      goTalep: go('talep'), goProgram: go('program'), goProfil: go('profil')
+    };
+    const active = screen === 'program' ? 'profil' : screen;
+    ['ana', 'secim', 'qr', 'talep', 'profil'].forEach((k) => {
+      const T = k.charAt(0).toUpperCase() + k.slice(1);
+      out['nav' + T + 'W'] = active === k ? '600' : '500';
+      out['nav' + T + 'C'] = active === k ? '#0B6E65' : '#56626D';
+    });
+    return Object.assign(out, this._secim(st), this._qr(st), this._talep(st), this._profil(st));
+  }
+
+  _secim(st) {
+    const sel = st.sel || ['sal'];
+    const submitted = !!st.submitted;
+    const maxed = sel.length >= 3;
+    const data = [
+      { id: 'pzt', name: 'Pazartesi', date: '12 Ekim', lesson: 'Ders: 09:00–16:00 · 7 saat', locked: true },
+      { id: 'sal', name: 'Salı', date: '13 Ekim', lesson: 'Ders: 16:00–18:00 · 2 saat', work: '09:00–16:00', locked: false },
+      { id: 'car', name: 'Çarşamba', date: '14 Ekim', lesson: 'Ders: 09:00–15:00 · 6 saat', locked: true },
+      { id: 'per', name: 'Perşembe', date: '15 Ekim', lesson: 'Ders yok', work: '09:00–16:00', locked: false },
+      { id: 'cum', name: 'Cuma', date: '16 Ekim', lesson: 'Ders: 16:00–18:00 · 2 saat', work: '09:00–16:00', locked: false }
+    ];
+    const days = data.map((d) => {
+      const selected = sel.indexOf(d.id) !== -1;
+      const full = maxed && !selected && !d.locked;
+      const disabled = d.locked || full;
+      let note, noteColor, chip, chipBg, chipColor;
+      if (d.locked) {
+        note = 'Ders yoğunluğu nedeniyle seçilemez'; noteColor = '#7A4106';
+        chip = 'Yoğun gün'; chipBg = '#FCEBD0'; chipColor = '#7A4106';
+      } else if (selected) {
+        note = 'Çalışma saati: ' + d.work; noteColor = '#0B6E65';
+        chip = 'Seçildi'; chipBg = '#0B6E65'; chipColor = '#FFFFFF';
+      } else if (full) {
+        note = 'En fazla 3 gün seçilebilir'; noteColor = '#56626D';
+        chip = 'Limit doldu'; chipBg = '#EEF1EC'; chipColor = '#56626D';
+      } else {
+        note = 'Çalışma saati: ' + d.work; noteColor = '#0B6E65';
+        chip = 'Seçilebilir'; chipBg = '#EEF1EC'; chipColor = '#15212B';
+      }
+      return {
+        name: d.name, date: d.date, lesson: d.lesson, locked: d.locked, selected: selected, disabled: disabled,
+        note: note, noteColor: noteColor, chip: chip, chipBg: chipBg, chipColor: chipColor,
+        border: selected ? '#0B6E65' : (d.locked ? '#E3E5DF' : '#DDE2DD'),
+        bg: selected ? '#DCEFEA' : (d.locked ? '#EEF0EC' : '#FFFFFF'),
+        boxBorder: selected ? '#0B6E65' : (d.locked ? '#B9BDB5' : '#8B968E'),
+        boxBg: selected ? '#0B6E65' : (d.locked ? '#E3E5DF' : '#FFFFFF'),
+        pick: () => {
+          const cur = (this.state && this.state.sel) || ['sal'];
+          const next = cur.indexOf(d.id) !== -1 ? cur.filter((x) => x !== d.id) : cur.concat([d.id]);
+          this.setState({ sel: next, submitted: false });
+        }
+      };
+    });
+    const on = '#0B6E65', off = '#DDE2DD';
+    return {
+      days: days, count: sel.length,
+      seg1: sel.length >= 1 ? on : off, seg2: sel.length >= 2 ? on : off, seg3: sel.length >= 3 ? on : off,
+      submitted: submitted,
+      submitDisabled: sel.length < 1,
+      submitBg: sel.length < 1 ? '#DDE2DD' : '#0B6E65',
+      submitColor: sel.length < 1 ? '#56626D' : '#FFFFFF',
+      submit: () => this.setState({ submitted: true })
+    };
+  }
+
+  _qr(st) {
+    const mode = st.mode || 'in';
+    const scanned = !!st.scanned;
+    const isIn = mode === 'in';
+    return {
+      isIn: isIn, isOut: !isIn,
+      inBg: isIn ? '#0B6E65' : '#FFFFFF', inColor: isIn ? '#FFFFFF' : '#15212B',
+      outBg: isIn ? '#FFFFFF' : '#0B6E65', outColor: isIn ? '#15212B' : '#FFFFFF',
+      scanned: scanned, notScanned: !scanned,
+      doneTitle: isIn ? 'Giriş kaydedildi' : 'Çıkış kaydedildi',
+      pickIn: () => this.setState({ mode: 'in', scanned: false }),
+      pickOut: () => this.setState({ mode: 'out', scanned: false }),
+      scan: () => this.setState({ scanned: true }),
+      reset: () => this.setState({ scanned: false })
+    };
+  }
+
+  _talep(st) {
+    const type = st.ttype || 'leave';
+    const isLeave = type === 'leave';
+    return {
+      isLeave: isLeave, isExcuse: !isLeave,
+      leaveBg: isLeave ? '#0B6E65' : '#FFFFFF', leaveColor: isLeave ? '#FFFFFF' : '#15212B',
+      excuseBg: isLeave ? '#FFFFFF' : '#0B6E65', excuseColor: isLeave ? '#15212B' : '#FFFFFF',
+      startLabel: isLeave ? 'Başlangıç' : 'Tarih',
+      helper: isLeave
+        ? 'İzin: önceden planlanan ve onay beklenen ara. Başlangıç ve bitiş tarihini seçin.'
+        : 'Mazeret: beklenmedik durumlar için, o gün veya sonradan bildirilir.',
+      tSubmitted: !!st.tSubmitted,
+      pickLeave: () => this.setState({ ttype: 'leave', tSubmitted: false }),
+      pickExcuse: () => this.setState({ ttype: 'excuse', tSubmitted: false }),
+      tSubmit: () => this.setState({ tSubmitted: true })
+    };
+  }
+
+  _profil(st) {
+    const remind = st.remind === undefined ? true : st.remind;
+    const approve = st.approve === undefined ? true : st.approve;
+    return {
+      remind: remind, approve: approve,
+      remindBg: remind ? '#0B6E65' : '#8B968E', approveBg: approve ? '#0B6E65' : '#8B968E',
+      remindLeft: remind ? '23px' : '3px', approveLeft: approve ? '23px' : '3px',
+      toggleRemind: () => this.setState({ remind: !remind }),
+      toggleApprove: () => this.setState({ approve: !approve })
+    };
+  }
+}
+</script>
+</body>
+</html>
