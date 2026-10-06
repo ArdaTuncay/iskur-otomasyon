@@ -37,7 +37,14 @@ Selçuk Üniversitesi'nde İŞKUR kapsamında çalışan öğrencilerin çalış
 - Seçimleri hafta/gün şeklinde değil, **gerçek tarih** olarak sakla. Hoca aylık seçime geçmeyi isteyebilir.
 
 ## Komutlar
-Proje oluşturulunca bu bölümü doldur: çalıştırma, migration ekleme, veritabanını güncelleme, test.
+Proje kökünde çalıştır (proje adı `IskurOtomasyon`, .NET 10).
+
+- Derle: `dotnet build`
+- Çalıştır: `dotnet run --launch-profile http` → http://localhost:5166
+- Yerel ayar: `appsettings.Development.example.json` dosyasını `appsettings.Development.json` olarak kopyala (bağlantı dizesi LocalDB için hazır, dosya .gitignore'da).
+- Migration ekle: `dotnet ef migrations add <Ad>` (dotnet-ef aracı migration adımında projeye yerel araç olarak eklenecek)
+- Veritabanını güncelle: `dotnet ef database update`
+- Test: henüz yok
 
 ## Planlar
 - Aşamalar ve veritabanı taslağı: `docs/PLAN.md`
