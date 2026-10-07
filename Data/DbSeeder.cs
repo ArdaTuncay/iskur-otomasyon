@@ -1,0 +1,118 @@
+using IskurOtomasyon.Models;
+using Microsoft.AspNetCore.Identity;
+
+namespace IskurOtomasyon.Data;
+
+// Örnek veri. Tek SaveChanges kullanıldığı için ya hepsi eklenir ya hiçbiri;
+// bölümler doluysa seed daha önce çalışmıştır, tekrar eklenmez.
+public static class DbSeeder
+{
+    public static void Seed(AppDbContext db, IConfiguration config)
+    {
+        if (db.Departments.Any()) return;
+
+        // Bölümler
+        var departments = new[]
+        {
+            "Bilgisayar Mühendisliği", "Mekatronik Mühendisliği", "Elektrik-Elektronik Mühendisliği",
+            "Makine Mühendisliği", "Metalurji ve Malzeme Mühendisliği"
+        }.Select(name => new Department { Name = name }).ToList();
+
+        // Birimler ve günlük kontenjanlar (Personel-Birimler.dc.html'deki örnek değerler)
+        var units = new (string Name, int Quota)[]
+        {
+            ("Elektrik Elektronik Müh.", 14), ("Mekatronik Müh.", 12), ("Malzeme Müh.", 6),
+            ("Bilgisayar Müh.", 13), ("Makina Müh.", 12), ("Bilgi İşlem", 7), ("Dekanlık", 10),
+            ("Öğrenci İşleri", 8), ("TÜBİTAK", 7), ("İŞKUR", 4), ("Teknisyen", 5), ("Tahakkuk", 4),
+            ("Taşınır", 3), ("Evrak Kayıt", 3), ("Personel", 4), ("Dijital Veri Merkezi", 6),
+            ("Eğitim Komisyonu", 4), ("İş Sağlığı Güvenliği", 2), ("Sağlık Kültür", 4), ("ARDEK", 4),
+            ("İLTEK", 2), ("Sosyal Medya ve Siber Güvenlik", 5)
+        }.Select(u => new Unit { Name = u.Name, DailyQuota = u.Quota }).ToList();
+
+        Department Dept(string name) => departments.Single(d => d.Name == name);
+        Unit UnitOf(string name) => units.Single(u => u.Name == name);
+
+        // Aktif dönem (tarihler örnek, Ayarlar ekranından değişecek)
+        var term = new Term
+        {
+            Name = "2026–2027 Güz",
+            StartDate = new DateOnly(2026, 9, 21),
+            EndDate = new DateOnly(2027, 1, 31),
+            IsActive = true
+        };
+
+        // Varsayılan ayarlar
+        var settings = new[]
+        {
+            new Setting { Key = SettingKeys.MinDaysPerWeek, Value = "1" },
+            new Setting { Key = SettingKeys.MaxDaysPerWeek, Value = "3" },
+            new Setting { Key = SettingKeys.WorkStart, Value = "09:00" },
+            new Setting { Key = SettingKeys.WorkEnd, Value = "16:00" },
+            new Setting { Key = SettingKeys.QrRefreshSeconds, Value = "30" },
+            new Setting { Key = SettingKeys.LateToleranceMinutes, Value = "15" }
+        };
+
+        // Kullanıcılar: şifreler repoda değil, appsettings.Development.json'da; veritabanına hash'li girer
+        var hasher = new PasswordHasher<User>();
+        User NewUser(UserRole role, string loginNo, string fullName, string passwordKey)
+        {
+            var password = config[passwordKey]
+                ?? throw new InvalidOperationException($"{passwordKey} ayarı bulunamadı (appsettings.Development.json).");
+            var user = new User { Role = role, LoginNo = loginNo, FullName = fullName };
+            user.PasswordHash = hasher.HashPassword(user, password);
+            return user;
+        }
+
+        var staff = NewUser(UserRole.Staff, "1001", "Demo Personel", "DemoPasswords:Staff");
+
+        Student NewStudent(string loginNo, string fullName, string department, EducationType type, string unit) => new()
+        {
+            User = NewUser(UserRole.Student, loginNo, fullName, "DemoPasswords:Student"),
+            Department = Dept(department),
+            EducationType = type,
+            Unit = UnitOf(unit)
+        };
+
+        // Tasarımdaki örnek öğrenciler (uydurma veri)
+        var elif = NewStudent("2401018", "Elif Kaya", "Bilgisayar Mühendisliği", EducationType.First, "Öğrenci İşleri");
+        var mert = NewStudent("2401034", "Mert Yıldız", "Metalurji ve Malzeme Mühendisliği", EducationType.First, "Dekanlık");
+        var zeynep = NewStudent("2401052", "Zeynep Aydın", "Bilgisayar Mühendisliği", EducationType.Second, "Bilgi İşlem");
+
+        Lesson NewLesson(Student student, DayOfWeek day, string start, string end, string title) => new()
+        {
+            Student = student,
+            Term = term,
+            DayOfWeek = day,
+            StartTime = TimeOnly.Parse(start),
+            EndTime = TimeOnly.Parse(end),
+            Title = title
+        };
+
+        var lessons = new[]
+        {
+            // Elif Kaya: Ogrenci-Program.dc.html'deki program
+            NewLesson(elif, DayOfWeek.Monday, "09:00", "11:00", "Veri Yapıları ve Algoritmalar"),
+            NewLesson(elif, DayOfWeek.Monday, "11:00", "13:00", "Veritabanı Yönetim Sistemleri"),
+            NewLesson(elif, DayOfWeek.Monday, "13:00", "16:00", "Nesneye Yönelik Programlama"),
+            NewLesson(elif, DayOfWeek.Tuesday, "16:00", "18:00", "Mesleki İngilizce"),
+            NewLesson(elif, DayOfWeek.Wednesday, "09:00", "12:00", "Bilgisayar Organizasyonu"),
+            NewLesson(elif, DayOfWeek.Wednesday, "12:00", "15:00", "İşletim Sistemleri"),
+            NewLesson(elif, DayOfWeek.Friday, "16:00", "18:00", "Atatürk İlkeleri ve İnkılap Tarihi"),
+
+            // Diğer iki öğrenci için kısa örnek programlar
+            NewLesson(mert, DayOfWeek.Monday, "09:00", "12:00", "Malzeme Bilimi"),
+            NewLesson(mert, DayOfWeek.Thursday, "13:00", "16:00", "Termodinamik"),
+            NewLesson(zeynep, DayOfWeek.Monday, "17:00", "20:00", "Yazılım Mühendisliği"),
+            NewLesson(zeynep, DayOfWeek.Wednesday, "17:00", "20:00", "Bilgisayar Ağları")
+        };
+
+        db.AddRange(departments);
+        db.AddRange(units);
+        db.Add(term);
+        db.AddRange(settings);
+        db.Add(staff);
+        db.AddRange(elif, mert, zeynep);
+        db.AddRange(lessons);
+        db.SaveChanges();
+    }
+}
