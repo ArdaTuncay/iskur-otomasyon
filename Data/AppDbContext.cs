@@ -27,14 +27,15 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        // Bir birim ya da öğrenci silinince geçmiş kayıtlar da silinmesin (ve SQL Server'ın
-        // "birden fazla silme yolu" hatası çıkmasın) diye tüm yabancı anahtarlarda zincirleme silme kapalı.
+        // Modeldeki bütün yabancı anahtarları dolaşıp zincirleme silmeyi kapatır: bir birim ya da öğrenci silinirse
+        // geçmiş kayıtları da silinmesin, SQL Server'ın "birden fazla silme yolu" hatası da çıkmasın.
         foreach (var foreignKey in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetForeignKeys()))
         {
             foreignKey.DeleteBehavior = DeleteBehavior.Restrict;
         }
 
-        // Aynı anda tek aktif dönem: IsActive = 1 olan satırlar arasında tekrar yasak
+        // Aynı anda tek aktif dönem: filtre ([IsActive] = 1) sadece aktif satırlara bakar, yani pasif dönemler
+        // çoğalabilir ama aktif olan en fazla bir tane olur.
         modelBuilder.Entity<Term>()
             .HasIndex(t => t.IsActive)
             .IsUnique()

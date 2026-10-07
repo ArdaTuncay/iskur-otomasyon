@@ -3,15 +3,24 @@ using Microsoft.AspNetCore.Identity;
 
 namespace IskurOtomasyon.Data;
 
-// Örnek veri. Tek SaveChanges kullanıldığı için ya hepsi eklenir ya hiçbiri;
-// bölümler doluysa seed daha önce çalışmıştır, tekrar eklenmez.
+// Örnek veriyi ekler. Üç metot veriyi sadece context'e ekler, en sonda tek SaveChanges ile kaydedilir:
+// ya hepsi eklenir ya hiçbiri. Bölümler doluysa seed daha önce çalışmıştır, tekrar eklenmez.
 public static class DbSeeder
 {
     public static void Seed(AppDbContext db, IConfiguration config)
     {
         if (db.Departments.Any()) return;
 
-        // Bölümler
+        var (departments, units, term) = AddBasics(db);
+        var (elif, mert, zeynep) = AddUsers(db, config, departments, units);
+        AddLessons(db, term, elif, mert, zeynep);
+
+        db.SaveChanges();
+    }
+
+    // Bölümler, birimler, aktif dönem ve varsayılan ayarlar
+    private static (List<Department> Departments, List<Unit> Units, Term Term) AddBasics(AppDbContext db)
+    {
         var departments = new[]
         {
             "Bilgisayar Mühendisliği", "Mekatronik Mühendisliği", "Elektrik-Elektronik Mühendisliği",
@@ -29,9 +38,6 @@ public static class DbSeeder
             ("İLTEK", 2), ("Sosyal Medya ve Siber Güvenlik", 5)
         }.Select(u => new Unit { Name = u.Name, DailyQuota = u.Quota }).ToList();
 
-        Department Dept(string name) => departments.Single(d => d.Name == name);
-        Unit UnitOf(string name) => units.Single(u => u.Name == name);
-
         // Aktif dönem (tarihler örnek, Ayarlar ekranından değişecek)
         var term = new Term
         {
@@ -41,7 +47,6 @@ public static class DbSeeder
             IsActive = true
         };
 
-        // Varsayılan ayarlar
         var settings = new[]
         {
             new Setting { Key = SettingKeys.MinDaysPerWeek, Value = "1" },
@@ -52,8 +57,20 @@ public static class DbSeeder
             new Setting { Key = SettingKeys.LateToleranceMinutes, Value = "15" }
         };
 
-        // Kullanıcılar: şifreler repoda değil, appsettings.Development.json'da; veritabanına hash'li girer
+        db.AddRange(departments);
+        db.AddRange(units);
+        db.Add(term);
+        db.AddRange(settings);
+
+        return (departments, units, term);
+    }
+
+    // Bir personel ve 3 örnek öğrenci. Şifreler appsettings.Development.json'da durur, veritabanına hash'li girer.
+    private static (Student Elif, Student Mert, Student Zeynep) AddUsers(
+        AppDbContext db, IConfiguration config, List<Department> departments, List<Unit> units)
+    {
         var hasher = new PasswordHasher<User>();
+
         User NewUser(UserRole role, string loginNo, string fullName, string passwordKey)
         {
             var password = config[passwordKey]
@@ -63,21 +80,30 @@ public static class DbSeeder
             return user;
         }
 
-        var staff = NewUser(UserRole.Staff, "1001", "Demo Personel", "DemoPasswords:Staff");
-
         Student NewStudent(string loginNo, string fullName, string department, EducationType type, string unit) => new()
         {
             User = NewUser(UserRole.Student, loginNo, fullName, "DemoPasswords:Student"),
-            Department = Dept(department),
+            Department = departments.Single(d => d.Name == department),
             EducationType = type,
-            Unit = UnitOf(unit)
+            Unit = units.Single(u => u.Name == unit)
         };
+
+        var staff = NewUser(UserRole.Staff, "1001", "Demo Personel", "DemoPasswords:Staff");
 
         // Tasarımdaki örnek öğrenciler (uydurma veri)
         var elif = NewStudent("2401018", "Elif Kaya", "Bilgisayar Mühendisliği", EducationType.First, "Öğrenci İşleri");
         var mert = NewStudent("2401034", "Mert Yıldız", "Metalurji ve Malzeme Mühendisliği", EducationType.First, "Dekanlık");
         var zeynep = NewStudent("2401052", "Zeynep Aydın", "Bilgisayar Mühendisliği", EducationType.Second, "Bilgi İşlem");
 
+        db.Add(staff);
+        db.AddRange(elif, mert, zeynep);
+
+        return (elif, mert, zeynep);
+    }
+
+    // Elif'in programı Ogrenci-Program.dc.html'den; diğer iki öğrenci için kısa örnek programlar
+    private static void AddLessons(AppDbContext db, Term term, Student elif, Student mert, Student zeynep)
+    {
         Lesson NewLesson(Student student, DayOfWeek day, string start, string end, string title) => new()
         {
             Student = student,
@@ -90,7 +116,6 @@ public static class DbSeeder
 
         var lessons = new[]
         {
-            // Elif Kaya: Ogrenci-Program.dc.html'deki program
             NewLesson(elif, DayOfWeek.Monday, "09:00", "11:00", "Veri Yapıları ve Algoritmalar"),
             NewLesson(elif, DayOfWeek.Monday, "11:00", "13:00", "Veritabanı Yönetim Sistemleri"),
             NewLesson(elif, DayOfWeek.Monday, "13:00", "16:00", "Nesneye Yönelik Programlama"),
@@ -99,20 +124,12 @@ public static class DbSeeder
             NewLesson(elif, DayOfWeek.Wednesday, "12:00", "15:00", "İşletim Sistemleri"),
             NewLesson(elif, DayOfWeek.Friday, "16:00", "18:00", "Atatürk İlkeleri ve İnkılap Tarihi"),
 
-            // Diğer iki öğrenci için kısa örnek programlar
             NewLesson(mert, DayOfWeek.Monday, "09:00", "12:00", "Malzeme Bilimi"),
             NewLesson(mert, DayOfWeek.Thursday, "13:00", "16:00", "Termodinamik"),
             NewLesson(zeynep, DayOfWeek.Monday, "17:00", "20:00", "Yazılım Mühendisliği"),
             NewLesson(zeynep, DayOfWeek.Wednesday, "17:00", "20:00", "Bilgisayar Ağları")
         };
 
-        db.AddRange(departments);
-        db.AddRange(units);
-        db.Add(term);
-        db.AddRange(settings);
-        db.Add(staff);
-        db.AddRange(elif, mert, zeynep);
         db.AddRange(lessons);
-        db.SaveChanges();
     }
 }

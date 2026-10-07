@@ -1,5 +1,6 @@
 namespace IskurOtomasyon.Models;
 
+// Kullanıcının rolü: öğrenci ya da personel
 public enum UserRole
 {
     Student,
@@ -21,12 +22,14 @@ public enum ApprovalStatus
     Rejected
 }
 
+// İzin/mazeret talebinin türü
 public enum RequestType
 {
     Leave,   // İzin: önceden planlanan
     Excuse   // Mazeret: beklenmedik, tek gün
 }
 
+// Özel günün türü: resmi tatil ya da muafiyet
 public enum HolidayKind
 {
     OfficialHoliday,   // Resmi tatil

@@ -1,9 +1,10 @@
+// Uygulamanın başlangıç noktası: servisleri kurar, geliştirmede örnek veriyi ekler ve adres kurallarını tanımlar.
 using IskurOtomasyon.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// MVC (controller + view) servislerini ekle
 builder.Services.AddControllersWithViews();
 
 // Veritabanı bağlantısı: bağlantı dizesi appsettings.Development.json'dan okunur
@@ -19,25 +20,21 @@ if (app.Environment.IsDevelopment())
     DbSeeder.Seed(scope.ServiceProvider.GetRequiredService<AppDbContext>(), app.Configuration);
 }
 
-// Configure the HTTP request pipeline.
+// Üretimde hata sayfasını göster ve tarayıcıya hep HTTPS kullanmasını söyle (HSTS)
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
 app.UseRouting();
-
 app.UseAuthorization();
-
 app.MapStaticAssets();
 
+// Adres kuralı: /Controller/Action/Id. Adres boşsa Student > Index açılır (giriş sayfası gelene kadar).
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Student}/{action=Index}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();

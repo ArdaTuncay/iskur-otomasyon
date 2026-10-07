@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace IskurOtomasyon.Models;
 
+// Akademik dönem (örn. 2026–2027 Güz). Dersler, gün seçimleri ve tatiller bir döneme bağlıdır.
 public class Term
 {
     public int Id { get; set; }

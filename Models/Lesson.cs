@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace IskurOtomasyon.Models;
 
+// Öğrencinin haftalık ders programındaki bir ders. Çalışma saatiyle çakışan günler buradan hesaplanır.
 public class Lesson
 {
     public int Id { get; set; }

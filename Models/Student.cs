@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Models;
 
+// Öğrencinin profili: bölümü, öğretim türü ve çalıştığı birim. Giriş bilgileri bağlı olduğu User'dadır.
 // Öğrenci numarası ayrıca tutulmaz: User.LoginNo zaten aynı bilgi
 [Index(nameof(UserId), IsUnique = true)]
 public class Student

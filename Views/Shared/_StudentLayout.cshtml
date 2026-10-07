@@ -18,8 +18,15 @@
     <nav class="student-nav" aria-label="Ana menü">
         @foreach (var tab in tabs)
         {
-            var active = tab.Action == current;
-            <a asp-controller="Student" asp-action="@tab.Action" class="student-nav__item@(active ? " is-active" : "")" aria-current="@(active ? "page" : null)">
+            // Açık olan sayfanın sekmesi vurgulanır; diğerlerinde aria-current hiç yazılmaz (null)
+            var itemClass = "student-nav__item";
+            string? ariaCurrent = null;
+            if (tab.Action == current)
+            {
+                itemClass += " is-active";
+                ariaCurrent = "page";
+            }
+            <a asp-controller="Student" asp-action="@tab.Action" class="@itemClass" aria-current="@ariaCurrent">
                 <partial name="_Icon" model="tab.Icon" />
                 @tab.Text
             </a>

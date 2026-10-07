@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace IskurOtomasyon.Models;
 
+// Öğrencilerin çalıştığı birim (Bilgi İşlem, Dekanlık gibi) ve o birimin günlük kontenjanı.
 public class Unit
 {
     public int Id { get; set; }

@@ -22,8 +22,15 @@
         <nav class="staff-nav" aria-label="Ana menü">
             @foreach (var item in items)
             {
-                var active = item.Action == current;
-                <a asp-controller="Staff" asp-action="@item.Action" class="staff-nav__item@(active ? " is-active" : "")" aria-current="@(active ? "page" : null)">
+                // Açık olan sayfanın öğesi vurgulanır; diğerlerinde aria-current hiç yazılmaz (null)
+                var itemClass = "staff-nav__item";
+                string? ariaCurrent = null;
+                if (item.Action == current)
+                {
+                    itemClass += " is-active";
+                    ariaCurrent = "page";
+                }
+                <a asp-controller="Staff" asp-action="@item.Action" class="@itemClass" aria-current="@ariaCurrent">
                     <partial name="_Icon" model="item.Icon" />@item.Text
                 </a>
             }

@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Models;
 
+// Öğrencinin bir günkü QR giriş ve çıkış kaydı.
 // Günde tek kayıt: giriş yapılınca açılır, çıkış yapılınca CheckOutAt dolar.
 // Devamsızlık burada tutulmaz; "onaylı seçim var ama kayıt yok" sorgusuyla hesaplanır.
 [Index(nameof(StudentId), nameof(WorkDate), IsUnique = true)]

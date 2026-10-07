@@ -18,18 +18,16 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `Controllers/` | Gelen isteği karşılayan sınıflar: `StudentController` (öğrenci sayfaları), `StaffController` (personel sayfaları), `HomeController` (sadece hata sayfası). |
 | `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. |
 | `Data/AppDbContext.cs` | Uygulamanın veritabanıyla konuştuğu sınıf; tabloları ve kuralları (benzersizlik, silme davranışı) tanımlar. |
-| `Data/DbSeeder.cs` | Veritabanı boşsa örnek veriyi (bölüm, birim, dönem, ayar, demo kullanıcı, ders) ekler. |
+| `Data/DbSeeder.cs` | Veritabanı boşsa örnek veriyi ekler: `AddBasics` (bölüm, birim, dönem, ayar), `AddUsers` (personel ve 3 öğrenci), `AddLessons` (dersler). Tekrar çalışınca çiftlemez. |
 | `Migrations/` | Şemayı veritabanına kuran kod; `dotnet ef` üretir, elle düzenlenmez. |
 | `Views/Student/`, `Views/Staff/` | Sayfaların HTML şablonları (Razor); klasör adı controller adıyla aynı. |
 | `Views/Shared/` | Ortak parçalar: düzenler, menü simgeleri, hata sayfası. |
 | `Views/_ViewImports.cshtml` | Bütün view'larda geçerli ortak `using` ve tag helper tanımı. |
 | `Views/_ViewStart.cshtml` | Her sayfadan önce çalışır, varsayılan düzeni seçer. |
-| `wwwroot/css/site.css` | Tek stil dosyası: tasarım değişkenleri, ortak bileşenler, iki düzenin stili. |
-| `wwwroot/js/site.js` | Küçük JavaScript'ler için ayrıldı, şimdilik boş. |
+| `wwwroot/css/site.css` | Tek stil dosyası: tasarım değişkenleri, ortak bileşenler, iki düzenin stili. Henüz JavaScript dosyası yok, gerekince `wwwroot/js/` açılır. |
 | `design/` | Tasarım dosyaları ve kuralları (kod değil, referans). |
 | `docs/` | Plan ve komut listesi. |
 | `CLAUDE.md` | Claude Code'un okuduğu proje kuralları. |
-| `BASLA.md` | Başlangıç paketinin ilk kullanım notu (artık eski). |
 
 ## Bir isteğin yolu
 

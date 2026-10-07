@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Models;
 
+// Öğrencinin seçtiği bir çalışma günü ve personelin bu seçime verdiği karar (bekliyor, onaylandı, reddedildi).
 // Bir öğrenci aynı tarihi iki kez seçemez. Reddedilen günü yeniden seçerse eski satır Pending'e çevrilir.
 [Index(nameof(StudentId), nameof(WorkDate), IsUnique = true)]
 public class WorkDaySelection

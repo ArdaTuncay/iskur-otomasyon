@@ -31,7 +31,7 @@ Selçuk Üniversitesi'nde İŞKUR kapsamında çalışan öğrencilerin çalış
 Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 - Ekstra katman yok: repository, generic servis, gereksiz soyutlama kullanma. Controller → DbContext → View yeterli. Bir iş kuralı birden fazla yerde kullanılıyorsa tek bir küçük sınıfa koy (örn. `WorkDayRules`).
 - Yeni NuGet paketi eklemeden önce sor.
-- Bir dosya tek iş yapsın ve 150 satırı geçmesin. Geçecekse nedenini söyle.
+- Bir dosya tek iş yapsın ve kod dosyaları 150 satırı geçmesin (`wwwroot/css/site.css` hariç). Geçecekse nedenini söyle.
 - Akıllı kısayol yerine okunur kod yaz (karmaşık LINQ zinciri yerine adım adım).
 - Her controller ve sınıfın başına 1-2 satır Türkçe yorum yaz: ne işe yarar.
 - Sadece tasarımdaki özellikleri yap. Ekstra özellik, ayar veya soyutlama ekleme.
