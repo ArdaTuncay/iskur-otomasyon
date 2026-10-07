@@ -2,7 +2,7 @@
 
 Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 
-**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi ve Personel Onaylar gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
+**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, Personel Onaylar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
 
 ## Klasörler ve önemli dosyalar
 
@@ -11,39 +11,43 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `Program.cs` | Uygulamanın başlangıç noktası: servisleri ve cookie girişini kurar, tarih/saati Türkçe yapar (`tr-TR`), örnek veriyi ekler, adres kurallarını tanımlar. |
 | `IskurOtomasyon.csproj` | Proje ayarı ve paket listesi (EF Core, SQL Server). |
 | `appsettings.json` | Genel ayarlar (log düzeyi gibi). |
-| `appsettings.Development.json` | Bağlantı dizesi ve demo şifreler; `.gitignore`'da, GitHub'a gitmez. |
+| `appsettings.Development.json` | Bağlantı dizesi, demo şifreler ve QR imza anahtarı (`QrSigningKey`); `.gitignore`'da, GitHub'a gitmez. |
 | `appsettings.Development.example.json` | Yukarıdakinin şifresiz örneği; klonlayan kişi bunu kopyalar. |
 | `dotnet-tools.json` | Projeye özel `dotnet ef` aracını tanımlar. |
 | `Properties/launchSettings.json` | `dotnet run` adresi: http://localhost:5166. |
-| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`). |
-| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `ErrorViewModel` (hata sayfası). |
+| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`). |
+| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `QrViewModels.cs` (iki QR sayfası), `ErrorViewModel` (hata sayfası). |
 | `Rules/WorkDayRules.cs` | İş kuralları tek yerde (Ana Sayfa, Gün Seçimi ve Onaylar kullanır): ders çakışması ("yoğun gün"), tatil/muafiyet, dolu kontenjan (bekleyen + onaylı), günün durumu, kayıt öncesi doğrulama (1–3 gün, geçmiş tarih), çalışma saati ve gün sınırları (Settings'ten), haftanın Pazartesi'si. |
+| `Rules/QrToken.cs` | QR'ın içindeki imzalı, süreli değeri üretir ve doğrular (`birimNo.pencereNo.imza`, HMAC-SHA256). Veritabanında saklanmaz. |
 | `Rules/DateText.cs` | Tarihleri ekranda yazılacak Türkçe metne çevirir: "19 – 23 Ekim", "19 – 23 Ekim haftası". |
 | `Data/AppDbContext.cs` | Uygulamanın veritabanıyla konuştuğu sınıf; tabloları ve kuralları (benzersizlik, silme davranışı) tanımlar. |
 | `Data/DbSeeder.cs` | Veritabanı boşsa örnek veriyi ekler: `AddBasics` (bölüm, birim, dönem, ayar), `AddUsers` (personel ve 3 öğrenci), `AddLessons` (dersler). Tekrar çalışınca çiftlemez. |
 | `Data/ActivitySeeder.cs` | Elif Kaya için örnek hareketler: geçen haftanın onaylı günleri + giriş/çıkış kayıtları, bu haftanın onaylı Salı/Perşembe seçimleri. Ayrıca iki örnek talep: Mert için gelecek haftaya izin, Zeynep için bugüne mazeret. Tarihler seed'in çalıştığı güne göre hesaplanır. |
 | `Data/ApprovalRowLoader.cs` | Onaylar sayfasının listelerini veritabanından okuyup hazırlar (gün seçimlerini öğrenci + hafta + durum bazında gruplar, notları üretir). Controller küçük kalsın diye ayrıldı. |
+| `Data/QrScanEvaluator.cs` | Bir QR okutmasının kurallarını sırayla uygular (token, onaylı gün, birim, giriş/çıkış sırası) ve hata mesajlarını üretir. |
+| `Data/AttendanceHistory.cs` | Öğrencinin "Son hareketler" listesi (Ana Sayfa ve QR sayfası ortak kullanır). |
 | `Migrations/` | Şemayı veritabanına kuran kod; `dotnet ef` üretir, elle düzenlenmez. |
 | `Views/Account/Login.cshtml` | Giriş sayfası; menüsüz, sadece `_Layout` kullanır. |
-| `Views/Student/`, `Views/StudentSelection/`, `Views/Staff/`, `Views/StaffApprovals/` | Sayfaların HTML şablonları (Razor); klasör adı controller adıyla aynı. |
+| `Views/Student/`, `Views/StudentSelection/`, `Views/StudentQr/`, `Views/Staff/`, `Views/StaffApprovals/`, `Views/StaffQr/` | Sayfaların HTML şablonları (Razor); klasör adı controller adıyla aynı. |
 | `Views/Shared/` | Ortak parçalar: düzenler, menü simgeleri, hata sayfası. |
 | `Views/_ViewImports.cshtml` | Bütün view'larda geçerli ortak `using` ve tag helper tanımı. |
 | `Views/_ViewStart.cshtml` | Her sayfadan önce çalışır, varsayılan düzeni seçer. |
 | `wwwroot/css/site.css` | Tek stil dosyası: tasarım değişkenleri, ortak bileşenler, iki düzenin ve giriş sayfasının stili.  |
 | `wwwroot/js/selection.js` | Gün Seçimi'nde bir gün işaretlenince sayaç, çubuk, çipler ve düğmeyi anında günceller. Sadece ekranı hızlandırır; asıl doğrulama sunucudadır. |
+| `wwwroot/js/qr.js` | Personel QR Ekranı: geri sayım, kodu süre dolmadan yenileme, birim seçimi, tam ekran. |
 | `design/` | Tasarım dosyaları ve kuralları (kod değil, referans). |
 | `docs/` | Plan ve komut listesi. |
 | `CLAUDE.md` | Claude Code'un okuduğu proje kuralları. |
 
 ## Bir isteğin yolu
 
-Örnek: giriş yapmış bir öğrenci tarayıcıda `/Student/Qr` açar.
+Örnek: giriş yapmış bir öğrenci tarayıcıda `/Student` (Ana Sayfa) açar.
 
-1. **Tarayıcı** `http://localhost:5166/Student/Qr` adresini ister ve giriş cookie'sini de gönderir.
-2. **Program.cs**'teki adres kuralı (`{controller}/{action}`) bunu `StudentController.Qr` metoduna eşler.
+1. **Tarayıcı** `http://localhost:5166/Student` adresini ister ve giriş cookie'sini de gönderir.
+2. **Program.cs**'teki adres kuralı (`{controller}/{action}`) bunu `StudentController.Index` metoduna eşler.
 3. **Kimlik doğrulama** cookie'den kullanıcıyı tanır, `[Authorize(Roles = "Student")]` rolü kontrol eder. Giriş yoksa ya da rol uymuyorsa istek burada biter ve tarayıcı giriş sayfasına yönlendirilir.
-4. **Controller** metodu çalışır. Veri gerekiyorsa `AppDbContext` ile **SQL Server**'dan okur (şu an sadece Ana Sayfa okuyor, aşağıya bakın; `/Student/Qr` henüz boş).
-5. Controller `View()` döner (veri varsa bir ViewModel ile), `Views/Student/Qr.cshtml` işlenir.
+4. **Controller** metodu çalışır. Veri gerekiyorsa `AppDbContext` ile **SQL Server**'dan okur (Ana Sayfa bölümüne bakın).
+5. Controller `View()` döner (veri varsa bir ViewModel ile), `Views/Student/Index.cshtml` işlenir.
 6. Sayfa, `Views/Student/_ViewStart.cshtml`'in seçtiği `_StudentLayout` içine yerleşir; o da `_Layout` içine yerleşir.
 7. Ortaya çıkan **HTML**, `site.css` ile birlikte tarayıcıya döner.
 
@@ -102,6 +106,30 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 - **Güvenlik:** controller sadece `Staff` rolüne açık, kararlar POST ve antiforgery korumalı.
 - **Tasarımda olmayan durumlar:** liste boşsa "Bekleyen kayıt yok" satırı, bekleyen yoksa "Bu sekmedekilerin tümünü onayla" pasif, çakışma uyarısı sayfanın üstünde hata renkli kutuda görünür.
 - **Bilinen sınır:** reddedilmiş bir günü Geri al ile bekliyora döndürürken kontenjan yeniden kontrol edilmez (arada başkası yeri doldurmuşsa kontenjan aşılabilir).
+
+## QR ile giriş / çıkış
+
+**Akış (yöntem A: telefonun kendi kamerası):**
+1. Personel, birimdeki ekranda **QR Ekranı**'nı (`/Staff/Qr`) açar ve birimi seçer. Sayfa o birim için imzalı bir token üretir ve **QR olarak çizer** (QRCoder, SVG). QR'ın içinde öğrenci sayfasının adresi vardır: `https://sunucu/Student/Qr?t=<token>`. Sayfa kodu süre dolmadan JavaScript ile yeniler (`qr.js`).
+2. Öğrenci telefonunun kamerasıyla QR'ı okutur, bağlantı açılır. Girişi yoksa önce giriş sayfasına gider, giriş yapınca bağlantıya geri döner (`ReturnUrl`, sadece bu sitenin kendi adreslerine izin verilir).
+3. `/Student/Qr?t=...` token'ı kontrol eder ve **özet kartı** gösterir: "{Birim} birimine giriş yapmak üzeresin" + "Girişi Onayla" (çıkışta "biriminden çıkış yapmak üzeresin" + "Çıkışı Onayla"). Bağlantıyı açmak kayıt oluşturmaz.
+4. Düğme **POST + antiforgery** ile kaydeder. Token burada **yeniden** doğrulanır (sayfa açıkken süresi dolmuş olabilir). Sonuç kartı: "Giriş kaydedildi · 09:04 · {Birim} Birimi", varsa uyarılarla.
+
+**Token (`Rules/QrToken.cs`):** `birimNo.pencereNo.imza`. Pencere no = UTC zamanın saniyesi ÷ `QrRefreshSeconds` (30). İmza = HMAC-SHA256(birimNo.pencereNo), gizli anahtar `appsettings.Development.json` içindeki `QrSigningKey`. Veritabanında tablo yok. Geçerli sayılan pencereler: şimdiki ve bir önceki (en fazla ~60 sn). Daha eskisi "Kod süresi doldu", bozuk/gelecekteki "Geçersiz kod".
+
+**Okutmada sunucu kontrolleri** (`Data/QrScanEvaluator.cs`, bu sırayla): token → bugün için **onaylı** seçim → token'ın birimi seçimin birimiyle aynı → sıra. **Yön otomatiktir:** bugün kayıt yoksa giriş; girişli ve çıkışsızsa çıkış; ikisi de doluysa "tamamlandı". Bu yüzden çift giriş ya da girişsiz çıkış oluşamaz. **Aynı kodla** (aynı pencere) hem giriş hem çıkış yapılamaz. Giriş anında: `WorkStart` + `LateToleranceMinutes` sonrasıysa `IsLate`, giriş anı bir dersin saat aralığındaysa `HasLessonConflict` işaretlenir ve uyarı gösterilir (giriş engellenmez). Aynı anda iki onay gelirse `(öğrenci, gün)` unique index'i ikinci kaydı engeller.
+
+**Tasarımdan farklar (öğrenci sayfası):** kamera çerçevesi ve "Kodu okut (demo)" düğmesi yok (telefonun kamerası kullanılır), Giriş/Çıkış seçici yok (yön otomatik). Yerlerine kısa bir yönerge, özet kartı ve sonuç kartı var. Sarı bilgi kutusu ve "Son hareketler" aynen duruyor.
+
+**Geliştirme ortamı:** Personel QR Ekranı'nda QR'ın altında okutma bağlantısı yazı olarak görünür (telefon olmadan denemek için). Sadece `Development` ortamında; canlıda gösterilmez.
+
+**Telefonla deneme (ağda açma) — şimdilik yapılmadı, sırayla ve kendin çalıştırarak:**
+1. PC'nin ağ adresini bul: `ipconfig` (Wi-Fi bağdaştırıcısının IPv4 adresi, örn. `192.168.1.20`).
+2. Uygulamayı tüm ağ arayüzlerinde dinleyecek şekilde çalıştır (proje klasöründe): `$env:ASPNETCORE_ENVIRONMENT = "Development"; dotnet run --no-launch-profile --urls "http://0.0.0.0:5166"`
+3. Windows Güvenlik Duvarı'nda 5166 için gelen bağlantıya izin ver (yönetici PowerShell): `New-NetFirewallRule -DisplayName "Iskur Otomasyon 5166" -Direction Inbound -Protocol TCP -LocalPort 5166 -Action Allow -Profile Private`. Ağ "Genel" ise `-Profile Public` gerekir.
+4. PC'de tarayıcıdan **localhost değil, ağ adresiyle** aç: `http://192.168.1.20:5166` (QR içindeki adres istekteki adrese göre yazılır). Personel (`1001`) olarak gir, "QR Ekranı"nda birimi seç.
+5. Telefon aynı Wi-Fi'da olmalı. Telefon kamerasıyla QR'ı okut, öğrenci olarak giriş yap. Öğrencinin bugün o birimde **onaylı** çalışma günü olmalı (Onaylar sayfasından onaylanabilir).
+6. İş bitince kuralı kaldır: `Remove-NetFirewallRule -DisplayName "Iskur Otomasyon 5166"`.
 
 ## Değişebilecek kararlar (hocayla konuşulacak)
 

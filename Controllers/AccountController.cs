@@ -25,9 +25,9 @@ public class AccountController : Controller
     }
 
     [HttpGet]
-    public IActionResult Login()
+    public IActionResult Login(string? returnUrl)
     {
-        return View(new LoginViewModel());
+        return View(new LoginViewModel { ReturnUrl = returnUrl });
     }
 
     // ValidateAntiForgeryToken (antiforgery): formdaki gizli rastgele değeri kontrol eder.
@@ -53,6 +53,12 @@ public class AccountController : Controller
         }
 
         await SignInUser(user);
+
+        // Girişsiz açılan sayfaya dönülür, ama sadece bu sitenin kendi adreslerine (başka siteye yönlendirme açığı olmasın)
+        if (!string.IsNullOrEmpty(model.ReturnUrl) && Url.IsLocalUrl(model.ReturnUrl))
+        {
+            return LocalRedirect(model.ReturnUrl);
+        }
         return RedirectToAction("Index", "Home");   // Home, rolüne uygun sayfaya yönlendirir
     }
 

@@ -504,6 +504,98 @@ button:disabled { cursor: not-allowed; }
 }
 
 /* ==========================================================================
+   Öğrenci QR sayfası (yönerge, onay kartı, sonuç kartı)
+   ========================================================================== */
+.qr-header { display: flex; flex-direction: column; gap: 4px; }
+.qr-header p { font-size: 14px; color: var(--color-text-muted); }
+.scan-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 20px;
+  border-radius: var(--radius-card-lg);
+  text-align: center;
+}
+.scan-card__icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-success-bg);
+  color: var(--color-primary);
+}
+.scan-card__icon svg { width: 32px; height: 32px; }
+.scan-card__icon--done { background: var(--color-primary); }
+.scan-card__title { font-size: 22px; font-weight: 600; }
+.scan-card__text { max-width: 300px; font-size: 15px; line-height: 1.5; color: var(--color-text-muted); }
+.scan-card .notice { width: 100%; }
+.scan-card .btn--block, .scan-card__form { width: 100%; }
+.scan-card .btn--outline { height: 48px; margin-top: 8px; font-size: 15px; }
+
+/* ==========================================================================
+   Personel QR Ekranı
+   ========================================================================== */
+.qr-page-header { display: flex; flex-direction: column; gap: 4px; }
+.qr-page-header p { font-size: 14px; color: var(--color-text-muted); }
+.qr-layout { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.qr-card {
+  flex: 1 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+}
+.qr-card:fullscreen { justify-content: center; border-radius: 0; }
+.qr-card__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: 392px; }
+.qr-card__select { flex: 1; min-width: 0; }
+.qr-card__select select {
+  width: 100%;
+  height: var(--tap-min);
+  padding: 0 10px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+.qr-live { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 392px; }
+.qr-frame { padding: 28px; background: var(--color-surface); border: 2px solid var(--color-text); border-radius: var(--radius-control-lg); }
+.qr-frame svg { display: block; width: 100%; height: auto; }
+.qr-dev-link { font-size: 12px; line-height: 1.5; color: var(--color-text-muted); word-break: break-all; }
+.qr-dev-link a { color: var(--color-primary); text-decoration: underline; }
+.qr-timer { display: flex; flex-direction: column; gap: 8px; }
+.qr-timer__bar { height: 8px; border-radius: 4px; background: var(--color-border); overflow: hidden; }
+.qr-timer__fill { height: 8px; background: var(--color-primary); }
+.qr-timer__text { font-size: 14px; color: var(--color-text-muted); }
+.qr-card__fullscreen { width: 100%; max-width: 392px; height: 48px; border-radius: var(--radius-control-lg); font-size: 15px; }
+
+.qr-side { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.qr-recent, .qr-help { display: flex; flex-direction: column; padding: 20px; }
+.qr-recent { gap: 4px; }
+.qr-help { gap: 8px; }
+.qr-side__title { font-size: 18px; font-weight: 600; }
+.qr-recent .qr-side__title { margin-bottom: 8px; }
+.qr-recent__empty { font-size: 14px; color: var(--color-text-muted); }
+.qr-recent__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 52px;
+  border-top: 1px solid var(--color-divider);
+}
+.qr-recent__who { display: flex; flex-direction: column; }
+.qr-recent__name { font-size: 14px; font-weight: 600; }
+.qr-recent__time { font-size: 13px; color: var(--color-text-muted); }
+.qr-help p { font-size: 14px; line-height: 1.55; color: var(--color-text-muted); }
+
+/* ==========================================================================
    Hata sayfası (düzensiz, tek sütun)
    ========================================================================== */
 .error-page {
@@ -574,3 +666,4 @@ button:disabled { cursor: not-allowed; }
 /* Bilgi kutusu (tasarımdaki uyarı şeritleri); şimdilik sadece hata rengi kullanılıyor */
 .notice { padding: 12px 14px; border-radius: var(--radius-control-lg); font-size: 13px; line-height: 1.5; }
 .notice--error { background: var(--color-error-bg); color: var(--color-error-text); }
+.notice--warning { background: var(--color-warning-bg); color: var(--color-warning-text); }

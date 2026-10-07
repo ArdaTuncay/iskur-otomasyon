@@ -1,0 +1,72 @@
+@model StaffQrViewModel
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "QR Ekranı";
+}
+
+<header class="qr-page-header">
+    <h1 class="page-title">QR Ekranı</h1>
+    <p>Öğrenciler bu kodu telefonlarından okutarak giriş veya çıkış yapar.</p>
+</header>
+
+<div class="qr-layout">
+    <section class="card qr-card" id="qr-card">
+        <div class="qr-card__top">
+            @* Birim değişince sayfa o birimle yeniden yüklenir (qr.js) *@
+            <form method="get" asp-controller="StaffQr" asp-action="Index" class="qr-card__select">
+                <select name="unitId" id="unitSelect" aria-label="Birim">
+                    @foreach (var unit in Model.Units)
+                    {
+                        <option value="@unit.Id" selected="@(unit.Id == Model.SelectedUnitId)">@unit.Name</option>
+                    }
+                </select>
+            </form>
+            <span class="chip chip--success">Kod etkin</span>
+        </div>
+
+        @* Bu bölüm süre dolmadan kendini yeniler (qr.js yeni sayfayı çekip bu bölümü değiştirir) *@
+        <div id="qr-live" class="qr-live" data-seconds-left="@Model.SecondsLeft" data-window-seconds="@Model.WindowSeconds">
+            <div class="qr-frame">@Html.Raw(Model.QrSvg)</div>
+            @if (Model.ScanLink != null)
+            {
+                @* Sadece geliştirme ortamında: telefon olmadan denemek için okutma bağlantısı yazı olarak görünür *@
+                <p class="qr-dev-link">Geliştirme ortamı · okutma bağlantısı:<br /><a href="@Model.ScanLink">@Model.ScanLink</a></p>
+            }
+            <div class="qr-timer">
+                <div class="qr-timer__bar"><div class="qr-timer__fill" style="width:@((Model.SecondsLeft * 100) / Model.WindowSeconds)%"></div></div>
+                <span class="qr-timer__text">Kod <span id="secondsLeft">@Model.SecondsLeft</span> saniye içinde yenilenecek</span>
+            </div>
+        </div>
+
+        <button type="button" id="fullscreenButton" class="btn btn--outline qr-card__fullscreen">Tam ekran göster</button>
+    </section>
+
+    <div class="qr-side">
+        <section class="card qr-recent" id="qr-recent">
+            <h2 class="qr-side__title">Son okutmalar</h2>
+            @if (Model.RecentScans.Count == 0)
+            {
+                <p class="qr-recent__empty">Bugün bu birimde henüz okutma yok</p>
+            }
+            @foreach (var scan in Model.RecentScans)
+            {
+                <div class="qr-recent__row">
+                    <div class="qr-recent__who">
+                        <span class="qr-recent__name">@scan.StudentName</span>
+                        <span class="qr-recent__time">@scan.TimeText</span>
+                    </div>
+                    <span class="chip chip--compact @scan.ChipClass">@scan.Label</span>
+                </div>
+            }
+        </section>
+
+        <section class="card qr-help">
+            <h2 class="qr-side__title">Nasıl çalışır?</h2>
+            <p>Ekranı birimde öğrencilerin görebileceği bir yere koyun. Kod her @Model.WindowSeconds saniyede yenilendiği için ekran görüntüsüyle başkası adına giriş yapılamaz. Ders saatine denk gelen girişler uyarı olarak kaydedilir.</p>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/qr.js" asp-append-version="true"></script>
+}

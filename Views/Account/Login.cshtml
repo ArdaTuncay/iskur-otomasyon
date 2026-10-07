@@ -33,6 +33,7 @@
     <section class="login-form-side">
         @* Form etiketi antiforgery (sahte istek) koruması için gizli bir değer ekler; controller bunu doğrular *@
         <form class="login-form" asp-controller="Account" asp-action="Login" method="post">
+            <input type="hidden" asp-for="ReturnUrl" />
             <div class="login-form__heading">
                 <h2>Giriş Yap</h2>
                 <p>Hesap türünüzü seçip bilgilerinizi girin.</p>

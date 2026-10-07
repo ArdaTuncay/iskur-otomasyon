@@ -72,13 +72,12 @@ public class StudentController : Controller
             SelectedDays = weekSelections.Count,
             MaxDays = rules.MaxDaysPerWeek,
             WorkedHoursThisMonth = completedDays * rules.HoursPerDay,
-            RecentActivities = await GetRecentActivities(student.Id)
+            RecentActivities = await AttendanceHistory.GetRecentActivitiesAsync(_db, student.Id)
         };
         return View(model);
     }
 
-    // Günlerim (Çalışma Günü Seçimi) sayfası StudentSelectionController'dadır
-    public IActionResult Qr() => View();          // QR ile Giriş / Çıkış
+    // Günlerim (Çalışma Günü Seçimi) StudentSelectionController'da, QR ile Giriş / Çıkış StudentQrController'dadır
     public IActionResult Requests() => View();    // Talepler (İzin / Mazeret)
     public IActionResult Profile() => View();     // Profil
 
@@ -119,27 +118,5 @@ public class StudentController : Controller
             days.Add(new WeekDayItem { Date = date, Status = status });
         }
         return days;
-    }
-
-    // Son 3 giriş/çıkış hareketi. Her kayıt en fazla iki hareket üretir (giriş ve çıkış).
-    private async Task<List<ActivityItem>> GetRecentActivities(int studentId)
-    {
-        var recentRecords = await _db.Attendances
-            .Where(a => a.StudentId == studentId)
-            .OrderByDescending(a => a.CheckInAt)
-            .Take(3)
-            .ToListAsync();
-
-        // Veritabanında zamanlar UTC saklanır, ekranda yerel saat gösterilir
-        var activities = new List<ActivityItem>();
-        foreach (var record in recentRecords)
-        {
-            activities.Add(new ActivityItem { Type = "Giriş", Time = record.CheckInAt.ToLocalTime() });
-            if (record.CheckOutAt != null)
-            {
-                activities.Add(new ActivityItem { Type = "Çıkış", Time = record.CheckOutAt.Value.ToLocalTime() });
-            }
-        }
-        return activities.OrderByDescending(a => a.Time).Take(3).ToList();
     }
 }

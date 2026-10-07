@@ -9,6 +9,8 @@ public class WorkDayRules
     public int MaxDaysPerWeek { get; }
     public TimeOnly WorkStart { get; }
     public TimeOnly WorkEnd { get; }
+    public int QrRefreshSeconds { get; }
+    public int LateToleranceMinutes { get; }
 
     // Controller, Settings tablosunun satırlarını okuyup verir; değerler burada sayıya/saate çevrilir
     public WorkDayRules(List<Setting> settings)
@@ -17,6 +19,20 @@ public class WorkDayRules
         MaxDaysPerWeek = int.Parse(GetValue(settings, SettingKeys.MaxDaysPerWeek));
         WorkStart = TimeOnly.Parse(GetValue(settings, SettingKeys.WorkStart));
         WorkEnd = TimeOnly.Parse(GetValue(settings, SettingKeys.WorkEnd));
+        QrRefreshSeconds = int.Parse(GetValue(settings, SettingKeys.QrRefreshSeconds));
+        LateToleranceMinutes = int.Parse(GetValue(settings, SettingKeys.LateToleranceMinutes));
+    }
+
+    // Geç giriş: çalışma başlangıcına tolerans eklenir (09:00 + 15 dk), giriş saati bundan sonraysa geçtir
+    public bool IsLate(TimeOnly checkInTime)
+    {
+        return checkInTime > WorkStart.AddMinutes(LateToleranceMinutes);
+    }
+
+    // Giriş anı bir dersin saat aralığına düşüyor mu (QR girişinde uyarı için)
+    public bool IsDuringLesson(IEnumerable<Lesson> lessonsOfTheDay, TimeOnly time)
+    {
+        return lessonsOfTheDay.Any(l => l.StartTime <= time && time < l.EndTime);
     }
 
     // Günde kaç saat çalışılır (09:00–16:00 için 7)

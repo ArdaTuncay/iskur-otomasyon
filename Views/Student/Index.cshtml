@@ -38,7 +38,7 @@
         @* Giriş yapılmadıysa "Giriş Yap", giriş yapıldıysa "Çıkış Yap"; çıkış da yapıldıysa düğme gizlenir *@
         @if (Model.TodayStatus != CheckStatus.CheckedOut)
         {
-            <a asp-controller="Student" asp-action="Qr" class="btn btn--light btn--block">
+            <a asp-controller="StudentQr" asp-action="Index" class="btn btn--light btn--block">
                 <partial name="_Icon" model='"qr"' />
                 @(Model.TodayStatus == CheckStatus.NotCheckedIn ? "QR ile Giriş Yap" : "QR ile Çıkış Yap")
             </a>

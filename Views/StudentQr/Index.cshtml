@@ -1,0 +1,82 @@
+@model StudentQrViewModel
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "QR ile Giriş / Çıkış";
+}
+
+<div class="qr-header">
+    <h1 class="page-title">QR ile Giriş / Çıkış</h1>
+    <p>Birimdeki ekranda görünen kodu okutun.</p>
+</div>
+
+@if (Model.Result != null)
+{
+    @* Kayıt yapıldı: tasarımdaki sonuç kartı *@
+    <section class="card scan-card">
+        <div class="scan-card__icon scan-card__icon--done">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        </div>
+        <h2 class="scan-card__title">@(Model.Result.IsCheckIn ? "Giriş kaydedildi" : "Çıkış kaydedildi")</h2>
+        <p class="scan-card__text">@Model.Result.TimeText · @Model.Result.UnitName Birimi</p>
+        @if (Model.Result.IsLate)
+        {
+            <div class="notice notice--warning">Geç giriş olarak kaydedildi.</div>
+        }
+        @if (Model.Result.HasLessonConflict)
+        {
+            <div class="notice notice--warning">Girişin ders saatine denk geliyor, kayıt bu şekilde işaretlendi.</div>
+        }
+        <a asp-controller="Student" asp-action="Index" class="btn btn--outline btn--block">Tamam</a>
+    </section>
+}
+else if (Model.Confirm != null)
+{
+    @* Kod okutuldu, bağlantı açıldı: özet kartı ve tek onay düğmesi *@
+    <section class="card scan-card">
+        <div class="scan-card__icon">
+            <partial name="_Icon" model='"qr"' />
+        </div>
+        <h2 class="scan-card__title">
+            @(Model.Confirm.IsCheckIn ? Model.Confirm.UnitName + " birimine giriş yapmak üzeresin" : Model.Confirm.UnitName + " biriminden çıkış yapmak üzeresin")
+        </h2>
+        <p class="scan-card__text">@Model.Confirm.TimeText</p>
+        <form asp-controller="StudentQr" asp-action="Confirm" method="post" class="scan-card__form">
+            <input type="hidden" name="t" value="@Model.Confirm.Token" />
+            <button type="submit" class="btn btn--block">@(Model.Confirm.IsCheckIn ? "Girişi Onayla" : "Çıkışı Onayla")</button>
+        </form>
+    </section>
+}
+else
+{
+    @if (Model.Error != null)
+    {
+        <div class="notice notice--error" role="alert">@Model.Error</div>
+    }
+    @* Varsayılan: kamera çerçevesi yerine yönerge (kod telefonun kendi kamerasıyla okutulur) *@
+    <section class="card scan-card">
+        <div class="scan-card__icon">
+            <partial name="_Icon" model='"qr"' />
+        </div>
+        <p class="scan-card__text">
+            Telefonunuzun kamerasıyla birimdeki ekranda görünen kodu okutun, açılan sayfada işlemi onaylayın.
+            Kod her @Model.RefreshSeconds saniyede bir yenilendiği için ekran görüntüsü geçerli olmaz.
+        </p>
+    </section>
+}
+
+<div class="notice notice--warning">Çalışma saatiniz @Model.WorkHours. Ders saatine denk gelen girişler uyarı üretir.</div>
+
+<section class="card home-card activity">
+    <h2 class="card-title">Son hareketler</h2>
+    @if (Model.RecentActivities.Count == 0)
+    {
+        <p class="activity-empty">Henüz hareket yok</p>
+    }
+    @foreach (var activity in Model.RecentActivities)
+    {
+        <div class="activity-row">
+            <span class="activity-row__type">@activity.Type</span>
+            <span class="activity-row__time">@activity.Time.ToString("ddd, d MMMM · HH:mm")</span>
+        </div>
+    }
+</section>

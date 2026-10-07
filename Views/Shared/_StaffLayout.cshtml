@@ -9,7 +9,7 @@
         (Text: "Öğrenciler", Controller: "Staff", Action: "Students", Icon: "people"),
         (Text: "Birimler", Controller: "Staff", Action: "Units", Icon: "building"),
         (Text: "Onaylar", Controller: "StaffApprovals", Action: "Index", Icon: "check"),
-        (Text: "QR Ekranı", Controller: "Staff", Action: "Qr", Icon: "qr"),
+        (Text: "QR Ekranı", Controller: "StaffQr", Action: "Index", Icon: "qr"),
         (Text: "Raporlar", Controller: "Staff", Action: "Reports", Icon: "chart"),
         (Text: "Ayarlar", Controller: "Staff", Action: "Settings", Icon: "sliders")
     };
@@ -48,3 +48,8 @@
         @RenderBody()
     </main>
 </div>
+
+@* Sayfanın Scripts bölümünü üst düzene (_Layout) iletir *@
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}
