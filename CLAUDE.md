@@ -27,6 +27,16 @@ Selçuk Üniversitesi'nde İŞKUR kapsamında çalışan öğrencilerin çalış
 - Sınıf, özellik ve değişken adları İngilizce, arayüz metinleri Türkçe.
 - Kod kısa ve okunur olsun. Hoca kodu soracak, anlatabilmem gerekiyor. Büyük bir karar aldığında nedenini bir cümleyle yaz.
 
+## Sadelik kuralları
+Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
+- Ekstra katman yok: repository, generic servis, gereksiz soyutlama kullanma. Controller → DbContext → View yeterli. Bir iş kuralı birden fazla yerde kullanılıyorsa tek bir küçük sınıfa koy (örn. `WorkDayRules`).
+- Yeni NuGet paketi eklemeden önce sor.
+- Bir dosya tek iş yapsın ve 150 satırı geçmesin. Geçecekse nedenini söyle.
+- Akıllı kısayol yerine okunur kod yaz (karmaşık LINQ zinciri yerine adım adım).
+- Her controller ve sınıfın başına 1-2 satır Türkçe yorum yaz: ne işe yarar.
+- Sadece tasarımdaki özellikleri yap. Ekstra özellik, ayar veya soyutlama ekleme.
+- Her adımdan sonra `PROJE-REHBERI.md` dosyasını güncelle.
+
 ## İş kuralları (özet, ayrıntı `design/README.md`'de)
 - Haftada en az 1, en fazla 3 çalışma günü seçilir (sınırlar Ayarlar'dan değişir).
 - Çalışma saati sabit: 09:00–16:00 (günde 7 saat).
