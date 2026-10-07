@@ -5,6 +5,7 @@ namespace IskurOtomasyon.Rules;
 // Çalışma günü kuralları, Settings tablosundaki değerlerle çalışır. Ana Sayfa ve Gün Seçimi aynı kuralları kullanır.
 public class WorkDayRules
 {
+    public int MinDaysPerWeek { get; }
     public int MaxDaysPerWeek { get; }
     public TimeOnly WorkStart { get; }
     public TimeOnly WorkEnd { get; }
@@ -12,6 +13,7 @@ public class WorkDayRules
     // Controller, Settings tablosunun satırlarını okuyup verir; değerler burada sayıya/saate çevrilir
     public WorkDayRules(List<Setting> settings)
     {
+        MinDaysPerWeek = int.Parse(GetValue(settings, SettingKeys.MinDaysPerWeek));
         MaxDaysPerWeek = int.Parse(GetValue(settings, SettingKeys.MaxDaysPerWeek));
         WorkStart = TimeOnly.Parse(GetValue(settings, SettingKeys.WorkStart));
         WorkEnd = TimeOnly.Parse(GetValue(settings, SettingKeys.WorkEnd));
@@ -31,6 +33,62 @@ public class WorkDayRules
             }
         }
         return false;
+    }
+
+    // O tarihi kapsayan tatil/muafiyet kaydı varsa onu verir, yoksa null
+    public Holiday? FindHoliday(DateOnly date, List<Holiday> holidays)
+    {
+        return holidays.FirstOrDefault(h => h.StartDate <= date && date <= h.EndDate);
+    }
+
+    // Bir günün temel durumu. Sıra önemli: önce onay, sonra tatil, ders çakışması, kontenjan.
+    // othersCount: aynı birimdeki DİĞER öğrencilerin o güne bekleyen + onaylı seçimi (öğrencinin kendisi sayılmaz).
+    public SelectionDayStatus GetDayStatus(
+        DateOnly date, List<Lesson> lessons, List<Holiday> holidays,
+        WorkDaySelection? ownSelection, int othersCount, int dailyQuota)
+    {
+        if (ownSelection?.Status == ApprovalStatus.Approved) return SelectionDayStatus.Approved;
+
+        var holiday = FindHoliday(date, holidays);
+        if (holiday != null)
+        {
+            return holiday.Kind == HolidayKind.Exemption ? SelectionDayStatus.Exempt : SelectionDayStatus.OfficialHoliday;
+        }
+
+        if (HasLessonConflict(lessons.Where(l => l.DayOfWeek == date.DayOfWeek))) return SelectionDayStatus.Busy;
+        if (othersCount >= dailyQuota) return SelectionDayStatus.QuotaFull;
+        return SelectionDayStatus.Open;
+    }
+
+    // Kayıttan önce sunucuda yapılan kontrol (ekrandaki kontroller sadece kolaylık içindir).
+    // Hata varsa mesajı, yoksa null verir.
+    public string? ValidateSelection(List<DateOnly> requested, List<SelectionDay> days, DateOnly today)
+    {
+        foreach (var date in requested)
+        {
+            if (date < today) return "Geçmiş bir tarih seçilemez.";
+
+            var day = days.FirstOrDefault(d => d.Date == date);
+            if (day == null) return "Seçilen gün bu haftanın çalışma günlerinden biri değil.";
+
+            var name = date.ToString("dddd");
+            if (day.Status == SelectionDayStatus.Busy) return $"{name}: ders yoğunluğu nedeniyle seçilemez.";
+            if (day.Status == SelectionDayStatus.OfficialHoliday || day.Status == SelectionDayStatus.Exempt)
+            {
+                return $"{name}: tatil ya da muafiyet günü olduğu için seçilemez.";
+            }
+            if (day.Status == SelectionDayStatus.QuotaFull) return $"{name}: birim kontenjanı doldu.";
+        }
+
+        // Onaylı günler öğrenci işaretlemese de haftanın toplamına sayılır
+        var approvedCount = days.Count(d => d.Status == SelectionDayStatus.Approved);
+        var newCount = requested.Count(date => days.Any(d => d.Date == date && d.Status != SelectionDayStatus.Approved));
+        var total = approvedCount + newCount;
+        if (total < MinDaysPerWeek || total > MaxDaysPerWeek)
+        {
+            return $"En az {MinDaysPerWeek}, en fazla {MaxDaysPerWeek} gün seçilebilir.";
+        }
+        return null;
     }
 
     // Haftanın Pazartesi'si. .NET'te Pazar = 0 olduğu için gün sayısı Pazartesi'ye göre kaydırılır.

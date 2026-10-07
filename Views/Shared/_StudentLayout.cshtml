@@ -1,35 +1,43 @@
 @* Öğrenci düzeni: mobil sütun + alt menü. Temel HTML iskeleti _Layout.cshtml'de. *@
 @{
     Layout = "_Layout";
-    var current = ViewContext.RouteData.Values["action"]?.ToString();
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
     var tabs = new[]
     {
-        (Text: "Ana Sayfa", Action: "Index", Icon: "home"),
-        (Text: "Günlerim", Action: "Selection", Icon: "calendar"),
-        (Text: "QR", Action: "Qr", Icon: "qr"),
-        (Text: "Talepler", Action: "Requests", Icon: "doc"),
-        (Text: "Profil", Action: "Profile", Icon: "user")
+        (Text: "Ana Sayfa", Controller: "Student", Action: "Index", Icon: "home"),
+        (Text: "Günlerim", Controller: "StudentSelection", Action: "Index", Icon: "calendar"),
+        (Text: "QR", Controller: "Student", Action: "Qr", Icon: "qr"),
+        (Text: "Talepler", Controller: "Student", Action: "Requests", Icon: "doc"),
+        (Text: "Profil", Controller: "Student", Action: "Profile", Icon: "user")
     };
 }
 <div class="student-shell">
     <main class="student-main">
         @RenderBody()
     </main>
+    @* İsteğe bağlı alt çubuk: sayfa kaydırılsa da menünün hemen üstünde sabit durur (Gün Seçimi'ndeki gönder düğmesi) *@
+    @await RenderSectionAsync("BottomBar", required: false)
     <nav class="student-nav" aria-label="Ana menü">
         @foreach (var tab in tabs)
         {
             // Açık olan sayfanın sekmesi vurgulanır; diğerlerinde aria-current hiç yazılmaz (null)
             var itemClass = "student-nav__item";
             string? ariaCurrent = null;
-            if (tab.Action == current)
+            if (tab.Controller == currentController && tab.Action == currentAction)
             {
                 itemClass += " is-active";
                 ariaCurrent = "page";
             }
-            <a asp-controller="Student" asp-action="@tab.Action" class="@itemClass" aria-current="@ariaCurrent">
+            <a asp-controller="@tab.Controller" asp-action="@tab.Action" class="@itemClass" aria-current="@ariaCurrent">
                 <partial name="_Icon" model="tab.Icon" />
                 @tab.Text
             </a>
         }
     </nav>
 </div>
+
+@* Sayfanın Scripts bölümünü üst düzene (_Layout) iletir *@
+@section Scripts {
+    @await RenderSectionAsync("Scripts", required: false)
+}

@@ -2,7 +2,7 @@
 
 Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 
-**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
+**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa ve Gün Seçimi gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
 
 ## Klasörler ve önemli dosyalar
 
@@ -15,19 +15,20 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `appsettings.Development.example.json` | Yukarıdakinin şifresiz örneği; klonlayan kişi bunu kopyalar. |
 | `dotnet-tools.json` | Projeye özel `dotnet ef` aracını tanımlar. |
 | `Properties/launchSettings.json` | `dotnet run` adresi: http://localhost:5166. |
-| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StaffController` (personel sayfaları). |
-| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `ErrorViewModel` (hata sayfası). |
-| `Rules/WorkDayRules.cs` | İş kuralları tek yerde: ders çakışması ("yoğun gün"), günlük çalışma saati, haftalık gün sınırı, haftanın Pazartesi'si. Gün Seçimi sayfası da bunu kullanacak. |
+| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları). |
+| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `ErrorViewModel` (hata sayfası). |
+| `Rules/WorkDayRules.cs` | İş kuralları tek yerde (Ana Sayfa ve Gün Seçimi kullanır): ders çakışması ("yoğun gün"), tatil/muafiyet, kontenjan, günün durumu, kayıt öncesi doğrulama (1–3 gün, geçmiş tarih), çalışma saati ve gün sınırları (Settings'ten), haftanın Pazartesi'si. |
 | `Data/AppDbContext.cs` | Uygulamanın veritabanıyla konuştuğu sınıf; tabloları ve kuralları (benzersizlik, silme davranışı) tanımlar. |
 | `Data/DbSeeder.cs` | Veritabanı boşsa örnek veriyi ekler: `AddBasics` (bölüm, birim, dönem, ayar), `AddUsers` (personel ve 3 öğrenci), `AddLessons` (dersler). Tekrar çalışınca çiftlemez. |
 | `Data/ActivitySeeder.cs` | Elif Kaya için örnek hareketler: geçen haftanın onaylı günleri + giriş/çıkış kayıtları, bu haftanın onaylı Salı/Perşembe seçimleri. Tarihler seed'in çalıştığı güne göre hesaplanır. |
 | `Migrations/` | Şemayı veritabanına kuran kod; `dotnet ef` üretir, elle düzenlenmez. |
 | `Views/Account/Login.cshtml` | Giriş sayfası; menüsüz, sadece `_Layout` kullanır. |
-| `Views/Student/`, `Views/Staff/` | Sayfaların HTML şablonları (Razor); klasör adı controller adıyla aynı. |
+| `Views/Student/`, `Views/StudentSelection/`, `Views/Staff/` | Sayfaların HTML şablonları (Razor); klasör adı controller adıyla aynı. |
 | `Views/Shared/` | Ortak parçalar: düzenler, menü simgeleri, hata sayfası. |
 | `Views/_ViewImports.cshtml` | Bütün view'larda geçerli ortak `using` ve tag helper tanımı. |
 | `Views/_ViewStart.cshtml` | Her sayfadan önce çalışır, varsayılan düzeni seçer. |
-| `wwwroot/css/site.css` | Tek stil dosyası: tasarım değişkenleri, ortak bileşenler, iki düzenin ve giriş sayfasının stili. Henüz JavaScript dosyası yok, gerekince `wwwroot/js/` açılır. |
+| `wwwroot/css/site.css` | Tek stil dosyası: tasarım değişkenleri, ortak bileşenler, iki düzenin ve giriş sayfasının stili.  |
+| `wwwroot/js/selection.js` | Gün Seçimi'nde bir gün işaretlenince sayaç, çubuk, çipler ve düğmeyi anında günceller. Sadece ekranı hızlandırır; asıl doğrulama sunucudadır. |
 | `design/` | Tasarım dosyaları ve kuralları (kod değil, referans). |
 | `docs/` | Plan ve komut listesi. |
 | `CLAUDE.md` | Claude Code'un okuduğu proje kuralları. |
@@ -67,7 +68,32 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 6. Son 3 giriş/çıkış hareketini alır (zamanlar UTC saklanır, ekranda yerel saat gösterilir).
 7. Hepsini `StudentHomeViewModel` içine koyar; `Views/Student/Index.cshtml` sadece gösterir.
 
-Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür. "x / 3 gün" ve "Kalan seçim hakkı" bekleyen ve onaylı seçimleri birlikte sayar (kontenjan kuralıyla aynı mantık).
+Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür; düğme giriş yapılmadıysa "QR ile Giriş Yap", giriş yapıldıysa "QR ile Çıkış Yap" olur, çıkış da yapıldıysa gizlenir. "x / 3 gün" ve "Kalan seçim hakkı" bekleyen ve onaylı seçimleri birlikte sayar (kontenjan kuralıyla aynı mantık).
+
+## Gün Seçimi (`/Student/Selection`)
+
+**Gösterilen hafta:** gelecek haftanın Pazartesi–Cuma günleri (bu hafta onaylı günler zaten belli). Başlıkta tarih aralığı yazar ("12 – 16 Ekim haftası"). *Bu bir karardır, hoca farklı isteyebilir (bkz. "Değişebilecek kararlar").*
+
+**Bir gün kartının durumu** (`WorkDayRules.GetDayStatus`, bu sırayla):
+1. Onaylandı: personel onayladı, öğrenci değiştiremez (işaretli, kilitli).
+2. Resmi tatil / Muafiyet: `Holidays` tablosundaki bir aralığa düşüyor, seçilemez.
+3. Yoğun gün: dersi çalışma saatiyle çakışıyor (Ana Sayfa ile aynı kural), seçilemez.
+4. Limit doldu: aynı birimdeki diğer öğrencilerin bekleyen + onaylı seçimleri kontenjana ulaştı.
+5. Seçilebilir. 3 gün işaretlenince seçili olmayan seçilebilir günler de "Limit doldu" olur.
+
+**Kayıt (`Submit`) sunucuda yeniden kontrol eder:** geçmiş tarih, haftanın dışındaki gün, yoğun gün, tatil, kontenjan ve en az/en fazla gün (Settings'ten). Onaylı günler toplama sayılır. Bir hata varsa hiçbir şey kaydedilmez, hata mesajı gösterilir.
+
+**Kaydederken:** yeni gün `Pending` olarak eklenir; reddedilmiş gün yeniden seçilirse eski satır `Pending`'e çevrilir (aynı öğrenci + tarih tek satır olabilir); işareti kaldırılan `Pending` gün silinir; onaylı güne dokunulmaz.
+
+**Eşzamanlılık:** kayıt bir *transaction* içinde yapılır ve önce öğrencinin biriminin satırı `UPDLOCK` ile kilitlenir. Aynı birimden iki öğrenci aynı anda gönderirse ikincisi birincisi bitene kadar bekler, sonra güncel kontenjanı görür; son yer iki kişiye birden verilmez (8 turluk denemede her turda tam bir kişi kazandı).
+
+**Yapılmayanlar / not:** "Ders programımı gör" bağlantısı Ders Programı sayfası olmadığı için pasif. Tatil/muafiyet kontrolü yazıldı ama `Holidays` tablosu boş olduğu için denenmedi.
+
+## Değişebilecek kararlar (hocayla konuşulacak)
+
+- **Gün Seçimi hangi haftayı gösterir:** şu an gelecek hafta. Hoca "bu hafta" ya da aylık seçim isterse `StudentSelectionController.LoadWeekAsync` içindeki Pazartesi hesabı (`.AddDays(7)`) ve 5 günlük döngü değişir. Seçimler gerçek tarih olarak saklandığı için veritabanı değişmez.
+- **Yoğun gün eşiği:** şu an 09:00–16:00 ile bir dakika bile çakışan ders günü kilitler (`WorkDayRules.HasLessonConflict`).
+- **Kontenjana bekleyen seçimler de sayılır** (sahipsiz yer tutmasın diye).
 
 ## İç içe düzenler
 

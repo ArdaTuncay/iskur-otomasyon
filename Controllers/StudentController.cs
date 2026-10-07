@@ -77,7 +77,7 @@ public class StudentController : Controller
         return View(model);
     }
 
-    public IActionResult Selection() => View();   // Günlerim (Çalışma Günü Seçimi)
+    // Günlerim (Çalışma Günü Seçimi) sayfası StudentSelectionController'dadır
     public IActionResult Qr() => View();          // QR ile Giriş / Çıkış
     public IActionResult Requests() => View();    // Talepler (İzin / Mazeret)
     public IActionResult Profile() => View();     // Profil

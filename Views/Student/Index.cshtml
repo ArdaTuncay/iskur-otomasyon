@@ -35,11 +35,12 @@
             <span class="today__hours">@Model.WorkHours · @Model.UnitName</span>
         </div>
         <span class="chip @statusClass">@statusText</span>
-        @if (Model.TodayStatus == CheckStatus.NotCheckedIn)
+        @* Giriş yapılmadıysa "Giriş Yap", giriş yapıldıysa "Çıkış Yap"; çıkış da yapıldıysa düğme gizlenir *@
+        @if (Model.TodayStatus != CheckStatus.CheckedOut)
         {
             <a asp-controller="Student" asp-action="Qr" class="btn btn--light btn--block">
                 <partial name="_Icon" model='"qr"' />
-                QR ile Giriş Yap
+                @(Model.TodayStatus == CheckStatus.NotCheckedIn ? "QR ile Giriş Yap" : "QR ile Çıkış Yap")
             </a>
         }
     </section>
@@ -82,7 +83,7 @@ else
             </div>
         }
     </div>
-    <a asp-controller="Student" asp-action="Selection" class="text-link">Günleri düzenle</a>
+    <a asp-controller="StudentSelection" asp-action="Index" class="text-link">Günleri düzenle</a>
 </section>
 
 <div class="stats">
@@ -98,6 +99,10 @@ else
 
 <section class="card home-card activity">
     <h2 class="card-title">Son hareketler</h2>
+    @if (Model.RecentActivities.Count == 0)
+    {
+        <p class="activity-empty">Henüz hareket yok</p>
+    }
     @foreach (var activity in Model.RecentActivities)
     {
         <div class="activity-row">

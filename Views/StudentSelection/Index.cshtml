@@ -1,0 +1,106 @@
+@model StudentSelectionViewModel
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Çalışma Günü Seçimi";
+}
+
+<div class="selection-header">
+    <h1 class="page-title">Çalışma Günü Seçimi</h1>
+    <p>@Model.WeekTitle</p>
+</div>
+
+<div class="card selection-progress">
+    <div class="selection-progress__row">
+        <span class="selection-progress__count"><span id="selectedCount">@Model.CheckedCount</span> / @Model.MaxDays gün seçildi</span>
+        <span class="selection-progress__hint">En az @Model.MinDays, en fazla @Model.MaxDays</span>
+    </div>
+    <div class="progress-bar">
+        @for (var i = 0; i < Model.MaxDays; i++)
+        {
+            <span class="@(i < Model.CheckedCount ? "is-on" : "")"></span>
+        }
+    </div>
+    <span class="selection-progress__hint">Çalışma saati sabittir: @Model.WorkHours. Bu saatlerde dersi olan günler kilitlidir.</span>
+    @* Ders Programı sayfası henüz yok: bağlantı şimdilik pasif *@
+    <a class="selection-link">Ders programımı gör</a>
+</div>
+
+@* Gün kartları. Kutular bu forma aittir; "Seçimi Onaya Gönder" düğmesi alt çubukta olduğu için form="selectionForm" ile bağlanır. *@
+<form id="selectionForm" asp-controller="StudentSelection" asp-action="Submit" method="post"
+      data-min="@Model.MinDays" data-max="@Model.MaxDays" class="selection-days">
+    @foreach (var day in Model.Days)
+    {
+        // Günün durumuna göre kartın görünümü (tasarımdaki dört hal + onaylı/tatil/kontenjan)
+        var state = "open";
+        var cardClass = "";
+        var chipClass = "";
+        var chipText = "Seçilebilir";
+        var noteText = "Çalışma saati: " + Model.WorkHours;
+        var noteClass = "";
+        var disabled = false;
+
+        if (day.Status == SelectionDayStatus.Approved)
+        {
+            state = "approved"; cardClass = "day-card--selected"; chipClass = "chip--success"; chipText = "Onaylandı"; disabled = true;
+        }
+        else if (day.Status == SelectionDayStatus.Busy)
+        {
+            state = "locked"; cardClass = "day-card--locked"; chipClass = "chip--warning"; chipText = "Yoğun gün";
+            noteText = "Ders yoğunluğu nedeniyle seçilemez"; noteClass = "day-card__note--warning"; disabled = true;
+        }
+        else if (day.Status == SelectionDayStatus.OfficialHoliday || day.Status == SelectionDayStatus.Exempt)
+        {
+            state = "locked"; cardClass = "day-card--locked"; disabled = true;
+            chipClass = day.Status == SelectionDayStatus.Exempt ? "chip--warning" : "";
+            chipText = day.Status == SelectionDayStatus.Exempt ? "Muafiyet" : "Resmi tatil";
+            noteText = day.HolidayName + " nedeniyle seçilemez"; noteClass = "day-card__note--warning";
+        }
+        else if (day.Status == SelectionDayStatus.QuotaFull)
+        {
+            state = "full"; chipClass = "chip--muted"; chipText = "Limit doldu";
+            noteText = "Birim kontenjanı doldu"; noteClass = "day-card__note--muted"; disabled = true;
+        }
+        else if (day.IsChecked)
+        {
+            cardClass = "day-card--selected"; chipClass = "chip--primary"; chipText = "Seçildi";
+        }
+        else if (Model.CheckedCount >= Model.MaxDays)
+        {
+            chipClass = "chip--muted"; chipText = "Limit doldu";
+            noteText = "En fazla " + Model.MaxDays + " gün seçilebilir"; noteClass = "day-card__note--muted"; disabled = true;
+        }
+
+        <label class="day-card @cardClass" data-state="@state" data-work="Çalışma saati: @Model.WorkHours">
+            <input type="checkbox" name="selectedDates" value="@day.Date.ToString("yyyy-MM-dd")" checked="@day.IsChecked" disabled="@disabled" />
+            <span class="day-card__box">
+                <svg class="day-card__check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                <svg class="day-card__lock" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></svg>
+            </span>
+            <span class="day-card__text">
+                <span class="day-card__title">@day.Date.ToString("dddd") <span>· @day.Date.ToString("d MMMM")</span></span>
+                <span class="day-card__lesson">@day.LessonText</span>
+                <span class="day-card__note @noteClass">@noteText</span>
+            </span>
+            <span class="chip @chipClass">@chipText</span>
+        </label>
+    }
+</form>
+
+@section BottomBar {
+    <div class="student-bottombar">
+        @if (Model.Saved)
+        {
+            <div class="form-message form-message--success" id="statusMessage">Seçiminiz personele gönderildi. Onay bekleniyor.</div>
+        }
+        else if (Model.ErrorMessage != null)
+        {
+            <div class="form-message form-message--error" id="statusMessage" role="alert">@Model.ErrorMessage</div>
+        }
+        <button type="submit" form="selectionForm" id="submitButton" class="btn btn--block selection-submit"
+                disabled="@(Model.CheckedCount < Model.MinDays)">Seçimi Onaya Gönder</button>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/selection.js" asp-append-version="true"></script>
+}

@@ -16,6 +16,9 @@
   --color-text-muted: #56626D;
   --color-control-border: #8B968E;
   --color-muted-bg: #EEF1EC;
+  --color-locked-bg: #EEF0EC;      /* kilitli gün kartı */
+  --color-locked-border: #E3E5DF;
+  --color-locked-box: #B9BDB5;
 
   --color-success-bg: #DCEFEA;
   --color-success-text: #0B5E56;
@@ -97,6 +100,7 @@ button:disabled { cursor: not-allowed; }
 .chip--warning { background: var(--color-warning-bg); color: var(--color-warning-text); }
 .chip--error { background: var(--color-error-bg); color: var(--color-error-text); }
 .chip--primary { background: var(--color-primary); color: #fff; }
+.chip--muted { color: var(--color-text-muted); }
 
 /* Düğme: .btn tek başına ana renkli dolu düğmedir */
 .btn {
@@ -167,6 +171,18 @@ button:disabled { cursor: not-allowed; }
   gap: 16px;
   padding: 24px 20px 20px;
 }
+/* Alt çubuk (isteğe bağlı): menünün hemen üstünde sabit durur */
+.student-bottombar {
+  position: sticky;
+  bottom: var(--student-nav-height);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+.student-main:has(+ .student-bottombar) { padding-bottom: 16px; }
 .student-nav {
   position: sticky;
   bottom: 0;
@@ -341,8 +357,86 @@ button:disabled { cursor: not-allowed; }
   min-height: 48px;
   border-top: 1px solid var(--color-border);
 }
+.activity-empty { font-size: 14px; color: var(--color-text-muted); }
 .activity-row__type { font-size: 15px; font-weight: 500; }
 .activity-row__time { font-size: 14px; color: var(--color-text-muted); }
+
+/* ==========================================================================
+   Gün Seçimi
+   ========================================================================== */
+.selection-header { display: flex; flex-direction: column; gap: 4px; }
+.selection-header p { font-size: 14px; color: var(--color-text-muted); }
+
+/* Üstteki ilerleme kutusu */
+.selection-progress { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: var(--radius-card-sm); }
+.selection-progress__row { display: flex; align-items: baseline; justify-content: space-between; }
+.selection-progress__count { font-size: 15px; font-weight: 600; }
+.selection-progress__hint { font-size: 13px; color: var(--color-text-muted); }
+.selection-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.progress-bar { display: flex; gap: 6px; }
+.progress-bar span { flex: 1; height: 8px; border-radius: 4px; background: var(--color-border); }
+.progress-bar span.is-on { background: var(--color-primary); }
+
+/* Gün kartları: içinde gizli bir onay kutusu olan etiket */
+.selection-days { display: flex; flex-direction: column; gap: 14px; }
+.day-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 88px;
+  padding: 14px 16px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-card-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.day-card input { position: absolute; opacity: 0; pointer-events: none; }
+.day-card:has(input:disabled) { cursor: not-allowed; }
+.day-card:has(input:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+.day-card__box {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-control-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: #fff;
+}
+.day-card__check, .day-card__lock { display: none; }
+.day-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.day-card__title { font-size: 16px; font-weight: 600; }
+.day-card__title span { font-size: 14px; font-weight: 400; color: var(--color-text-muted); }
+.day-card__lesson { font-size: 13px; color: var(--color-text-muted); }
+.day-card__note { font-size: 13px; font-weight: 500; color: var(--color-primary); }
+.day-card__note--warning { color: var(--color-warning-text); }
+.day-card__note--muted { color: var(--color-text-muted); }
+.day-card .chip { flex: none; }
+
+.day-card--selected { border-color: var(--color-primary); background: var(--color-success-bg); }
+.day-card--selected .day-card__box { border-color: var(--color-primary); background: var(--color-primary); }
+.day-card--selected .day-card__check { display: block; }
+.day-card--locked { border-color: var(--color-locked-border); background: var(--color-locked-bg); }
+.day-card--locked .day-card__box { border-color: var(--color-locked-box); background: var(--color-locked-border); color: var(--color-text-muted); }
+.day-card--locked .day-card__lock { display: block; }
+
+/* Sayfa altındaki gönder düğmesi ve mesajlar */
+.selection-submit:disabled { background: var(--color-border); color: var(--color-text-muted); opacity: 1; }
+.form-message { padding: 10px 12px; border-radius: var(--radius-control); font-size: 13px; font-weight: 500; }
+.form-message--success { background: var(--color-success-bg); color: var(--color-success-text); }
+.form-message--error { background: var(--color-error-bg); color: var(--color-error-text); }
 
 /* ==========================================================================
    Hata sayfası (düzensiz, tek sütun)
