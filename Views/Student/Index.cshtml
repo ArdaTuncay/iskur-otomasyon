@@ -1,4 +1,108 @@
+@model StudentHomeViewModel
 @{
     ViewData["Title"] = "Ana Sayfa";
+
+    // Bugünkü QR durumuna göre çip metni ve rengi
+    var statusText = "Giriş yapılmadı";
+    var statusClass = "chip--warning";
+    if (Model.TodayStatus == CheckStatus.CheckedIn)
+    {
+        statusText = "Giriş yapıldı";
+        statusClass = "chip--success";
+    }
+    else if (Model.TodayStatus == CheckStatus.CheckedOut)
+    {
+        statusText = "Çıkış yapıldı";
+        statusClass = "";
+    }
 }
-<h1 class="page-title">Ana Sayfa</h1>
+
+<div class="home-header">
+    <div class="home-header__text">
+        <span>Çalışma Takip</span>
+        <h1 class="page-title">Merhaba, @Model.FirstName</h1>
+    </div>
+    <a asp-controller="Student" asp-action="Profile" class="avatar" aria-label="Profil">@Model.Initials</a>
+</div>
+<p class="home-subtitle">@Model.DepartmentName · @Model.UnitName Birimi</p>
+
+@if (Model.IsWorkDayToday)
+{
+    <section class="card card--dark today">
+        <span class="today__date">BUGÜN · @Model.Today.ToString("dddd, d MMMM").ToUpper()</span>
+        <div class="today__text">
+            <span class="today__title">Çalışma günü</span>
+            <span class="today__hours">@Model.WorkHours · @Model.UnitName</span>
+        </div>
+        <span class="chip @statusClass">@statusText</span>
+        @if (Model.TodayStatus == CheckStatus.NotCheckedIn)
+        {
+            <a asp-controller="Student" asp-action="Qr" class="btn btn--light btn--block">
+                <partial name="_Icon" model='"qr"' />
+                QR ile Giriş Yap
+            </a>
+        }
+    </section>
+}
+else
+{
+    <section class="card">
+        <p class="home-rest">Bugün çalışma günün değil</p>
+    </section>
+}
+
+<section class="card home-card home-week">
+    <div class="home-card__head">
+        <h2 class="card-title">Bu haftanın çalışma günleri</h2>
+        <span>@Model.SelectedDays / @Model.MaxDays gün</span>
+    </div>
+    <div class="week">
+        @foreach (var day in Model.WeekDays)
+        {
+            var dayClass = "day-chip--open";
+            var dayLabel = "Açık";
+            if (day.Status == WeekDayStatus.Approved)
+            {
+                dayClass = "day-chip--approved";
+                dayLabel = "Onaylı";
+            }
+            else if (day.Status == WeekDayStatus.Pending)
+            {
+                dayClass = "day-chip--pending";
+                dayLabel = "Bekliyor";
+            }
+            else if (day.Status == WeekDayStatus.Busy)
+            {
+                dayClass = "day-chip--busy";
+                dayLabel = "Yoğun";
+            }
+            <div class="day-chip @dayClass">
+                <span class="day-chip__name">@day.Date.ToString("ddd")</span>
+                <span class="day-chip__label">@dayLabel</span>
+            </div>
+        }
+    </div>
+    <a asp-controller="Student" asp-action="Selection" class="text-link">Günleri düzenle</a>
+</section>
+
+<div class="stats">
+    <div class="card stat-card">
+        <span class="stat-card__label">Bu ay çalışılan</span>
+        <span class="stat-card__value">@Model.WorkedHoursThisMonth sa</span>
+    </div>
+    <div class="card stat-card">
+        <span class="stat-card__label">Kalan seçim hakkı</span>
+        <span class="stat-card__value">@Model.RemainingDays gün</span>
+    </div>
+</div>
+
+<section class="card home-card activity">
+    <h2 class="card-title">Son hareketler</h2>
+    @foreach (var activity in Model.RecentActivities)
+    {
+        <div class="activity-row">
+            <span class="activity-row__type">@activity.Type</span>
+            <span class="activity-row__time">@activity.Time.ToString("ddd, d MMMM · HH:mm")</span>
+        </div>
+    }
+</section>

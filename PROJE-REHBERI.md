@@ -2,23 +2,25 @@
 
 Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 
-**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). İç sayfalar henüz boş (sadece başlık).
+**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
 
 ## Klasörler ve önemli dosyalar
 
 | Yer | Ne işe yarar |
 |---|---|
-| `Program.cs` | Uygulamanın başlangıç noktası: servisleri ve cookie girişini kurar, örnek veriyi ekler, adres kurallarını tanımlar. |
+| `Program.cs` | Uygulamanın başlangıç noktası: servisleri ve cookie girişini kurar, tarih/saati Türkçe yapar (`tr-TR`), örnek veriyi ekler, adres kurallarını tanımlar. |
 | `IskurOtomasyon.csproj` | Proje ayarı ve paket listesi (EF Core, SQL Server). |
 | `appsettings.json` | Genel ayarlar (log düzeyi gibi). |
 | `appsettings.Development.json` | Bağlantı dizesi ve demo şifreler; `.gitignore`'da, GitHub'a gitmez. |
 | `appsettings.Development.example.json` | Yukarıdakinin şifresiz örneği; klonlayan kişi bunu kopyalar. |
 | `dotnet-tools.json` | Projeye özel `dotnet ef` aracını tanımlar. |
 | `Properties/launchSettings.json` | `dotnet run` adresi: http://localhost:5166. |
-| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları), `StaffController` (personel sayfaları). |
-| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar: `LoginViewModel` (giriş formu), `ErrorViewModel` (hata sayfası). |
+| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StaffController` (personel sayfaları). |
+| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `ErrorViewModel` (hata sayfası). |
+| `Rules/WorkDayRules.cs` | İş kuralları tek yerde: ders çakışması ("yoğun gün"), günlük çalışma saati, haftalık gün sınırı, haftanın Pazartesi'si. Gün Seçimi sayfası da bunu kullanacak. |
 | `Data/AppDbContext.cs` | Uygulamanın veritabanıyla konuştuğu sınıf; tabloları ve kuralları (benzersizlik, silme davranışı) tanımlar. |
 | `Data/DbSeeder.cs` | Veritabanı boşsa örnek veriyi ekler: `AddBasics` (bölüm, birim, dönem, ayar), `AddUsers` (personel ve 3 öğrenci), `AddLessons` (dersler). Tekrar çalışınca çiftlemez. |
+| `Data/ActivitySeeder.cs` | Elif Kaya için örnek hareketler: geçen haftanın onaylı günleri + giriş/çıkış kayıtları, bu haftanın onaylı Salı/Perşembe seçimleri. Tarihler seed'in çalıştığı güne göre hesaplanır. |
 | `Migrations/` | Şemayı veritabanına kuran kod; `dotnet ef` üretir, elle düzenlenmez. |
 | `Views/Account/Login.cshtml` | Giriş sayfası; menüsüz, sadece `_Layout` kullanır. |
 | `Views/Student/`, `Views/Staff/` | Sayfaların HTML şablonları (Razor); klasör adı controller adıyla aynı. |
@@ -37,8 +39,8 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 1. **Tarayıcı** `http://localhost:5166/Student/Qr` adresini ister ve giriş cookie'sini de gönderir.
 2. **Program.cs**'teki adres kuralı (`{controller}/{action}`) bunu `StudentController.Qr` metoduna eşler.
 3. **Kimlik doğrulama** cookie'den kullanıcıyı tanır, `[Authorize(Roles = "Student")]` rolü kontrol eder. Giriş yoksa ya da rol uymuyorsa istek burada biter ve tarayıcı giriş sayfasına yönlendirilir.
-4. **Controller** metodu çalışır. Veri gerekiyorsa `AppDbContext` ile **SQL Server**'dan okur. Şu an iç sayfalar boş olduğu için bu adım henüz yapılmıyor.
-5. Controller `View()` döner, `Views/Student/Qr.cshtml` işlenir.
+4. **Controller** metodu çalışır. Veri gerekiyorsa `AppDbContext` ile **SQL Server**'dan okur (şu an sadece Ana Sayfa okuyor, aşağıya bakın; `/Student/Qr` henüz boş).
+5. Controller `View()` döner (veri varsa bir ViewModel ile), `Views/Student/Qr.cshtml` işlenir.
 6. Sayfa, `Views/Student/_ViewStart.cshtml`'in seçtiği `_StudentLayout` içine yerleşir; o da `_Layout` içine yerleşir.
 7. Ortaya çıkan **HTML**, `site.css` ile birlikte tarayıcıya döner.
 
@@ -52,6 +54,20 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 - **Ana adres (`/`):** `HomeController.Index` girişi yoksa giriş sayfasına, varsa rolün sayfasına yönlendirir. Girişten sonra da kullanıcı buraya yönlendirilir.
 - **Çıkış:** Personel menüsündeki "Çıkış Yap" bir POST formudur. Öğrenci tarafındaki çıkış Profil sayfası yapılırken bağlanacak.
 - **Şifremi unuttum:** Şimdilik pasif.
+
+## Öğrenci Ana Sayfa (`/Student`) verisi nereden gelir
+
+`StudentController.Index` sırayla şunları yapar:
+
+1. Cookie'deki kullanıcı numarasından (claim) giriş yapan öğrenciyi bulur (bölüm ve birimiyle birlikte, `Include`).
+2. `Settings` tablosunu `WorkDayRules`'a verir (çalışma saatleri, haftalık gün sınırı).
+3. Bu haftanın seçimlerini (`WorkDaySelections`), derslerini (`Lessons`) ve bugünkü kaydı (`Attendances`) okur.
+4. Pzt–Cuma her gün için durumu belirler: önce seçim (Onaylı/Bekliyor), yoksa ders çakışması varsa Yoğun, yoksa Açık.
+5. Bu ayın saatini hesaplar: çıkışı yapılmış gün sayısı × günlük çalışma saati (7).
+6. Son 3 giriş/çıkış hareketini alır (zamanlar UTC saklanır, ekranda yerel saat gösterilir).
+7. Hepsini `StudentHomeViewModel` içine koyar; `Views/Student/Index.cshtml` sadece gösterir.
+
+Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür. "x / 3 gün" ve "Kalan seçim hakkı" bekleyen ve onaylı seçimleri birlikte sayar (kontenjan kuralıyla aynı mantık).
 
 ## İç içe düzenler
 

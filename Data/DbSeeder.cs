@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace IskurOtomasyon.Data;
 
-// Örnek veriyi ekler. Üç metot veriyi sadece context'e ekler, en sonda tek SaveChanges ile kaydedilir:
+// Örnek veriyi ekler. Metotlar veriyi sadece context'e ekler, en sonda tek SaveChanges ile kaydedilir:
 // ya hepsi eklenir ya hiçbiri. Bölümler doluysa seed daha önce çalışmıştır, tekrar eklenmez.
 public static class DbSeeder
 {
@@ -12,8 +12,9 @@ public static class DbSeeder
         if (db.Departments.Any()) return;
 
         var (departments, units, term) = AddBasics(db);
-        var (elif, mert, zeynep) = AddUsers(db, config, departments, units);
+        var (elif, mert, zeynep, staff) = AddUsers(db, config, departments, units);
         AddLessons(db, term, elif, mert, zeynep);
+        ActivitySeeder.Add(db, term, elif, staff);
 
         db.SaveChanges();
     }
@@ -66,7 +67,7 @@ public static class DbSeeder
     }
 
     // Bir personel ve 3 örnek öğrenci. Şifreler appsettings.Development.json'da durur, veritabanına hash'li girer.
-    private static (Student Elif, Student Mert, Student Zeynep) AddUsers(
+    private static (Student Elif, Student Mert, Student Zeynep, User Staff) AddUsers(
         AppDbContext db, IConfiguration config, List<Department> departments, List<Unit> units)
     {
         var hasher = new PasswordHasher<User>();
@@ -98,7 +99,7 @@ public static class DbSeeder
         db.Add(staff);
         db.AddRange(elif, mert, zeynep);
 
-        return (elif, mert, zeynep);
+        return (elif, mert, zeynep, staff);
     }
 
     // Elif'in programı Ogrenci-Program.dc.html'den; diğer iki öğrenci için kısa örnek programlar

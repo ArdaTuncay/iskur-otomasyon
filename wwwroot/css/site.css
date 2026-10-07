@@ -119,6 +119,7 @@ button:disabled { cursor: not-allowed; }
 .btn--light { background: #fff; color: var(--color-navy); }   /* koyu kart üzerinde */
 .btn--block { display: flex; width: 100%; height: 52px; border-radius: var(--radius-control-lg); font-size: 16px; }
 .btn:disabled { opacity: 0.4; }
+.btn svg { width: 20px; height: 20px; }
 
 /* Segment düğmesi (iki seçenekli) */
 .segment {
@@ -267,6 +268,81 @@ button:disabled { cursor: not-allowed; }
   padding: 32px 40px;
 }
 .staff-main .page-title { font-size: 30px; line-height: normal; }
+
+/* ==========================================================================
+   Öğrenci Ana Sayfa
+   ========================================================================== */
+.home-header { display: flex; align-items: center; justify-content: space-between; }
+.home-header__text { display: flex; flex-direction: column; gap: 2px; }
+.home-header__text > span { font-size: 13px; color: var(--color-text-muted); }
+.home-header .page-title { font-size: 28px; }
+.home-subtitle { margin-top: -8px; font-size: 14px; color: var(--color-text-muted); }
+.avatar {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-success-bg);
+  color: var(--color-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Bugün kartı (koyu) ve çalışma günü değilse gösterilen metin */
+.today { display: flex; flex-direction: column; gap: 14px; }
+.today__date { font-size: 12px; letter-spacing: 0.04em; color: var(--color-text-on-dark-muted); }
+.today__text { display: flex; flex-direction: column; gap: 4px; }
+.today__title { font-size: 24px; font-weight: 600; }
+.today__hours { font-size: 15px; color: var(--color-text-on-dark-soft); }
+.today .chip { align-self: flex-start; }
+.home-rest { font-size: 16px; font-weight: 600; }
+
+/* Kart varyantı: Ana Sayfa kartlarının köşesi 18, iç boşluğu 18 px */
+.home-card { display: flex; flex-direction: column; padding: 18px; border-radius: var(--radius-card-lg); }
+.home-card__head { display: flex; align-items: baseline; justify-content: space-between; }
+.home-card__head > span { font-size: 13px; color: var(--color-text-muted); }
+.card-title { font-size: 16px; font-weight: 600; }
+.text-link { font-size: 14px; font-weight: 600; color: var(--color-primary); text-decoration: underline; }
+
+/* Bu haftanın günleri: Pzt–Cum şeridi */
+.home-week { gap: 14px; }
+.week { display: flex; gap: 6px; }
+.day-chip {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 0;
+  border-radius: var(--radius-control);
+}
+.day-chip__name { font-size: 14px; font-weight: 600; }
+.day-chip__label { font-size: 12px; }
+.day-chip--busy { background: var(--color-muted-bg); color: var(--color-text-muted); }
+.day-chip--approved { background: var(--color-primary); color: #fff; }
+.day-chip--pending { background: var(--color-warning-bg); color: var(--color-warning-text); }
+.day-chip--open { border: 1px solid var(--color-control-border); color: var(--color-text); }
+
+/* İki sayı kutusu */
+.stats { display: flex; gap: 12px; }
+.stat-card { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 16px; }
+.stat-card__label { font-size: 13px; color: var(--color-text-muted); }
+.stat-card__value { font-size: 26px; font-weight: 600; }
+
+/* Son hareketler */
+.activity { gap: 4px; }
+.activity .card-title { margin-bottom: 8px; }
+.activity-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  border-top: 1px solid var(--color-border);
+}
+.activity-row__type { font-size: 15px; font-weight: 500; }
+.activity-row__time { font-size: 14px; color: var(--color-text-muted); }
 
 /* ==========================================================================
    Hata sayfası (düzensiz, tek sütun)

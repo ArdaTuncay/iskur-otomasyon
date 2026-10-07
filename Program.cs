@@ -36,6 +36,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.UseRequestLocalization("tr-TR");   // tarih ve saatler Türkçe gösterilir (Salı, 13 Ekim)
 app.UseRouting();
 app.UseAuthentication();   // cookie'den "bu kim" bilgisini okur (UseAuthorization'dan önce olmalı)
 app.UseAuthorization();    // [Authorize] kurallarını uygular
