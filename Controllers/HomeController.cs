@@ -4,9 +4,16 @@ using IskurOtomasyon.Models;
 
 namespace IskurOtomasyon.Controllers;
 
-// Sadece hata sayfası için kaldı (Program.cs'teki UseExceptionHandler buraya yönlendirir)
+// Ana adres (/): girişi yoksa giriş sayfasına, varsa rolüne uygun sayfaya yönlendirir. Ayrıca hata sayfasını gösterir.
 public class HomeController : Controller
 {
+    public IActionResult Index()
+    {
+        if (User.IsInRole("Student")) return RedirectToAction("Index", "Student");
+        if (User.IsInRole("Staff")) return RedirectToAction("Index", "Staff");
+        return RedirectToAction("Login", "Account");
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

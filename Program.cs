@@ -1,5 +1,6 @@
 // Uygulamanın başlangıç noktası: servisleri kurar, geliştirmede örnek veriyi ekler ve adres kurallarını tanımlar.
 using IskurOtomasyon.Data;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +11,14 @@ builder.Services.AddControllersWithViews();
 // Veritabanı bağlantısı: bağlantı dizesi appsettings.Development.json'dan okunur
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Giriş: cookie authentication. Girişsiz ya da yetkisiz kullanıcı giriş sayfasına yönlendirilir.
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.AccessDeniedPath = "/Account/Login";
+    });
 
 var app = builder.Build();
 
@@ -28,13 +37,14 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseRouting();
-app.UseAuthorization();
+app.UseAuthentication();   // cookie'den "bu kim" bilgisini okur (UseAuthorization'dan önce olmalı)
+app.UseAuthorization();    // [Authorize] kurallarını uygular
 app.MapStaticAssets();
 
-// Adres kuralı: /Controller/Action/Id. Adres boşsa Student > Index açılır (giriş sayfası gelene kadar).
+// Adres kuralı: /Controller/Action/Id. Adres boşsa Home > Index açılır; o da girişe ya da rolün sayfasına yönlendirir.
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Student}/{action=Index}/{id?}")
+    pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 app.Run();

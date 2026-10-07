@@ -37,7 +37,10 @@
         </nav>
         <div class="staff-side__footer">
             <span>Personel Girişi</span>
-            <a href="#">Çıkış Yap</a>
+            @* Çıkış POST ile yapılır; form antiforgery değerini kendisi ekler *@
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                <button type="submit">Çıkış Yap</button>
+            </form>
         </div>
     </aside>
     <main class="staff-main">

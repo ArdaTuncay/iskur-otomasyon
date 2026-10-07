@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace IskurOtomasyon.Controllers;
 
 // Öğrenci sayfaları. Her action, Views/Student/ altında aynı adlı sayfayı gösterir.
-// Giriş zorunluluğu bir sonraki adımda eklenecek.
+// [Authorize]: sadece "Student" rolündekiler girebilir; girişsiz ya da başka roldeki giriş sayfasına yönlendirilir.
+[Authorize(Roles = "Student")]
 public class StudentController : Controller
 {
     public IActionResult Index() => View();       // Ana Sayfa

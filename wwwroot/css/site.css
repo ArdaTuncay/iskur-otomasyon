@@ -129,10 +129,14 @@ button:disabled { cursor: not-allowed; }
   border-radius: var(--radius-control-lg);
   background: var(--color-surface);
 }
+/* Her seçenek, içinde gizli bir radyo düğmesi olan etiket: seçili olan ana renk zeminli olur */
 .segment__option {
+  position: relative;
   flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: var(--tap-min);
-  border: 0;
   border-radius: 9px;
   background: var(--color-surface);
   color: var(--color-text);
@@ -140,7 +144,9 @@ button:disabled { cursor: not-allowed; }
   font-weight: 600;
   cursor: pointer;
 }
-.segment__option.is-selected { background: var(--color-primary); color: #fff; }
+.segment__option input { position: absolute; opacity: 0; pointer-events: none; }
+.segment__option:has(input:checked) { background: var(--color-primary); color: #fff; }
+.segment__option:has(input:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 
 /* ==========================================================================
    Öğrenci düzeni: 390 px mobil sütun, altta 5 sekmeli menü
@@ -240,7 +246,17 @@ button:disabled { cursor: not-allowed; }
 
 .staff-side__footer { margin-top: auto; display: flex; flex-direction: column; gap: 6px; padding: 0 8px; }
 .staff-side__footer span { font-size: 13px; color: var(--color-text-on-dark-muted); }
-.staff-side__footer a { font-size: 14px; font-weight: 500; color: #fff; text-decoration: underline; }
+.staff-side__footer button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-align: left;
+  cursor: pointer;
+}
 
 .staff-main {
   flex: 999 1 560px;
@@ -264,3 +280,62 @@ button:disabled { cursor: not-allowed; }
   padding: 48px 20px;
 }
 .error-page p { font-size: 14px; color: var(--color-text-muted); }
+
+/* ==========================================================================
+   Giriş sayfası: solda koyu tanıtım alanı, sağda form (dar ekranda alt alta)
+   ========================================================================== */
+.login-page { display: flex; flex-wrap: wrap; min-height: 100vh; }
+
+.login-intro {
+  flex: 1 1 480px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 64px;
+  background: var(--color-navy);
+  color: var(--color-text-on-dark);
+}
+.login-brand { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; color: #fff; }
+.login-brand__logo {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  background: var(--color-primary);
+  color: #fff;
+}
+.login-brand__logo svg { width: 22px; height: 22px; }
+.login-intro__text { display: flex; flex-direction: column; gap: 20px; max-width: 520px; }
+.login-intro h1 { font-size: 44px; line-height: 1.1; font-weight: 600; color: #fff; }
+.login-intro p { font-size: 18px; line-height: 1.5; color: var(--color-text-on-dark-soft); }
+.login-features { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.login-features li { display: flex; align-items: center; gap: 12px; }
+.login-features svg { flex: none; width: 20px; height: 20px; color: var(--color-accent-on-dark); }
+
+.login-form-side { flex: 1 1 480px; display: flex; align-items: center; justify-content: center; padding: 48px 24px; }
+.login-form { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 24px; }
+.login-form__heading { display: flex; flex-direction: column; gap: 6px; }
+.login-form h2 { font-size: 30px; font-weight: 600; }
+.login-form__heading p { font-size: 15px; color: var(--color-text-muted); }
+.login-form .btn--block { border-radius: var(--radius-control); }
+.login-link { font-size: 14px; font-weight: 500; color: var(--color-primary); text-decoration: underline; }
+
+/* Form alanı: etiket + girdi (girdi yüksekliği 48 px) */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 14px; font-weight: 600; }
+.field input {
+  height: var(--input-height);
+  padding: 0 14px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 16px;
+}
+
+/* Bilgi kutusu (tasarımdaki uyarı şeritleri); şimdilik sadece hata rengi kullanılıyor */
+.notice { padding: 12px 14px; border-radius: var(--radius-control-lg); font-size: 13px; line-height: 1.5; }
+.notice--error { background: var(--color-error-bg); color: var(--color-error-text); }
