@@ -11,7 +11,7 @@ public class StaffController : Controller
     public IActionResult Index() => View();       // Genel Bakış
     public IActionResult Students() => View();    // Öğrenciler
     public IActionResult Units() => View();       // Birimler ve Kontenjan
-    public IActionResult Approvals() => View();   // Onaylar
+    // Onaylar sayfası StaffApprovalsController'dadır
     public IActionResult Qr() => View();          // QR Ekranı
     public IActionResult Reports() => View();     // Raporlar
     public IActionResult Settings() => View();    // Ayarlar

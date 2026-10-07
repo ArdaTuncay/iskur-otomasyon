@@ -15,6 +15,7 @@ public static class DbSeeder
         var (elif, mert, zeynep, staff) = AddUsers(db, config, departments, units);
         AddLessons(db, term, elif, mert, zeynep);
         ActivitySeeder.Add(db, term, elif, staff);
+        ActivitySeeder.AddRequests(db, mert, zeynep);
 
         db.SaveChanges();
     }

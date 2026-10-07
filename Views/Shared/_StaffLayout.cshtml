@@ -1,16 +1,17 @@
 @* Personel düzeni: solda yan menü, sağda içerik. Temel HTML iskeleti _Layout.cshtml'de. *@
 @{
     Layout = "_Layout";
-    var current = ViewContext.RouteData.Values["action"]?.ToString();
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
     var items = new[]
     {
-        (Text: "Genel Bakış", Action: "Index", Icon: "dashboard"),
-        (Text: "Öğrenciler", Action: "Students", Icon: "people"),
-        (Text: "Birimler", Action: "Units", Icon: "building"),
-        (Text: "Onaylar", Action: "Approvals", Icon: "check"),
-        (Text: "QR Ekranı", Action: "Qr", Icon: "qr"),
-        (Text: "Raporlar", Action: "Reports", Icon: "chart"),
-        (Text: "Ayarlar", Action: "Settings", Icon: "sliders")
+        (Text: "Genel Bakış", Controller: "Staff", Action: "Index", Icon: "dashboard"),
+        (Text: "Öğrenciler", Controller: "Staff", Action: "Students", Icon: "people"),
+        (Text: "Birimler", Controller: "Staff", Action: "Units", Icon: "building"),
+        (Text: "Onaylar", Controller: "StaffApprovals", Action: "Index", Icon: "check"),
+        (Text: "QR Ekranı", Controller: "Staff", Action: "Qr", Icon: "qr"),
+        (Text: "Raporlar", Controller: "Staff", Action: "Reports", Icon: "chart"),
+        (Text: "Ayarlar", Controller: "Staff", Action: "Settings", Icon: "sliders")
     };
 }
 <div class="staff-shell">
@@ -25,12 +26,12 @@
                 // Açık olan sayfanın öğesi vurgulanır; diğerlerinde aria-current hiç yazılmaz (null)
                 var itemClass = "staff-nav__item";
                 string? ariaCurrent = null;
-                if (item.Action == current)
+                if (item.Controller == currentController && item.Action == currentAction)
                 {
                     itemClass += " is-active";
                     ariaCurrent = "page";
                 }
-                <a asp-controller="Staff" asp-action="@item.Action" class="@itemClass" aria-current="@ariaCurrent">
+                <a asp-controller="@item.Controller" asp-action="@item.Action" class="@itemClass" aria-current="@ariaCurrent">
                     <partial name="_Icon" model="item.Icon" />@item.Text
                 </a>
             }

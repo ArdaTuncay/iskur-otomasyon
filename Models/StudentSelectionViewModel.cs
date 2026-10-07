@@ -1,3 +1,5 @@
+using IskurOtomasyon.Rules;
+
 namespace IskurOtomasyon.Models;
 
 // Gün Seçimi sayfasının göstereceği veriler: controller doldurur, view sadece gösterir. Tablo değildir.
@@ -12,18 +14,7 @@ public class StudentSelectionViewModel
     public int CheckedCount => Days.Count(d => d.IsChecked);
 
     // "19 – 23 Ekim haftası" (ay değişiyorsa "28 Eylül – 2 Ekim haftası")
-    public string WeekTitle
-    {
-        get
-        {
-            var friday = Monday.AddDays(4);
-            if (Monday.Month == friday.Month)
-            {
-                return $"{Monday.Day} – {friday.Day} {friday:MMMM} haftası";
-            }
-            return $"{Monday:d MMMM} – {friday:d MMMM} haftası";
-        }
-    }
+    public string WeekTitle => DateText.WeekTitle(Monday);
 
     public bool Saved { get; set; }          // az önce başarıyla kaydedildi
     public string? ErrorMessage { get; set; } // kayıt reddedildi

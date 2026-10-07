@@ -5,6 +5,7 @@ namespace IskurOtomasyon.Data;
 
 // Ana Sayfa dolu görünsün diye bir öğrenci için örnek hareketler ekler: geçen haftanın onaylı Salı ve Perşembe
 // günleri (giriş-çıkış kayıtlarıyla) ve bu haftanın onaylı Salı ve Perşembe seçimleri.
+// Ayrıca Onaylar sayfası için iki örnek izin/mazeret talebi ekler.
 // Tarihler sabit değildir, seed'in çalıştığı güne göre hesaplanır.
 public static class ActivitySeeder
 {
@@ -22,6 +23,31 @@ public static class ActivitySeeder
         // Bu hafta: sadece onaylı seçimler
         AddApprovedDay(db, term, student, staff, thisMonday.AddDays(1));
         AddApprovedDay(db, term, student, staff, thisMonday.AddDays(3));
+    }
+
+    // Öğrenci tarafındaki talep formu yapılana kadar Onaylar sayfasını denemek için iki örnek talep:
+    // biri gelecek haftaya izin, diğeri bugüne mazeret. Tarihler seed gününe göre hesaplanır.
+    public static void AddRequests(AppDbContext db, Student leaveStudent, Student excuseStudent)
+    {
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        var nextMonday = WorkDayRules.StartOfWeek(today).AddDays(7);
+
+        db.Add(new AbsenceRequest
+        {
+            Student = leaveStudent,
+            Type = RequestType.Leave,
+            StartDate = nextMonday,
+            EndDate = nextMonday.AddDays(4),
+            Description = "Ailevi nedenler"
+        });
+        db.Add(new AbsenceRequest
+        {
+            Student = excuseStudent,
+            Type = RequestType.Excuse,
+            StartDate = today,
+            EndDate = today,
+            Description = "Hastalık nedeniyle gelemiyorum."
+        });
     }
 
     private static void AddApprovedDay(AppDbContext db, Term term, Student student, User staff, DateOnly date)

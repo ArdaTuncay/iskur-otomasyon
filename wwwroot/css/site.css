@@ -121,6 +121,7 @@ button:disabled { cursor: not-allowed; }
 .btn--outline { border: 2px solid var(--color-primary); background: var(--color-surface); color: var(--color-primary); }
 .btn--neutral { border: 1px solid var(--color-control-border); background: var(--color-surface); color: var(--color-text); }
 .btn--light { background: #fff; color: var(--color-navy); }   /* koyu kart üzerinde */
+.btn--danger { border: 2px solid var(--color-error-text); background: var(--color-surface); color: var(--color-error-text); }
 .btn--block { display: flex; width: 100%; height: 52px; border-radius: var(--radius-control-lg); font-size: 16px; }
 .btn:disabled { opacity: 0.4; }
 .btn svg { width: 20px; height: 20px; }
@@ -437,6 +438,70 @@ button:disabled { cursor: not-allowed; }
 .form-message { padding: 10px 12px; border-radius: var(--radius-control); font-size: 13px; font-weight: 500; }
 .form-message--success { background: var(--color-success-bg); color: var(--color-success-text); }
 .form-message--error { background: var(--color-error-bg); color: var(--color-error-text); }
+
+/* ==========================================================================
+   Personel Onaylar
+   ========================================================================== */
+.approvals { display: flex; flex-direction: column; gap: 20px; }
+.approvals-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.approvals-header__text { display: flex; flex-direction: column; gap: 4px; }
+.approvals-header__text p { font-size: 14px; color: var(--color-text-muted); }
+
+/* Sekmeler (iki seçenek, açık olan ana renk zeminli) */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0 18px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.tab.is-active { background: var(--color-primary); color: #fff; }
+
+/* Liste: her kayıt bir satır */
+.approval-list { padding: 0; overflow: hidden; }
+.approval-empty { padding: 18px 20px; font-size: 14px; color: var(--color-text-muted); }
+.approval-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-divider);
+}
+.approval-row__main { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.approval-row__head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.approval-row__name { font-size: 16px; font-weight: 600; }
+.approval-row__dept { font-size: 13px; color: var(--color-text-muted); }
+.approval-row__title { font-size: 15px; font-weight: 500; }
+.approval-row__note { font-size: 13px; color: var(--color-text-muted); }
+.approval-actions { display: flex; align-items: center; gap: 8px; }
+.approval-result { padding: 6px 12px; font-size: 13px; }
+.approval-actions .approval-result { margin-right: 4px; }
+
+/* Çerçevesiz, altı çizili metin düğmesi ("Geri al") */
+.link-button {
+  min-height: var(--tap-min);
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
 
 /* ==========================================================================
    Hata sayfası (düzensiz, tek sütun)

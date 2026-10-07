@@ -1,0 +1,30 @@
+namespace IskurOtomasyon.Models;
+
+// Personel Onaylar sayfasının göstereceği veriler: controller doldurur, view sadece gösterir. Tablo değildir.
+public class StaffApprovalsViewModel
+{
+    public string Tab { get; set; } = "day";          // "day" (gün seçimleri) ya da "request" (izin / mazeret)
+    public int PendingDayCount { get; set; }          // sekme başlığındaki sayılar: bekleyen satır sayısı
+    public int PendingRequestCount { get; set; }
+    public List<ApprovalRow> Rows { get; set; } = new();
+    public string? Notice { get; set; }               // örn. başka bir personel kaydı değiştirmişse uyarı
+
+    public bool HasPending => Rows.Any(r => r.Status == ApprovalStatus.Pending);
+
+    // "Tümünü onayla" düğmesinin göndereceği kayıt numaraları
+    public List<int> PendingIds => Rows.Where(r => r.Status == ApprovalStatus.Pending).SelectMany(r => r.Ids).ToList();
+}
+
+// Listedeki bir satır. Gün seçimlerinde bir öğrencinin bir haftadaki günleri tek satırdır (Ids birden fazla olabilir),
+// izin/mazeret talebinde her talep bir satırdır.
+public class ApprovalRow
+{
+    public List<int> Ids { get; set; } = new();
+    public string StudentName { get; set; } = "";
+    public string Department { get; set; } = "";
+    public string? TypeLabel { get; set; }            // sadece talepler için: "İzin" ya da "Mazeret"
+    public string Title { get; set; } = "";
+    public string Note { get; set; } = "";
+    public ApprovalStatus Status { get; set; }
+    public bool CanUndo { get; set; }                 // girişi (Attendance) olan günün kararı geri alınamaz
+}

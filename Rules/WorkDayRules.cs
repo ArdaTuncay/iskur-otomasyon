@@ -60,6 +60,13 @@ public class WorkDayRules
         return SelectionDayStatus.Open;
     }
 
+    // Bir birimin bir gündeki dolu kontenjanı: o birimdeki bekleyen + onaylı seçimler (reddedilenler yer tutmaz)
+    public int CountQuotaUsed(List<WorkDaySelection> selections, int unitId, DateOnly date)
+    {
+        return selections.Count(s => s.UnitId == unitId && s.WorkDate == date &&
+                                     (s.Status == ApprovalStatus.Pending || s.Status == ApprovalStatus.Approved));
+    }
+
     // Kayıttan önce sunucuda yapılan kontrol (ekrandaki kontroller sadece kolaylık içindir).
     // Hata varsa mesajı, yoksa null verir.
     public string? ValidateSelection(List<DateOnly> requested, List<SelectionDay> days, DateOnly today)
