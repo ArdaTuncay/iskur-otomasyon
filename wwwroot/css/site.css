@@ -1,31 +1,266 @@
-html {
-  font-size: 14px;
+/* ==========================================================================
+   Tasarım değişkenleri (design/README.md). Renk, boyut ve yazı tipi sadece burada tanımlanır,
+   geri kalan her yerde var(--...) ile kullanılır.
+   ========================================================================== */
+:root {
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+
+  /* Renkler */
+  --color-primary: #0B6E65;
+  --color-navy: #12303F;
+  --color-bg: #F3F5F2;
+  --color-surface: #FFFFFF;
+  --color-border: #DDE2DD;
+  --color-divider: #EAEDE8;
+  --color-text: #15212B;
+  --color-text-muted: #56626D;
+  --color-control-border: #8B968E;
+  --color-muted-bg: #EEF1EC;
+
+  --color-success-bg: #DCEFEA;
+  --color-success-text: #0B5E56;
+  --color-warning-bg: #FCEBD0;
+  --color-warning-text: #7A4106;
+  --color-error-bg: #FDE8E5;
+  --color-error-text: #9B2518;
+
+  /* Koyu zemin üzerinde */
+  --color-accent-on-dark: #7FD6C9;
+  --color-text-on-dark: #E8EFF1;
+  --color-text-on-dark-soft: #C9D8DD;
+  --color-text-on-dark-muted: #B9CBD1;
+  --color-nav-active-bg: rgba(255, 255, 255, 0.14);
+
+  /* Boyutlar */
+  --radius-card-sm: 14px;
+  --radius-card: 16px;
+  --radius-card-lg: 18px;
+  --radius-control: 10px;
+  --radius-control-lg: 12px;
+  --radius-pill: 999px;
+  --tap-min: 44px;
+  --input-height: 48px;
+
+  --student-width: 390px;
+  --student-nav-height: 68px;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
+/* ==========================================================================
+   Temel
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
-  margin-bottom: 60px;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; }
+button:disabled { cursor: not-allowed; }
+
+.page-title { font-size: 26px; font-weight: 600; line-height: 1.15; }
+
+/* ==========================================================================
+   Ortak bileşenler
+   ========================================================================== */
+
+/* Kart */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+}
+.card--dark {
+  background: var(--color-navy);
+  border: 0;
+  border-radius: var(--radius-card-lg);
+  color: #fff;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+/* Çip (durum etiketi) */
+.chip {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-muted-bg);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 600;
 }
+.chip--compact { padding: 4px 10px; }
+.chip--success { background: var(--color-success-bg); color: var(--color-success-text); }
+.chip--warning { background: var(--color-warning-bg); color: var(--color-warning-text); }
+.chip--error { background: var(--color-error-bg); color: var(--color-error-text); }
+.chip--primary { background: var(--color-primary); color: #fff; }
+
+/* Düğme: .btn tek başına ana renkli dolu düğmedir */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--tap-min);
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn--outline { border: 2px solid var(--color-primary); background: var(--color-surface); color: var(--color-primary); }
+.btn--neutral { border: 1px solid var(--color-control-border); background: var(--color-surface); color: var(--color-text); }
+.btn--light { background: #fff; color: var(--color-navy); }   /* koyu kart üzerinde */
+.btn--block { display: flex; width: 100%; height: 52px; border-radius: var(--radius-control-lg); font-size: 16px; }
+.btn:disabled { opacity: 0.4; }
+
+/* Segment düğmesi (iki seçenekli) */
+.segment {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control-lg);
+  background: var(--color-surface);
+}
+.segment__option {
+  flex: 1;
+  min-height: var(--tap-min);
+  border: 0;
+  border-radius: 9px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.segment__option.is-selected { background: var(--color-primary); color: #fff; }
+
+/* ==========================================================================
+   Öğrenci düzeni: 390 px mobil sütun, altta 5 sekmeli menü
+   ========================================================================== */
+.student-shell {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--student-width);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+}
+.student-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 20px 20px;
+}
+.student-nav {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  height: var(--student-nav-height);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+.student-nav__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+.student-nav__item svg { width: 22px; height: 22px; }
+.student-nav__item.is-active { font-weight: 600; color: var(--color-primary); }
+
+/* ==========================================================================
+   Personel düzeni: solda koyu lacivert yan menü, sağda içerik
+   Dar ekranda içerik menünün altına iner (flex-wrap).
+   ========================================================================== */
+.staff-shell {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100vh;
+}
+.staff-side {
+  flex: 1 1 232px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 28px 16px;
+  background: var(--color-navy);
+  color: var(--color-text-on-dark);
+}
+.staff-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; }
+.staff-brand__logo {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: #fff;
+}
+.staff-brand__logo svg { width: 20px; height: 20px; }
+.staff-brand__name {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+}
+.staff-brand__name span { font-size: 12px; font-weight: 400; color: var(--color-text-on-dark-muted); }
+
+.staff-nav { display: flex; flex-direction: column; gap: 4px; }
+.staff-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap-min);
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-on-dark-soft);
+}
+.staff-nav__item svg { width: 20px; height: 20px; }
+.staff-nav__item.is-active { font-weight: 600; color: #fff; background: var(--color-nav-active-bg); }
+
+.staff-side__footer { margin-top: auto; display: flex; flex-direction: column; gap: 6px; padding: 0 8px; }
+.staff-side__footer span { font-size: 13px; color: var(--color-text-on-dark-muted); }
+.staff-side__footer a { font-size: 14px; font-weight: 500; color: #fff; text-decoration: underline; }
+
+.staff-main {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 40px;
+}
+.staff-main .page-title { font-size: 30px; line-height: normal; }
+
+/* ==========================================================================
+   Hata sayfası (düzensiz, tek sütun)
+   ========================================================================== */
+.error-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+.error-page p { font-size: 14px; color: var(--color-text-muted); }

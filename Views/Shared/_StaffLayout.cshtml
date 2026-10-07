@@ -1,0 +1,39 @@
+@* Personel düzeni: solda yan menü, sağda içerik. Temel HTML iskeleti _Layout.cshtml'de. *@
+@{
+    Layout = "_Layout";
+    var current = ViewContext.RouteData.Values["action"]?.ToString();
+    var items = new[]
+    {
+        (Text: "Genel Bakış", Action: "Index", Icon: "dashboard"),
+        (Text: "Öğrenciler", Action: "Students", Icon: "people"),
+        (Text: "Birimler", Action: "Units", Icon: "building"),
+        (Text: "Onaylar", Action: "Approvals", Icon: "check"),
+        (Text: "QR Ekranı", Action: "Qr", Icon: "qr"),
+        (Text: "Raporlar", Action: "Reports", Icon: "chart"),
+        (Text: "Ayarlar", Action: "Settings", Icon: "sliders")
+    };
+}
+<div class="staff-shell">
+    <aside class="staff-side">
+        <div class="staff-brand">
+            <div class="staff-brand__logo"><partial name="_Icon" model='"qr"' /></div>
+            <div class="staff-brand__name">Çalışma Takip<span>Personel Paneli</span></div>
+        </div>
+        <nav class="staff-nav" aria-label="Ana menü">
+            @foreach (var item in items)
+            {
+                var active = item.Action == current;
+                <a asp-controller="Staff" asp-action="@item.Action" class="staff-nav__item@(active ? " is-active" : "")" aria-current="@(active ? "page" : null)">
+                    <partial name="_Icon" model="item.Icon" />@item.Text
+                </a>
+            }
+        </nav>
+        <div class="staff-side__footer">
+            <span>Personel Girişi</span>
+            <a href="#">Çıkış Yap</a>
+        </div>
+    </aside>
+    <main class="staff-main">
+        @RenderBody()
+    </main>
+</div>

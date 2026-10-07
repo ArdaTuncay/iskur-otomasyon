@@ -1,0 +1,28 @@
+@* Öğrenci düzeni: mobil sütun + alt menü. Temel HTML iskeleti _Layout.cshtml'de. *@
+@{
+    Layout = "_Layout";
+    var current = ViewContext.RouteData.Values["action"]?.ToString();
+    var tabs = new[]
+    {
+        (Text: "Ana Sayfa", Action: "Index", Icon: "home"),
+        (Text: "Günlerim", Action: "Selection", Icon: "calendar"),
+        (Text: "QR", Action: "Qr", Icon: "qr"),
+        (Text: "Talepler", Action: "Requests", Icon: "doc"),
+        (Text: "Profil", Action: "Profile", Icon: "user")
+    };
+}
+<div class="student-shell">
+    <main class="student-main">
+        @RenderBody()
+    </main>
+    <nav class="student-nav" aria-label="Ana menü">
+        @foreach (var tab in tabs)
+        {
+            var active = tab.Action == current;
+            <a asp-controller="Student" asp-action="@tab.Action" class="student-nav__item@(active ? " is-active" : "")" aria-current="@(active ? "page" : null)">
+                <partial name="_Icon" model="tab.Icon" />
+                @tab.Text
+            </a>
+        }
+    </nav>
+</div>
