@@ -2,7 +2,7 @@
 
 Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 
-**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, İzin / Mazeret, Profil, Ders Programı, Personel Genel Bakış, Öğrenciler, Birimler ve Kontenjan, Personel Onaylar, Ayarlar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
+**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, İzin / Mazeret, Profil, Ders Programı, Personel Genel Bakış, Öğrenciler, Birimler ve Kontenjan, Personel Onaylar, Raporlar, Ayarlar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor. Tasarımdaki bütün uygulama sayfaları yapıldı.
 
 ## Klasörler ve önemli dosyalar
 
@@ -15,13 +15,14 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `appsettings.Development.example.json` | Yukarıdakinin şifresiz örneği; klonlayan kişi bunu kopyalar. |
 | `dotnet-tools.json` | Projeye özel `dotnet ef` aracını tanımlar. |
 | `Properties/launchSettings.json` | `dotnet run` adresi: http://localhost:5166. |
-| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları; Genel Bakış `/Staff`), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffUnitsController` (Birimler ve Kontenjan, adresi `/Staff/Units`), `StaffStudentsController` (Öğrenciler, adresi `/Staff/Students`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`), `StudentProfileController` (Profil, adresi `/Student/Profile`), `StudentRequestsController` (İzin / Mazeret, adresi `/Student/Requests`), `StudentScheduleController` (Ders Programı, adresi `/Student/Schedule`), `StaffSettingsController` (Ayarlar, adresi `/Staff/Settings`). |
-| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `StaffDashboardViewModel` (Genel Bakış), `StudentProfileViewModel` (Profil), `StaffUnitsViewModel` (Birimler), `StaffStudentsViewModel` (Öğrenciler), `StudentRequestsViewModel` (İzin / Mazeret formu ve Taleplerim), `StudentScheduleViewModel` (Ders Programı), `StaffSettingsViewModel` (Ayarlar: iki form, tatil ve işlem kaydı satırları), `QrViewModels.cs` (iki QR sayfası), `ErrorViewModel` (hata sayfası). |
+| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları; Genel Bakış `/Staff`), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffUnitsController` (Birimler ve Kontenjan, adresi `/Staff/Units`), `StaffStudentsController` (Öğrenciler, adresi `/Staff/Students`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`), `StudentProfileController` (Profil, adresi `/Student/Profile`), `StudentRequestsController` (İzin / Mazeret, adresi `/Student/Requests`), `StudentScheduleController` (Ders Programı, adresi `/Student/Schedule`), `StaffSettingsController` (Ayarlar, adresi `/Staff/Settings`), `StaffReportsController` (Raporlar ve CSV indirme, adresi `/Staff/Reports`). |
+| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `StaffDashboardViewModel` (Genel Bakış), `StudentProfileViewModel` (Profil), `StaffUnitsViewModel` (Birimler), `StaffStudentsViewModel` (Öğrenciler), `StudentRequestsViewModel` (İzin / Mazeret formu ve Taleplerim), `StudentScheduleViewModel` (Ders Programı), `StaffSettingsViewModel` (Ayarlar: iki form, tatil ve işlem kaydı satırları), `StaffReportsViewModel` (Raporlar), `QrViewModels.cs` (iki QR sayfası), `ErrorViewModel` (hata sayfası). |
 | `Rules/WorkDayRules.cs` | İş kuralları tek yerde (Ana Sayfa, Gün Seçimi ve Onaylar kullanır): ders çakışması ("yoğun gün"), tatil/muafiyet, dolu kontenjan (bekleyen + onaylı), günün durumu, kayıt öncesi doğrulama (1–3 gün, geçmiş tarih), çalışma saati ve gün sınırları (Settings'ten), haftanın Pazartesi'si. |
 | `Rules/QrToken.cs` | QR'ın içindeki imzalı, süreli değeri üretir ve doğrular (`birimNo.pencereNo.imza`, HMAC-SHA256). Veritabanında saklanmaz. |
 | `Rules/RequestRules.cs` | İzin / mazeret talebinin kuralları: açıklama zorunlu (en fazla 500), tarih kuralları, çakışan talep yasağı. |
 | `Rules/AbsenceRules.cs` | Devamsızlık kuralı (tabloda tutulmaz, hesaplanır): bugünden önceki onaylı gün; o gün giriş yok, tatil/muafiyet değil, onaylı izin/mazeret kapsamıyor. |
-| `Rules/SettingsRules.cs` | Ayarlar kaydedilmeden önceki kontroller: gün sayısı 1–5 ve en az ≤ en fazla, başlangıç saati < bitiş, izin verilen QR (15/30/60) ve tolerans (5/15/30) değerleri, dönem ve tatil tarihleri. | Sayılara doğru Türkçe eki getirir: "8'den 10'a", "10'dan 1'e" (işlem kayıtlarındaki cümle için). |
+| `Rules/SettingsRules.cs` | Ayarlar kaydedilmeden önceki kontroller: gün sayısı 1–5 ve en az ≤ en fazla, başlangıç saati < bitiş, izin verilen QR (15/30/60) ve tolerans (5/15/30) değerleri, dönem ve tatil tarihleri. |
+| `Rules/TurkishText.cs` | Sayılara doğru Türkçe eki getirir: "8'den 10'a", "10'dan 1'e" (işlem kayıtlarındaki cümle için). |
 | `Rules/DateText.cs` | Tarihleri ekranda yazılacak Türkçe metne çevirir: "19 – 23 Ekim", "19 – 23 Ekim haftası". |
 | `Data/AppDbContext.cs` | Uygulamanın veritabanıyla konuştuğu sınıf; tabloları ve kuralları (benzersizlik, silme davranışı) tanımlar. |
 | `Data/DbSeeder.cs` | Veritabanı boşsa örnek veriyi ekler: `AddBasics` (bölüm, birim, dönem, ayar), `AddUsers` (personel ve 3 öğrenci), `AddLessons` (dersler). Tekrar çalışınca çiftlemez. |
@@ -31,11 +32,13 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `Data/ApprovalRowLoader.cs` | Onaylar sayfasının listelerini veritabanından okuyup hazırlar (gün seçimlerini öğrenci + hafta + durum bazında gruplar, notları üretir). Controller küçük kalsın diye ayrıldı. |
 | `Data/DashboardLoader.cs` | Genel Bakış'ın dört sayısını, bugünün çalışma listesini ve bekleyen onay sayılarını hazırlar. Bekleyen sayılar Onaylar sayfasıyla aynı olsun diye `ApprovalRowLoader`'dan alınır. |
 | `Data/QrScanEvaluator.cs` | Bir QR okutmasının kurallarını sırayla uygular (token, onaylı gün, birim, giriş/çıkış sırası) ve hata mesajlarını üretir. |
-| `Data/SettingsPageLoader.cs` | Ayarlar sayfasını doldurur: dönemler, mevcut ayarlar (`WorkDayRules` ile okunur, okuma kodu tek yerde), tatiller, son 10 işlem kaydı. | Öğrencinin "Son hareketler" listesi (Ana Sayfa, QR) ve "Bu ay çalışılan" saati (Ana Sayfa, Öğrenciler); hepsi tek koddan. |
+| `Data/ReportLoader.cs` | Raporlar sayfasının bütün hesapları (bu ayın başından bugüne): dört sayı, puantaj, haftalık doluluk, en kalabalık 5 birim. Saat, devamsızlık ve kontenjan için mevcut kuralları çağırır. |
+| `Data/SettingsPageLoader.cs` | Ayarlar sayfasını doldurur: dönemler, mevcut ayarlar (`WorkDayRules` ile okunur, okuma kodu tek yerde), tatiller, son 10 işlem kaydı. |
+| `Data/AttendanceHistory.cs` | Öğrencinin "Son hareketler" listesi (Ana Sayfa, QR) ve "Bu ay çalışılan" saati (Ana Sayfa, Öğrenciler); hepsi tek koddan. |
 | `Migrations/` | Şemayı veritabanına kuran kod; `dotnet ef` üretir, elle düzenlenmez. |
 | `Views/Account/Login.cshtml` | Giriş sayfası; menüsüz, sadece `_Layout` kullanır. |
 | `Views/Shared/_LogoutForm.cshtml` | "Çıkış Yap" formu (POST + antiforgery). Personel yan menüsü ve öğrenci Profil sayfası aynı formu kullanır. |
-| `Views/Student/`, `Views/StudentSelection/`, `Views/StudentQr/`, `Views/StudentProfile/`, `Views/Staff/`, `Views/StaffApprovals/`, `Views/StaffQr/`, `Views/StaffSettings/` | Sayfaların HTML şablonları (Razor); klasör adı controller adıyla aynı. |
+| `Views/Student/`, `Views/StudentSelection/`, `Views/StudentQr/`, `Views/StudentProfile/`, `Views/Staff/`, `Views/StaffApprovals/`, `Views/StaffQr/`, `Views/StaffSettings/`, `Views/StaffReports/` | Sayfaların HTML şablonları (Razor); klasör adı controller adıyla aynı. |
 | `Views/Shared/` | Ortak parçalar: düzenler, menü simgeleri, hata sayfası. |
 | `Views/_ViewImports.cshtml` | Bütün view'larda geçerli ortak `using` ve tag helper tanımı. |
 | `Views/_ViewStart.cshtml` | Her sayfadan önce çalışır, varsayılan düzeni seçer. |
@@ -43,7 +46,9 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `wwwroot/js/selection.js` | Gün Seçimi'nde bir gün işaretlenince sayaç, çubuk, çipler ve düğmeyi anında günceller. Sadece ekranı hızlandırır; asıl doğrulama sunucudadır. |
 | `wwwroot/js/requests.js` | İzin / Mazeret sayfasında tür değişince Bitiş alanını gösterir/gizler, etiketi ve açıklama metnini değiştirir. |
 | `wwwroot/js/units.js` | Birimler sayfasında − / + düğmeleriyle kontenjanı ve toplamı anında günceller, sınırda düğmeyi pasifleştirir. |
-| `wwwroot/js/settings.js` | Ayarlar: en az / en fazla gün − / + düğmeleri (1 ≤ en az ≤ en fazla ≤ 5), sınırda düğme soluk; "Tatil / muafiyet günü ekle" formunu açar. | Personel QR Ekranı: geri sayım, kodu süre dolmadan yenileme, birim seçimi, tam ekran. |
+| `wwwroot/js/settings.js` | Ayarlar: en az / en fazla gün − / + düğmeleri (1 ≤ en az ≤ en fazla ≤ 5), sınırda düğme soluk; "Tatil / muafiyet günü ekle" formunu açar. |
+| `wwwroot/js/reports.js` | Raporlar: "PDF olarak indir" düğmesi tarayıcının yazdır penceresini açar (`window.print()`). |
+| `wwwroot/js/qr.js` | Personel QR Ekranı: geri sayım, kodu süre dolmadan yenileme, birim seçimi, tam ekran. |
 | `design/` | Tasarım dosyaları ve kuralları (kod değil, referans). |
 | `docs/` | Plan ve komut listesi. |
 | `CLAUDE.md` | Claude Code'un okuduğu proje kuralları. |
@@ -136,7 +141,7 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 - **Henüz gelmedi:** bugün onaylı ama girişi yok; alt metin, bugün onaylı çalışma günü olan öğrencilerin bugüne denk gelen (bekleyen ya da onaylı) mazeret sayısı. Bugün çalışma günü olmayan öğrencinin mazereti burada sayılmaz, Onaylar sayfasında kalır.
 - **Bekleyen onay:** Onaylar sayfasındaki bekleyen satırların toplamı ("x gün seçimi, y talep"). Sağdaki "Bekleyen onaylar" kartı aynı sayıları gün seçimi / izin / mazeret diye ayırır.
 - **Bugünün çalışma listesi:** onaylı öğrenciler. Durum: girişi yoksa "Bekleniyor" (sarı), girişi yok ve bugüne mazereti varsa "Mazeret bildirdi" (kırmızı), girişi var çıkışı yoksa "Çalışıyor" (yeşil), çıkışı da varsa "Tamamladı" (nötr gri çip). Sıra: gelmeyenler, çalışanlar, tamamlayanlar; ilk 20 satır.
-- **Tasarımda olmayan durumlar:** liste boşsa "Bugün çalışacak öğrenci yok"; 20'den fazla öğrenci varsa tablonun altında "İlk 20 öğrenci gösteriliyor (toplam n)". "Aylık rapor al" kısayolu Raporlar sayfası olmadığı için pasif.
+- **Tasarımda olmayan durumlar:** liste boşsa "Bugün çalışacak öğrenci yok"; 20'den fazla öğrenci varsa tablonun altında "İlk 20 öğrenci gösteriliyor (toplam n)". "Aylık rapor al" Raporlar sayfasına gider.
 
 ## Personel Öğrenciler (`/Staff/Students`)
 
@@ -155,6 +160,18 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 - **Kontenjan düşürülürse:** mevcut bekleyen ve onaylı seçimler olduğu gibi kalır, sadece yeni seçimler engellenir. Bu not sayfada "Kontenjan nasıl çalışır?" kartının altında ayrı küçük bir satırdır.
 - "Genel kurallar"daki haftalık gün sayısı ve çalışma saati Settings'ten gelir.
 - **Pasif bırakılan:** "Yeni birim ekle" (birimler sabit 22). "Kuralları ayarlardan değiştir" Ayarlar sayfasına gider.
+
+## Personel Raporlar (`/Staff/Reports`)
+
+- **Dönem:** her zaman içinde bulunulan ayın 1'inden bugüne (ay seçici yok). Alt başlık: "Ekim 2026 · 1 – 8 Ekim · Tüm birimler". Bütün hesaplar `Data/ReportLoader.cs` içinde.
+- **Dört sayı:** *Toplam çalışma saati* = her öğrencinin `AttendanceHistory.GetWorkedHoursThisMonthAsync` sonucunun toplamı (Öğrenciler > "Bu ay çalışılan" ile aynı kod). *Çalışan öğrenci* = bu ay en az bir tamamlanmış (çıkışı yapılmış) günü olan öğrenci. *Geç giriş* = bu ayki `IsLate` kayıtları. *Devamsızlık* = `AbsenceRules.CountAbsences`, sadece bu ayın onaylı günleriyle çağrılır.
+- **Aylık puantaj:** bu ay kaydı (giriş ya da onaylı gün) olan öğrenciler, ada göre. Çalışılan gün = tamamlanmış gün; saat, geç giriş ve devamsızlık yukarıdakiyle aynı kuralla. İlk 25 satır; fazlası varsa "n öğrenci, ilk 25 gösteriliyor"; kayıt yoksa "Bu ay için kayıt yok."
+- **Gün bazlı doluluk:** bu haftanın Pzt–Cum günleri; her gün için bütün birimlerin `WorkDayRules.CountQuotaUsed` (bekleyen + onaylı) toplamı. Kesikli çizgi toplam günlük kontenjandır (174 px); çubuk yüksekliği = kullanılan ÷ toplam × 174 px. Sadece HTML ve CSS, grafik kütüphanesi yok.
+- **En çok öğrenci çalışan birimler:** `Students` tablosuna göre en kalabalık 5 birim (eşitlikte ada göre), çubuk genişliği en kalabalık birime oranlı. Öğrencisi olmayan birim listelenmez.
+- **"Excel olarak indir":** puantajın tamamını CSV olarak verir (`raporlar-2026-10.csv`). Ek paket yok, metin elle yazılır: noktalı virgül ayırıcı (Türkçe Excel), UTF-8 BOM (Türkçe harfler bozulmasın). `=`, `+`, `-`, `@` ile başlayan hücrenin başına tek tırnak konur: Excel onu formül olarak çalıştırmaz (formül enjeksiyonu).
+- **"PDF olarak indir":** tarayıcının yazdır penceresini açar, oradan PDF kaydedilir. `@media print` kuralı yan menüyü ve düğmeleri gizler.
+- **Tasarımdan fark:** düğme adları tasarımdaki gibi kaldı ama işi tam anlatmıyor: "Excel" aslında CSV indirir (Excel açar), "PDF" yazdır penceresini açar.
+- **Not:** Devamsızlık kutusu sadece bu ayı sayar, Öğrenciler sayfasındaki devamsızlık ise tüm dönemi. Önceki ayda devamsızlık yoksa ikisi aynıdır.
 
 ## Personel Ayarlar (`/Staff/Settings`)
 

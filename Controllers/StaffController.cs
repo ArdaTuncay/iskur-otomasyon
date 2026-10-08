@@ -24,6 +24,5 @@ public class StaffController : Controller
     }
 
     // Öğrenciler StaffStudentsController'da, Birimler StaffUnitsController'da, Onaylar StaffApprovalsController'dadır
-    // QR Ekranı StaffQrController'da, Ayarlar StaffSettingsController'dadır
-    public IActionResult Reports() => View();     // Raporlar
+    // QR Ekranı StaffQrController'da, Raporlar StaffReportsController'da, Ayarlar StaffSettingsController'dadır
 }

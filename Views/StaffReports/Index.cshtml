@@ -1,0 +1,105 @@
+@model StaffReportsViewModel
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Raporlar";
+    const int maxRows = 25;
+    const int chartHeight = 174;   // kesikli çizginin (toplam kontenjan) yüksekliği, px
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Raporlar</h1>
+        <p>@Model.PeriodText</p>
+    </div>
+    <div class="reports-actions">
+        @* Tasarımdaki adlar korundu: ilki CSV indirir, ikincisi yazdır penceresini açar *@
+        <a class="btn btn--outline reports-actions__button" asp-controller="StaffReports" asp-action="Csv">Excel olarak indir</a>
+        <button type="button" class="btn reports-actions__button" id="printButton">PDF olarak indir</button>
+    </div>
+</header>
+
+<div class="stat-grid">
+    <div class="card stat-box">
+        <span class="stat-box__label">Toplam çalışma saati</span>
+        <span class="stat-box__value stat-box__value--sm">@Model.TotalHours.ToString("N0")</span>
+    </div>
+    <div class="card stat-box">
+        <span class="stat-box__label">Çalışan öğrenci</span>
+        <span class="stat-box__value stat-box__value--sm">@Model.WorkingStudents</span>
+    </div>
+    <div class="card stat-box">
+        <span class="stat-box__label">Geç giriş</span>
+        <span class="stat-box__value stat-box__value--sm stat-box__value--warning">@Model.LateCount</span>
+    </div>
+    <div class="card stat-box">
+        <span class="stat-box__label">Devamsızlık</span>
+        <span class="stat-box__value stat-box__value--sm stat-box__value--error">@Model.AbsenceCount</span>
+    </div>
+</div>
+
+<div class="dashboard-layout">
+    <section class="card reports-table">
+        <h2 class="dashboard-title">Aylık puantaj</h2>
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead><tr><th>Öğrenci</th><th>Çalışılan gün</th><th>Toplam saat</th><th>Geç giriş</th><th>Devamsızlık</th></tr></thead>
+                <tbody>
+                    @if (Model.Rows.Count == 0)
+                    {
+                        <tr><td colspan="5" class="students-table__empty">Bu ay için kayıt yok.</td></tr>
+                    }
+                    @foreach (var row in Model.Rows.Take(maxRows))
+                    {
+                        <tr><td class="data-table__strong">@row.Name</td><td>@row.WorkedDays</td><td>@row.Hours</td><td>@row.LateCount</td><td>@row.Absences</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (Model.Rows.Count > maxRows)
+        {
+            <p class="dashboard-empty">@Model.Rows.Count öğrenci, ilk @maxRows gösteriliyor</p>
+        }
+    </section>
+
+    <div class="reports-side">
+        <section class="card reports-card">
+            <div class="reports-card__head">
+                <h2 class="dashboard-title">Gün bazlı doluluk</h2>
+                <span class="reports-muted">Günlük toplam kontenjan: @Model.QuotaTotal öğrenci</span>
+            </div>
+            @* Sadece HTML/CSS: çubuk yüksekliği = kullanılan / toplam kontenjan × çizgi yüksekliği *@
+            <div class="occupancy">
+                <div class="occupancy__line" style="bottom:@(chartHeight)px"></div>
+                @foreach (var day in Model.Week)
+                {
+                    var height = Model.QuotaTotal == 0 ? 0 : Math.Min(day.Used, Model.QuotaTotal) * chartHeight / Model.QuotaTotal;
+                    <div class="occupancy__day">
+                        <span class="occupancy__value">@day.Used</span>
+                        <div class="occupancy__bar" style="height:@(height)px"></div>
+                    </div>
+                }
+            </div>
+            <div class="occupancy__names">
+                @foreach (var day in Model.Week)
+                {
+                    <span>@day.DayName</span>
+                }
+            </div>
+        </section>
+
+        <section class="card reports-card">
+            <h2 class="dashboard-title">En çok öğrenci çalışan birimler</h2>
+            @foreach (var unit in Model.TopUnits)
+            {
+                <div class="top-unit">
+                    <div class="top-unit__text"><span>@unit.Name</span><strong>@unit.StudentCount</strong></div>
+                    <div class="top-unit__track"><div class="top-unit__bar" style="width:@(unit.WidthPercent)%"></div></div>
+                </div>
+            }
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/reports.js" asp-append-version="true"></script>
+}

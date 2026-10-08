@@ -966,6 +966,52 @@ a.profile-link:not([href]) { cursor: default; }
 .settings-kvkk { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--color-text-muted); }
 
 /* ==========================================================================
+   Personel Raporlar
+   ========================================================================== */
+.reports-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.reports-actions__button { padding: 0 18px; }
+.stat-box__value--error { color: var(--color-error-text); }
+
+.reports-table { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.reports-table .data-table { min-width: 480px; }
+.reports-side { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.reports-card { display: flex; flex-direction: column; gap: 14px; }
+.reports-card__head { display: flex; flex-direction: column; gap: 2px; }
+.reports-muted { font-size: 13px; color: var(--color-text-muted); }
+
+/* Gün bazlı doluluk: çubuklar alttan büyür, kesikli çizgi toplam kontenjanı gösterir */
+.occupancy {
+  position: relative;
+  height: 216px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding-top: 28px;
+  border-bottom: 1px solid var(--color-control-border);
+}
+.occupancy__line { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--color-control-border); }
+.occupancy__day { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
+.occupancy__value { background: var(--color-surface); font-size: 13px; font-weight: 600; }
+.occupancy__bar { width: 100%; max-width: 44px; border-radius: 6px 6px 0 0; background: var(--color-primary); }
+.occupancy__names { display: flex; gap: 12px; font-size: 13px; color: var(--color-text-muted); text-align: center; }
+.occupancy__names span { flex: 1; }
+
+/* En çok öğrenci çalışan birimler */
+.top-unit { display: flex; flex-direction: column; gap: 6px; }
+.top-unit__text { display: flex; justify-content: space-between; font-size: 14px; }
+.top-unit__text strong { font-weight: 600; }
+.top-unit__track { height: 10px; border-radius: 5px; background: var(--color-muted-bg); }
+.top-unit__bar { height: 10px; border-radius: 5px; background: var(--color-primary); }
+
+/* Yazdırma (PDF olarak indir): sadece rapor içeriği basılır */
+@media print {
+  .staff-side, .student-nav, .reports-actions { display: none; }
+  .staff-main { padding: 0; }
+  body { background: #fff; }
+  .occupancy__bar, .top-unit__bar { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* ==========================================================================
    Hata sayfası (düzensiz, tek sütun)
    ========================================================================== */
 .error-page {
