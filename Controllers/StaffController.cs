@@ -1,3 +1,4 @@
+using IskurOtomasyon.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,7 +9,20 @@ namespace IskurOtomasyon.Controllers;
 [Authorize(Roles = "Staff")]
 public class StaffController : Controller
 {
-    public IActionResult Index() => View();       // Genel Bakış
+    private readonly AppDbContext _db;
+
+    public StaffController(AppDbContext db)
+    {
+        _db = db;
+    }
+
+    // Genel Bakış: bugünün sayıları ve çalışma listesi (hesaplar DashboardLoader'da)
+    public async Task<IActionResult> Index()
+    {
+        var model = await new DashboardLoader(_db).LoadAsync();
+        return View(model);
+    }
+
     public IActionResult Students() => View();    // Öğrenciler
     public IActionResult Units() => View();       // Birimler ve Kontenjan
     // Onaylar sayfası StaffApprovalsController'dadır

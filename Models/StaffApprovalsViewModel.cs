@@ -23,6 +23,7 @@ public class ApprovalRow
     public string StudentName { get; set; } = "";
     public string Department { get; set; } = "";
     public string? TypeLabel { get; set; }            // sadece talepler için: "İzin" ya da "Mazeret"
+    public RequestType? RequestType { get; set; }     // sadece talepler için (Genel Bakış izin ve mazereti ayrı sayar)
     public string Title { get; set; } = "";
     public string Note { get; set; } = "";
     public ApprovalStatus Status { get; set; }

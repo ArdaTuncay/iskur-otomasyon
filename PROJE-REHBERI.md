@@ -2,7 +2,7 @@
 
 Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 
-**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, Personel Onaylar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
+**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, Personel Genel Bakış, Personel Onaylar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
 
 ## Klasörler ve önemli dosyalar
 
@@ -15,8 +15,8 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `appsettings.Development.example.json` | Yukarıdakinin şifresiz örneği; klonlayan kişi bunu kopyalar. |
 | `dotnet-tools.json` | Projeye özel `dotnet ef` aracını tanımlar. |
 | `Properties/launchSettings.json` | `dotnet run` adresi: http://localhost:5166. |
-| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`). |
-| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `QrViewModels.cs` (iki QR sayfası), `ErrorViewModel` (hata sayfası). |
+| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları; Genel Bakış `/Staff`), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`). |
+| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `StaffDashboardViewModel` (Genel Bakış), `QrViewModels.cs` (iki QR sayfası), `ErrorViewModel` (hata sayfası). |
 | `Rules/WorkDayRules.cs` | İş kuralları tek yerde (Ana Sayfa, Gün Seçimi ve Onaylar kullanır): ders çakışması ("yoğun gün"), tatil/muafiyet, dolu kontenjan (bekleyen + onaylı), günün durumu, kayıt öncesi doğrulama (1–3 gün, geçmiş tarih), çalışma saati ve gün sınırları (Settings'ten), haftanın Pazartesi'si. |
 | `Rules/QrToken.cs` | QR'ın içindeki imzalı, süreli değeri üretir ve doğrular (`birimNo.pencereNo.imza`, HMAC-SHA256). Veritabanında saklanmaz. |
 | `Rules/DateText.cs` | Tarihleri ekranda yazılacak Türkçe metne çevirir: "19 – 23 Ekim", "19 – 23 Ekim haftası". |
@@ -24,6 +24,7 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `Data/DbSeeder.cs` | Veritabanı boşsa örnek veriyi ekler: `AddBasics` (bölüm, birim, dönem, ayar), `AddUsers` (personel ve 3 öğrenci), `AddLessons` (dersler). Tekrar çalışınca çiftlemez. |
 | `Data/ActivitySeeder.cs` | Elif Kaya için örnek hareketler: geçen haftanın onaylı günleri + giriş/çıkış kayıtları, bu haftanın onaylı Salı/Perşembe seçimleri. Ayrıca iki örnek talep: Mert için gelecek haftaya izin, Zeynep için bugüne mazeret. Tarihler seed'in çalıştığı güne göre hesaplanır. |
 | `Data/ApprovalRowLoader.cs` | Onaylar sayfasının listelerini veritabanından okuyup hazırlar (gün seçimlerini öğrenci + hafta + durum bazında gruplar, notları üretir). Controller küçük kalsın diye ayrıldı. |
+| `Data/DashboardLoader.cs` | Genel Bakış'ın dört sayısını, bugünün çalışma listesini ve bekleyen onay sayılarını hazırlar. Bekleyen sayılar Onaylar sayfasıyla aynı olsun diye `ApprovalRowLoader`'dan alınır. |
 | `Data/QrScanEvaluator.cs` | Bir QR okutmasının kurallarını sırayla uygular (token, onaylı gün, birim, giriş/çıkış sırası) ve hata mesajlarını üretir. |
 | `Data/AttendanceHistory.cs` | Öğrencinin "Son hareketler" listesi (Ana Sayfa ve QR sayfası ortak kullanır). |
 | `Migrations/` | Şemayı veritabanına kuran kod; `dotnet ef` üretir, elle düzenlenmez. |
@@ -95,6 +96,16 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 
 **Yapılmayanlar / not:** "Ders programımı gör" bağlantısı Ders Programı sayfası olmadığı için pasif. Tatil/muafiyet kontrolü yazıldı ama `Holidays` tablosu boş olduğu için denenmedi.
 
+## Personel Genel Bakış (`/Staff`)
+
+- **Başlık altı:** bugünün tarihi ve "Tüm birimler" ("Perşembe, 8 Ekim · Tüm birimler").
+- **Bugün çalışacak:** bugün onaylı seçimi olan öğrenci sayısı; alt metin tüm birimlerin günlük kontenjan toplamı.
+- **Çalışıyor:** bugün girişi var, çıkışı yok.
+- **Henüz gelmedi:** bugün onaylı ama girişi yok; alt metin, bugün onaylı çalışma günü olan öğrencilerin bugüne denk gelen (bekleyen ya da onaylı) mazeret sayısı. Bugün çalışma günü olmayan öğrencinin mazereti burada sayılmaz, Onaylar sayfasında kalır.
+- **Bekleyen onay:** Onaylar sayfasındaki bekleyen satırların toplamı ("x gün seçimi, y talep"). Sağdaki "Bekleyen onaylar" kartı aynı sayıları gün seçimi / izin / mazeret diye ayırır.
+- **Bugünün çalışma listesi:** onaylı öğrenciler. Durum: girişi yoksa "Bekleniyor" (sarı), girişi yok ve bugüne mazereti varsa "Mazeret bildirdi" (kırmızı), girişi var çıkışı yoksa "Çalışıyor" (yeşil), çıkışı da varsa "Tamamladı" (nötr gri çip). Sıra: gelmeyenler, çalışanlar, tamamlayanlar; ilk 20 satır.
+- **Tasarımda olmayan durumlar:** liste boşsa "Bugün çalışacak öğrenci yok"; 20'den fazla öğrenci varsa tablonun altında "İlk 20 öğrenci gösteriliyor (toplam n)". "Aylık rapor al" kısayolu Raporlar sayfası olmadığı için pasif.
+
 ## Personel Onaylar (`/Staff/Approvals`)
 
 - **İki sekme:** "Gün seçimleri (n)" ve "İzin / Mazeret (n)"; n = bekleyen satır sayısı. Sekme bir bağlantıdır (`?tab=day` / `?tab=request`), JavaScript gerekmez.
@@ -126,7 +137,7 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 **Telefonla deneme (ağda açma) — şimdilik yapılmadı, sırayla ve kendin çalıştırarak:**
 1. PC'nin ağ adresini bul: `ipconfig` (Wi-Fi bağdaştırıcısının IPv4 adresi, örn. `192.168.1.20`).
 2. Uygulamayı tüm ağ arayüzlerinde dinleyecek şekilde çalıştır (proje klasöründe): `$env:ASPNETCORE_ENVIRONMENT = "Development"; dotnet run --no-launch-profile --urls "http://0.0.0.0:5166"`
-3. Windows Güvenlik Duvarı'nda 5166 için gelen bağlantıya izin ver (yönetici PowerShell): `New-NetFirewallRule -DisplayName "Iskur Otomasyon 5166" -Direction Inbound -Protocol TCP -LocalPort 5166 -Action Allow -Profile Private`. Ağ "Genel" ise `-Profile Public` gerekir.
+3. Windows Güvenlik Duvarı'nda 5166 için gelen bağlantıya izin ver (yönetici PowerShell): `New-NetFirewallRule -DisplayName "Iskur Otomasyon 5166" -Direction Inbound -Protocol TCP -LocalPort 5166 -Action Allow -Profile Public`. Ağ türünü `Get-NetConnectionProfile` gösterir; iPhone hotspot'u genelde "Public" görünür, ağ "Private" ise `-Profile Private` kullan.
 4. PC'de tarayıcıdan **localhost değil, ağ adresiyle** aç: `http://192.168.1.20:5166` (QR içindeki adres istekteki adrese göre yazılır). Personel (`1001`) olarak gir, "QR Ekranı"nda birimi seç.
 5. Telefon aynı Wi-Fi'da olmalı. Telefon kamerasıyla QR'ı okut, öğrenci olarak giriş yap. Öğrencinin bugün o birimde **onaylı** çalışma günü olmalı (Onaylar sayfasından onaylanabilir).
 6. İş bitince kuralı kaldır: `Remove-NetFirewallRule -DisplayName "Iskur Otomasyon 5166"`.

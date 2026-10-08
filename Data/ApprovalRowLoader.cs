@@ -96,6 +96,7 @@ public class ApprovalRowLoader
                 StudentName = request.Student.User.FullName,
                 Department = request.Student.Department.Name,
                 TypeLabel = request.Type == RequestType.Leave ? "İzin" : "Mazeret",
+                RequestType = request.Type,
                 Title = title,
                 Note = "Açıklama: " + request.Description,
                 Status = request.Status,

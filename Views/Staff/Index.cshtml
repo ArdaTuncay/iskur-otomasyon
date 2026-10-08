@@ -1,4 +1,84 @@
+@model StaffDashboardViewModel
 @{
     ViewData["Title"] = "Genel Bakış";
 }
-<h1 class="page-title">Genel Bakış</h1>
+
+<header class="dashboard-header">
+    <h1 class="page-title">Genel Bakış</h1>
+    <p>@Model.Today.ToString("dddd, d MMMM") · Tüm birimler</p>
+</header>
+
+<div class="stat-grid">
+    <div class="card stat-box">
+        <span class="stat-box__label">Bugün çalışacak</span>
+        <span class="stat-box__value">@Model.ExpectedCount</span>
+        <span class="stat-box__hint">Toplam kontenjan @Model.TotalQuota</span>
+    </div>
+    <div class="card stat-box">
+        <span class="stat-box__label">Çalışıyor</span>
+        <span class="stat-box__value stat-box__value--primary">@Model.WorkingCount</span>
+        <span class="stat-box__hint">QR ile giriş yaptı</span>
+    </div>
+    <div class="card stat-box">
+        <span class="stat-box__label">Henüz gelmedi</span>
+        <span class="stat-box__value stat-box__value--warning">@Model.NotArrivedCount</span>
+        <span class="stat-box__hint">@Model.ExcuseCount mazeret bildirimi var</span>
+    </div>
+    <div class="card stat-box">
+        <span class="stat-box__label">Bekleyen onay</span>
+        <span class="stat-box__value">@Model.PendingTotal</span>
+        <span class="stat-box__hint">@Model.PendingDayCount gün seçimi, @Model.PendingRequestCount talep</span>
+    </div>
+</div>
+
+<div class="dashboard-layout">
+    <section class="card dashboard-list">
+        <h2 class="dashboard-title">Bugünün çalışma listesi</h2>
+        @* Tasarımda olmayan durum: bugün çalışacak öğrenci yoksa tek satırlık bilgi *@
+        @if (Model.Rows.Count == 0)
+        {
+            <p class="dashboard-empty">Bugün çalışacak öğrenci yok</p>
+        }
+        else
+        {
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead><tr><th>Öğrenci</th><th>Bölüm</th><th>Birim</th><th>Giriş</th><th>Durum</th></tr></thead>
+                    <tbody>
+                        @foreach (var row in Model.Rows)
+                        {
+                            <tr>
+                                <td class="data-table__strong">@row.StudentName</td>
+                                <td>@row.Department</td>
+                                <td>@row.Unit</td>
+                                <td>@row.CheckInText</td>
+                                <td><span class="chip chip--compact @row.ChipClass">@row.Status</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @* Tasarımda olmayan durum: 20'den fazla öğrenci varsa kaç tanesinin gösterildiği *@
+            @if (Model.TotalRowCount > Model.Rows.Count)
+            {
+                <p class="dashboard-empty">İlk @Model.Rows.Count öğrenci gösteriliyor (toplam @Model.TotalRowCount)</p>
+            }
+        }
+    </section>
+
+    <div class="dashboard-side">
+        <section class="card dashboard-card">
+            <h2 class="dashboard-title">Bekleyen onaylar</h2>
+            <div class="dashboard-line"><span>Gün seçimi</span><strong>@Model.PendingDayCount</strong></div>
+            <div class="dashboard-line"><span>İzin talebi</span><strong>@Model.PendingLeaveCount</strong></div>
+            <div class="dashboard-line"><span>Mazeret bildirimi</span><strong>@Model.PendingExcuseCount</strong></div>
+            <a asp-controller="StaffApprovals" asp-action="Index" class="btn">Onaylara git</a>
+        </section>
+        <section class="card dashboard-card dashboard-card--shortcuts">
+            <h2 class="dashboard-title">Kısayollar</h2>
+            <a asp-controller="StaffQr" asp-action="Index" class="shortcut">QR ekranını aç</a>
+            @* Raporlar sayfası henüz yok: bağlantı şimdilik pasif *@
+            <a class="shortcut">Aylık rapor al</a>
+        </section>
+    </div>
+</div>
