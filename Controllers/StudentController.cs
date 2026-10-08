@@ -50,12 +50,6 @@ public class StudentController : Controller
         var todayAttendance = await _db.Attendances
             .FirstOrDefaultAsync(a => a.StudentId == student.Id && a.WorkDate == today);
 
-        // Bu ay çıkışı yapılmış (tamamlanmış) her gün, günlük çalışma saati kadar sayılır
-        var monthStart = new DateOnly(today.Year, today.Month, 1);
-        var completedDays = await _db.Attendances.CountAsync(a =>
-            a.StudentId == student.Id && a.CheckOutAt != null &&
-            a.WorkDate >= monthStart && a.WorkDate < monthStart.AddMonths(1));
-
         var model = new StudentHomeViewModel
         {
             FirstName = student.User.FirstName,
@@ -69,7 +63,7 @@ public class StudentController : Controller
             WeekDays = GetWeekDays(monday, weekSelections, lessons, rules),
             SelectedDays = weekSelections.Count,
             MaxDays = rules.MaxDaysPerWeek,
-            WorkedHoursThisMonth = completedDays * rules.HoursPerDay,
+            WorkedHoursThisMonth = await AttendanceHistory.GetWorkedHoursThisMonthAsync(_db, student.Id, rules.HoursPerDay),
             RecentActivities = await AttendanceHistory.GetRecentActivitiesAsync(_db, student.Id)
         };
         return View(model);

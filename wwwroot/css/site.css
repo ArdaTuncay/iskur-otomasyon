@@ -755,6 +755,76 @@ a.profile-link:not([href]) { cursor: default; }
 .rules-link { display: flex; align-items: center; min-height: var(--tap-min); font-size: 14px; font-weight: 600; color: var(--color-primary); text-decoration: underline; }
 
 /* ==========================================================================
+   Personel Öğrenciler
+   ========================================================================== */
+.students-page { display: flex; flex-direction: column; gap: 20px; }
+
+/* Arama ve filtreler */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 12px; }
+.filter-bar input, .filter-bar select {
+  height: var(--tap-min);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+}
+.filter-bar input { flex: 1 1 220px; min-width: 0; padding: 0 14px; }
+.filter-bar select { padding: 0 10px; }
+.filter-bar__unit { flex: 0 1 200px; }
+.filter-bar__department { flex: 0 1 230px; }
+.filter-bar__education { flex: 0 1 150px; }
+
+/* Tablo */
+.students-table { flex: 999 1 560px; min-width: 0; padding: 12px 16px; overflow-x: auto; }
+.students-table tr.is-selected { background: var(--color-success-bg); }
+.students-table__name {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.students-table__empty { color: var(--color-text-muted); }
+.students-table__more { padding-top: 12px; }
+
+/* Sağdaki detay paneli */
+.student-detail { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.student-detail__head { display: flex; align-items: center; gap: 14px; }
+.student-detail__avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-success-bg);
+  color: var(--color-primary);
+  font-size: 18px;
+  font-weight: 600;
+}
+.student-detail__who { display: flex; flex-direction: column; gap: 2px; }
+.student-detail__name { font-size: 18px; font-weight: 600; }
+.student-detail__no { font-size: 13px; color: var(--color-text-muted); }
+.student-detail__rows { display: flex; flex-direction: column; }
+.student-detail__row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--color-divider); font-size: 14px; }
+.student-detail__row span { color: var(--color-text-muted); }
+.student-detail__row strong { font-weight: 600; text-align: right; }
+.student-detail__week { display: flex; flex-direction: column; gap: 8px; }
+.student-detail__week-title { font-size: 14px; font-weight: 600; }
+
+/* Haftalık ders yoğunluğu şeridi */
+.density { display: flex; gap: 6px; }
+.density__day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0; border-radius: var(--radius-control); }
+.density__day strong { font-size: 13px; font-weight: 600; }
+.density__day span { font-size: 11px; }
+.density--busy { background: var(--color-warning-bg); color: var(--color-warning-text); }
+.density--work { background: var(--color-primary); color: #fff; }
+.density--free { background: var(--color-muted-bg); color: var(--color-text); }
+
+/* ==========================================================================
    Hata sayfası (düzensiz, tek sütun)
    ========================================================================== */
 .error-page {

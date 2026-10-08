@@ -16,6 +16,7 @@ public static class DbSeeder
         AddLessons(db, term, elif, mert, zeynep);
         ActivitySeeder.Add(db, term, elif, staff);
         ActivitySeeder.AddRequests(db, mert, zeynep);
+        ExtraStudentsSeeder.Add(db, config, term, staff, departments, units);
 
         db.SaveChanges();
     }
@@ -71,26 +72,15 @@ public static class DbSeeder
     private static (Student Elif, Student Mert, Student Zeynep, User Staff) AddUsers(
         AppDbContext db, IConfiguration config, List<Department> departments, List<Unit> units)
     {
-        var hasher = new PasswordHasher<User>();
-
-        User NewUser(UserRole role, string loginNo, string fullName, string passwordKey)
-        {
-            var password = config[passwordKey]
-                ?? throw new InvalidOperationException($"{passwordKey} ayarı bulunamadı (appsettings.Development.json).");
-            var user = new User { Role = role, LoginNo = loginNo, FullName = fullName };
-            user.PasswordHash = hasher.HashPassword(user, password);
-            return user;
-        }
-
         Student NewStudent(string loginNo, string fullName, string department, EducationType type, string unit) => new()
         {
-            User = NewUser(UserRole.Student, loginNo, fullName, "DemoPasswords:Student"),
+            User = NewUser(config, UserRole.Student, loginNo, fullName, "DemoPasswords:Student"),
             Department = departments.Single(d => d.Name == department),
             EducationType = type,
             Unit = units.Single(u => u.Name == unit)
         };
 
-        var staff = NewUser(UserRole.Staff, "1001", "Demo Personel", "DemoPasswords:Staff");
+        var staff = NewUser(config, UserRole.Staff, "1001", "Demo Personel", "DemoPasswords:Staff");
 
         // Tasarımdaki örnek öğrenciler (uydurma veri)
         var elif = NewStudent("2401018", "Elif Kaya", "Bilgisayar Mühendisliği", EducationType.First, "Öğrenci İşleri");
@@ -101,6 +91,16 @@ public static class DbSeeder
         db.AddRange(elif, mert, zeynep);
 
         return (elif, mert, zeynep, staff);
+    }
+
+    // Demo kullanıcı oluşturur; şifre ayardan okunur ve hash'lenerek saklanır (ExtraStudentsSeeder da kullanır)
+    internal static User NewUser(IConfiguration config, UserRole role, string loginNo, string fullName, string passwordKey)
+    {
+        var password = config[passwordKey]
+            ?? throw new InvalidOperationException($"{passwordKey} ayarı bulunamadı (appsettings.Development.json).");
+        var user = new User { Role = role, LoginNo = loginNo, FullName = fullName };
+        user.PasswordHash = new PasswordHasher<User>().HashPassword(user, password);
+        return user;
     }
 
     // Elif'in programı Ogrenci-Program.dc.html'den; diğer iki öğrenci için kısa örnek programlar

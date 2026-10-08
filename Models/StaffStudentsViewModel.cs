@@ -1,0 +1,53 @@
+namespace IskurOtomasyon.Models;
+
+// Personel Öğrenciler sayfasının göstereceği veriler: StudentListLoader doldurur, view sadece gösterir. Tablo değildir.
+public class StaffStudentsViewModel
+{
+    public const int MaxRows = 25;
+
+    // Arama ve filtreler (GET formunda korunur)
+    public string? Query { get; set; }
+    public int? UnitId { get; set; }
+    public int? DepartmentId { get; set; }
+    public int? Education { get; set; }      // 1 = 1. Öğretim, 2 = 2. Öğretim
+    public List<Unit> Units { get; set; } = new();
+    public List<Department> Departments { get; set; } = new();
+
+    public List<StudentListRow> Rows { get; set; } = new();
+    public int TotalCount { get; set; }
+    public StudentDetail? Selected { get; set; }   // sağ panel; sonuç yoksa boş
+}
+
+public class StudentListRow
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public string Department { get; set; } = "";
+    public string Unit { get; set; } = "";
+    public string WorkDays { get; set; } = "";     // "Salı · Perşembe" ya da "—"
+    public string Status { get; set; } = "";       // "Aktif", "İzin talebi", "Mazeret var"
+    public string ChipClass { get; set; } = "";
+    public bool IsSelected { get; set; }
+}
+
+public class StudentDetail
+{
+    public string Initials { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string StudentNo { get; set; } = "";
+    public string Department { get; set; } = "";
+    public string Education { get; set; } = "";
+    public string Unit { get; set; } = "";
+    public string WorkDays { get; set; } = "";
+    public int WorkedHours { get; set; }
+    public int Absences { get; set; }
+    public List<DensityDay> Week { get; set; } = new();
+}
+
+// Haftalık ders yoğunluğu şeridinde bir gün: "Pzt" + "Yoğun" / "Çalışma" / "Müsait"
+public class DensityDay
+{
+    public string DayName { get; set; } = "";
+    public string Label { get; set; } = "";
+    public string CssClass { get; set; } = "";
+}

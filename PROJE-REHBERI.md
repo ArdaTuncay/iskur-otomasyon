@@ -2,7 +2,7 @@
 
 Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 
-**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, Profil, Personel Genel Bakış, Birimler ve Kontenjan, Personel Onaylar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
+**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, Profil, Personel Genel Bakış, Öğrenciler, Birimler ve Kontenjan, Personel Onaylar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
 
 ## Klasörler ve önemli dosyalar
 
@@ -15,19 +15,22 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `appsettings.Development.example.json` | Yukarıdakinin şifresiz örneği; klonlayan kişi bunu kopyalar. |
 | `dotnet-tools.json` | Projeye özel `dotnet ef` aracını tanımlar. |
 | `Properties/launchSettings.json` | `dotnet run` adresi: http://localhost:5166. |
-| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları; Genel Bakış `/Staff`), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffUnitsController` (Birimler ve Kontenjan, adresi `/Staff/Units`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`), `StudentProfileController` (Profil, adresi `/Student/Profile`). |
-| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `StaffDashboardViewModel` (Genel Bakış), `StudentProfileViewModel` (Profil), `StaffUnitsViewModel` (Birimler), `QrViewModels.cs` (iki QR sayfası), `ErrorViewModel` (hata sayfası). |
+| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları; Genel Bakış `/Staff`), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffUnitsController` (Birimler ve Kontenjan, adresi `/Staff/Units`), `StaffStudentsController` (Öğrenciler, adresi `/Staff/Students`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`), `StudentProfileController` (Profil, adresi `/Student/Profile`). |
+| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `StaffDashboardViewModel` (Genel Bakış), `StudentProfileViewModel` (Profil), `StaffUnitsViewModel` (Birimler), `StaffStudentsViewModel` (Öğrenciler), `QrViewModels.cs` (iki QR sayfası), `ErrorViewModel` (hata sayfası). |
 | `Rules/WorkDayRules.cs` | İş kuralları tek yerde (Ana Sayfa, Gün Seçimi ve Onaylar kullanır): ders çakışması ("yoğun gün"), tatil/muafiyet, dolu kontenjan (bekleyen + onaylı), günün durumu, kayıt öncesi doğrulama (1–3 gün, geçmiş tarih), çalışma saati ve gün sınırları (Settings'ten), haftanın Pazartesi'si. |
 | `Rules/QrToken.cs` | QR'ın içindeki imzalı, süreli değeri üretir ve doğrular (`birimNo.pencereNo.imza`, HMAC-SHA256). Veritabanında saklanmaz. |
+| `Rules/AbsenceRules.cs` | Devamsızlık kuralı (tabloda tutulmaz, hesaplanır): bugünden önceki onaylı gün; o gün giriş yok, tatil/muafiyet değil, onaylı izin/mazeret kapsamıyor. |
 | `Rules/TurkishText.cs` | Sayılara doğru Türkçe eki getirir: "8'den 10'a", "10'dan 1'e" (işlem kayıtlarındaki cümle için). |
 | `Rules/DateText.cs` | Tarihleri ekranda yazılacak Türkçe metne çevirir: "19 – 23 Ekim", "19 – 23 Ekim haftası". |
 | `Data/AppDbContext.cs` | Uygulamanın veritabanıyla konuştuğu sınıf; tabloları ve kuralları (benzersizlik, silme davranışı) tanımlar. |
 | `Data/DbSeeder.cs` | Veritabanı boşsa örnek veriyi ekler: `AddBasics` (bölüm, birim, dönem, ayar), `AddUsers` (personel ve 3 öğrenci), `AddLessons` (dersler). Tekrar çalışınca çiftlemez. |
 | `Data/ActivitySeeder.cs` | Elif Kaya için örnek hareketler: geçen haftanın onaylı günleri + giriş/çıkış kayıtları, bu haftanın onaylı Salı/Perşembe seçimleri. Ayrıca iki örnek talep: Mert için gelecek haftaya izin, Zeynep için bugüne mazeret. Tarihler seed'in çalıştığı güne göre hesaplanır. |
+| `Data/ExtraStudentsSeeder.cs` | Öğrenciler sayfası için 6 örnek öğrenci daha (tasarımdaki uydurma veriler): yoğun gününde bir ders ve bu haftanın onaylı bir iki günü. Hepsi aynı demo öğrenci şifresini kullanır. |
+| `Data/StudentListLoader.cs` | Öğrenciler sayfası: arama/filtre sonucu, tablo satırları, durum çipi ve seçili öğrencinin detayı (saat, devamsızlık, haftalık yoğunluk). |
 | `Data/ApprovalRowLoader.cs` | Onaylar sayfasının listelerini veritabanından okuyup hazırlar (gün seçimlerini öğrenci + hafta + durum bazında gruplar, notları üretir). Controller küçük kalsın diye ayrıldı. |
 | `Data/DashboardLoader.cs` | Genel Bakış'ın dört sayısını, bugünün çalışma listesini ve bekleyen onay sayılarını hazırlar. Bekleyen sayılar Onaylar sayfasıyla aynı olsun diye `ApprovalRowLoader`'dan alınır. |
 | `Data/QrScanEvaluator.cs` | Bir QR okutmasının kurallarını sırayla uygular (token, onaylı gün, birim, giriş/çıkış sırası) ve hata mesajlarını üretir. |
-| `Data/AttendanceHistory.cs` | Öğrencinin "Son hareketler" listesi (Ana Sayfa ve QR sayfası ortak kullanır). |
+| `Data/AttendanceHistory.cs` | Öğrencinin "Son hareketler" listesi (Ana Sayfa, QR) ve "Bu ay çalışılan" saati (Ana Sayfa, Öğrenciler); hepsi tek koddan. |
 | `Migrations/` | Şemayı veritabanına kuran kod; `dotnet ef` üretir, elle düzenlenmez. |
 | `Views/Account/Login.cshtml` | Giriş sayfası; menüsüz, sadece `_Layout` kullanır. |
 | `Views/Shared/_LogoutForm.cshtml` | "Çıkış Yap" formu (POST + antiforgery). Personel yan menüsü ve öğrenci Profil sayfası aynı formu kullanır. |
@@ -116,6 +119,14 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 - **Bekleyen onay:** Onaylar sayfasındaki bekleyen satırların toplamı ("x gün seçimi, y talep"). Sağdaki "Bekleyen onaylar" kartı aynı sayıları gün seçimi / izin / mazeret diye ayırır.
 - **Bugünün çalışma listesi:** onaylı öğrenciler. Durum: girişi yoksa "Bekleniyor" (sarı), girişi yok ve bugüne mazereti varsa "Mazeret bildirdi" (kırmızı), girişi var çıkışı yoksa "Çalışıyor" (yeşil), çıkışı da varsa "Tamamladı" (nötr gri çip). Sıra: gelmeyenler, çalışanlar, tamamlayanlar; ilk 20 satır.
 - **Tasarımda olmayan durumlar:** liste boşsa "Bugün çalışacak öğrenci yok"; 20'den fazla öğrenci varsa tablonun altında "İlk 20 öğrenci gösteriliyor (toplam n)". "Aylık rapor al" kısayolu Raporlar sayfası olmadığı için pasif.
+
+## Personel Öğrenciler (`/Staff/Students`)
+
+- **Arama ve filtreler:** ad veya numara + Birim, Bölüm, Öğrenim türü. Tek bir GET formu ve "Ara" düğmesi; süzme sunucuda, JavaScript yok. Değerler adreste kaldığı için sayfa yenilenince korunur. Sayı beklenen alanlara metin gelirse (`?id=<script>`) değer boş sayılır; arama metni ekrana kaçışlanarak yazılır.
+- **Tablo:** öğrenci, bölüm, birim, çalışma günleri (bu haftanın onaylı günleri, yoksa "—"), durum çipi. İlk 25 sonuç; fazlası varsa "n sonuç, ilk 25 gösteriliyor". Sonuç yoksa "Sonuç bulunamadı" ve sağ panel gizlenir.
+- **Durum çipi kuralı:** bitmemiş (bitiş tarihi bugün ya da sonrası) bekleyen veya onaylı bir **izin** talebi varsa "İzin talebi"; yoksa aynı koşulda bir **mazeret** varsa "Mazeret var"; ikisi de yoksa "Aktif". İkisi birden varsa izin önce gelir.
+- **Detay paneli:** ada tıklayınca sayfa `?id=` ile yenilenir (filtreler korunur). Seçili yoksa ya da id sonuçlarda değilse listedeki ilk öğrenci. Panel: baş harfler, ad, numara, bölüm, öğrenim türü, birim, çalışma günleri, bu ay çalışılan (Ana Sayfa ile aynı kod), devamsızlık (`AbsenceRules`), haftalık ders yoğunluğu (Pzt–Cum: dersi çakışıyorsa Yoğun, bu hafta onaylıysa Çalışma, değilse Müsait).
+- **Örnek veri:** 6 öğrenci daha eklendi (toplam 9). Bu haftanın onaylı günlerinden seed gününden önce kalanlara giriş-çıkış kaydı da yazılır; yoksa örnek veride sahte devamsızlık oluşurdu.
 
 ## Birimler ve Kontenjan (`/Staff/Units`)
 

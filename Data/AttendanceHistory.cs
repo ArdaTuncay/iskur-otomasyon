@@ -3,9 +3,21 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Data;
 
-// Öğrencinin giriş/çıkış geçmişi. "Son hareketler" listesi hem Ana Sayfa'da hem QR sayfasında aynıdır.
+// Öğrencinin giriş/çıkış geçmişi. "Son hareketler" (Ana Sayfa, QR) ve "Bu ay çalışılan" (Ana Sayfa, Öğrenciler)
+// her yerde aynı koddan gelir.
 public static class AttendanceHistory
 {
+    // Bu ay çıkışı yapılmış (tamamlanmış) her gün, günlük çalışma saati kadar sayılır (09:00–16:00 için 7)
+    public static async Task<int> GetWorkedHoursThisMonthAsync(AppDbContext db, int studentId, int hoursPerDay)
+    {
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        var monthStart = new DateOnly(today.Year, today.Month, 1);
+        var completedDays = await db.Attendances.CountAsync(a =>
+            a.StudentId == studentId && a.CheckOutAt != null &&
+            a.WorkDate >= monthStart && a.WorkDate < monthStart.AddMonths(1));
+        return completedDays * hoursPerDay;
+    }
+
     // Son 3 giriş/çıkış hareketi. Her kayıt en fazla iki hareket üretir (giriş ve çıkış).
     public static async Task<List<ActivityItem>> GetRecentActivitiesAsync(AppDbContext db, int studentId)
     {

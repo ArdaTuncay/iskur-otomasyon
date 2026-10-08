@@ -23,8 +23,7 @@ public class StaffController : Controller
         return View(model);
     }
 
-    public IActionResult Students() => View();    // Öğrenciler
-    // Birimler StaffUnitsController'da, Onaylar StaffApprovalsController'dadır
+    // Öğrenciler StaffStudentsController'da, Birimler StaffUnitsController'da, Onaylar StaffApprovalsController'dadır
     // QR Ekranı StaffQrController'dadır
     public IActionResult Reports() => View();     // Raporlar
     public IActionResult Settings() => View();    // Ayarlar

@@ -52,7 +52,7 @@ public class WorkDayRules
     }
 
     // O tarihi kapsayan tatil/muafiyet kaydı varsa onu verir, yoksa null
-    public Holiday? FindHoliday(DateOnly date, List<Holiday> holidays)
+    public static Holiday? FindHoliday(DateOnly date, List<Holiday> holidays)
     {
         return holidays.FirstOrDefault(h => h.StartDate <= date && date <= h.EndDate);
     }

@@ -126,7 +126,7 @@ public class StudentSelectionController : Controller
                 Status = status,
                 IsChecked = status == SelectionDayStatus.Approved ||
                             (status == SelectionDayStatus.Open && own?.Status == ApprovalStatus.Pending),
-                HolidayName = rules.FindHoliday(date, holidays)?.Name
+                HolidayName = WorkDayRules.FindHoliday(date, holidays)?.Name
             });
         }
         return new WeekData { Rules = rules, Term = term, Monday = monday, Days = days, OwnSelections = ownSelections };

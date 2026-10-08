@@ -1,0 +1,109 @@
+@model StaffStudentsViewModel
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Öğrenciler";
+}
+
+<div class="students-page">
+    <header class="dashboard-header">
+        <h1 class="page-title">Öğrenciler</h1>
+        <p>Birim, bölüm ve çalışma günü bilgileri</p>
+    </header>
+
+    @* Arama ve filtreler: tek GET formu, "Ara" ile sunucuda süzülür. Seçimler adreste kaldığı için korunur. *@
+    <form method="get" asp-controller="StaffStudents" asp-action="Index" class="filter-bar">
+        <input type="search" name="q" value="@Model.Query" aria-label="Öğrenci ara" placeholder="Ad veya numara ile ara" class="filter-bar__search" />
+        <select name="unitId" aria-label="Birim" class="filter-bar__unit">
+            <option value="">Tüm birimler</option>
+            @foreach (var unit in Model.Units)
+            {
+                <option value="@unit.Id" selected="@(unit.Id == Model.UnitId)">@unit.Name</option>
+            }
+        </select>
+        <select name="departmentId" aria-label="Bölüm" class="filter-bar__department">
+            <option value="">Tüm bölümler</option>
+            @foreach (var department in Model.Departments)
+            {
+                <option value="@department.Id" selected="@(department.Id == Model.DepartmentId)">@department.Name</option>
+            }
+        </select>
+        <select name="education" aria-label="Öğrenim türü" class="filter-bar__education">
+            <option value="">Tüm öğretimler</option>
+            <option value="1" selected="@(Model.Education == 1)">1. Öğretim</option>
+            <option value="2" selected="@(Model.Education == 2)">2. Öğretim</option>
+        </select>
+        <button type="submit" class="btn">Ara</button>
+    </form>
+
+    <div class="dashboard-layout">
+        <section class="card students-table">
+            <table class="data-table">
+                <thead><tr><th>Öğrenci</th><th>Bölüm</th><th>Birim</th><th>Çalışma günleri</th><th>Durum</th></tr></thead>
+                <tbody>
+                    @if (Model.Rows.Count == 0)
+                    {
+                        <tr><td colspan="5" class="students-table__empty">Sonuç bulunamadı</td></tr>
+                    }
+                    @foreach (var row in Model.Rows)
+                    {
+                        <tr class="@(row.IsSelected ? "is-selected" : null)">
+                            <td>
+                                @* Ada tıklayınca sayfa ?id= ile yenilenir; arama ve filtreler adreste korunur *@
+                                <a asp-controller="StaffStudents" asp-action="Index" asp-route-q="@Model.Query"
+                                   asp-route-unitId="@Model.UnitId" asp-route-departmentId="@Model.DepartmentId"
+                                   asp-route-education="@Model.Education" asp-route-id="@row.Id"
+                                   class="students-table__name" aria-current="@(row.IsSelected ? "true" : null)">@row.Name</a>
+                            </td>
+                            <td>@row.Department</td>
+                            <td>@row.Unit</td>
+                            <td>@row.WorkDays</td>
+                            <td><span class="chip chip--compact @row.ChipClass">@row.Status</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (Model.TotalCount > Model.Rows.Count)
+            {
+                <p class="dashboard-empty students-table__more">@Model.TotalCount sonuç, ilk @Model.Rows.Count gösteriliyor</p>
+            }
+        </section>
+
+        @if (Model.Selected != null)
+        {
+            var s = Model.Selected;
+            var detailRows = new[]
+            {
+                (Label: "Bölüm", Value: s.Department),
+                (Label: "Öğrenim türü", Value: s.Education),
+                (Label: "Birim", Value: s.Unit),
+                (Label: "Çalışma günleri", Value: s.WorkDays),
+                (Label: "Bu ay çalışılan", Value: s.WorkedHours + " saat"),
+                (Label: "Devamsızlık", Value: s.Absences.ToString())
+            };
+            <section class="card student-detail">
+                <div class="student-detail__head">
+                    <div class="student-detail__avatar">@s.Initials</div>
+                    <div class="student-detail__who">
+                        <span class="student-detail__name">@s.Name</span>
+                        <span class="student-detail__no">Öğrenci no: @s.StudentNo</span>
+                    </div>
+                </div>
+                <div class="student-detail__rows">
+                    @foreach (var item in detailRows)
+                    {
+                        <div class="student-detail__row"><span>@item.Label</span><strong>@item.Value</strong></div>
+                    }
+                </div>
+                <div class="student-detail__week">
+                    <span class="student-detail__week-title">Haftalık ders yoğunluğu</span>
+                    <div class="density">
+                        @foreach (var day in s.Week)
+                        {
+                            <div class="density__day @day.CssClass"><strong>@day.DayName</strong><span>@day.Label</span></div>
+                        }
+                    </div>
+                </div>
+            </section>
+        }
+    </div>
+</div>
