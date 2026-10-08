@@ -2,7 +2,7 @@
 
 Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 
-**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, Profil, Personel Genel Bakış, Öğrenciler, Birimler ve Kontenjan, Personel Onaylar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
+**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, İzin / Mazeret, Profil, Personel Genel Bakış, Öğrenciler, Birimler ve Kontenjan, Personel Onaylar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
 
 ## Klasörler ve önemli dosyalar
 
@@ -15,10 +15,11 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `appsettings.Development.example.json` | Yukarıdakinin şifresiz örneği; klonlayan kişi bunu kopyalar. |
 | `dotnet-tools.json` | Projeye özel `dotnet ef` aracını tanımlar. |
 | `Properties/launchSettings.json` | `dotnet run` adresi: http://localhost:5166. |
-| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları; Genel Bakış `/Staff`), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffUnitsController` (Birimler ve Kontenjan, adresi `/Staff/Units`), `StaffStudentsController` (Öğrenciler, adresi `/Staff/Students`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`), `StudentProfileController` (Profil, adresi `/Student/Profile`). |
-| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `StaffDashboardViewModel` (Genel Bakış), `StudentProfileViewModel` (Profil), `StaffUnitsViewModel` (Birimler), `StaffStudentsViewModel` (Öğrenciler), `QrViewModels.cs` (iki QR sayfası), `ErrorViewModel` (hata sayfası). |
+| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları; Genel Bakış `/Staff`), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffUnitsController` (Birimler ve Kontenjan, adresi `/Staff/Units`), `StaffStudentsController` (Öğrenciler, adresi `/Staff/Students`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`), `StudentProfileController` (Profil, adresi `/Student/Profile`), `StudentRequestsController` (İzin / Mazeret, adresi `/Student/Requests`). |
+| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `StaffDashboardViewModel` (Genel Bakış), `StudentProfileViewModel` (Profil), `StaffUnitsViewModel` (Birimler), `StaffStudentsViewModel` (Öğrenciler), `StudentRequestsViewModel` (İzin / Mazeret formu ve Taleplerim), `QrViewModels.cs` (iki QR sayfası), `ErrorViewModel` (hata sayfası). |
 | `Rules/WorkDayRules.cs` | İş kuralları tek yerde (Ana Sayfa, Gün Seçimi ve Onaylar kullanır): ders çakışması ("yoğun gün"), tatil/muafiyet, dolu kontenjan (bekleyen + onaylı), günün durumu, kayıt öncesi doğrulama (1–3 gün, geçmiş tarih), çalışma saati ve gün sınırları (Settings'ten), haftanın Pazartesi'si. |
 | `Rules/QrToken.cs` | QR'ın içindeki imzalı, süreli değeri üretir ve doğrular (`birimNo.pencereNo.imza`, HMAC-SHA256). Veritabanında saklanmaz. |
+| `Rules/RequestRules.cs` | İzin / mazeret talebinin kuralları: açıklama zorunlu (en fazla 500), tarih kuralları, çakışan talep yasağı. |
 | `Rules/AbsenceRules.cs` | Devamsızlık kuralı (tabloda tutulmaz, hesaplanır): bugünden önceki onaylı gün; o gün giriş yok, tatil/muafiyet değil, onaylı izin/mazeret kapsamıyor. |
 | `Rules/TurkishText.cs` | Sayılara doğru Türkçe eki getirir: "8'den 10'a", "10'dan 1'e" (işlem kayıtlarındaki cümle için). |
 | `Rules/DateText.cs` | Tarihleri ekranda yazılacak Türkçe metne çevirir: "19 – 23 Ekim", "19 – 23 Ekim haftası". |
@@ -40,6 +41,7 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `Views/_ViewStart.cshtml` | Her sayfadan önce çalışır, varsayılan düzeni seçer. |
 | `wwwroot/css/site.css` | Tek stil dosyası: tasarım değişkenleri, ortak bileşenler, iki düzenin ve giriş sayfasının stili.  |
 | `wwwroot/js/selection.js` | Gün Seçimi'nde bir gün işaretlenince sayaç, çubuk, çipler ve düğmeyi anında günceller. Sadece ekranı hızlandırır; asıl doğrulama sunucudadır. |
+| `wwwroot/js/requests.js` | İzin / Mazeret sayfasında tür değişince Bitiş alanını gösterir/gizler, etiketi ve açıklama metnini değiştirir. |
 | `wwwroot/js/units.js` | Birimler sayfasında − / + düğmeleriyle kontenjanı ve toplamı anında günceller, sınırda düğmeyi pasifleştirir. |
 | `wwwroot/js/qr.js` | Personel QR Ekranı: geri sayım, kodu süre dolmadan yenileme, birim seçimi, tam ekran. |
 | `design/` | Tasarım dosyaları ve kuralları (kod değil, referans). |
@@ -101,6 +103,14 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 **Eşzamanlılık:** kayıt bir *transaction* içinde yapılır ve önce öğrencinin biriminin satırı `UPDLOCK` ile kilitlenir. Aynı birimden iki öğrenci aynı anda gönderirse ikincisi birincisi bitene kadar bekler, sonra güncel kontenjanı görür; son yer iki kişiye birden verilmez (8 turluk denemede her turda tam bir kişi kazandı).
 
 **Yapılmayanlar / not:** "Ders programımı gör" bağlantısı Ders Programı sayfası olmadığı için pasif. Tatil/muafiyet kontrolü yazıldı ama `Holidays` tablosu boş olduğu için denenmedi.
+
+## Öğrenci İzin / Mazeret (`/Student/Requests`)
+
+- **Form:** İzin / Mazeret segment düğmesi (gizli radyo düğmeleri). İzinde Başlangıç + Bitiş, mazerette tek "Tarih". Türe göre alanı ve açıklama metnini `requests.js` değiştirir; sunucu iki türü de kendisi doğrular (mazerette gelen Bitiş yok sayılır, bitiş = tarih).
+- **Kurallar (`RequestRules`):** açıklama zorunlu, en fazla 500 karakter. İzin: başlangıç bugün veya sonrası, bitiş başlangıçtan önce olamaz. Mazeret: bugün veya son 7 gün, gelecek tarih olamaz. Aynı öğrencinin tarihleri çakışan **bekleyen veya onaylı** başka talebi varsa reddedilir ("Bu tarihlerde zaten bir talebin var."); reddedilmiş talep çakışma sayılmaz.
+- **Kayıt:** POST + antiforgery, `Pending`, `CreatedAt` dolu. Öğrenci formdan değil giriş yapan kullanıcıdan bulunur; formdaki başka bir öğrenci kimliği yok sayılır. Başarılıysa yeşil "Talebiniz personele iletildi.", hatalıysa kırmızı kutu ve yazılan değerler yerinde kalır.
+- **Taleplerim:** son 10 talep, en yeniden eskiye: tür, tarih ("19 – 23 Ekim"), durum çipi (Bekliyor / Onaylandı / Reddedildi). Açıklama listede görünmez (tasarımdaki gibi). Talep yoksa "Henüz talebin yok."
+- **Bilerek bırakılanlar:** "Belge ekle (isteğe bağlı)" pasif, dosya yükleme kodu yok (sunum sade kalsın diye). Onaylı bir izin/mazeretin o günlerdeki Gün Seçimi'ni nasıl etkileyeceği tasarımda yok, yapılmadı (aşağıda "Değişebilecek kararlar").
 
 ## Öğrenci Profil (`/Student/Profile`)
 
@@ -179,6 +189,7 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 - **Gün Seçimi hangi haftayı gösterir:** şu an gelecek hafta. Hoca "bu hafta" ya da aylık seçim isterse `StudentSelectionController.LoadWeekAsync` içindeki Pazartesi hesabı (`.AddDays(7)`) ve 5 günlük döngü değişir. Seçimler gerçek tarih olarak saklandığı için veritabanı değişmez.
 - **Yoğun gün eşiği:** şu an 09:00–16:00 ile bir dakika bile çakışan ders günü kilitler (`WorkDayRules.HasLessonConflict`).
 - **Kontenjana bekleyen seçimler de sayılır** (sahipsiz yer tutmasın diye).
+- **Onaylı izin/mazeret ile çalışma günü ilişkisi:** şu an onaylı bir izin, o günlerdeki onaylı/bekleyen gün seçimini değiştirmez; sadece devamsızlıktan düşer (Öğrenciler > Devamsızlık). İzinli günde gün seçimi yapılabilir. Hoca isterse: izinli günler Gün Seçimi'nde kilitlenebilir ya da onaylanınca o günlerin seçimi otomatik iptal edilebilir.
 
 ## İç içe düzenler
 

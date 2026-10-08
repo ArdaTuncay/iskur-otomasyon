@@ -825,6 +825,46 @@ a.profile-link:not([href]) { cursor: default; }
 .density--free { background: var(--color-muted-bg); color: var(--color-text); }
 
 /* ==========================================================================
+   Öğrenci İzin / Mazeret
+   ========================================================================== */
+.request-page { display: flex; flex-direction: column; gap: 16px; }
+.request-helper { font-size: 13px; line-height: 1.5; color: var(--color-text-muted); }
+.request-card { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: var(--radius-card-lg); }
+.request-dates { display: flex; gap: 12px; }
+.request-dates .field { flex: 1; min-width: 0; }
+.request-dates .field[hidden] { display: none; }
+.request-card .field input { padding: 0 10px; font-size: 15px; }
+.request-card textarea {
+  padding: 12px 14px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 15px;
+  resize: none;
+}
+.request-attach {
+  min-height: 48px;
+  border: 1px dashed var(--color-control-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+.request-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 56px;
+  border-top: 1px solid var(--color-border);
+}
+.request-row__text { display: flex; flex-direction: column; gap: 2px; }
+.request-row__type { font-size: 15px; font-weight: 500; }
+.request-row__date { font-size: 13px; color: var(--color-text-muted); }
+
+/* ==========================================================================
    Hata sayfası (düzensiz, tek sütun)
    ========================================================================== */
 .error-page {

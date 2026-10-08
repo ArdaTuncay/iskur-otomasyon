@@ -1,0 +1,73 @@
+@model StudentRequestsViewModel
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "İzin / Mazeret Talebi";
+    var isLeave = Model.Form.Type == RequestType.Leave;
+    var leaveHelper = "İzin: önceden planlanan ve onay beklenen ara. Başlangıç ve bitiş tarihini seçin.";
+    var excuseHelper = "Mazeret: beklenmedik durumlar için, o gün veya sonradan bildirilir.";
+}
+
+<div class="qr-header">
+    <h1 class="page-title">İzin / Mazeret Talebi</h1>
+    <p>Talebiniz personel tarafından onaylanır.</p>
+</div>
+
+<form asp-controller="StudentRequests" asp-action="Submit" method="post" id="requestForm" class="request-page">
+    @* İzin / Mazeret seçimi: gizli radyo düğmeleri (giriş sayfasındaki segment ile aynı bileşen) *@
+    <div class="segment" role="radiogroup" aria-label="Talep türü">
+        <label class="segment__option"><input type="radio" name="Form.Type" value="Leave" checked="@isLeave" />İzin</label>
+        <label class="segment__option"><input type="radio" name="Form.Type" value="Excuse" checked="@(!isLeave)" />Mazeret</label>
+    </div>
+    <p class="request-helper" id="requestHelper" data-leave="@leaveHelper" data-excuse="@excuseHelper">@(isLeave ? leaveHelper : excuseHelper)</p>
+
+    <section class="card request-card">
+        <div class="request-dates">
+            <div class="field">
+                <label for="startDate" id="startLabel">@(isLeave ? "Başlangıç" : "Tarih")</label>
+                <input id="startDate" type="date" name="Form.StartDate" value="@Model.Form.StartDate?.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="field" id="endField" hidden="@(!isLeave)">
+                <label for="endDate">Bitiş</label>
+                <input id="endDate" type="date" name="Form.EndDate" value="@Model.Form.EndDate?.ToString("yyyy-MM-dd")" />
+            </div>
+        </div>
+        <div class="field">
+            <label for="description">Açıklama</label>
+            <textarea id="description" name="Form.Description" rows="3" maxlength="500" placeholder="Kısaca nedenini yazın">@Model.Form.Description</textarea>
+        </div>
+        @* Belge yükleme şimdilik yok: düğme bilerek pasif bırakıldı *@
+        <button type="button" class="request-attach" disabled>Belge ekle (isteğe bağlı)</button>
+
+        @if (Model.Sent)
+        {
+            <div class="form-message form-message--success">Talebiniz personele iletildi.</div>
+        }
+        @if (Model.Error != null)
+        {
+            <div class="form-message form-message--error" role="alert">@Model.Error</div>
+        }
+        <button type="submit" class="btn btn--block">Talebi Gönder</button>
+    </section>
+</form>
+
+<section class="card home-card activity">
+    <h2 class="card-title">Taleplerim</h2>
+    @if (Model.MyRequests.Count == 0)
+    {
+        <p class="activity-empty">Henüz talebin yok.</p>
+    }
+    @foreach (var request in Model.MyRequests)
+    {
+        <div class="request-row">
+            <div class="request-row__text">
+                <span class="request-row__type">@request.TypeLabel</span>
+                <span class="request-row__date">@request.DateText</span>
+            </div>
+            <span class="chip @request.ChipClass">@request.StatusLabel</span>
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <script src="~/js/requests.js" asp-append-version="true"></script>
+}

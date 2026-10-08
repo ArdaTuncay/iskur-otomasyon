@@ -69,8 +69,8 @@ public class StudentController : Controller
         return View(model);
     }
 
-    // Günlerim StudentSelectionController'da, QR StudentQrController'da, Profil StudentProfileController'dadır
-    public IActionResult Requests() => View();    // Talepler (İzin / Mazeret)
+    // Günlerim StudentSelectionController'da, QR StudentQrController'da, Talepler StudentRequestsController'da,
+    // Profil StudentProfileController'dadır
 
     private static CheckStatus GetCheckStatus(Attendance? attendance)
     {
