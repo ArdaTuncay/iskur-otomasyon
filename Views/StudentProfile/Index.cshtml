@@ -1,0 +1,59 @@
+@model StudentProfileViewModel
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Profil";
+    var infoRows = new[]
+    {
+        (Label: "Bölüm", Value: Model.Department),
+        (Label: "Çalıştığı birim", Value: Model.Unit),
+        (Label: "Öğrenim türü", Value: Model.EducationType),
+        (Label: "Dönem", Value: Model.TermName),
+        (Label: "Çalışma saati", Value: Model.WorkHours),
+        (Label: "Seçili günler", Value: Model.SelectedDays)
+    };
+    var notifications = new[] { "Çalışma günü hatırlatması", "Onay sonucu bildirimi" };
+}
+
+<h1 class="page-title">Profil</h1>
+
+<section class="card profile-head">
+    <div class="profile-head__avatar">@Model.Initials</div>
+    <span class="profile-head__name">@Model.FullName</span>
+    <span class="profile-head__no">Öğrenci no: @Model.StudentNo</span>
+</section>
+
+<section class="card profile-list">
+    @foreach (var row in infoRows)
+    {
+        <div class="profile-row">
+            <span class="profile-row__label">@row.Label</span>
+            <span class="profile-row__value">@row.Value</span>
+        </div>
+    }
+</section>
+
+<section class="card profile-list">
+    @* Ders Programı sayfası henüz yok: bağlantı şimdilik pasif *@
+    <a class="profile-link">
+        Ders programım
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </a>
+    <a asp-controller="Student" asp-action="Requests" class="profile-link">
+        İzin / mazeret taleplerim
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </a>
+</section>
+
+<section class="card profile-notify">
+    <h2 class="card-title">Bildirimler</h2>
+    @foreach (var label in notifications)
+    {
+        <div class="profile-notify__row">
+            <span>@label</span>
+            @* Bildirimler şimdilik pasif: anahtar tasarımdaki açık hâliyle sadece görünür, tıklanmaz, bir şey kaydetmez *@
+            <span class="toggle toggle--on" role="switch" aria-checked="true" aria-disabled="true" aria-label="@label"><span class="toggle__knob"></span></span>
+        </div>
+    }
+</section>
+
+<partial name="_LogoutForm" model='"btn btn--danger btn--block profile-logout"' />

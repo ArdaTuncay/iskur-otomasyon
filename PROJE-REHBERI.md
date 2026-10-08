@@ -2,7 +2,7 @@
 
 Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 
-**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, Personel Genel Bakış, Personel Onaylar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
+**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, Profil, Personel Genel Bakış, Personel Onaylar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
 
 ## Klasörler ve önemli dosyalar
 
@@ -15,8 +15,8 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `appsettings.Development.example.json` | Yukarıdakinin şifresiz örneği; klonlayan kişi bunu kopyalar. |
 | `dotnet-tools.json` | Projeye özel `dotnet ef` aracını tanımlar. |
 | `Properties/launchSettings.json` | `dotnet run` adresi: http://localhost:5166. |
-| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları; Genel Bakış `/Staff`), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`). |
-| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `StaffDashboardViewModel` (Genel Bakış), `QrViewModels.cs` (iki QR sayfası), `ErrorViewModel` (hata sayfası). |
+| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları; Genel Bakış `/Staff`), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`), `StudentProfileController` (Profil, adresi `/Student/Profile`). |
+| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `StaffDashboardViewModel` (Genel Bakış), `StudentProfileViewModel` (Profil), `QrViewModels.cs` (iki QR sayfası), `ErrorViewModel` (hata sayfası). |
 | `Rules/WorkDayRules.cs` | İş kuralları tek yerde (Ana Sayfa, Gün Seçimi ve Onaylar kullanır): ders çakışması ("yoğun gün"), tatil/muafiyet, dolu kontenjan (bekleyen + onaylı), günün durumu, kayıt öncesi doğrulama (1–3 gün, geçmiş tarih), çalışma saati ve gün sınırları (Settings'ten), haftanın Pazartesi'si. |
 | `Rules/QrToken.cs` | QR'ın içindeki imzalı, süreli değeri üretir ve doğrular (`birimNo.pencereNo.imza`, HMAC-SHA256). Veritabanında saklanmaz. |
 | `Rules/DateText.cs` | Tarihleri ekranda yazılacak Türkçe metne çevirir: "19 – 23 Ekim", "19 – 23 Ekim haftası". |
@@ -29,7 +29,8 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `Data/AttendanceHistory.cs` | Öğrencinin "Son hareketler" listesi (Ana Sayfa ve QR sayfası ortak kullanır). |
 | `Migrations/` | Şemayı veritabanına kuran kod; `dotnet ef` üretir, elle düzenlenmez. |
 | `Views/Account/Login.cshtml` | Giriş sayfası; menüsüz, sadece `_Layout` kullanır. |
-| `Views/Student/`, `Views/StudentSelection/`, `Views/StudentQr/`, `Views/Staff/`, `Views/StaffApprovals/`, `Views/StaffQr/` | Sayfaların HTML şablonları (Razor); klasör adı controller adıyla aynı. |
+| `Views/Shared/_LogoutForm.cshtml` | "Çıkış Yap" formu (POST + antiforgery). Personel yan menüsü ve öğrenci Profil sayfası aynı formu kullanır. |
+| `Views/Student/`, `Views/StudentSelection/`, `Views/StudentQr/`, `Views/StudentProfile/`, `Views/Staff/`, `Views/StaffApprovals/`, `Views/StaffQr/` | Sayfaların HTML şablonları (Razor); klasör adı controller adıyla aynı. |
 | `Views/Shared/` | Ortak parçalar: düzenler, menü simgeleri, hata sayfası. |
 | `Views/_ViewImports.cshtml` | Bütün view'larda geçerli ortak `using` ve tag helper tanımı. |
 | `Views/_ViewStart.cshtml` | Her sayfadan önce çalışır, varsayılan düzeni seçer. |
@@ -60,7 +61,7 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 - **`[Authorize(Roles = ...)]`:** `StudentController` sadece `Student`, `StaffController` sadece `Staff` rolüne açıktır. Girişsiz ya da yanlış roldeki kişi giriş sayfasına yönlendirilir.
 - **Antiforgery:** Giriş ve çıkış formları gizli bir rastgele değer taşır, controller bunu doğrular; başka bir sitenin bizim adımıza sahte form göndermesi engellenir.
 - **Ana adres (`/`):** `HomeController.Index` girişi yoksa giriş sayfasına, varsa rolün sayfasına yönlendirir. Girişten sonra da kullanıcı buraya yönlendirilir.
-- **Çıkış:** Personel menüsündeki "Çıkış Yap" bir POST formudur. Öğrenci tarafındaki çıkış Profil sayfası yapılırken bağlanacak.
+- **Çıkış:** Personel menüsündeki ve öğrenci Profil sayfasındaki "Çıkış Yap" aynı POST formudur (`_LogoutForm.cshtml`).
 - **Şifremi unuttum:** Şimdilik pasif.
 
 ## Öğrenci Ana Sayfa (`/Student`) verisi nereden gelir
@@ -95,6 +96,14 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 **Eşzamanlılık:** kayıt bir *transaction* içinde yapılır ve önce öğrencinin biriminin satırı `UPDLOCK` ile kilitlenir. Aynı birimden iki öğrenci aynı anda gönderirse ikincisi birincisi bitene kadar bekler, sonra güncel kontenjanı görür; son yer iki kişiye birden verilmez (8 turluk denemede her turda tam bir kişi kazandı).
 
 **Yapılmayanlar / not:** "Ders programımı gör" bağlantısı Ders Programı sayfası olmadığı için pasif. Tatil/muafiyet kontrolü yazıldı ama `Holidays` tablosu boş olduğu için denenmedi.
+
+## Öğrenci Profil (`/Student/Profile`)
+
+- Üstte baş harfler, ad soyad ve "Öğrenci no". Baş harf ve ilk ad hesabı `User` sınıfında (`Initials`, `FirstName`), Ana Sayfa da aynısını kullanır.
+- Bilgi satırları: Bölüm, Çalıştığı birim, Öğrenim türü, Dönem (aktif dönem), Çalışma saati (Settings'ten), Seçili günler (bu haftanın **onaylı** günleri, yoksa "Henüz seçili gün yok").
+- "Ders programım" bağlantısı Ders Programı sayfası olmadığı için pasif. "İzin / mazeret taleplerim" `/Student/Requests`'e gider.
+- **Bildirimler:** tasarımdaki gibi görünür ama şimdilik pasif. Anahtarlar düğme değil, tasarımdaki açık hâliyle duran görsellerdir (`aria-disabled`), tıklanmaz ve bir şey kaydedilmez.
+- "Çıkış Yap": kırmızı çerçeveli düğme, ortak çıkış formu.
 
 ## Personel Genel Bakış (`/Staff`)
 

@@ -25,4 +25,22 @@ public class User
 
     [MaxLength(20)]
     public string? Phone { get; set; }
+
+    // Ekranda kullanılan ad parçaları (veritabanına yazılmaz, FullName'den hesaplanır)
+    public string FirstName => FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries)[0];
+
+    // "Elif Kaya" -> "EK" (ilk adın ve soyadın baş harfi)
+    public string Initials
+    {
+        get
+        {
+            var names = FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            var initials = names[0].Substring(0, 1);
+            if (names.Length > 1)
+            {
+                initials += names[names.Length - 1].Substring(0, 1);
+            }
+            return initials.ToUpper();
+        }
+    }
 }

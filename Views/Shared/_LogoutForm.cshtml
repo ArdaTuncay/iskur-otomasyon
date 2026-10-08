@@ -1,0 +1,6 @@
+@* Çıkış düğmesi: personel yan menüsü ve öğrenci Profil sayfası aynı formu kullanır.
+   Çıkış POST ile yapılır; form antiforgery değerini kendisi ekler. Model: düğmenin CSS sınıfı. *@
+@model string
+<form asp-controller="Account" asp-action="Logout" method="post">
+    <button type="submit" class="@Model">Çıkış Yap</button>
+</form>

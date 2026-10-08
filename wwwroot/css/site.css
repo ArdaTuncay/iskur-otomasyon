@@ -264,7 +264,7 @@ button:disabled { cursor: not-allowed; }
 
 .staff-side__footer { margin-top: auto; display: flex; flex-direction: column; gap: 6px; padding: 0 8px; }
 .staff-side__footer span { font-size: 13px; color: var(--color-text-on-dark-muted); }
-.staff-side__footer button {
+.staff-logout {
   padding: 0;
   border: 0;
   background: none;
@@ -646,6 +646,61 @@ button:disabled { cursor: not-allowed; }
   font-weight: 600;
 }
 a.shortcut:not([href]) { cursor: default; }
+
+/* ==========================================================================
+   Öğrenci Profil
+   ========================================================================== */
+.profile-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-card-lg);
+  text-align: center;
+}
+.profile-head__avatar {
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-success-bg);
+  color: var(--color-primary);
+  font-size: 24px;
+  font-weight: 600;
+}
+.profile-head__name { margin-top: 6px; font-size: 20px; font-weight: 600; }
+.profile-head__no { font-size: 14px; color: var(--color-text-muted); }
+
+/* Bilgi satırları ve bağlantılar: aralarında ince çizgi */
+.profile-list { display: flex; flex-direction: column; padding: 6px 18px; border-radius: var(--radius-card-lg); }
+.profile-row { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; font-size: 14px; }
+.profile-row + .profile-row, .profile-link + .profile-link { border-top: 1px solid var(--color-divider); }
+.profile-row__label { color: var(--color-text-muted); }
+.profile-row__value { font-weight: 600; text-align: right; }
+.profile-link { display: flex; align-items: center; justify-content: space-between; min-height: 56px; font-size: 15px; font-weight: 600; }
+.profile-link svg { color: var(--color-text-muted); }
+a.profile-link:not([href]) { cursor: default; }
+
+/* Bildirimler (şimdilik sadece görünüm) */
+.profile-notify { display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: var(--radius-card-lg); }
+.profile-notify .card-title { margin-bottom: 4px; }
+.profile-notify__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  border-top: 1px solid var(--color-divider);
+  font-size: 14px;
+}
+.toggle { position: relative; flex: none; display: block; width: 48px; height: 28px; margin-right: 4px; border-radius: 14px; background: var(--color-control-border); }
+.toggle--on { background: var(--color-primary); }
+.toggle__knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
+.toggle--on .toggle__knob { left: 23px; }
+
+.profile-logout { border-width: 2px; }
 
 /* ==========================================================================
    Hata sayfası (düzensiz, tek sütun)

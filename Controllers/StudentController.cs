@@ -56,12 +56,10 @@ public class StudentController : Controller
             a.StudentId == student.Id && a.CheckOutAt != null &&
             a.WorkDate >= monthStart && a.WorkDate < monthStart.AddMonths(1));
 
-        var names = student.User.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-
         var model = new StudentHomeViewModel
         {
-            FirstName = names[0],
-            Initials = GetInitials(names),
+            FirstName = student.User.FirstName,
+            Initials = student.User.Initials,
             DepartmentName = student.Department.Name,
             UnitName = student.Unit.Name,
             Today = today,
@@ -77,20 +75,8 @@ public class StudentController : Controller
         return View(model);
     }
 
-    // Günlerim (Çalışma Günü Seçimi) StudentSelectionController'da, QR ile Giriş / Çıkış StudentQrController'dadır
+    // Günlerim StudentSelectionController'da, QR StudentQrController'da, Profil StudentProfileController'dadır
     public IActionResult Requests() => View();    // Talepler (İzin / Mazeret)
-    public IActionResult Profile() => View();     // Profil
-
-    // "Elif Kaya" -> "EK"
-    private static string GetInitials(string[] names)
-    {
-        var initials = names[0].Substring(0, 1);
-        if (names.Length > 1)
-        {
-            initials += names[names.Length - 1].Substring(0, 1);
-        }
-        return initials.ToUpper();
-    }
 
     private static CheckStatus GetCheckStatus(Attendance? attendance)
     {
