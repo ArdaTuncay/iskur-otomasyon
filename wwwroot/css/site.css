@@ -703,6 +703,58 @@ a.profile-link:not([href]) { cursor: default; }
 .profile-logout { border-width: 2px; }
 
 /* ==========================================================================
+   Birimler ve Kontenjan
+   ========================================================================== */
+.units-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.units-header__text { display: flex; flex-direction: column; gap: 4px; }
+.units-header__text p { font-size: 14px; color: var(--color-text-muted); }
+.units-header__add { padding: 0 18px; }
+.stat-box__value--sm { font-size: 32px; }
+
+.units-list { flex: 999 1 520px; min-width: 0; padding: 0; overflow: hidden; }
+.units-list__head { padding: 18px 20px; border-bottom: 1px solid var(--color-divider); }
+.unit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--color-divider);
+}
+.unit-row__name { flex: 1 1 200px; min-width: 0; font-size: 16px; font-weight: 600; }
+.unit-row__students { flex: 0 0 96px; display: flex; flex-direction: column; gap: 2px; }
+.unit-row__quota { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; }
+.unit-row__label { font-size: 13px; color: var(--color-text-muted); }
+.unit-row__number { font-size: 16px; font-weight: 600; }
+
+/* Artır / azalt (stepper): sınırda düğme soluk ve pasif */
+.stepper { display: flex; align-items: center; gap: 8px; }
+.stepper__button {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.stepper__button:disabled { opacity: 0.4; }
+.stepper__value { min-width: 32px; text-align: center; font-size: 18px; font-weight: 600; }
+
+.units-list__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; }
+.units-saved { padding: 6px 12px; font-size: 13px; background: var(--color-success-bg); color: var(--color-success-text); }
+.units-hint { font-size: 13px; color: var(--color-text-muted); }
+.units-error { font-size: 13px; font-weight: 500; color: var(--color-error-text); }
+
+.info-card { display: flex; flex-direction: column; gap: 8px; }
+.info-card p { font-size: 14px; line-height: 1.55; color: var(--color-text-muted); }
+.info-card .info-card__note { font-size: 13px; line-height: 1.5; }
+.rule-label { color: var(--color-text-muted); }
+.rules-link { display: flex; align-items: center; min-height: var(--tap-min); font-size: 14px; font-weight: 600; color: var(--color-primary); text-decoration: underline; }
+
+/* ==========================================================================
    Hata sayfası (düzensiz, tek sütun)
    ========================================================================== */
 .error-page {

@@ -72,7 +72,8 @@ public class WorkDayRules
         }
 
         if (HasLessonConflict(lessons.Where(l => l.DayOfWeek == date.DayOfWeek))) return SelectionDayStatus.Busy;
-        if (othersCount >= dailyQuota) return SelectionDayStatus.QuotaFull;
+        // Kontenjan sonradan düşürülse de öğrencinin mevcut bekleyen seçimi korunur; sadece yeni seçim engellenir
+        if (othersCount >= dailyQuota && ownSelection?.Status != ApprovalStatus.Pending) return SelectionDayStatus.QuotaFull;
         return SelectionDayStatus.Open;
     }
 

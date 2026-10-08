@@ -24,8 +24,7 @@ public class StaffController : Controller
     }
 
     public IActionResult Students() => View();    // Öğrenciler
-    public IActionResult Units() => View();       // Birimler ve Kontenjan
-    // Onaylar sayfası StaffApprovalsController'dadır
+    // Birimler StaffUnitsController'da, Onaylar StaffApprovalsController'dadır
     // QR Ekranı StaffQrController'dadır
     public IActionResult Reports() => View();     // Raporlar
     public IActionResult Settings() => View();    // Ayarlar

@@ -2,7 +2,7 @@
 
 Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 
-**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, Profil, Personel Genel Bakış, Personel Onaylar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
+**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, Profil, Personel Genel Bakış, Birimler ve Kontenjan, Personel Onaylar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor; diğer iç sayfalar henüz boş (sadece başlık).
 
 ## Klasörler ve önemli dosyalar
 
@@ -15,10 +15,11 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `appsettings.Development.example.json` | Yukarıdakinin şifresiz örneği; klonlayan kişi bunu kopyalar. |
 | `dotnet-tools.json` | Projeye özel `dotnet ef` aracını tanımlar. |
 | `Properties/launchSettings.json` | `dotnet run` adresi: http://localhost:5166. |
-| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları; Genel Bakış `/Staff`), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`), `StudentProfileController` (Profil, adresi `/Student/Profile`). |
-| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `StaffDashboardViewModel` (Genel Bakış), `StudentProfileViewModel` (Profil), `QrViewModels.cs` (iki QR sayfası), `ErrorViewModel` (hata sayfası). |
+| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları; Genel Bakış `/Staff`), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffUnitsController` (Birimler ve Kontenjan, adresi `/Staff/Units`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`), `StudentProfileController` (Profil, adresi `/Student/Profile`). |
+| `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `StaffDashboardViewModel` (Genel Bakış), `StudentProfileViewModel` (Profil), `StaffUnitsViewModel` (Birimler), `QrViewModels.cs` (iki QR sayfası), `ErrorViewModel` (hata sayfası). |
 | `Rules/WorkDayRules.cs` | İş kuralları tek yerde (Ana Sayfa, Gün Seçimi ve Onaylar kullanır): ders çakışması ("yoğun gün"), tatil/muafiyet, dolu kontenjan (bekleyen + onaylı), günün durumu, kayıt öncesi doğrulama (1–3 gün, geçmiş tarih), çalışma saati ve gün sınırları (Settings'ten), haftanın Pazartesi'si. |
 | `Rules/QrToken.cs` | QR'ın içindeki imzalı, süreli değeri üretir ve doğrular (`birimNo.pencereNo.imza`, HMAC-SHA256). Veritabanında saklanmaz. |
+| `Rules/TurkishText.cs` | Sayılara doğru Türkçe eki getirir: "8'den 10'a", "10'dan 1'e" (işlem kayıtlarındaki cümle için). |
 | `Rules/DateText.cs` | Tarihleri ekranda yazılacak Türkçe metne çevirir: "19 – 23 Ekim", "19 – 23 Ekim haftası". |
 | `Data/AppDbContext.cs` | Uygulamanın veritabanıyla konuştuğu sınıf; tabloları ve kuralları (benzersizlik, silme davranışı) tanımlar. |
 | `Data/DbSeeder.cs` | Veritabanı boşsa örnek veriyi ekler: `AddBasics` (bölüm, birim, dönem, ayar), `AddUsers` (personel ve 3 öğrenci), `AddLessons` (dersler). Tekrar çalışınca çiftlemez. |
@@ -36,6 +37,7 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 | `Views/_ViewStart.cshtml` | Her sayfadan önce çalışır, varsayılan düzeni seçer. |
 | `wwwroot/css/site.css` | Tek stil dosyası: tasarım değişkenleri, ortak bileşenler, iki düzenin ve giriş sayfasının stili.  |
 | `wwwroot/js/selection.js` | Gün Seçimi'nde bir gün işaretlenince sayaç, çubuk, çipler ve düğmeyi anında günceller. Sadece ekranı hızlandırır; asıl doğrulama sunucudadır. |
+| `wwwroot/js/units.js` | Birimler sayfasında − / + düğmeleriyle kontenjanı ve toplamı anında günceller, sınırda düğmeyi pasifleştirir. |
 | `wwwroot/js/qr.js` | Personel QR Ekranı: geri sayım, kodu süre dolmadan yenileme, birim seçimi, tam ekran. |
 | `design/` | Tasarım dosyaları ve kuralları (kod değil, referans). |
 | `docs/` | Plan ve komut listesi. |
@@ -86,7 +88,7 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 1. Onaylandı: personel onayladı, öğrenci değiştiremez (işaretli, kilitli).
 2. Resmi tatil / Muafiyet: `Holidays` tablosundaki bir aralığa düşüyor, seçilemez.
 3. Yoğun gün: dersi çalışma saatiyle çakışıyor (Ana Sayfa ile aynı kural), seçilemez.
-4. Limit doldu: aynı birimdeki diğer öğrencilerin bekleyen + onaylı seçimleri kontenjana ulaştı.
+4. Limit doldu: aynı birimdeki diğer öğrencilerin bekleyen + onaylı seçimleri kontenjana ulaştı. Öğrencinin o güne **kendi bekleyen** seçimi varsa korunur (kontenjan sonradan düşürülmüş olabilir); sadece yeni seçim engellenir.
 5. Seçilebilir. 3 gün işaretlenince seçili olmayan seçilebilir günler de "Limit doldu" olur.
 
 **Kayıt (`Submit`) sunucuda yeniden kontrol eder:** geçmiş tarih, haftanın dışındaki gün, yoğun gün, tatil, kontenjan ve en az/en fazla gün (Settings'ten). Onaylı günler toplama sayılır. Bir hata varsa hiçbir şey kaydedilmez, hata mesajı gösterilir.
@@ -114,6 +116,16 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 - **Bekleyen onay:** Onaylar sayfasındaki bekleyen satırların toplamı ("x gün seçimi, y talep"). Sağdaki "Bekleyen onaylar" kartı aynı sayıları gün seçimi / izin / mazeret diye ayırır.
 - **Bugünün çalışma listesi:** onaylı öğrenciler. Durum: girişi yoksa "Bekleniyor" (sarı), girişi yok ve bugüne mazereti varsa "Mazeret bildirdi" (kırmızı), girişi var çıkışı yoksa "Çalışıyor" (yeşil), çıkışı da varsa "Tamamladı" (nötr gri çip). Sıra: gelmeyenler, çalışanlar, tamamlayanlar; ilk 20 satır.
 - **Tasarımda olmayan durumlar:** liste boşsa "Bugün çalışacak öğrenci yok"; 20'den fazla öğrenci varsa tablonun altında "İlk 20 öğrenci gösteriliyor (toplam n)". "Aylık rapor al" kısayolu Raporlar sayfası olmadığı için pasif.
+
+## Birimler ve Kontenjan (`/Staff/Units`)
+
+- Üstte birim sayısı, birimlere bağlı öğrenci toplamı ve toplam günlük kontenjan. Listede her birimin öğrenci sayısı (`Students` tablosundan) ve − / + ile değiştirilen günlük kontenjanı (1–30).
+- Düğmeler `units.js` ile sayıyı ve toplamı anında günceller; değerler forma gizli alan olarak yazılır (`quotas[birimNo]`).
+- "Değişiklikleri kaydet" POST + antiforgery. Sunucu önce bütün değerleri kontrol eder: biri bile 1–30 dışındaysa (ya da birim yoksa) hiçbir şey kaydedilmez ve hata yazılır. Sadece değişen birimler güncellenir; kayıttan sonra yeşil "Kontenjanlar kaydedildi" çipi çıkar.
+- **İşlem kaydı:** her değişiklik `AuditLogs`'a bir satır olarak, birimle aynı `SaveChanges` içinde yazılır: kim (`UserId`), ne zaman (`CreatedAt`), "Öğrenci İşleri kontenjanı 8'den 10'a değiştirildi". Ayarlar > İşlem kayıtları bunu gösterecek.
+- **Kontenjan düşürülürse:** mevcut bekleyen ve onaylı seçimler olduğu gibi kalır, sadece yeni seçimler engellenir. Bu not sayfada "Kontenjan nasıl çalışır?" kartının altında ayrı küçük bir satırdır.
+- "Genel kurallar"daki haftalık gün sayısı ve çalışma saati Settings'ten gelir.
+- **Pasif bırakılanlar:** "Yeni birim ekle" (birimler sabit 22) ve "Kuralları ayarlardan değiştir" (Ayarlar sayfası yok).
 
 ## Personel Onaylar (`/Staff/Approvals`)
 
