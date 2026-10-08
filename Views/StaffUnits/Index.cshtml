@@ -80,8 +80,7 @@
             <h2 class="dashboard-title">Genel kurallar</h2>
             <div class="dashboard-line"><span class="rule-label">Haftalık gün sayısı</span><strong>@Model.WeeklyDays</strong></div>
             <div class="dashboard-line"><span class="rule-label">Çalışma saati</span><strong>@Model.WorkHours</strong></div>
-            @* Ayarlar sayfası henüz yok: bağlantı şimdilik pasif *@
-            <a class="rules-link">Kuralları ayarlardan değiştir</a>
+            <a class="rules-link" asp-controller="StaffSettings" asp-action="Index">Kuralları ayarlardan değiştir</a>
         </section>
     </div>
 </div>

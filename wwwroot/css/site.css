@@ -896,6 +896,76 @@ a.profile-link:not([href]) { cursor: default; }
 }
 
 /* ==========================================================================
+   Personel Ayarlar
+   ========================================================================== */
+.settings-header__actions { display: flex; align-items: center; gap: 12px; }
+.settings-layout { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.settings-column { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.settings-card { display: flex; flex-direction: column; gap: 16px; }
+.settings-card--list { gap: 8px; }
+.settings-card__title { margin-bottom: 4px; }
+.settings-card__text { margin-bottom: 6px; font-size: 13px; line-height: 1.5; color: var(--color-text-muted); }
+.settings-muted { font-size: 13px; color: var(--color-text-muted); }
+.settings-line { padding-top: 16px; border-top: 1px solid var(--color-divider); }
+
+/* Etiket + giriş alanı (tarih, saat, açılır liste) */
+.settings-field { flex: 1 1 150px; display: flex; flex-direction: column; gap: 6px; }
+.settings-field label { font-size: 14px; font-weight: 600; }
+.settings-field input, .settings-field select {
+  height: var(--input-height);
+  padding: 0 10px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 15px;
+}
+.settings-field select { padding: 0 12px; }
+.settings-pair { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Geçmiş dönemler */
+.settings-archive { display: flex; flex-direction: column; }
+.settings-archive__title { margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+.settings-archive__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; border-top: 1px solid var(--color-divider); font-size: 14px; }
+.settings-archive__button {
+  min-height: var(--tap-min);
+  padding: 0 14px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Çalışma kuralları: en az / en fazla gün */
+.settings-stepper-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; }
+
+/* Tatil ve muafiyet günleri */
+.settings-holiday { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; border-top: 1px solid var(--color-divider); }
+.settings-holiday__text { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.settings-holiday__name { font-size: 14px; font-weight: 600; }
+.settings-holiday__actions { display: flex; align-items: center; gap: 4px; flex: none; }
+.settings-add {
+  min-height: 48px;
+  margin-top: 6px;
+  border: 1px dashed var(--color-control-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.settings-holiday-form { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--color-divider); }
+.settings-holiday-form[hidden], .settings-add[hidden] { display: none; }
+
+/* Bildirimler ve işlem kayıtları */
+.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-top: 1px solid var(--color-divider); font-size: 14px; }
+.settings-log { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid var(--color-divider); }
+.settings-log__title { font-size: 14px; font-weight: 600; }
+.settings-kvkk { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--color-text-muted); }
+
+/* ==========================================================================
    Hata sayfası (düzensiz, tek sütun)
    ========================================================================== */
 .error-page {

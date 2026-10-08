@@ -1,0 +1,58 @@
+@model StaffSettingsViewModel
+@* Ayarlar: "Tatil ve muafiyet günleri" kartı. Ekleme formu satır içinde açılır; her satırda "Sil" var. *@
+@{
+    var newHoliday = Model.NewHoliday;
+}
+
+<section class="card settings-card settings-card--list">
+    <h2 class="dashboard-title settings-card__title">Tatil ve muafiyet günleri</h2>
+    <p class="settings-card__text">Bu günlerde çalışma günü seçilemez ve devamsızlık yazılmaz.</p>
+
+    @foreach (var holiday in Model.Holidays)
+    {
+        <div class="settings-holiday">
+            <div class="settings-holiday__text">
+                <span class="settings-holiday__name">@holiday.Name</span>
+                <span class="settings-muted">@holiday.DateText</span>
+            </div>
+            <div class="settings-holiday__actions">
+                <span class="chip chip--compact @holiday.ChipClass">@holiday.KindLabel</span>
+                <form asp-controller="StaffSettings" asp-action="DeleteHoliday" method="post">
+                    <input type="hidden" name="id" value="@holiday.Id" />
+                    <button type="submit" class="link-button" aria-label="@holiday.Name sil">Sil</button>
+                </form>
+            </div>
+        </div>
+    }
+
+    <button type="button" class="settings-add" id="holidayToggle" hidden="@Model.HolidayFormOpen">Tatil / muafiyet günü ekle</button>
+
+    <form asp-controller="StaffSettings" asp-action="AddHoliday" method="post" id="holidayForm" class="settings-holiday-form" hidden="@(!Model.HolidayFormOpen)">
+        <div class="settings-field">
+            <label for="holidayName">Ad</label>
+            <input id="holidayName" type="text" name="NewHoliday.Name" maxlength="100" value="@newHoliday.Name" />
+        </div>
+        <div class="settings-pair">
+            <div class="settings-field">
+                <label for="holidayStart">Başlangıç</label>
+                <input id="holidayStart" type="date" name="NewHoliday.StartDate" value="@newHoliday.StartDate?.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="settings-field">
+                <label for="holidayEnd">Bitiş</label>
+                <input id="holidayEnd" type="date" name="NewHoliday.EndDate" value="@newHoliday.EndDate?.ToString("yyyy-MM-dd")" />
+            </div>
+        </div>
+        <div class="settings-field">
+            <label for="holidayKind">Tür</label>
+            <select id="holidayKind" name="NewHoliday.Kind">
+                <option value="OfficialHoliday" selected="@(newHoliday.Kind == HolidayKind.OfficialHoliday)">Resmi tatil</option>
+                <option value="Exemption" selected="@(newHoliday.Kind == HolidayKind.Exemption)">Muafiyet</option>
+            </select>
+        </div>
+        @if (Model.HolidayError != null)
+        {
+            <div class="form-message form-message--error" role="alert">@Model.HolidayError</div>
+        }
+        <button type="submit" class="btn">Ekle</button>
+    </form>
+</section>

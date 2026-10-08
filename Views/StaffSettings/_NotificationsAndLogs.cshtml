@@ -1,0 +1,38 @@
+@model StaffSettingsViewModel
+@* Ayarlar: "Bildirimler" (şimdilik pasif, Profil'deki gibi) ve "İşlem kayıtları" (son 10 kayıt) kartları *@
+@{
+    var notifications = new[]
+    {
+        (Label: "E-posta ile bildirim gönder", On: true),
+        (Label: "SMS ile bildirim gönder", On: false),
+        (Label: "Çalışma günü hatırlatması (bir gün önce)", On: true)
+    };
+}
+
+<section class="card settings-card settings-card--list">
+    <h2 class="dashboard-title settings-card__title">Bildirimler</h2>
+    @foreach (var item in notifications)
+    {
+        <div class="settings-row">
+            <span>@item.Label</span>
+            @* Pasif: tasarımdaki hâliyle görünür, tıklanmaz, bir şey kaydetmez *@
+            <span class="@(item.On ? "toggle toggle--on" : "toggle")" role="switch" aria-checked="@(item.On ? "true" : "false")" aria-disabled="true" aria-label="@item.Label"><span class="toggle__knob"></span></span>
+        </div>
+    }
+</section>
+
+<section class="card settings-card settings-card--list">
+    <h2 class="dashboard-title settings-card__title">İşlem kayıtları</h2>
+    @if (Model.AuditLogs.Count == 0)
+    {
+        <div class="settings-log"><span class="settings-muted">Henüz işlem kaydı yok.</span></div>
+    }
+    @foreach (var log in Model.AuditLogs)
+    {
+        <div class="settings-log">
+            <span class="settings-log__title">@log.Title</span>
+            <span class="settings-muted">@log.Meta</span>
+        </div>
+    }
+    <p class="settings-kvkk">Kişisel veriler KVKK kapsamında işlenir. Kayıtlar yalnızca yetkili kullanıcılar tarafından görüntülenebilir.</p>
+</section>

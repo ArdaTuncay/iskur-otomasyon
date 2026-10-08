@@ -1,0 +1,129 @@
+@model StaffSettingsViewModel
+@using IskurOtomasyon.Rules
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Ayarlar";
+    var form = Model.Form;
+    var activeTerm = Model.Terms.FirstOrDefault(t => t.IsActive);
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Ayarlar</h1>
+        <p>Dönem, çalışma kuralları, tatil günleri ve bildirimler</p>
+    </div>
+    <div class="settings-header__actions">
+        @if (Model.Saved)
+        {
+            <span class="chip units-saved" id="settingsSaved">Ayarlar kaydedildi</span>
+        }
+        @* Düğme başlıkta, form aşağıda: form="settingsForm" ikisini bağlar *@
+        <button type="submit" form="settingsForm" class="btn">Ayarları kaydet</button>
+    </div>
+</header>
+
+@if (Model.Error != null)
+{
+    <div class="notice notice--error" role="alert">@Model.Error</div>
+}
+
+<div class="settings-layout">
+    <form asp-controller="StaffSettings" asp-action="Save" method="post" id="settingsForm" class="settings-column">
+        <section class="card settings-card">
+            <h2 class="dashboard-title">Dönem</h2>
+            <div class="settings-field">
+                <label for="term">Aktif dönem</label>
+                @* Dönem değiştirme şimdilik yok: seçici sadece veritabanındaki dönemleri gösterir, gönderilmez *@
+                <select id="term">
+                    @foreach (var term in Model.Terms)
+                    {
+                        <option selected="@term.IsActive">@term.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="settings-pair">
+                <div class="settings-field">
+                    <label for="termStart">Başlangıç</label>
+                    <input id="termStart" type="date" name="Form.TermStart" value="@form.TermStart?.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="settings-field">
+                    <label for="termEnd">Bitiş</label>
+                    <input id="termEnd" type="date" name="Form.TermEnd" value="@form.TermEnd?.ToString("yyyy-MM-dd")" />
+                </div>
+            </div>
+            <div class="settings-archive">
+                <span class="settings-archive__title">Geçmiş dönemler (arşiv)</span>
+                @if (Model.ArchivedTerms.Count == 0)
+                {
+                    <div class="settings-archive__row"><span class="settings-muted">Arşivlenmiş dönem yok.</span></div>
+                }
+                @foreach (var term in Model.ArchivedTerms)
+                {
+                    @* Arşiv görüntüleme şimdilik yok: düğme pasif *@
+                    <div class="settings-archive__row"><span>@term.Name</span><button type="button" class="settings-archive__button" disabled>Kayıtları görüntüle</button></div>
+                }
+            </div>
+        </section>
+
+        <section class="card settings-card" id="workRules">
+            <h2 class="dashboard-title">Çalışma kuralları</h2>
+            <div class="settings-stepper-row">
+                <span>Haftalık en az gün</span>
+                <div class="stepper" data-role="min">
+                    <button type="button" class="stepper__button" data-step="-1" aria-label="En az günü azalt" disabled="@(form.MinDays <= 1)">−</button>
+                    <span class="stepper__value">@form.MinDays</span>
+                    <button type="button" class="stepper__button" data-step="1" aria-label="En az günü artır" disabled="@(form.MinDays >= form.MaxDays)">+</button>
+                    <input type="hidden" name="Form.MinDays" value="@form.MinDays" />
+                </div>
+            </div>
+            <div class="settings-stepper-row settings-line">
+                <span>Haftalık en fazla gün</span>
+                <div class="stepper" data-role="max">
+                    <button type="button" class="stepper__button" data-step="-1" aria-label="En fazla günü azalt" disabled="@(form.MaxDays <= form.MinDays)">−</button>
+                    <span class="stepper__value">@form.MaxDays</span>
+                    <button type="button" class="stepper__button" data-step="1" aria-label="En fazla günü artır" disabled="@(form.MaxDays >= 5)">+</button>
+                    <input type="hidden" name="Form.MaxDays" value="@form.MaxDays" />
+                </div>
+            </div>
+            <div class="settings-pair settings-line">
+                <div class="settings-field">
+                    <label for="workStart">Çalışma başlangıç saati</label>
+                    <input id="workStart" type="time" name="Form.WorkStart" value="@form.WorkStart?.ToString("HH:mm")" />
+                </div>
+                <div class="settings-field">
+                    <label for="workEnd">Çalışma bitiş saati</label>
+                    <input id="workEnd" type="time" name="Form.WorkEnd" value="@form.WorkEnd?.ToString("HH:mm")" />
+                </div>
+            </div>
+            <div class="settings-pair">
+                <div class="settings-field">
+                    <label for="qrSeconds">QR yenileme süresi</label>
+                    <select id="qrSeconds" name="Form.QrSeconds">
+                        @foreach (var seconds in SettingsRules.QrSecondOptions)
+                        {
+                            <option value="@seconds" selected="@(seconds == form.QrSeconds)">@seconds saniye</option>
+                        }
+                    </select>
+                </div>
+                <div class="settings-field">
+                    <label for="tolerance">Geç giriş toleransı</label>
+                    <select id="tolerance" name="Form.LateTolerance">
+                        @foreach (var minutes in SettingsRules.ToleranceOptions)
+                        {
+                            <option value="@minutes" selected="@(minutes == form.LateTolerance)">@minutes dakika</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </section>
+    </form>
+
+    <div class="settings-column">
+        <partial name="_Holidays" model="Model" />
+        <partial name="_NotificationsAndLogs" model="Model" />
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/settings.js" asp-append-version="true"></script>
+}

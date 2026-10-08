@@ -1,0 +1,56 @@
+namespace IskurOtomasyon.Models;
+
+// Personel Ayarlar sayfasının göstereceği veriler ve iki form (ayarlar, yeni tatil). Tablo değildir.
+public class StaffSettingsViewModel
+{
+    public SettingsForm Form { get; set; } = new();
+    public HolidayForm NewHoliday { get; set; } = new();
+    public bool HolidayFormOpen { get; set; }      // tatil formunda hata varsa açık kalır
+
+    public List<Term> Terms { get; set; } = new();          // aktif dönem seçici (şimdilik sadece görüntü)
+    public List<Term> ArchivedTerms { get; set; } = new();  // aktif olmayan dönemler
+    public List<HolidayRow> Holidays { get; set; } = new();
+    public List<AuditRow> AuditLogs { get; set; } = new();
+
+    public bool Saved { get; set; }
+    public string? Error { get; set; }
+    public string? HolidayError { get; set; }
+}
+
+// "Ayarları kaydet" ile gelen alanlar (dönem tarihleri + çalışma kuralları)
+public class SettingsForm
+{
+    public DateOnly? TermStart { get; set; }
+    public DateOnly? TermEnd { get; set; }
+    public int MinDays { get; set; }
+    public int MaxDays { get; set; }
+    public TimeOnly? WorkStart { get; set; }
+    public TimeOnly? WorkEnd { get; set; }
+    public int QrSeconds { get; set; }
+    public int LateTolerance { get; set; }
+}
+
+// "Tatil / muafiyet günü ekle" formu
+public class HolidayForm
+{
+    public string? Name { get; set; }
+    public DateOnly? StartDate { get; set; }
+    public DateOnly? EndDate { get; set; }
+    public HolidayKind Kind { get; set; } = HolidayKind.OfficialHoliday;
+}
+
+public class HolidayRow
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public string DateText { get; set; } = "";
+    public string KindLabel { get; set; } = "";     // "Resmi tatil" ya da "Muafiyet"
+    public string ChipClass { get; set; } = "";
+}
+
+// "İşlem kayıtları" satırı: "{işlem}" ve "{kullanıcı} · {tarih saat}"
+public class AuditRow
+{
+    public string Title { get; set; } = "";
+    public string Meta { get; set; } = "";
+}
