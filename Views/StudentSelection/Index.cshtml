@@ -21,8 +21,7 @@
         }
     </div>
     <span class="selection-progress__hint">Çalışma saati sabittir: @Model.WorkHours. Bu saatlerde dersi olan günler kilitlidir.</span>
-    @* Ders Programı sayfası henüz yok: bağlantı şimdilik pasif *@
-    <a class="selection-link">Ders programımı gör</a>
+    <a asp-controller="StudentSchedule" asp-action="Index" class="selection-link">Ders programımı gör</a>
 </div>
 
 @* Gün kartları. Kutular bu forma aittir; "Seçimi Onaya Gönder" düğmesi alt çubukta olduğu için form="selectionForm" ile bağlanır. *@

@@ -865,6 +865,37 @@ a.profile-link:not([href]) { cursor: default; }
 .request-row__date { font-size: 13px; color: var(--color-text-muted); }
 
 /* ==========================================================================
+   Öğrenci Ders Programı
+   ========================================================================== */
+.back-link { display: flex; align-items: center; gap: 6px; min-height: var(--tap-min); font-size: 14px; font-weight: 600; color: var(--color-primary); }
+.schedule-header { display: flex; flex-direction: column; gap: 4px; margin-top: -8px; }
+.schedule-header p { font-size: 14px; color: var(--color-text-muted); }
+.schedule-info {
+  padding: 12px 14px;
+  border-radius: var(--radius-control-lg);
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.schedule-day { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.schedule-day__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.schedule-lesson { display: flex; gap: 12px; padding-top: 10px; border-top: 1px solid var(--color-divider); font-size: 14px; }
+.schedule-lesson__time { flex: none; width: 96px; color: var(--color-text-muted); }
+.schedule-lesson__title { font-weight: 500; }
+.schedule-day__note { font-size: 13px; color: var(--color-text-muted); }
+.schedule-day__note--line { padding-top: 10px; border-top: 1px solid var(--color-divider); }
+.schedule-upload {
+  min-height: 52px;
+  border: 1px dashed var(--color-control-border);
+  border-radius: var(--radius-control-lg);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
    Hata sayfası (düzensiz, tek sütun)
    ========================================================================== */
 .error-page {

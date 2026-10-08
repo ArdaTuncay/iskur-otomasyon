@@ -1,8 +1,10 @@
 @* Öğrenci düzeni: mobil sütun + alt menü. Temel HTML iskeleti _Layout.cshtml'de. *@
 @{
     Layout = "_Layout";
-    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
-    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    // Aktif sekme açık sayfadan bulunur. Bir sayfa başka bir sekmenin altındaysa (Ders Programı > Profil)
+    // ViewData["NavController"] ve ViewData["NavAction"] ile bunu söyleyebilir.
+    var currentController = ViewData["NavController"] as string ?? ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewData["NavAction"] as string ?? ViewContext.RouteData.Values["action"]?.ToString();
     var tabs = new[]
     {
         (Text: "Ana Sayfa", Controller: "Student", Action: "Index", Icon: "home"),

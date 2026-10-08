@@ -1,0 +1,50 @@
+@model StudentScheduleViewModel
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Ders Programım";
+    // Ders Programı Profil'den açılır: alt menüde Profil sekmesi aktif görünür (tasarımdaki gibi)
+    ViewData["NavController"] = "StudentProfile";
+    ViewData["NavAction"] = "Index";
+}
+
+<a asp-controller="StudentProfile" asp-action="Index" class="back-link">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>Profil
+</a>
+<div class="schedule-header">
+    <h1 class="page-title">Ders Programım</h1>
+    <p>@Model.TermName · @Model.Department</p>
+</div>
+<div class="schedule-info">Çalışma saati sabittir: @Model.WorkHours. Bu saatlerde dersi olan günler çalışma günü olarak seçilemez.</div>
+
+@foreach (var day in Model.Days)
+{
+    <section class="card schedule-day">
+        <div class="schedule-day__head">
+            <h2 class="card-title">@day.DayName</h2>
+            @if (day.IsBusy)
+            {
+                <span class="chip chip--warning">Yoğun gün · @day.HoursText</span>
+            }
+            else
+            {
+                <span class="chip chip--success">Seçilebilir · @day.HoursText</span>
+            }
+        </div>
+        @if (day.Lessons.Count == 0)
+        {
+            <span class="schedule-day__note schedule-day__note--line">Bu gün için ders kaydı yok.</span>
+        }
+        @foreach (var lesson in day.Lessons)
+        {
+            <div class="schedule-lesson"><span class="schedule-lesson__time">@lesson.TimeText</span><span class="schedule-lesson__title">@lesson.Title</span></div>
+        }
+        @if (!day.IsBusy && day.Lessons.Count > 0)
+        {
+            <span class="schedule-day__note">Çalışma saatiyle çakışma yok.</span>
+        }
+    </section>
+}
+
+@* Program yükleme şimdilik yok: düğme bilerek pasif bırakıldı *@
+<button type="button" class="schedule-upload" disabled>Ders programını yükle (Excel / PDF)</button>
+<a asp-controller="StudentSelection" asp-action="Index" class="btn btn--block">Çalışma günlerini seç</a>
