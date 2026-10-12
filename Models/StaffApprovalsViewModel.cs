@@ -28,4 +28,5 @@ public class ApprovalRow
     public string Note { get; set; } = "";
     public ApprovalStatus Status { get; set; }
     public bool CanUndo { get; set; }                 // girişi (Attendance) olan günün kararı geri alınamaz
+    public bool HasAttachment { get; set; }           // sadece talepler için: öğrenci belge eklediyse
 }

@@ -69,6 +69,11 @@
                     </div>
                     <span class="approval-row__title">@row.Title</span>
                     <span class="approval-row__note">@row.Note</span>
+                    @* Tasarımda yok: öğrencinin eklediği belge (Belge ekle özelliğiyle birlikte eklendi) *@
+                    @if (row.HasAttachment)
+                    {
+                        <a class="text-link" asp-controller="StaffApprovals" asp-action="Attachment" asp-route-id="@row.Ids[0]" target="_blank" rel="noopener">Belgeyi görüntüle</a>
+                    }
                 </div>
 
                 <form asp-controller="StaffApprovals" asp-action="Decide" method="post" class="approval-actions">

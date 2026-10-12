@@ -10,16 +10,20 @@ namespace IskurOtomasyon.Controllers;
 
 // Öğrencinin İzin / Mazeret sayfası (/Student/Requests): talep formu ve "Taleplerim" listesi.
 // Kurallar RequestRules'tadır; talep Pending olarak kaydedilir, personel Onaylar sayfasında karar verir.
+// İsteğe bağlı belge AttachmentStore ile wwwroot dışına kaydedilir.
 [Authorize(Roles = "Student")]
 [Route("Student/Requests")]
 public class StudentRequestsController : Controller
 {
     private const int MaxListed = 10;
     private readonly AppDbContext _db;
+    private readonly AttachmentStore _attachments;
 
-    public StudentRequestsController(AppDbContext db)
+    // IWebHostEnvironment: ASP.NET Core'un verdiği, proje klasörünün yolunu bilen nesne
+    public StudentRequestsController(AppDbContext db, IWebHostEnvironment env)
     {
         _db = db;
+        _attachments = new AttachmentStore(env.ContentRootPath);
     }
 
     [HttpGet("")]
@@ -39,7 +43,7 @@ public class StudentRequestsController : Controller
     // "Talebi Gönder". Öğrenci, formdan değil giriş yapan kullanıcıdan bulunur (başkası adına talep gönderilemez).
     [HttpPost("")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Submit(RequestForm form)
+    public async Task<IActionResult> Submit(RequestForm form, IFormFile? attachment)
     {
         var student = await GetStudentAsync();
         if (student == null) return Forbid();
@@ -47,9 +51,11 @@ public class StudentRequestsController : Controller
         var today = DateOnly.FromDateTime(DateTime.Now);
         var existing = await _db.AbsenceRequests.Where(r => r.StudentId == student.Id).ToListAsync();
         var error = RequestRules.Validate(form.Type, form.StartDate, form.EndDate, form.Description, existing, today);
+        if (error == null && attachment != null) error = AttachmentStore.Validate(attachment);
         if (error != null)
         {
-            // Hata: sayfa yazılan değerlerle yeniden gösterilir
+            // Hata: sayfa yazılan değerlerle yeniden gösterilir. Tarayıcı seçilen dosyayı geri dolduramaz.
+            if (attachment != null) error += " Belgeyi yeniden seçin.";
             var model = new StudentRequestsViewModel
             {
                 Form = form,
@@ -59,6 +65,9 @@ public class StudentRequestsController : Controller
             return View("Index", model);
         }
 
+        string? attachmentPath = null;
+        if (attachment != null) attachmentPath = await _attachments.SaveAsync(attachment);
+
         _db.AbsenceRequests.Add(new AbsenceRequest
         {
             StudentId = student.Id,
@@ -66,6 +75,7 @@ public class StudentRequestsController : Controller
             StartDate = form.StartDate!.Value,
             EndDate = form.Type == RequestType.Leave ? form.EndDate!.Value : form.StartDate!.Value,
             Description = form.Description!.Trim(),
+            AttachmentPath = attachmentPath,
             Status = ApprovalStatus.Pending,
             CreatedAt = DateTime.UtcNow
         });

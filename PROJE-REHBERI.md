@@ -21,7 +21,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 **Aşama 6'da kalanlar:**
 - **Bildirimler:** Profil ve Ayarlar'daki anahtarlar pasif, e-posta gönderimi yok.
 - **İçe aktarma:** "Ders programını yükle (Excel / PDF)" pasif; dersler şimdilik seed'den geliyor.
-- **Pasif düğmeler:** "Belge ekle", arşivde "Kayıtları görüntüle", dönem değiştirme, "Şifremi unuttum".
+- **Pasif düğmeler:** arşivde "Kayıtları görüntüle", dönem değiştirme, "Şifremi unuttum".
 - **Hata mesajları ve temizlik:** genel gözden geçirme.
 - **Plan dışı:** otomatik test projesi yok (testler elle yazılan betiklerle yapıldı); uygulama internete yayınlanmadı.
 
@@ -51,6 +51,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | `Data/ExtraStudentsSeeder.cs` | Öğrenciler sayfası için 6 örnek öğrenci daha (tasarımdaki uydurma veriler): yoğun gününde bir ders, bu haftanın onaylı bir iki günü ve gelecek haftanın aynı günlerinde onay bekleyen seçimler. Hepsi aynı demo öğrenci şifresini kullanır. |
 | `Data/StudentListLoader.cs` | Öğrenciler sayfası: arama/filtre sonucu, tablo satırları, durum çipi ve seçili öğrencinin detayı (saat, devamsızlık, haftalık yoğunluk). |
 | `Data/ApprovalDecision.cs` | Onaylar'daki Onayla / Reddet / Geri al kararını yazar, Geri al kurallarını (giriş, kontenjan) kontrol eder ve her karar için işlem kaydı ekler. |
+| `Data/AttachmentStore.cs` | İzin / mazeret belgelerini `App_Data/uploads/` klasörüne kaydeder ve okur; dosya türü ve boyut kuralları burada. |
 | `Data/SelectionWeekLoader.cs` | Gün Seçimi'nin haftasını hazırlar (gelecek hafta, her günün durumu). Sayfa gösterilirken ve kayıt doğrulanırken aynı kod kullanılır. |
 | `Data/ApprovalRowLoader.cs` | Onaylar sayfasının listelerini veritabanından okuyup hazırlar (gün seçimlerini öğrenci + hafta + durum bazında gruplar, notları üretir). Controller küçük kalsın diye ayrıldı. |
 | `Data/DashboardLoader.cs` | Genel Bakış'ın dört sayısını, bugünün çalışma listesini ve bekleyen onay sayılarını hazırlar. Bekleyen sayılar Onaylar sayfasıyla aynı olsun diye `ApprovalRowLoader`'dan alınır. |
@@ -67,7 +68,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | `Views/_ViewStart.cshtml` | Her sayfadan önce çalışır, varsayılan düzeni seçer. |
 | `wwwroot/css/site.css` | Tek stil dosyası: tasarım değişkenleri, ortak bileşenler, iki düzenin ve giriş sayfasının stili.  |
 | `wwwroot/js/selection.js` | Gün Seçimi'nde bir gün işaretlenince sayaç, çubuk, çipler ve düğmeyi anında günceller. Sadece ekranı hızlandırır; asıl doğrulama sunucudadır. |
-| `wwwroot/js/requests.js` | İzin / Mazeret sayfasında tür değişince Bitiş alanını gösterir/gizler, etiketi ve açıklama metnini değiştirir. |
+| `wwwroot/js/requests.js` | İzin / Mazeret sayfasında tür değişince Bitiş alanını gösterir/gizler, etiketi ve açıklama metnini değiştirir; belge seçilince dosya adını yazar. |
 | `wwwroot/js/units.js` | Birimler sayfasında − / + düğmeleriyle kontenjanı ve toplamı anında günceller, sınırda düğmeyi pasifleştirir; "Yeni birim ekle" formunu açar. |
 | `wwwroot/js/settings.js` | Ayarlar: en az / en fazla gün − / + düğmeleri (1 ≤ en az ≤ en fazla ≤ 5), sınırda düğme soluk; "Tatil / muafiyet günü ekle" formunu açar. |
 | `wwwroot/js/reports.js` | Raporlar: "PDF olarak indir" düğmesi tarayıcının yazdır penceresini açar (`window.print()`). |
@@ -138,7 +139,8 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 - **Kurallar (`RequestRules`):** açıklama zorunlu, en fazla 500 karakter. İzin: başlangıç bugün veya sonrası, bitiş başlangıçtan önce olamaz. Mazeret: bugün veya son 7 gün, gelecek tarih olamaz. Aynı öğrencinin tarihleri çakışan **bekleyen veya onaylı** başka talebi varsa reddedilir ("Bu tarihlerde zaten bir talebin var."); reddedilmiş talep çakışma sayılmaz.
 - **Kayıt:** POST + antiforgery, `Pending`, `CreatedAt` dolu. Öğrenci formdan değil giriş yapan kullanıcıdan bulunur; formdaki başka bir öğrenci kimliği yok sayılır. Başarılıysa yeşil "Talebiniz personele iletildi.", hatalıysa kırmızı kutu ve yazılan değerler yerinde kalır.
 - **Taleplerim:** son 10 talep, en yeniden eskiye: tür, tarih ("19 – 23 Ekim"), durum çipi (Bekliyor / Onaylandı / Reddedildi). Açıklama listede görünmez (tasarımdaki gibi). Talep yoksa "Henüz talebin yok."
-- **Bilerek bırakılanlar:** "Belge ekle (isteğe bağlı)" pasif, dosya yükleme kodu yok (sunum sade kalsın diye). Onaylı bir izin/mazeretin o günlerdeki Gün Seçimi'ni nasıl etkileyeceği tasarımda yok, yapılmadı (aşağıda "Değişebilecek kararlar").
+- **Belge ekle (isteğe bağlı):** tasarımdaki düğme, gizli bir dosya seçiciyi açan etikettir; seçilince düğmede "Belge: dosya.pdf" yazar (`requests.js`). Form `multipart/form-data` ile gönderilir. Kurallar sunucuda (`Data/AttachmentStore.cs`): sadece PDF, JPG, PNG; en fazla 5 MB. Dosya `App_Data/uploads/` klasörüne **rastgele bir adla** kaydedilir (öğrencinin verdiği ad kullanılmaz, "../" gibi adlarla başka yere yazılamasın diye); veritabanında `AttachmentPath` alanında sadece bu ad durur. Klasör `wwwroot` dışında olduğu için adresle açılamaz ve `.gitignore`'dadır. Hata olursa tarayıcı dosyayı geri dolduramadığı için mesajın sonuna "Belgeyi yeniden seçin." eklenir.
+- **Bilerek bırakılan:** Onaylı bir izin/mazeretin o günlerdeki Gün Seçimi'ni nasıl etkileyeceği tasarımda yok, yapılmadı (aşağıda "Değişebilecek kararlar").
 
 ## Öğrenci Ders Programı (`/Student/Schedule`)
 
@@ -215,6 +217,7 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 - **Karar:** Onayla / Reddet grubun bütün günlerini birlikte günceller ve `DecidedByUserId` ile `DecidedAt` alanlarını doldurur. Geri al durumu `Pending` yapar ve bu iki alanı temizler. Girişi (`Attendance`) olan günün kararı geri alınamaz: düğme gösterilmez, sunucu da reddeder. Reddedilen gün bekliyora dönerken birimin o günkü kontenjanında yer olmalı; yoksa "birim kontenjanı dolu" uyarısı çıkar (birim satırı Gün Seçimi'ndeki gibi `UPDLOCK` ile kilitlenir). Kodu `Data/ApprovalDecision.cs`'te.
 - **İşlem kaydı:** her karar `AuditLogs`'a bir satır yazar, kararla aynı transaction içinde: "Mert Yıldız'ın izin talebi onaylandı", "Elif Kaya'nın 20 Ekim çalışma günü reddedildi", "... kararı geri alındı". İsimdeki ek `TurkishText.Genitive` ile üretilir.
 - **Listede ne görünür:** bekleyen kayıtlar + **bugün karar verilenler** (çip + "Geri al" ile). Önceki günlerde verilen kararlar listeden çıkar; yani Geri al sadece karar günü içinde yapılabilir.
+- **Belge:** öğrenci belge eklediyse talep satırında "Belgeyi görüntüle" bağlantısı çıkar (tasarımda yok, Belge ekle ile birlikte eklendi). Belge yeni sekmede açılır; adres `/Staff/Approvals/Attachment/{talepNo}`, sadece personel açabilir. Cevaba `X-Content-Type-Options: nosniff` eklenir: tarayıcı dosyayı söylenen türden (PDF/resim) başka bir şey sanıp çalıştırmaz.
 - **Toplu onay:** sayfada görünen bekleyen kayıtların numaraları forma gizli alan olarak eklenir. Bu sırada liste başka bir personel tarafından değiştirilmişse hiçbir şey yapılmaz.
 - **Eşzamanlılık:** karar tek komutla ve koşullu yazılır (`UPDATE ... WHERE Status = beklenen durum`, bir transaction içinde). İki personel aynı kaydı aynı anda değiştirmeye çalışırsa ikincisinin koşulu tutmaz, o kayıtlar değişmez, işlem iptal edilir ve "Bazı kayıtlar başka bir personel tarafından değiştirilmişti..." uyarısı çıkar. Sonuç her zaman tutarlıdır: bir grubun bütün günleri aynı durumda kalır.
 - **Güvenlik:** controller sadece `Staff` rolüne açık, kararlar POST ve antiforgery korumalı.

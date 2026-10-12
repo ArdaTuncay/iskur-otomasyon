@@ -16,10 +16,12 @@ namespace IskurOtomasyon.Controllers;
 public class StaffApprovalsController : Controller
 {
     private readonly AppDbContext _db;
+    private readonly AttachmentStore _attachments;
 
-    public StaffApprovalsController(AppDbContext db)
+    public StaffApprovalsController(AppDbContext db, IWebHostEnvironment env)
     {
         _db = db;
+        _attachments = new AttachmentStore(env.ContentRootPath);
     }
 
     [HttpGet("")]
@@ -41,6 +43,20 @@ public class StaffApprovalsController : Controller
         };
         model.Rows = tab == "request" ? requestRows : dayRows;
         return View(model);
+    }
+
+    // Talebe eklenen belgeyi yeni sekmede gösterir. Dosya wwwroot dışında olduğu için sadece buradan,
+    // personel girişiyle açılabilir. nosniff: tarayıcı dosyayı söylenen türden başka bir şey sanmasın.
+    [HttpGet("Attachment/{id:int}")]
+    public async Task<IActionResult> Attachment(int id)
+    {
+        var request = await _db.AbsenceRequests.FirstOrDefaultAsync(r => r.Id == id);
+        if (request?.AttachmentPath == null) return NotFound();
+
+        var path = _attachments.GetFullPath(request.AttachmentPath);
+        if (path == null) return NotFound();
+        Response.Headers["X-Content-Type-Options"] = "nosniff";
+        return PhysicalFile(path, AttachmentStore.GetContentType(path));
     }
 
     // Bir satırın Onayla / Reddet / Geri al düğmesi. kind: "day" ya da "request"; ids: satırdaki kayıtlar.

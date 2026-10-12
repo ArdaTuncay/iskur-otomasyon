@@ -99,6 +99,7 @@ public class ApprovalRowLoader
                 RequestType = request.Type,
                 Title = title,
                 Note = "Açıklama: " + request.Description,
+                HasAttachment = request.AttachmentPath != null,
                 Status = request.Status,
                 CanUndo = true
             });

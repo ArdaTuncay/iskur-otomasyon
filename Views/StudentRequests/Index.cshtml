@@ -12,7 +12,7 @@
     <p>Talebiniz personel tarafından onaylanır.</p>
 </div>
 
-<form asp-controller="StudentRequests" asp-action="Submit" method="post" id="requestForm" class="request-page">
+<form asp-controller="StudentRequests" asp-action="Submit" method="post" enctype="multipart/form-data" id="requestForm" class="request-page">
     @* İzin / Mazeret seçimi: gizli radyo düğmeleri (giriş sayfasındaki segment ile aynı bileşen) *@
     <div class="segment" role="radiogroup" aria-label="Talep türü">
         <label class="segment__option"><input type="radio" name="Form.Type" value="Leave" checked="@isLeave" />İzin</label>
@@ -35,8 +35,11 @@
             <label for="description">Açıklama</label>
             <textarea id="description" name="Form.Description" rows="3" maxlength="500" placeholder="Kısaca nedenini yazın">@Model.Form.Description</textarea>
         </div>
-        @* Belge yükleme şimdilik yok: düğme bilerek pasif bırakıldı *@
-        <button type="button" class="request-attach" disabled>Belge ekle (isteğe bağlı)</button>
+        @* Tasarımdaki düğme: gizli dosya alanını açan bir etiket. Seçilince dosya adı yazılır (requests.js). *@
+        <label class="request-attach">
+            <input type="file" name="attachment" id="attachment" accept=".pdf,.jpg,.jpeg,.png" class="visually-hidden" />
+            <span id="attachmentText">Belge ekle (isteğe bağlı)</span>
+        </label>
 
         @if (Model.Sent)
         {
