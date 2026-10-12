@@ -962,6 +962,8 @@ a.profile-link:not([href]) { cursor: default; }
 .settings-archive__title { margin-bottom: 6px; font-size: 14px; font-weight: 600; }
 .settings-archive__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; border-top: 1px solid var(--color-divider); font-size: 14px; }
 .settings-archive__button {
+  display: inline-flex;
+  align-items: center;
   min-height: var(--tap-min);
   padding: 0 14px;
   border: 1px solid var(--color-control-border);

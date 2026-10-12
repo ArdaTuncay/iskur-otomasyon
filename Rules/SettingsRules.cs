@@ -10,8 +10,17 @@ public static class SettingsRules
     public static readonly int[] QrSecondOptions = { 15, 30, 60 };
     public static readonly int[] ToleranceOptions = { 5, 15, 30 };
 
-    public static string? Validate(SettingsForm form)
+    // Aktif dönem seçicide görünen dönemler: şu anki aktif dönem ve bitmemiş dönemler.
+    // Bitmiş (aktif olmayan) dönemler "Geçmiş dönemler (arşiv)" listesindedir.
+    public static bool IsSelectableTerm(Term term, DateOnly today)
     {
+        return term.IsActive || term.EndDate >= today;
+    }
+
+    // selectedTerm: formda seçilen dönem (yoksa null)
+    public static string? Validate(SettingsForm form, Term? selectedTerm, DateOnly today)
+    {
+        if (selectedTerm == null || !IsSelectableTerm(selectedTerm, today)) return "Seçilen dönem geçersiz.";
         if (form.MinDays < MinDaysLimit || form.MinDays > MaxDaysLimit || form.MaxDays < MinDaysLimit || form.MaxDays > MaxDaysLimit)
         {
             return $"Haftalık gün sayısı {MinDaysLimit} ile {MaxDaysLimit} arasında olmalı.";

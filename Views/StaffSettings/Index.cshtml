@@ -33,11 +33,12 @@
             <h2 class="dashboard-title">Dönem</h2>
             <div class="settings-field">
                 <label for="term">Aktif dönem</label>
-                @* Dönem değiştirme şimdilik yok: seçici sadece veritabanındaki dönemleri gösterir, gönderilmez *@
-                <select id="term">
+                @* Dönem değişince tarih alanları o dönemin tarihlerini gösterir (settings.js); kayıt "Ayarları kaydet" ile *@
+                <select id="term" name="Form.TermId">
                     @foreach (var term in Model.Terms)
                     {
-                        <option selected="@term.IsActive">@term.Name</option>
+                        <option value="@term.Id" selected="@(term.Id == form.TermId)"
+                                data-start="@term.StartDate.ToString("yyyy-MM-dd")" data-end="@term.EndDate.ToString("yyyy-MM-dd")">@term.Name</option>
                     }
                 </select>
             </div>
@@ -59,8 +60,8 @@
                 }
                 @foreach (var term in Model.ArchivedTerms)
                 {
-                    @* Arşiv görüntüleme şimdilik yok: düğme pasif *@
-                    <div class="settings-archive__row"><span>@term.Name</span><button type="button" class="settings-archive__button" disabled>Kayıtları görüntüle</button></div>
+                    @* Raporlar sayfası o dönemin tarih aralığıyla açılır *@
+                    <div class="settings-archive__row"><span>@term.Name</span><a class="settings-archive__button" asp-controller="StaffReports" asp-action="Index" asp-route-termId="@term.Id">Kayıtları görüntüle</a></div>
                 }
             </div>
         </section>

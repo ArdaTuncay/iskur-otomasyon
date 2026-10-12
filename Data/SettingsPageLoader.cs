@@ -19,15 +19,18 @@ public class SettingsPageLoader
     public async Task<StaffSettingsViewModel> LoadAsync(SettingsForm? form = null)
     {
         var model = new StaffSettingsViewModel();
-        model.Terms = await _db.Terms.OrderByDescending(t => t.StartDate).ToListAsync();
-        model.ArchivedTerms = model.Terms.Where(t => !t.IsActive).ToList();
-        var activeTerm = model.Terms.FirstOrDefault(t => t.IsActive);
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        var terms = await _db.Terms.OrderBy(t => t.StartDate).ToListAsync();
+        model.Terms = terms.Where(t => SettingsRules.IsSelectableTerm(t, today)).ToList();
+        model.ArchivedTerms = terms.Where(t => !SettingsRules.IsSelectableTerm(t, today)).OrderByDescending(t => t.StartDate).ToList();
+        var activeTerm = terms.FirstOrDefault(t => t.IsActive);
 
         if (form == null)
         {
             var rules = new WorkDayRules(await _db.Settings.ToListAsync());
             form = new SettingsForm
             {
+                TermId = activeTerm?.Id ?? 0,
                 TermStart = activeTerm?.StartDate,
                 TermEnd = activeTerm?.EndDate,
                 MinDays = rules.MinDaysPerWeek,

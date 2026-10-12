@@ -6,6 +6,7 @@ namespace IskurOtomasyon.Data;
 
 // Raporlar sayfasının hesapları. Mevcut kurallar yeniden kullanılır: çalışılan saat (AttendanceHistory),
 // devamsızlık (AbsenceRules), kontenjan doluluğu (WorkDayRules.CountQuotaUsed).
+// Varsayılan aralık bu ayın 1'inden bugüne; Ayarlar'daki arşivden bir dönem verilirse o dönemin tarihleri.
 public class ReportLoader
 {
     private const int TopUnitCount = 5;
@@ -16,28 +17,36 @@ public class ReportLoader
         _db = db;
     }
 
-    public async Task<StaffReportsViewModel> LoadAsync()
+    public async Task<StaffReportsViewModel> LoadAsync(Term? term = null)
     {
         var today = DateOnly.FromDateTime(DateTime.Now);
-        var monthStart = new DateOnly(today.Year, today.Month, 1);
+        var from = new DateOnly(today.Year, today.Month, 1);
+        var to = today;
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
         var model = new StaffReportsViewModel
         {
             PeriodText = $"{today:MMMM yyyy} · 1 – {today:d MMMM} · Tüm birimler"
         };
+        if (term != null)
+        {
+            from = term.StartDate;
+            to = term.EndDate < today ? term.EndDate : today;
+            model.TermId = term.Id;
+            model.PeriodText = $"{term.Name} · {DateText.Range(term.StartDate, term.EndDate)} {term.EndDate.Year} · Tüm birimler";
+        }
 
-        // Bu ayın kayıtları (bugüne kadar)
+        // Aralıktaki kayıtlar (bugüne kadar)
         var attendances = await _db.Attendances
-            .Where(a => a.WorkDate >= monthStart && a.WorkDate <= today).ToListAsync();
+            .Where(a => a.WorkDate >= from && a.WorkDate <= to).ToListAsync();
         var approved = await _db.WorkDaySelections
-            .Where(s => s.Status == ApprovalStatus.Approved && s.WorkDate >= monthStart && s.WorkDate <= today).ToListAsync();
+            .Where(s => s.Status == ApprovalStatus.Approved && s.WorkDate >= from && s.WorkDate <= to).ToListAsync();
         var holidays = await _db.Holidays.ToListAsync();
         var approvedRequests = await _db.AbsenceRequests.Where(r => r.Status == ApprovalStatus.Approved).ToListAsync();
         var students = await _db.Students.Include(s => s.User).OrderBy(s => s.User.FullName).ToListAsync();
 
         foreach (var student in students)
         {
-            var hours = await AttendanceHistory.GetWorkedHoursThisMonthAsync(_db, student.Id, rules.HoursPerDay);
+            var hours = await AttendanceHistory.GetWorkedHoursAsync(_db, student.Id, rules.HoursPerDay, from, to);
             var own = attendances.Where(a => a.StudentId == student.Id).ToList();
             var absences = AbsenceRules.CountAbsences(
                 approved.Where(s => s.StudentId == student.Id).ToList(), own, holidays,
@@ -50,7 +59,7 @@ public class ReportLoader
             model.LateCount += lateCount;
             if (workedDays > 0) model.WorkingStudents++;
 
-            // Puantajda sadece bu ay kaydı (giriş ya da onaylı gün) olan öğrenciler yer alır
+            // Puantajda sadece aralıkta kaydı (giriş ya da onaylı gün) olan öğrenciler yer alır
             var hasRecord = own.Count > 0 || approved.Any(s => s.StudentId == student.Id);
             if (!hasRecord) continue;
             model.Rows.Add(new ReportRow

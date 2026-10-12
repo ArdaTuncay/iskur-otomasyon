@@ -17,6 +17,7 @@ public static class DbSeeder
         ActivitySeeder.Add(db, term, elif, staff);
         ActivitySeeder.AddRequests(db, mert, zeynep);
         ExtraStudentsSeeder.Add(db, config, term, staff, departments, units);
+        ArchiveSeeder.Add(db, staff, elif, mert, zeynep);
 
         db.SaveChanges();
     }

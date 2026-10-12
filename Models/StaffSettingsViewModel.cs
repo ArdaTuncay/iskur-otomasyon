@@ -7,8 +7,8 @@ public class StaffSettingsViewModel
     public HolidayForm NewHoliday { get; set; } = new();
     public bool HolidayFormOpen { get; set; }      // tatil formunda hata varsa açık kalır
 
-    public List<Term> Terms { get; set; } = new();          // aktif dönem seçici (şimdilik sadece görüntü)
-    public List<Term> ArchivedTerms { get; set; } = new();  // aktif olmayan dönemler
+    public List<Term> Terms { get; set; } = new();          // aktif dönem seçici: aktif ve bitmemiş dönemler
+    public List<Term> ArchivedTerms { get; set; } = new();  // bitmiş, aktif olmayan dönemler
     public List<HolidayRow> Holidays { get; set; } = new();
     public List<AuditRow> AuditLogs { get; set; } = new();
 
@@ -20,6 +20,7 @@ public class StaffSettingsViewModel
 // "Ayarları kaydet" ile gelen alanlar (dönem tarihleri + çalışma kuralları)
 public class SettingsForm
 {
+    public int TermId { get; set; }                 // seçicide seçili dönem; tarihler bu döneme yazılır
     public DateOnly? TermStart { get; set; }
     public DateOnly? TermEnd { get; set; }
     public int MinDays { get; set; }

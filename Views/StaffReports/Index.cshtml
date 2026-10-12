@@ -13,7 +13,7 @@
     </div>
     <div class="reports-actions">
         @* Tasarımdaki adlar korundu: ilki CSV indirir, ikincisi yazdır penceresini açar *@
-        <a class="btn btn--outline reports-actions__button" asp-controller="StaffReports" asp-action="Csv">Excel olarak indir</a>
+        <a class="btn btn--outline reports-actions__button" asp-controller="StaffReports" asp-action="Csv" asp-route-termId="@Model.TermId">Excel olarak indir</a>
         <button type="button" class="btn reports-actions__button" id="printButton">PDF olarak indir</button>
     </div>
 </header>
@@ -39,14 +39,15 @@
 
 <div class="dashboard-layout">
     <section class="card reports-table">
-        <h2 class="dashboard-title">Aylık puantaj</h2>
+        @* Arşivden açıldıysa tablo o dönemi gösterir *@
+        <h2 class="dashboard-title">@(Model.IsTerm ? "Dönem puantajı" : "Aylık puantaj")</h2>
         <div class="table-scroll">
             <table class="data-table">
                 <thead><tr><th>Öğrenci</th><th>Çalışılan gün</th><th>Toplam saat</th><th>Geç giriş</th><th>Devamsızlık</th></tr></thead>
                 <tbody>
                     @if (Model.Rows.Count == 0)
                     {
-                        <tr><td colspan="5" class="students-table__empty">Bu ay için kayıt yok.</td></tr>
+                        <tr><td colspan="5" class="students-table__empty">@(Model.IsTerm ? "Bu dönem için kayıt yok." : "Bu ay için kayıt yok.")</td></tr>
                     }
                     @foreach (var row in Model.Rows.Take(maxRows))
                     {

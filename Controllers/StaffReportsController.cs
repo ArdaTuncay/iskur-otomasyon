@@ -1,11 +1,14 @@
 using System.Text;
 using IskurOtomasyon.Data;
+using IskurOtomasyon.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Controllers;
 
 // Personel Raporlar sayfası (/Staff/Reports): bu ayın başından bugüne sayılar, aylık puantaj, doluluk.
+// Ayarlar'daki arşivden "Kayıtları görüntüle" ile açılırsa (?termId=3) aynı hesaplar o dönemin tarihleriyle yapılır.
 // "Excel olarak indir" puantajı CSV olarak verir; "PDF olarak indir" tarayıcının yazdır penceresini açar (reports.js).
 [Authorize(Roles = "Staff")]
 [Route("Staff/Reports")]
@@ -19,18 +22,21 @@ public class StaffReportsController : Controller
     }
 
     [HttpGet("")]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(int? termId)
     {
-        var model = await new ReportLoader(_db).LoadAsync();
-        return View(model);
+        var term = await FindTermAsync(termId);
+        if (termId != null && term == null) return NotFound();
+        return View(await new ReportLoader(_db).LoadAsync(term));
     }
 
-    // Aylık puantaj CSV olarak. Ek paket yok: metin elle yazılır.
+    // Puantaj CSV olarak (bu ay ya da arşivdeki dönem). Ek paket yok: metin elle yazılır.
     // Noktalı virgül: Türkçe Excel'in ayırıcısı. BOM: Excel'in dosyayı UTF-8 okuyup Türkçe harfleri bozmaması için.
     [HttpGet("Csv")]
-    public async Task<IActionResult> Csv()
+    public async Task<IActionResult> Csv(int? termId)
     {
-        var model = await new ReportLoader(_db).LoadAsync();
+        var term = await FindTermAsync(termId);
+        if (termId != null && term == null) return NotFound();
+        var model = await new ReportLoader(_db).LoadAsync(term);
         var csv = new StringBuilder();
         csv.AppendLine("Öğrenci;Çalışılan gün;Toplam saat;Geç giriş;Devamsızlık");
         foreach (var row in model.Rows)
@@ -40,7 +46,15 @@ public class StaffReportsController : Controller
 
         var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(csv.ToString())).ToArray();
         var today = DateTime.Now;
-        return File(bytes, "text/csv; charset=utf-8", $"raporlar-{today:yyyy}-{today:MM}.csv");
+        var fileName = term == null ? $"raporlar-{today:yyyy}-{today:MM}.csv" : $"raporlar-donem-{term.StartDate:yyyy-MM}.csv";
+        return File(bytes, "text/csv; charset=utf-8", fileName);
+    }
+
+    // ?termId= verildiyse o dönem, verilmediyse null (bu ay)
+    private async Task<Term?> FindTermAsync(int? termId)
+    {
+        if (termId == null) return null;
+        return await _db.Terms.FirstOrDefaultAsync(t => t.Id == termId);
     }
 
     // Bir metin hücresi. =, +, - ya da @ ile başlarsa Excel onu formül sanıp çalıştırabilir:

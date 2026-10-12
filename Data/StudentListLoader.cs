@@ -94,7 +94,7 @@ public class StudentListLoader
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
         var lessons = await _db.Lessons.Where(l => l.StudentId == student.Id && l.Term.IsActive).ToListAsync();
         var approved = await _db.WorkDaySelections
-            .Where(s => s.StudentId == student.Id && s.Status == ApprovalStatus.Approved).ToListAsync();
+            .Where(s => s.StudentId == student.Id && s.Status == ApprovalStatus.Approved && s.Term.IsActive).ToListAsync();   // sadece aktif dönem
         var attendances = await _db.Attendances.Where(a => a.StudentId == student.Id).ToListAsync();
         var holidays = await _db.Holidays.ToListAsync();
         var approvedRequests = await _db.AbsenceRequests

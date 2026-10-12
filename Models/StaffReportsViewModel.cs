@@ -1,8 +1,10 @@
 namespace IskurOtomasyon.Models;
 
-// Personel Raporlar sayfasının verisi: içinde bulunulan ayın başından bugüne. Tablo değildir.
+// Personel Raporlar sayfasının verisi: içinde bulunulan ayın başından bugüne ya da arşivdeki bir dönem. Tablo değildir.
 public class StaffReportsViewModel
 {
+    public int? TermId { get; set; }                 // arşivden açıldıysa dönem; null ise bu ay
+    public bool IsTerm => TermId != null;
     public string PeriodText { get; set; } = "";     // "Ekim 2026 · 1 – 8 Ekim · Tüm birimler"
     public int TotalHours { get; set; }
     public int WorkingStudents { get; set; }

@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Controllers;
 
-// Personel Ayarlar sayfası (/Staff/Settings): dönem tarihleri, çalışma kuralları, tatil/muafiyet günleri.
+// Personel Ayarlar sayfası (/Staff/Settings): aktif dönem ve tarihleri, çalışma kuralları, tatil/muafiyet günleri.
 // Her değişiklik AuditLogs'a, değişiklikle aynı SaveChanges içinde bir satır olarak yazılır.
 [Authorize(Roles = "Staff")]
 [Route("Staff/Settings")]
@@ -34,7 +34,8 @@ public class StaffSettingsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Save(SettingsForm form)
     {
-        var error = SettingsRules.Validate(form);
+        var selected = await _db.Terms.FirstOrDefaultAsync(t => t.Id == form.TermId);
+        var error = SettingsRules.Validate(form, selected, DateOnly.FromDateTime(DateTime.Now));
         if (error != null)
         {
             var model = await new SettingsPageLoader(_db).LoadAsync(form);   // yazılan değerler kaybolmasın
@@ -45,6 +46,18 @@ public class StaffSettingsController : Controller
         var settings = await _db.Settings.ToListAsync();
         var current = new WorkDayRules(settings);   // mevcut değerler (metinden sayıya/saate çevrilmiş)
         var term = await _db.Terms.FirstAsync(t => t.IsActive);
+        await using var transaction = await _db.Database.BeginTransactionAsync();
+
+        // Aktif dönem değişti: önce eskisi pasif yapılıp kaydedilir, sonra yenisi aktif olur
+        // (veritabanındaki unique index aynı anda iki aktif dönemi engeller)
+        if (selected!.Id != term.Id)
+        {
+            term.IsActive = false;
+            await _db.SaveChangesAsync();
+            selected.IsActive = true;
+            Log("Dönem değişikliği", $"Aktif dönem {term.Name} yerine {selected.Name} yapıldı");
+            term = selected;
+        }
 
         Change(settings, SettingKeys.MinDaysPerWeek, form.MinDays.ToString(),
             $"Haftalık en az gün {TurkishText.FromTo(current.MinDaysPerWeek, form.MinDays)} değiştirildi");
@@ -67,6 +80,7 @@ public class StaffSettingsController : Controller
         }
 
         await _db.SaveChangesAsync();   // ayarlar ve işlem kayıtları birlikte kaydedilir
+        await transaction.CommitAsync();
         TempData["SettingsSaved"] = true;
         return RedirectToAction("Index");
     }

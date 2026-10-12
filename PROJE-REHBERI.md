@@ -20,7 +20,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 
 **Aşama 6'da kalanlar:**
 - **Bildirimler:** Profil ve Ayarlar'daki anahtarlar pasif, e-posta gönderimi yok.
-- **Pasif düğmeler:** arşivde "Kayıtları görüntüle", dönem değiştirme, "Şifremi unuttum".
+- **Pasif düğme:** "Şifremi unuttum".
 - **Hata mesajları ve temizlik:** genel gözden geçirme.
 - **Plan dışı:** otomatik test projesi yok (testler elle yazılan betiklerle yapıldı); uygulama internete yayınlanmadı.
 
@@ -49,7 +49,8 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | `Data/DbSeeder.cs` | Veritabanı boşsa örnek veriyi ekler: `AddBasics` (bölüm, birim, dönem, ayar), `AddUsers` (personel ve 3 öğrenci), `AddLessons` (dersler). Tekrar çalışınca çiftlemez. |
 | `Data/ActivitySeeder.cs` | Elif Kaya için örnek hareketler: geçen haftanın onaylı günleri + giriş/çıkış kayıtları, bu haftanın onaylı Salı/Perşembe seçimleri. Ayrıca iki örnek talep: Mert için gelecek haftaya izin, Zeynep için bugüne mazeret. Tarihler seed'in çalıştığı güne göre hesaplanır. |
 | `Data/ExtraStudentsSeeder.cs` | Öğrenciler sayfası için 6 örnek öğrenci daha (tasarımdaki uydurma veriler): yoğun gününde bir ders, bu haftanın onaylı bir iki günü ve gelecek haftanın aynı günlerinde onay bekleyen seçimler. Hepsi aynı demo öğrenci şifresini kullanır. |
-| `Data/StudentListLoader.cs` | Öğrenciler sayfası: arama/filtre sonucu, tablo satırları, durum çipi ve seçili öğrencinin detayı (saat, devamsızlık, haftalık yoğunluk). |
+| `Data/ArchiveSeeder.cs` | Ayarlar için örnek dönemler: iki geçmiş dönem (arşiv) ve bir sonraki dönem; 2025–2026 Bahar'a üç öğrencinin Mart kayıtları (biri geç, biri devamsız). |
+| `Data/StudentListLoader.cs` | Öğrenciler sayfası: arama/filtre sonucu, tablo satırları, durum çipi ve seçili öğrencinin detayı (saat, aktif dönemdeki devamsızlık, haftalık yoğunluk). |
 | `Data/ApprovalDecision.cs` | Onaylar'daki Onayla / Reddet / Geri al kararını yazar, Geri al kurallarını (giriş, kontenjan) kontrol eder ve her karar için işlem kaydı ekler. |
 | `Data/AttachmentStore.cs` | İzin / mazeret belgelerini `App_Data/uploads/` klasörüne kaydeder ve okur; dosya türü ve boyut kuralları burada. |
 | `Data/SelectionWeekLoader.cs` | Gün Seçimi'nin haftasını hazırlar (gelecek hafta, her günün durumu). Sayfa gösterilirken ve kayıt doğrulanırken aynı kod kullanılır. |
@@ -194,8 +195,9 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 
 ## Personel Raporlar (`/Staff/Reports`)
 
-- **Dönem:** her zaman içinde bulunulan ayın 1'inden bugüne (ay seçici yok). Alt başlık: "Ekim 2026 · 1 – 8 Ekim · Tüm birimler". Bütün hesaplar `Data/ReportLoader.cs` içinde.
-- **Dört sayı:** *Toplam çalışma saati* = her öğrencinin `AttendanceHistory.GetWorkedHoursThisMonthAsync` sonucunun toplamı (Öğrenciler > "Bu ay çalışılan" ile aynı kod). *Çalışan öğrenci* = bu ay en az bir tamamlanmış (çıkışı yapılmış) günü olan öğrenci. *Geç giriş* = bu ayki `IsLate` kayıtları. *Devamsızlık* = `AbsenceRules.CountAbsences`, sadece bu ayın onaylı günleriyle çağrılır.
+- **Dönem:** içinde bulunulan ayın 1'inden bugüne (ay seçici yok). Alt başlık: "Ekim 2026 · 1 – 8 Ekim · Tüm birimler". Bütün hesaplar `Data/ReportLoader.cs` içinde.
+- **Arşiv görünümü:** Ayarlar > Geçmiş dönemler > "Kayıtları görüntüle" aynı sayfayı `?termId=` ile açar. Bütün hesaplar o dönemin başlangıcından bitişine (bitmediyse bugüne) yapılır. Alt başlık "2025–2026 Bahar · 16 Şubat – 12 Haziran 2026 · Tüm birimler" olur, tablo başlığı "Dönem puantajı" olur. "Excel olarak indir" o dönemin CSV'sini verir. Gün bazlı doluluk ve birim grafiği her zaman bugünü gösterir. Olmayan dönem 404 döner.
+- **Dört sayı:** *Toplam çalışma saati* = her öğrencinin `AttendanceHistory.GetWorkedHoursAsync` (tarih aralığıyla) sonucunun toplamı (Öğrenciler > "Bu ay çalışılan" ile aynı kod). *Çalışan öğrenci* = bu ay en az bir tamamlanmış (çıkışı yapılmış) günü olan öğrenci. *Geç giriş* = bu ayki `IsLate` kayıtları. *Devamsızlık* = `AbsenceRules.CountAbsences`, sadece bu ayın onaylı günleriyle çağrılır.
 - **Aylık puantaj:** bu ay kaydı (giriş ya da onaylı gün) olan öğrenciler, ada göre. Çalışılan gün = tamamlanmış gün; saat, geç giriş ve devamsızlık yukarıdakiyle aynı kuralla. İlk 25 satır; fazlası varsa "n öğrenci, ilk 25 gösteriliyor"; kayıt yoksa "Bu ay için kayıt yok."
 - **Gün bazlı doluluk:** bu haftanın Pzt–Cum günleri; her gün için bütün birimlerin `WorkDayRules.CountQuotaUsed` (bekleyen + onaylı) toplamı. Kesikli çizgi toplam günlük kontenjandır (174 px); çubuk yüksekliği = kullanılan ÷ toplam × 174 px. Sadece HTML ve CSS, grafik kütüphanesi yok.
 - **En çok öğrenci çalışan birimler:** `Students` tablosuna göre en kalabalık 5 birim (eşitlikte ada göre), çubuk genişliği en kalabalık birime oranlı. Öğrencisi olmayan birim listelenmez.
@@ -206,7 +208,10 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 
 ## Personel Ayarlar (`/Staff/Settings`)
 
-- **Dönem:** "Aktif dönem" seçici `Terms` tablosundaki dönemleri gösterir, aktif olan seçili. Dönem değiştirme kodu yok: seçici forma gönderilmez, sadece görüntüdür. Başlangıç/Bitiş aktif dönemin tarihleridir ve kaydedilir (başlangıç bitişten önce olmalı). "Geçmiş dönemler" = aktif olmayan dönemler, yoksa "Arşivlenmiş dönem yok."; "Kayıtları görüntüle" pasif.
+- **Dönem:** "Aktif dönem" seçici aktif dönemi ve henüz bitmemiş dönemleri gösterir (`SettingsRules.IsSelectableTerm`). Seçici değişince Başlangıç/Bitiş o dönemin tarihlerini gösterir (`settings.js`); kayıt "Ayarları kaydet" ile yapılır ve tarihler seçilen döneme yazılır.
+  - **Aktif dönem değişince:** eski dönem pasif yapılıp kaydedilir, sonra yenisi aktif olur, ikisi tek transaction içinde. İki adım gerekiyor çünkü veritabanındaki unique index aynı anda iki aktif dönemi engeller. İşlem kaydı: "Aktif dönem X yerine Y yapıldı". Bitmiş ya da olmayan bir dönem gönderilirse "Seçilen dönem geçersiz." yazar, hiçbir şey kaydedilmez.
+  - **Etkisi:** dersler, gün seçimleri ve tatiller döneme bağlıdır. Yeni dönemde öğrencinin dersi yoktur; öğrenci programını Ders Programı sayfasından CSV ile yükler. Yeni dönem oluşturma tasarımda yok; dönemler şimdilik seed'den gelir.
+  - **Geçmiş dönemler (arşiv):** bitmiş ve aktif olmayan dönemler, en yeni üstte; yoksa "Arşivlenmiş dönem yok.". "Kayıtları görüntüle" Raporlar sayfasını o dönemin tarihleriyle açar (`/Staff/Reports?termId=3`).
 - **Çalışma kuralları:** en az / en fazla gün (− / +, 1–5, en az ≤ en fazla), çalışma başlangıç / bitiş saati, QR yenileme süresi (15/30/60 sn), geç giriş toleransı (5/15/30 dk). Hepsi `Settings` tablosundan okunur ve oraya yazılır; diğer sayfalar zaten `WorkDayRules` ile buradan okuduğu için değişiklik hemen her yere yansır (Gün Seçimi sayacı ve kuralı, Ana Sayfa saati, ders çakışması, QR penceresi, geç giriş kararı).
 - **"Ayarları kaydet":** tek POST + antiforgery, sadece `Staff`. Önce her şey doğrulanır (`SettingsRules`); biri bile geçersizse hiçbir şey kaydedilmez, kırmızı kutu çıkar ve yazılan değerler yerinde kalır. Başarılıysa yeşil "Ayarlar kaydedildi" çipi. Düğme başlıkta, form aşağıda; HTML'in `form="settingsForm"` özelliği ikisini bağlar.
 - **İşlem kaydı:** değişen her ayar ya da dönem tarihi için bir `AuditLogs` satırı, ayarlarla aynı `SaveChanges` içinde ("Haftalık en fazla gün 3'ten 2'ye değiştirildi"). Değişiklik yoksa satır yazılmaz.

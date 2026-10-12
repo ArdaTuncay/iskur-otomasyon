@@ -7,14 +7,20 @@ namespace IskurOtomasyon.Data;
 // her yerde aynı koddan gelir.
 public static class AttendanceHistory
 {
-    // Bu ay çıkışı yapılmış (tamamlanmış) her gün, günlük çalışma saati kadar sayılır (09:00–16:00 için 7)
+    // Bu ay çalışılan saat
     public static async Task<int> GetWorkedHoursThisMonthAsync(AppDbContext db, int studentId, int hoursPerDay)
     {
         var today = DateOnly.FromDateTime(DateTime.Now);
         var monthStart = new DateOnly(today.Year, today.Month, 1);
+        return await GetWorkedHoursAsync(db, studentId, hoursPerDay, monthStart, monthStart.AddMonths(1).AddDays(-1));
+    }
+
+    // İki tarih arasında (ikisi de dahil) çıkışı yapılmış (tamamlanmış) her gün, günlük çalışma saati kadar sayılır
+    // (09:00–16:00 için 7). Raporlar'daki dönem görünümü de bunu kullanır.
+    public static async Task<int> GetWorkedHoursAsync(AppDbContext db, int studentId, int hoursPerDay, DateOnly from, DateOnly to)
+    {
         var completedDays = await db.Attendances.CountAsync(a =>
-            a.StudentId == studentId && a.CheckOutAt != null &&
-            a.WorkDate >= monthStart && a.WorkDate < monthStart.AddMonths(1));
+            a.StudentId == studentId && a.CheckOutAt != null && a.WorkDate >= from && a.WorkDate <= to);
         return completedDays * hoursPerDay;
     }
 
