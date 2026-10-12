@@ -45,6 +45,25 @@
     </section>
 }
 
-@* Program yükleme şimdilik yok: düğme bilerek pasif bırakıldı *@
-<button type="button" class="schedule-upload" disabled>Ders programını yükle (Excel / PDF)</button>
+@* Tasarımdaki düğme: gizli dosya seçiciyi açan etiket. Dosya seçilince form kendiliğinden gönderilir (schedule.js).
+   Tasarımdaki etiket korundu; yükleme CSV ile yapılır, biçim düğmenin altındaki notta yazar. *@
+<form asp-controller="StudentSchedule" asp-action="Upload" method="post" enctype="multipart/form-data" id="scheduleForm" class="schedule-upload-form">
+    @if (Model.UploadMessage != null)
+    {
+        <div class="form-message form-message--success">@Model.UploadMessage</div>
+    }
+    @if (Model.UploadError != null)
+    {
+        <div class="form-message form-message--error" role="alert">@Model.UploadError</div>
+    }
+    <label class="schedule-upload">
+        <input type="file" name="file" id="scheduleFile" accept=".csv" class="visually-hidden" />
+        Ders programını yükle (Excel / PDF)
+    </label>
+    <p class="schedule-upload-hint">Excel'de "CSV olarak kaydet" ile kaydedin. Her satır bir ders: Gün;Başlangıç;Bitiş;Ders (örn. Pazartesi;09:00;11:00;Veri Yapıları). Yüklenen dosya eski programın yerine geçer.</p>
+</form>
 <a asp-controller="StudentSelection" asp-action="Index" class="btn btn--block">Çalışma günlerini seç</a>
+
+@section Scripts {
+    <script src="~/js/schedule.js" asp-append-version="true"></script>
+}

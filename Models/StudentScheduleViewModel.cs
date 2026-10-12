@@ -7,6 +7,10 @@ public class StudentScheduleViewModel
     public string Department { get; set; } = "";
     public string WorkHours { get; set; } = "";     // "09:00–16:00"
     public List<ScheduleDay> Days { get; set; } = new();
+
+    // "Ders programını yükle" sonucu (biri dolu olur ya da ikisi de boş)
+    public string? UploadMessage { get; set; }
+    public string? UploadError { get; set; }
 }
 
 public class ScheduleDay

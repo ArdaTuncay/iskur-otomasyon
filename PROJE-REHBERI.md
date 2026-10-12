@@ -20,7 +20,6 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 
 **Aşama 6'da kalanlar:**
 - **Bildirimler:** Profil ve Ayarlar'daki anahtarlar pasif, e-posta gönderimi yok.
-- **İçe aktarma:** "Ders programını yükle (Excel / PDF)" pasif; dersler şimdilik seed'den geliyor.
 - **Pasif düğmeler:** arşivde "Kayıtları görüntüle", dönem değiştirme, "Şifremi unuttum".
 - **Hata mesajları ve temizlik:** genel gözden geçirme.
 - **Plan dışı:** otomatik test projesi yok (testler elle yazılan betiklerle yapıldı); uygulama internete yayınlanmadı.
@@ -42,6 +41,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | `Rules/QrToken.cs` | QR'ın içindeki imzalı, süreli değeri üretir ve doğrular (`birimNo.pencereNo.imza`, HMAC-SHA256). Veritabanında saklanmaz. |
 | `Rules/RequestRules.cs` | İzin / mazeret talebinin kuralları: açıklama zorunlu (en fazla 500), tarih kuralları, çakışan talep yasağı. |
 | `Rules/AbsenceRules.cs` | Devamsızlık kuralı (tabloda tutulmaz, hesaplanır): bugünden önceki onaylı gün; o gün giriş yok, tatil/muafiyet değil, onaylı izin/mazeret kapsamıyor. |
+| `Rules/ScheduleCsv.cs` | Ders programı CSV dosyasını okur (kodlama, ayırıcı, başlık satırı) ve satır satır kontrol eder. |
 | `Rules/SettingsRules.cs` | Ayarlar kaydedilmeden önceki kontroller: gün sayısı 1–5 ve en az ≤ en fazla, başlangıç saati < bitiş, izin verilen QR (15/30/60) ve tolerans (5/15/30) değerleri, dönem ve tatil tarihleri. |
 | `Rules/TurkishText.cs` | Sayılara doğru Türkçe eki getirir: "8'den 10'a", "10'dan 1'e" (işlem kayıtlarındaki cümle için). |
 | `Rules/DateText.cs` | Tarihleri ekranda yazılacak Türkçe metne çevirir: "19 – 23 Ekim", "19 – 23 Ekim haftası". |
@@ -71,6 +71,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | `wwwroot/js/requests.js` | İzin / Mazeret sayfasında tür değişince Bitiş alanını gösterir/gizler, etiketi ve açıklama metnini değiştirir; belge seçilince dosya adını yazar. |
 | `wwwroot/js/units.js` | Birimler sayfasında − / + düğmeleriyle kontenjanı ve toplamı anında günceller, sınırda düğmeyi pasifleştirir; "Yeni birim ekle" formunu açar. |
 | `wwwroot/js/settings.js` | Ayarlar: en az / en fazla gün − / + düğmeleri (1 ≤ en az ≤ en fazla ≤ 5), sınırda düğme soluk; "Tatil / muafiyet günü ekle" formunu açar. |
+| `wwwroot/js/schedule.js` | Ders Programı: dosya seçilince yükleme formunu gönderir. |
 | `wwwroot/js/reports.js` | Raporlar: "PDF olarak indir" düğmesi tarayıcının yazdır penceresini açar (`window.print()`). |
 | `wwwroot/js/qr.js` | Personel QR Ekranı: geri sayım, kodu süre dolmadan yenileme, birim seçimi, tam ekran. |
 | `design/` | Tasarım dosyaları ve kuralları (kod değil, referans). |
@@ -148,7 +149,11 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 - Başlık altı: aktif dönem · bölüm. Yeşil bilgi kutusundaki çalışma saati Settings'ten gelir.
 - Pazartesi–Cuma her gün bir kart, dersler başlangıç saatine göre sıralı. Dersi çalışma saatiyle çakışan gün "Yoğun gün · n saat" (`WorkDayRules.HasLessonConflict`), değilse "Seçilebilir · n saat" ve "Çalışma saatiyle çakışma yok."; ders yoksa "Seçilebilir · Ders yok" ve "Bu gün için ders kaydı yok." n = o günün toplam ders saati.
 - Öğrenci giriş yapan kullanıcıdan bulunur, sadece kendi programını görür.
-- **Bilerek bırakılan:** "Ders programını yükle (Excel / PDF)" pasif, yükleme kodu yok (sunum sade kalsın diye). Dersler şimdilik seed'den gelir.
+- **Ders programını yükle:** tasarımdaki düğme gizli bir dosya seçiciyi açar; dosya seçilince form kendiliğinden gönderilir (`schedule.js`). Yükleme **CSV** ile yapılır (Excel okumak yeni paket isterdi; kullanıcı kararı). Düğmenin etiketi tasarımdaki gibi "(Excel / PDF)" kaldı; altındaki küçük not biçimi anlatır (tasarımda yok).
+  - Biçim: her satır `Gün;Başlangıç;Bitiş;Ders`, örn. `Pazartesi;09:00;11:00;Veri Yapıları`. Virgül de ayırıcı olabilir, ilk satır "Gün" ile başlıyorsa başlık sayılır, tırnak içindeki ayırıcı bölmez.
+  - Kurallar (`Rules/ScheduleCsv.cs`): sadece `.csv`, en fazla 100 KB ve 40 ders; gün Pazartesi–Cuma ("Sali" gibi Türkçe harfsiz yazım da olur); saat `09:00` biçiminde ve başlangıç < bitiş; ders adı 1–100 karakter. Bir satır bile hatalıysa satır numarasıyla hata yazılır ve program değişmez.
+  - Kodlama: Excel CSV'yi bazen UTF-8, bazen Türkçe Windows kodlamasıyla (1254) kaydeder; önce UTF-8 denenir, olmazsa 1254 kullanılır.
+  - Geçerli dosya öğrencinin aktif dönemdeki **bütün derslerinin yerine geçer** (silme ve ekleme tek `SaveChanges`'ta). Mevcut gün seçimlerine dokunulmaz; yeni program sonraki seçimlerde ve "Yoğun gün" hesabında kullanılır.
 
 ## Öğrenci Profil (`/Student/Profile`)
 

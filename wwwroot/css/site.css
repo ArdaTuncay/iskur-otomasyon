@@ -913,6 +913,9 @@ a.profile-link:not([href]) { cursor: default; }
 .schedule-day__note { font-size: 13px; color: var(--color-text-muted); }
 .schedule-day__note--line { padding-top: 10px; border-top: 1px solid var(--color-divider); }
 .schedule-upload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 52px;
   border: 1px dashed var(--color-control-border);
   border-radius: var(--radius-control-lg);
@@ -920,7 +923,11 @@ a.profile-link:not([href]) { cursor: default; }
   color: var(--color-text);
   font-size: 14px;
   font-weight: 600;
+  cursor: pointer;
 }
+.schedule-upload:focus-within { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.schedule-upload-form { display: flex; flex-direction: column; gap: 8px; }
+.schedule-upload-hint { font-size: 12px; line-height: 1.5; color: var(--color-text-muted); }
 
 /* ==========================================================================
    Personel Ayarlar
