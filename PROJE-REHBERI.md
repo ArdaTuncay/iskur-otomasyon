@@ -4,6 +4,28 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 
 **Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, İzin / Mazeret, Profil, Ders Programı, Personel Genel Bakış, Öğrenciler, Birimler ve Kontenjan, Personel Onaylar, Raporlar, Ayarlar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor. Tasarımdaki bütün uygulama sayfaları yapıldı.
 
+## Aşama durumu
+
+Aşamalar `docs/PLAN.md`'deki plana göre.
+
+| Aşama | Kapsam | Durum |
+|---|---|---|
+| 0 · Kurulum | İskelet, git, veritabanı bağlantısı | Bitti |
+| 1 · Temel | Şema + migration, örnek veri, giriş ve roller, iki düzen | Bitti |
+| 2 · Çekirdek | Ana Sayfa, Gün Seçimi, QR giriş/çıkış, Onaylar, QR Ekranı | Bitti (QR telefonla da denendi) |
+| 3 · Yönetim | Genel Bakış, Öğrenciler, Birimler, Ayarlar | Bitti |
+| 4 · Öğrenci tarafı | İzin / Mazeret, Ders Programı, Profil | Bitti |
+| 5 · Raporlar | Puantaj, doluluk, birim grafiği, Excel (CSV) / PDF (yazdır) | Bitti |
+| 6 · Cila | Bildirimler, işlem kayıtları, içe aktarma, hata mesajları, temizlik | Başlamadı (işlem kayıtları kısmen var) |
+
+**Aşama 6'da kalanlar:**
+- **İşlem kayıtları:** Birimler ve Ayarlar yazıyor; Onaylar kararları (gün seçimi, izin/mazeret) henüz yazmıyor.
+- **Bildirimler:** Profil ve Ayarlar'daki anahtarlar pasif, e-posta gönderimi yok.
+- **İçe aktarma:** "Ders programını yükle (Excel / PDF)" pasif; dersler şimdilik seed'den geliyor.
+- **Pasif düğmeler:** "Belge ekle", arşivde "Kayıtları görüntüle", "Yeni birim ekle", dönem değiştirme, "Şifremi unuttum".
+- **Hata mesajları ve temizlik:** genel gözden geçirme.
+- **Plan dışı:** otomatik test projesi yok (testler elle yazılan betiklerle yapıldı); uygulama internete yayınlanmadı.
+
 ## Klasörler ve önemli dosyalar
 
 | Yer | Ne işe yarar |
