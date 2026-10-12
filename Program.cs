@@ -36,6 +36,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// Gövdesiz hata cevabında (örn. 404: olmayan adres) boş sayfa yerine hata sayfası gösterilir
+app.UseStatusCodePagesWithReExecute("/Home/Error", "?code={0}");
+
 app.UseRequestLocalization("tr-TR");   // tarih ve saatler Türkçe gösterilir (Salı, 13 Ekim)
 app.UseRouting();
 app.UseAuthentication();   // cookie'den "bu kim" bilgisini okur (UseAuthorization'dan önce olmalı)

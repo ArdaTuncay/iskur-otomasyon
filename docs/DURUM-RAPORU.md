@@ -38,7 +38,7 @@ dotnet run --launch-profile http          # http://localhost:5166
   Bilgisayarda sayfa **IP adresiyle** açılmalı, çünkü QR'ın içindeki adres istekteki adresten üretiliyor. Ağ ve güvenlik duvarı komutlarını kullanıcı kendisi çalıştırır.
 - **Demo kullanıcılar:**
   - Personel: `1001`.
-  - Öğrenciler: `2401018` Elif Kaya, `2401034` Mert Yıldız, `2401052` Zeynep Aydın, artı 6 örnek öğrenci. Numaraları `Data/ExtraStudentsSeeder.cs` içinde.
+  - Öğrenciler: `101` Elif Kaya, `102` Mert Yıldız, `103` Zeynep Aydın, `104`–`109` 6 örnek öğrenci (`Data/ExtraStudentsSeeder.cs`).
   - Örnek veriler uydurmadır, gerçek kişi verisi değildir.
 
 ## 4. Mimari
@@ -165,7 +165,7 @@ Settings anahtarları (`SettingKeys`): `MinDaysPerWeek`=1, `MaxDaysPerWeek`=3, `
 
 `docs/PLAN.md` aşamaları: 0 Kurulum, 1 Temel, 2 Çekirdek, 3 Yönetim, 4 Öğrenci tarafı, 5 Raporlar — **hepsi bitti**. **Aşama 6 · Cila başlamadı.** Kalanlar:
 
-1. **İşlem kayıtları:** Birimler ve Ayarlar yazıyor. Onaylar kararları (örn. "Mert Yıldız'ın izin talebi onaylandı", tasarımdaki örnek) henüz yazmıyor. Küçük iş, önerilen ilk adım.
+1. ~~İşlem kayıtları~~: 13 Ekim'de bitti; Onaylar kararları da yazılıyor.
 2. **E-posta bildirimleri:** anahtarlar pasif. Mail hesabı/SMTP ayarı kararı gerekiyor.
 3. **Ders programı içe aktarma:** "Ders programını yükle (Excel / PDF)" pasif. Excel okumak yeni NuGet paketi ister (önce sorulmalı); CSV ile paketsiz yapılabilir.
 4. **Diğer pasif düğmeler:** "Belge ekle" (dosyalar wwwroot dışında saklanmalı), arşivde "Kayıtları görüntüle", "Yeni birim ekle", dönem değiştirme, "Şifremi unuttum".
@@ -179,7 +179,6 @@ Hocayla konuşulacak kararlar (`PROJE-REHBERI.md` → "Değişebilecek kararlar"
 - Onaylı izinli günlerin Gün Seçimi'nde kilitlenip kilitlenmeyeceği.
 
 Bilinen sınırlar:
-- Reddedilmiş günü "Geri al" ile bekliyora döndürürken kontenjan yeniden kontrol edilmez.
 - Örnek veri birkaç gün sonra bayatlar.
 
 ## 11. Çalışma kuralları (yeni katılan için özet; tamamı `CLAUDE.md`'de)

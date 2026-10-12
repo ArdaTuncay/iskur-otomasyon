@@ -16,10 +16,9 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | 3 · Yönetim | Genel Bakış, Öğrenciler, Birimler, Ayarlar | Bitti |
 | 4 · Öğrenci tarafı | İzin / Mazeret, Ders Programı, Profil | Bitti |
 | 5 · Raporlar | Puantaj, doluluk, birim grafiği, Excel (CSV) / PDF (yazdır) | Bitti |
-| 6 · Cila | Bildirimler, işlem kayıtları, içe aktarma, hata mesajları, temizlik | Başlamadı (işlem kayıtları kısmen var) |
+| 6 · Cila | Bildirimler, işlem kayıtları, içe aktarma, hata mesajları, temizlik | Başladı (işlem kayıtları ve 404 sayfası bitti) |
 
 **Aşama 6'da kalanlar:**
-- **İşlem kayıtları:** Birimler ve Ayarlar yazıyor; Onaylar kararları (gün seçimi, izin/mazeret) henüz yazmıyor.
 - **Bildirimler:** Profil ve Ayarlar'daki anahtarlar pasif, e-posta gönderimi yok.
 - **İçe aktarma:** "Ders programını yükle (Excel / PDF)" pasif; dersler şimdilik seed'den geliyor.
 - **Pasif düğmeler:** "Belge ekle", arşivde "Kayıtları görüntüle", "Yeni birim ekle", dönem değiştirme, "Şifremi unuttum".
@@ -49,8 +48,10 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | `Data/AppDbContext.cs` | Uygulamanın veritabanıyla konuştuğu sınıf; tabloları ve kuralları (benzersizlik, silme davranışı) tanımlar. |
 | `Data/DbSeeder.cs` | Veritabanı boşsa örnek veriyi ekler: `AddBasics` (bölüm, birim, dönem, ayar), `AddUsers` (personel ve 3 öğrenci), `AddLessons` (dersler). Tekrar çalışınca çiftlemez. |
 | `Data/ActivitySeeder.cs` | Elif Kaya için örnek hareketler: geçen haftanın onaylı günleri + giriş/çıkış kayıtları, bu haftanın onaylı Salı/Perşembe seçimleri. Ayrıca iki örnek talep: Mert için gelecek haftaya izin, Zeynep için bugüne mazeret. Tarihler seed'in çalıştığı güne göre hesaplanır. |
-| `Data/ExtraStudentsSeeder.cs` | Öğrenciler sayfası için 6 örnek öğrenci daha (tasarımdaki uydurma veriler): yoğun gününde bir ders ve bu haftanın onaylı bir iki günü. Hepsi aynı demo öğrenci şifresini kullanır. |
+| `Data/ExtraStudentsSeeder.cs` | Öğrenciler sayfası için 6 örnek öğrenci daha (tasarımdaki uydurma veriler): yoğun gününde bir ders, bu haftanın onaylı bir iki günü ve gelecek haftanın aynı günlerinde onay bekleyen seçimler. Hepsi aynı demo öğrenci şifresini kullanır. |
 | `Data/StudentListLoader.cs` | Öğrenciler sayfası: arama/filtre sonucu, tablo satırları, durum çipi ve seçili öğrencinin detayı (saat, devamsızlık, haftalık yoğunluk). |
+| `Data/ApprovalDecision.cs` | Onaylar'daki Onayla / Reddet / Geri al kararını yazar, Geri al kurallarını (giriş, kontenjan) kontrol eder ve her karar için işlem kaydı ekler. |
+| `Data/SelectionWeekLoader.cs` | Gün Seçimi'nin haftasını hazırlar (gelecek hafta, her günün durumu). Sayfa gösterilirken ve kayıt doğrulanırken aynı kod kullanılır. |
 | `Data/ApprovalRowLoader.cs` | Onaylar sayfasının listelerini veritabanından okuyup hazırlar (gün seçimlerini öğrenci + hafta + durum bazında gruplar, notları üretir). Controller küçük kalsın diye ayrıldı. |
 | `Data/DashboardLoader.cs` | Genel Bakış'ın dört sayısını, bugünün çalışma listesini ve bekleyen onay sayılarını hazırlar. Bekleyen sayılar Onaylar sayfasıyla aynı olsun diye `ApprovalRowLoader`'dan alınır. |
 | `Data/QrScanEvaluator.cs` | Bir QR okutmasının kurallarını sırayla uygular (token, onaylı gün, birim, giriş/çıkış sırası) ve hata mesajlarını üretir. |
@@ -61,7 +62,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | `Views/Account/Login.cshtml` | Giriş sayfası; menüsüz, sadece `_Layout` kullanır. |
 | `Views/Shared/_LogoutForm.cshtml` | "Çıkış Yap" formu (POST + antiforgery). Personel yan menüsü ve öğrenci Profil sayfası aynı formu kullanır. |
 | `Views/Student/`, `Views/StudentSelection/`, `Views/StudentQr/`, `Views/StudentProfile/`, `Views/Staff/`, `Views/StaffApprovals/`, `Views/StaffQr/`, `Views/StaffSettings/`, `Views/StaffReports/` | Sayfaların HTML şablonları (Razor); klasör adı controller adıyla aynı. |
-| `Views/Shared/` | Ortak parçalar: düzenler, menü simgeleri, hata sayfası. |
+| `Views/Shared/` | Ortak parçalar: düzenler, menü simgeleri, hata sayfası. Olmayan bir adres açılınca (404) aynı sayfa "Sayfa bulunamadı" gösterir (`Program.cs` → `UseStatusCodePagesWithReExecute`). Tasarımda yok, kullanıcı onayıyla eklendi. |
 | `Views/_ViewImports.cshtml` | Bütün view'larda geçerli ortak `using` ve tag helper tanımı. |
 | `Views/_ViewStart.cshtml` | Her sayfadan önce çalışır, varsayılan düzeni seçer. |
 | `wwwroot/css/site.css` | Tek stil dosyası: tasarım değişkenleri, ortak bileşenler, iki düzenin ve giriş sayfasının stili.  |
@@ -210,13 +211,13 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 
 - **İki sekme:** "Gün seçimleri (n)" ve "İzin / Mazeret (n)"; n = bekleyen satır sayısı. Sekme bir bağlantıdır (`?tab=day` / `?tab=request`), JavaScript gerekmez.
 - **Gün seçimleri gruplanır:** aynı öğrencinin aynı haftadaki, aynı durumdaki günleri tek satırdır ("Salı, Perşembe · 19 – 23 Ekim haftası"). Not satırı: ders çakışması var/yok (Ana Sayfa ile aynı `WorkDayRules` kuralı) ve birimin o günlerdeki dolu kontenjanı (bekleyen + onaylı, öğrencinin kendisi dahil).
-- **Karar:** Onayla / Reddet grubun bütün günlerini birlikte günceller ve `DecidedByUserId` ile `DecidedAt` alanlarını doldurur. Geri al durumu `Pending` yapar ve bu iki alanı temizler. Girişi (`Attendance`) olan günün kararı geri alınamaz: düğme gösterilmez, sunucu da reddeder.
+- **Karar:** Onayla / Reddet grubun bütün günlerini birlikte günceller ve `DecidedByUserId` ile `DecidedAt` alanlarını doldurur. Geri al durumu `Pending` yapar ve bu iki alanı temizler. Girişi (`Attendance`) olan günün kararı geri alınamaz: düğme gösterilmez, sunucu da reddeder. Reddedilen gün bekliyora dönerken birimin o günkü kontenjanında yer olmalı; yoksa "birim kontenjanı dolu" uyarısı çıkar (birim satırı Gün Seçimi'ndeki gibi `UPDLOCK` ile kilitlenir). Kodu `Data/ApprovalDecision.cs`'te.
+- **İşlem kaydı:** her karar `AuditLogs`'a bir satır yazar, kararla aynı transaction içinde: "Mert Yıldız'ın izin talebi onaylandı", "Elif Kaya'nın 20 Ekim çalışma günü reddedildi", "... kararı geri alındı". İsimdeki ek `TurkishText.Genitive` ile üretilir.
 - **Listede ne görünür:** bekleyen kayıtlar + **bugün karar verilenler** (çip + "Geri al" ile). Önceki günlerde verilen kararlar listeden çıkar; yani Geri al sadece karar günü içinde yapılabilir.
 - **Toplu onay:** sayfada görünen bekleyen kayıtların numaraları forma gizli alan olarak eklenir. Bu sırada liste başka bir personel tarafından değiştirilmişse hiçbir şey yapılmaz.
 - **Eşzamanlılık:** karar tek komutla ve koşullu yazılır (`UPDATE ... WHERE Status = beklenen durum`, bir transaction içinde). İki personel aynı kaydı aynı anda değiştirmeye çalışırsa ikincisinin koşulu tutmaz, o kayıtlar değişmez, işlem iptal edilir ve "Bazı kayıtlar başka bir personel tarafından değiştirilmişti..." uyarısı çıkar. Sonuç her zaman tutarlıdır: bir grubun bütün günleri aynı durumda kalır.
 - **Güvenlik:** controller sadece `Staff` rolüne açık, kararlar POST ve antiforgery korumalı.
 - **Tasarımda olmayan durumlar:** liste boşsa "Bekleyen kayıt yok" satırı, bekleyen yoksa "Bu sekmedekilerin tümünü onayla" pasif, çakışma uyarısı sayfanın üstünde hata renkli kutuda görünür.
-- **Bilinen sınır:** reddedilmiş bir günü Geri al ile bekliyora döndürürken kontenjan yeniden kontrol edilmez (arada başkası yeri doldurmuşsa kontenjan aşılabilir).
 
 ## QR ile giriş / çıkış
 
@@ -244,7 +245,7 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 
 ## Değişebilecek kararlar (hocayla konuşulacak)
 
-- **Gün Seçimi hangi haftayı gösterir:** şu an gelecek hafta. Hoca "bu hafta" ya da aylık seçim isterse `StudentSelectionController.LoadWeekAsync` içindeki Pazartesi hesabı (`.AddDays(7)`) ve 5 günlük döngü değişir. Seçimler gerçek tarih olarak saklandığı için veritabanı değişmez.
+- **Gün Seçimi hangi haftayı gösterir:** şu an gelecek hafta. Hoca "bu hafta" ya da aylık seçim isterse `SelectionWeekLoader.LoadAsync` içindeki Pazartesi hesabı (`.AddDays(7)`) ve 5 günlük döngü değişir. Seçimler gerçek tarih olarak saklandığı için veritabanı değişmez.
 - **Yoğun gün eşiği:** şu an çalışma saatiyle (Ayarlar, varsayılan 09:00–16:00) bir dakika bile çakışan ders günü kilitler (`WorkDayRules.HasLessonConflict`).
 - **Kontenjana bekleyen seçimler de sayılır** (sahipsiz yer tutmasın diye).
 - **Onaylı izin/mazeret ile çalışma günü ilişkisi:** şu an onaylı bir izin, o günlerdeki onaylı/bekleyen gün seçimini değiştirmez; sadece devamsızlıktan düşer (Öğrenciler > Devamsızlık). İzinli günde gün seçimi yapılabilir. Hoca isterse: izinli günler Gün Seçimi'nde kilitlenebilir ya da onaylanınca o günlerin seçimi otomatik iptal edilebilir.
@@ -280,4 +281,4 @@ Ek olarak EF'in kendi tuttuğu `__EFMigrationsHistory` tablosu var: hangi migrat
 
 ## Demo kullanıcılar
 
-Giriş sayfasında kullanılır (öğrenci için "Öğrenci", personel için "Personel" sekmesi). Giriş numaraları: personel `1001`; öğrenciler `2401018` (Elif Kaya), `2401034` (Mert Yıldız), `2401052` (Zeynep Aydın). Şifreler `appsettings.Development.json` içinde.
+Giriş sayfasında kullanılır (öğrenci için "Öğrenci", personel için "Personel" sekmesi). Giriş numaraları: personel `1001`; öğrenciler `101` Elif Kaya, `102` Mert Yıldız, `103` Zeynep Aydın, `104` Burak Çelik, `105` Ece Doğan, `106` Selin Arslan, `107` Can Öztürk, `108` Ahmet Şahin, `109` Hatice Polat. Hepsi aynı demo öğrenci şifresini kullanır. Şifreler `appsettings.Development.json` içinde.

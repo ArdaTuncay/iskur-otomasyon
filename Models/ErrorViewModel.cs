@@ -5,5 +5,8 @@ public class ErrorViewModel
 {
     public string? RequestId { get; set; }
 
-    public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
+    // Olmayan bir adres açıldıysa "Sayfa bulunamadı" gösterilir
+    public bool IsNotFound { get; set; }
+
+    public bool ShowRequestId => !IsNotFound && !string.IsNullOrEmpty(RequestId);
 }

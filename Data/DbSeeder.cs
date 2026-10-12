@@ -83,9 +83,9 @@ public static class DbSeeder
         var staff = NewUser(config, UserRole.Staff, "1001", "Demo Personel", "DemoPasswords:Staff");
 
         // Tasarımdaki örnek öğrenciler (uydurma veri)
-        var elif = NewStudent("2401018", "Elif Kaya", "Bilgisayar Mühendisliği", EducationType.First, "Öğrenci İşleri");
-        var mert = NewStudent("2401034", "Mert Yıldız", "Metalurji ve Malzeme Mühendisliği", EducationType.First, "Dekanlık");
-        var zeynep = NewStudent("2401052", "Zeynep Aydın", "Bilgisayar Mühendisliği", EducationType.Second, "Bilgi İşlem");
+        var elif = NewStudent("101", "Elif Kaya", "Bilgisayar Mühendisliği", EducationType.First, "Öğrenci İşleri");
+        var mert = NewStudent("102", "Mert Yıldız", "Metalurji ve Malzeme Mühendisliği", EducationType.First, "Dekanlık");
+        var zeynep = NewStudent("103", "Zeynep Aydın", "Bilgisayar Mühendisliği", EducationType.Second, "Bilgi İşlem");
 
         db.Add(staff);
         db.AddRange(elif, mert, zeynep);

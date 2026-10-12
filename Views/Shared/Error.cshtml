@@ -1,11 +1,20 @@
 @model ErrorViewModel
 @{
-    ViewData["Title"] = "Hata";
+    ViewData["Title"] = Model.IsNotFound ? "Sayfa bulunamadı" : "Hata";
 }
 
 <main class="error-page">
-    <h1 class="page-title">Bir hata oluştu</h1>
-    <p>İsteğiniz işlenirken bir sorun çıktı. Lütfen daha sonra tekrar deneyin.</p>
+    @if (Model.IsNotFound)
+    {
+        <h1 class="page-title">Sayfa bulunamadı</h1>
+        <p>Aradığınız sayfa yok ya da adresi değişmiş.</p>
+    }
+    else
+    {
+        <h1 class="page-title">Bir hata oluştu</h1>
+        <p>İsteğiniz işlenirken bir sorun çıktı. Lütfen daha sonra tekrar deneyin.</p>
+    }
+    <p><a href="/">Ana sayfaya dön</a></p>
 
     @if (Model.ShowRequestId)
     {
