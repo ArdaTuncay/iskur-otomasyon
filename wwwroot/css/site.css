@@ -709,6 +709,14 @@ a.profile-link:not([href]) { cursor: default; }
 .units-header__text { display: flex; flex-direction: column; gap: 4px; }
 .units-header__text p { font-size: 14px; color: var(--color-text-muted); }
 .units-header__add { padding: 0 18px; }
+.units-header__add[hidden] { display: none; }
+
+/* Yeni birim formu ("Yeni birim ekle" düğmesiyle açılır) */
+.unit-add { display: flex; flex-direction: column; gap: 14px; padding: 20px; }
+.unit-add[hidden] { display: none; }
+.unit-add__name { flex: 3 1 240px; }
+.unit-add__actions { display: flex; justify-content: flex-end; gap: 12px; }
+.unit-add__actions .btn { padding: 0 18px; }
 .stat-box__value--sm { font-size: 32px; }
 
 .units-list { flex: 999 1 520px; min-width: 0; padding: 0; overflow: hidden; }

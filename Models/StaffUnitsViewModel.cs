@@ -14,8 +14,14 @@ public class StaffUnitsViewModel
     public string WeeklyDays { get; set; } = "";   // "1 – 3"
     public string WorkHours { get; set; } = "";    // "09:00–16:00"
 
-    public bool Saved { get; set; }
+    public string? SavedMessage { get; set; }   // "Kontenjanlar kaydedildi" ya da "X birimi eklendi"
     public string? Error { get; set; }
+
+    // "Yeni birim ekle" formu: hata olursa açık kalır ve girilen değerler geri yazılır
+    public bool UnitFormOpen { get; set; }
+    public string? NewUnitName { get; set; }
+    public int? NewUnitQuota { get; set; }
+    public string? UnitError { get; set; }
 }
 
 public class UnitRow

@@ -1,6 +1,13 @@
 // Birimler ve Kontenjan: − / + düğmeleri sayıyı ve toplamı anında günceller, sınırda düğme pasifleşir.
 // Kayıt "Değişiklikleri kaydet" ile yapılır; 1–30 sınırı sunucuda da kontrol edilir.
+// "Yeni birim ekle" düğmesi gizli formu açar.
 (function () {
+    document.getElementById("unitAddToggle").addEventListener("click", function () {
+        this.hidden = true;
+        document.getElementById("unitAddForm").hidden = false;
+        document.getElementById("newUnitName").focus();
+    });
+
     var form = document.getElementById("unitsForm");
     var min = parseInt(form.dataset.min, 10);
     var max = parseInt(form.dataset.max, 10);

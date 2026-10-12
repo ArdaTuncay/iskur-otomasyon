@@ -9,9 +9,31 @@
         <h1 class="page-title">Birimler ve Kontenjan</h1>
         <p>Her birim için aynı gün çalışabilecek en fazla öğrenci sayısını belirleyin.</p>
     </div>
-    @* Birimler sabit 22 tane: yeni birim ekleme şimdilik pasif *@
-    <button type="button" class="btn btn--outline units-header__add" disabled>Yeni birim ekle</button>
+    <button type="button" class="btn btn--outline units-header__add" id="unitAddToggle" hidden="@Model.UnitFormOpen">Yeni birim ekle</button>
 </header>
+
+@* Tasarımda sadece düğme var; form Ayarlar'daki tatil ekleme formuyla aynı biçimde, düğmeye basınca açılır *@
+<form asp-controller="StaffUnits" asp-action="Add" method="post" id="unitAddForm" class="card unit-add" hidden="@(!Model.UnitFormOpen)">
+    <h2 class="dashboard-title">Yeni birim</h2>
+    <div class="settings-pair">
+        <div class="settings-field unit-add__name">
+            <label for="newUnitName">Birim adı</label>
+            <input id="newUnitName" type="text" name="newUnitName" maxlength="100" value="@Model.NewUnitName" />
+        </div>
+        <div class="settings-field">
+            <label for="newUnitQuota">Günlük kontenjan</label>
+            <input id="newUnitQuota" type="number" name="newUnitQuota" min="@Model.MinQuota" max="@Model.MaxQuota" value="@(Model.NewUnitQuota ?? 5)" />
+        </div>
+    </div>
+    @if (Model.UnitError != null)
+    {
+        <div class="form-message form-message--error" role="alert">@Model.UnitError</div>
+    }
+    <div class="unit-add__actions">
+        <a class="btn btn--outline" asp-controller="StaffUnits" asp-action="Index">Vazgeç</a>
+        <button type="submit" class="btn">Birimi ekle</button>
+    </div>
+</form>
 
 <div class="stat-grid">
     <div class="card stat-box">
@@ -52,9 +74,9 @@
                 </div>
             }
             <div class="units-list__foot">
-                @if (Model.Saved)
+                @if (Model.SavedMessage != null)
                 {
-                    <span class="chip units-saved" id="unitsStatus">Kontenjanlar kaydedildi</span>
+                    <span class="chip units-saved" id="unitsStatus">@Model.SavedMessage</span>
                 }
                 else if (Model.Error != null)
                 {

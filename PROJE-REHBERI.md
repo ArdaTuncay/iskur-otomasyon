@@ -21,7 +21,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 **Aşama 6'da kalanlar:**
 - **Bildirimler:** Profil ve Ayarlar'daki anahtarlar pasif, e-posta gönderimi yok.
 - **İçe aktarma:** "Ders programını yükle (Excel / PDF)" pasif; dersler şimdilik seed'den geliyor.
-- **Pasif düğmeler:** "Belge ekle", arşivde "Kayıtları görüntüle", "Yeni birim ekle", dönem değiştirme, "Şifremi unuttum".
+- **Pasif düğmeler:** "Belge ekle", arşivde "Kayıtları görüntüle", dönem değiştirme, "Şifremi unuttum".
 - **Hata mesajları ve temizlik:** genel gözden geçirme.
 - **Plan dışı:** otomatik test projesi yok (testler elle yazılan betiklerle yapıldı); uygulama internete yayınlanmadı.
 
@@ -68,7 +68,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | `wwwroot/css/site.css` | Tek stil dosyası: tasarım değişkenleri, ortak bileşenler, iki düzenin ve giriş sayfasının stili.  |
 | `wwwroot/js/selection.js` | Gün Seçimi'nde bir gün işaretlenince sayaç, çubuk, çipler ve düğmeyi anında günceller. Sadece ekranı hızlandırır; asıl doğrulama sunucudadır. |
 | `wwwroot/js/requests.js` | İzin / Mazeret sayfasında tür değişince Bitiş alanını gösterir/gizler, etiketi ve açıklama metnini değiştirir. |
-| `wwwroot/js/units.js` | Birimler sayfasında − / + düğmeleriyle kontenjanı ve toplamı anında günceller, sınırda düğmeyi pasifleştirir. |
+| `wwwroot/js/units.js` | Birimler sayfasında − / + düğmeleriyle kontenjanı ve toplamı anında günceller, sınırda düğmeyi pasifleştirir; "Yeni birim ekle" formunu açar. |
 | `wwwroot/js/settings.js` | Ayarlar: en az / en fazla gün − / + düğmeleri (1 ≤ en az ≤ en fazla ≤ 5), sınırda düğme soluk; "Tatil / muafiyet günü ekle" formunu açar. |
 | `wwwroot/js/reports.js` | Raporlar: "PDF olarak indir" düğmesi tarayıcının yazdır penceresini açar (`window.print()`). |
 | `wwwroot/js/qr.js` | Personel QR Ekranı: geri sayım, kodu süre dolmadan yenileme, birim seçimi, tam ekran. |
@@ -182,7 +182,8 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 - **İşlem kaydı:** her değişiklik `AuditLogs`'a bir satır olarak, birimle aynı `SaveChanges` içinde yazılır: kim (`UserId`), ne zaman (`CreatedAt`), "Öğrenci İşleri kontenjanı 8'den 10'a değiştirildi". Ayarlar > İşlem kayıtları bunu gösterir.
 - **Kontenjan düşürülürse:** mevcut bekleyen ve onaylı seçimler olduğu gibi kalır, sadece yeni seçimler engellenir. Bu not sayfada "Kontenjan nasıl çalışır?" kartının altında ayrı küçük bir satırdır.
 - "Genel kurallar"daki haftalık gün sayısı ve çalışma saati Settings'ten gelir.
-- **Pasif bırakılan:** "Yeni birim ekle" (birimler sabit 22). "Kuralları ayarlardan değiştir" Ayarlar sayfasına gider.
+- **Yeni birim ekle:** düğme sayfanın üstünde gizli bir formu açar (tasarımda sadece düğme var; form Ayarlar'daki tatil formuyla aynı biçimde). Kurallar sunucuda: ad zorunlu, en fazla 100 karakter, başka birimle aynı olamaz (büyük/küçük harf farkı sayılmaz), kontenjan 1–30. Hata varsa form açık kalır, girilen değerler korunur. Eklenince "X birimi eklendi" çipi çıkar ve işlem kaydı yazılır. Yeni birim QR Ekranı'nın birim listesinde de görünür. Birim silme yok (tasarımda yok; seçim ve giriş kayıtları birime bağlı).
+- "Kuralları ayarlardan değiştir" Ayarlar sayfasına gider.
 
 ## Personel Raporlar (`/Staff/Reports`)
 
