@@ -962,6 +962,8 @@ a.profile-link:not([href]) { cursor: default; }
 }
 .settings-field select { padding: 0 12px; }
 .settings-pair { display: flex; flex-wrap: wrap; gap: 12px; }
+/* Dikey kartta tek başına duran alan (Aktif dönem) yükseklik olarak 150px'e uzamasın */
+.settings-card > .settings-field { flex: none; }
 
 /* Geçmiş dönemler */
 .settings-archive { display: flex; flex-direction: column; }
