@@ -1,6 +1,6 @@
 # Durum Raporu — İŞKUR Öğrenci Çalışma Takip Otomasyonu
 
-Tarih: 12 Ekim 2026. Bu dosya, projeye yeni katılan bir geliştiricinin ya da yapay zekâ asistanının projenin nerede olduğunu tek seferde anlaması için yazıldı. Ayrıntılı kurallar `CLAUDE.md`'de, sayfa sayfa anlatım `PROJE-REHBERI.md`'de, ilk plan `docs/PLAN.md`'de.
+Tarih: 12 Ekim 2026, 13 Ekim'de güncellendi. Bu dosya, projeye yeni katılan bir geliştiricinin ya da yapay zekâ asistanının projenin nerede olduğunu tek seferde anlaması için yazıldı. Ayrıntılı kurallar `CLAUDE.md`'de, sayfa sayfa anlatım `PROJE-REHBERI.md`'de, ilk plan `docs/PLAN.md`'de.
 
 ## 1. Proje özeti
 
@@ -13,13 +13,14 @@ Tarih: 12 Ekim 2026. Bu dosya, projeye yeni katılan bir geliştiricinin ya da y
 | Konu | Seçim |
 |---|---|
 | Çatı | ASP.NET Core MVC, Razor view, .NET 10 (`net10.0`) |
-| Veri | EF Core 10.0.12, Code First, tek migration (`20261007103528_InitialCreate`) |
+| Veri | EF Core 10.0.12, Code First, iki migration (`InitialCreate`, `NotificationPreferences`) |
 | Veritabanı | SQL Server LocalDB `(localdb)\MSSQLLocalDB`, veritabanı adı `IskurOtomasyon` |
 | Kimlik | Cookie authentication, iki rol: `Student`, `Staff`; şifreler `PasswordHasher<User>` ile hash'li |
 | QR | QRCoder 1.8.0 (sunucuda SVG üretir) |
 | Ön yüz | Tek `wwwroot/css/site.css` (CSS değişkenleri) + sayfa başına küçük vanilla JS. Bootstrap/jQuery yok. |
 | Dil/saat | `UseRequestLocalization("tr-TR")`; zamanlar veritabanında UTC, ekranda yerel saat |
-| NuGet paketleri | Sadece: `Microsoft.EntityFrameworkCore.SqlServer`, `Microsoft.EntityFrameworkCore.Design`, `QRCoder`. **Yeni paket eklemeden önce kullanıcıya sorulur.** |
+| NuGet paketleri | Uygulama: `Microsoft.EntityFrameworkCore.SqlServer`, `Microsoft.EntityFrameworkCore.Design`, `QRCoder`. Test projesi: `xunit`, `xunit.runner.visualstudio`, `Microsoft.NET.Test.Sdk` (onaylı). **Yeni paket eklemeden önce kullanıcıya sorulur.** |
+| E-posta | .NET'in kendi `SmtpClient`'ı; geliştirmede mailler `App_Data/mails/` klasörüne `.eml` olarak yazılır |
 | Araç | `dotnet-ef` yerel araç (`dotnet-tools.json`) |
 
 ## 3. Çalıştırma
@@ -136,22 +137,24 @@ Settings anahtarları (`SettingKeys`): `MinDaysPerWeek`=1, `MaxDaysPerWeek`=3, `
 - Çalışma saati Settings'te; günlük saat sabit (varsayılan 7).
 - Devamsızlık hesaplanır, saklanmaz.
 - Gün Seçimi **gelecek haftayı** gösterir.
-- "Şifremi unuttum" ve bildirim anahtarları pasif.
+- Ders programı CSV ile yüklenir (Excel paketi yok). E-postalar geliştirmede klasöre yazılır. SMS pasif.
 - Tasarımdan bilerek ayrılınanlar (onaylandı):
   - QR öğrenci sayfasında kamera çerçevesi ve "Kodu okut (demo)" düğmesi yok. Telefonun kendi kamerası kullanılır, Giriş/Çıkış seçici yok.
-  - Pasif düğmeler: "Belge ekle", "Ders programını yükle", "Yeni birim ekle", "Kayıtları görüntüle".
-  - Ayarlar'da dönem seçici sadece görüntü. Tatil satırında "Sil" düğmesi ve satır içi ekleme formu var. Tatil tarihleri yılla yazılır. İşlem kayıtlarında gerçek kullanıcı adı görünür.
+  - Pasif kalan tek anahtar: Ayarlar'da "SMS ile bildirim gönder".
+  - Tasarımda sadece düğmesi olan özellikler için formlar mevcut bileşenlerle yapıldı: yeni birim formu, belge seçici, CSV yükleme notu, "Belgeyi görüntüle" bağlantısı, Şifremi unuttum / Yeni şifre sayfaları, 404 sayfası. "Ders programını yükle (Excel / PDF)" etiketi tasarımdaki gibi kaldı.
+  - Tatil satırında "Sil" düğmesi ve satır içi ekleme formu var. Tatil tarihleri yılla yazılır. İşlem kayıtlarında gerçek kullanıcı adı görünür.
   - Raporlar'da "Excel olarak indir" CSV indirir, "PDF olarak indir" yazdırma penceresini açar; düğme adları tasarımdaki gibi kaldı.
   - Ders Programı sayfasında alt menüde Profil sekmesi aktif görünür.
   - Genel Bakış'ta ve Birimler'de tasarımda olmayan küçük açıklama/boş durum metinleri var.
 - Raporlar'daki yorumlar:
   - "Çalışan öğrenci" = bu ay çıkışı yapılmış en az bir günü olan öğrenci.
   - Puantajda sadece bu ay kaydı (giriş ya da onaylı gün) olan öğrenciler yer alır; CSV tablonun tamamını yazar.
-  - Devamsızlık kutusu sadece bu ayı sayar, Öğrenciler sayfasındaki devamsızlık ise tüm dönemi.
+  - Devamsızlık kutusu sadece bu ayı sayar, Öğrenciler sayfasındaki devamsızlık ise aktif dönemin tamamını. Arşivden açılan Raporlar o dönemin tarihlerini kullanır.
 
 ## 9. Test durumu
 
-- Otomatik test projesi **yok**. Her özellikten sonra PowerShell + `curl.exe` + SQL sorgularıyla uçtan uca betikler yazıldı ve çalıştırıldı. Betikler projede değil, geçiciydi.
+- Otomatik test: `dotnet test tests/IskurOtomasyon.Tests` (xUnit, 39 test, sadece `Rules/` altındaki kurallar, veritabanı gerekmez).
+- Ayrıca her özellikten sonra PowerShell + `curl.exe` + SQL sorgularıyla uçtan uca betikler yazıldı ve çalıştırıldı. Betikler projede değil, geçiciydi.
 - Denenenler:
   - Sunucu doğrulamaları (geçersiz girişler hiçbir şey kaydetmez).
   - Antiforgery olmadan istek 400 döner; yetkisiz rol giriş sayfasına yönlendirilir.
@@ -163,14 +166,11 @@ Settings anahtarları (`SettingKeys`): `MinDaysPerWeek`=1, `MaxDaysPerWeek`=3, `
 
 ## 10. Aşama durumu ve kalan işler
 
-`docs/PLAN.md` aşamaları: 0 Kurulum, 1 Temel, 2 Çekirdek, 3 Yönetim, 4 Öğrenci tarafı, 5 Raporlar — **hepsi bitti**. **Aşama 6 · Cila başlamadı.** Kalanlar:
+`docs/PLAN.md` aşamaları: 0 Kurulum, 1 Temel, 2 Çekirdek, 3 Yönetim, 4 Öğrenci tarafı, 5 Raporlar — **hepsi bitti**. **Aşama 6 · Cila büyük ölçüde bitti** (13 Ekim):
 
-1. ~~İşlem kayıtları~~: 13 Ekim'de bitti; Onaylar kararları da yazılıyor.
-2. **E-posta bildirimleri:** anahtarlar pasif. Mail hesabı/SMTP ayarı kararı gerekiyor.
-3. **Ders programı içe aktarma:** "Ders programını yükle (Excel / PDF)" pasif. Excel okumak yeni NuGet paketi ister (önce sorulmalı); CSV ile paketsiz yapılabilir.
-4. **Diğer pasif düğmeler:** "Belge ekle" (dosyalar wwwroot dışında saklanmalı), arşivde "Kayıtları görüntüle", "Yeni birim ekle", dönem değiştirme, "Şifremi unuttum".
-5. Hata mesajları ve genel temizlik.
-6. Plan dışında, karar bekleyenler: otomatik test projesi, internete yayınlama.
+- Bitenler: Onaylar işlem kaydı, Geri al kontenjan kontrolü, 404 sayfası, yeni birim ekleme, izin/mazeret belgesi, ders programı CSV yükleme, aktif dönem değiştirme ve arşiv raporu, e-posta bildirimleri (onay sonucu, çalışma günü hatırlatması), Şifremi unuttum, xUnit test projesi.
+- Demo öğrenci numaraları artık `101`–`109`.
+- Kalanlar: SMS (sağlayıcı yok), yeni dönem oluşturma ekranı (tasarımda yok), internete yayınlama, genel hata mesajı gözden geçirmesi.
 
 Hocayla konuşulacak kararlar (`PROJE-REHBERI.md` → "Değişebilecek kararlar"):
 - Gün Seçimi gelecek hafta mı, bu hafta mı, aylık mı?

@@ -16,12 +16,14 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | 3 · Yönetim | Genel Bakış, Öğrenciler, Birimler, Ayarlar | Bitti |
 | 4 · Öğrenci tarafı | İzin / Mazeret, Ders Programı, Profil | Bitti |
 | 5 · Raporlar | Puantaj, doluluk, birim grafiği, Excel (CSV) / PDF (yazdır) | Bitti |
-| 6 · Cila | Bildirimler, işlem kayıtları, içe aktarma, hata mesajları, temizlik | Başladı (işlem kayıtları ve 404 sayfası bitti) |
+| 6 · Cila | Bildirimler, işlem kayıtları, içe aktarma, hata mesajları, temizlik | Büyük ölçüde bitti (aşağıda kalanlar) |
 
 **Aşama 6'da kalanlar:**
 - **Pasif kalan:** sadece Ayarlar'daki "SMS ile bildirim gönder" (SMS sağlayıcısı yok).
 - **Hata mesajları ve temizlik:** genel gözden geçirme.
-- **Plan dışı:** otomatik test projesi yok (testler elle yazılan betiklerle yapıldı); uygulama internete yayınlanmadı.
+- **Plan dışı:** uygulama internete yayınlanmadı. Yeni dönem oluşturma ekranı yok (tasarımda yok; dönemler seed'den gelir).
+
+**Testler:** `tests/IskurOtomasyon.Tests` (xUnit, 39 test). Sadece `Rules/` altındaki kuralları dener, veritabanı gerekmez: ders çakışması, geç giriş, gün durumu sırası, kontenjan, seçim doğrulaması, devamsızlık, izin/mazeret tarihleri, ayarlar, Türkçe ekler, CSV okuma, şifre yenileme bağlantısı. Çalıştırma: `dotnet test tests/IskurOtomasyon.Tests`. Ana proje `tests/` klasörünü derlemez (`IskurOtomasyon.csproj` içinde `Compile Remove`). Sayfaların uçtan uca denemeleri her özellikten sonra elle yazılan betiklerle yapıldı.
 
 ## Klasörler ve önemli dosyalar
 
