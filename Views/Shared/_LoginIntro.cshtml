@@ -1,0 +1,28 @@
+@* Giriş, Şifremi unuttum ve Yeni şifre sayfalarının solundaki koyu tanıtım alanı *@
+@{
+    var features = new[]
+    {
+        "Çalışma günleri ders programına göre seçilir",
+        "İmza yerine QR ile giriş ve çıkış",
+        "Geçmiş kayıtlar ve raporlar her zaman erişilebilir"
+    };
+}
+    <section class="login-intro">
+        <div class="login-brand">
+            <div class="login-brand__logo"><partial name="_Icon" model='"qr"' /></div>
+            Selçuk Üniversitesi
+        </div>
+        <div class="login-intro__text">
+            <h1>Öğrenci Çalışma Takip Sistemi</h1>
+            <p>İŞKUR kapsamında çalışan öğrencilerin çalışma günü seçimi, QR ile giriş-çıkış ve devam takibi tek yerde.</p>
+        </div>
+        <ul class="login-features">
+            @foreach (var feature in features)
+            {
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                    @feature
+                </li>
+            }
+        </ul>
+    </section>

@@ -17,11 +17,14 @@ public class StaffApprovalsController : Controller
 {
     private readonly AppDbContext _db;
     private readonly AttachmentStore _attachments;
+    private readonly MailSender _mail;
 
-    public StaffApprovalsController(AppDbContext db, IWebHostEnvironment env)
+    // IConfiguration: appsettings.json'daki ayarlar (Mail bölümü)
+    public StaffApprovalsController(AppDbContext db, IWebHostEnvironment env, IConfiguration config)
     {
         _db = db;
         _attachments = new AttachmentStore(env.ContentRootPath);
+        _mail = new MailSender(config, env.ContentRootPath);
     }
 
     [HttpGet("")]
@@ -79,10 +82,13 @@ public class StaffApprovalsController : Controller
         return RedirectToAction("Index", new { tab = kind });
     }
 
-    // Karar kuralları ve işlem kaydı ApprovalDecision sınıfında; personel kimliği giriş yapan kullanıcıdan alınır
-    private Task<string?> ChangeStatusAsync(string kind, List<int> ids, string decision)
+    // Karar kuralları ve işlem kaydı ApprovalDecision sınıfında; personel kimliği giriş yapan kullanıcıdan alınır.
+    // Karar kaydedildiyse öğrenciye "Onay sonucu bildirimi" yazılır (DecisionMailer).
+    private async Task<string?> ChangeStatusAsync(string kind, List<int> ids, string decision)
     {
         var staffId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-        return new ApprovalDecision(_db).ApplyAsync(kind, ids, decision, staffId);
+        var error = await new ApprovalDecision(_db).ApplyAsync(kind, ids, decision, staffId);
+        if (error == null) await new DecisionMailer(_db, _mail).SendAsync(kind, ids, decision);
+        return error;
     }
 }

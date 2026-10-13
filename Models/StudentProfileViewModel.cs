@@ -12,4 +12,8 @@ public class StudentProfileViewModel
     public string TermName { get; set; } = "";
     public string WorkHours { get; set; } = "";       // "09:00–16:00"
     public string SelectedDays { get; set; } = "";    // "Salı · Perşembe" ya da "Henüz seçili gün yok"
+
+    // Bildirimler kartı: öğrencinin kendi e-posta tercihleri
+    public bool NotifyReminder { get; set; }
+    public bool NotifyDecision { get; set; }
 }

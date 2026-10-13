@@ -38,7 +38,9 @@ public class SettingsPageLoader
                 WorkStart = rules.WorkStart,
                 WorkEnd = rules.WorkEnd,
                 QrSeconds = rules.QrRefreshSeconds,
-                LateTolerance = rules.LateToleranceMinutes
+                LateTolerance = rules.LateToleranceMinutes,
+                EmailNotifications = rules.EmailNotifications,
+                WorkDayReminders = rules.WorkDayReminders
             };
         }
         model.Form = form;

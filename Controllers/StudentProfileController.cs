@@ -10,6 +10,7 @@ namespace IskurOtomasyon.Controllers;
 
 // Öğrencinin Profil sayfası (/Student/Profile): kişisel ve çalışma bilgileri, bağlantılar, çıkış.
 // Çıkış düğmesi AccountController.Logout'a gider (Views/Shared/_LogoutForm.cshtml).
+// Bildirim anahtarları değişince tercih hemen kaydedilir (profile.js formu gönderir).
 [Authorize(Roles = "Student")]
 [Route("Student/Profile")]
 public class StudentProfileController : Controller
@@ -54,8 +55,25 @@ public class StudentProfileController : Controller
             EducationType = student.EducationType == EducationType.First ? "1. Öğretim" : "2. Öğretim",
             TermName = term?.Name ?? "",
             WorkHours = $"{rules.WorkStart:HH:mm}–{rules.WorkEnd:HH:mm}",
-            SelectedDays = dayNames.Count > 0 ? string.Join(" · ", dayNames) : "Henüz seçili gün yok"
+            SelectedDays = dayNames.Count > 0 ? string.Join(" · ", dayNames) : "Henüz seçili gün yok",
+            NotifyReminder = student.NotifyReminder,
+            NotifyDecision = student.NotifyDecision
         };
         return View(model);
+    }
+
+    // Bildirimler kartı. İşaretsiz anahtar forma gönderilmez, o zaman false gelir.
+    [HttpPost("Notifications")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Notifications(bool notifyReminder, bool notifyDecision)
+    {
+        var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var student = await _db.Students.FirstOrDefaultAsync(s => s.UserId == userId);
+        if (student == null) return Forbid();
+
+        student.NotifyReminder = notifyReminder;
+        student.NotifyDecision = notifyDecision;
+        await _db.SaveChangesAsync();
+        return RedirectToAction("Index");
     }
 }

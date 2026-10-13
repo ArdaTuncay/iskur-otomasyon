@@ -12,6 +12,10 @@ public class WorkDayRules
     public int QrRefreshSeconds { get; }
     public int LateToleranceMinutes { get; }
 
+    // Ayarlar > Bildirimler'deki genel anahtarlar (Settings'i okuyan tek yer burası olsun diye burada)
+    public bool EmailNotifications { get; }
+    public bool WorkDayReminders { get; }
+
     // Controller, Settings tablosunun satırlarını okuyup verir; değerler burada sayıya/saate çevrilir
     public WorkDayRules(List<Setting> settings)
     {
@@ -21,6 +25,8 @@ public class WorkDayRules
         WorkEnd = TimeOnly.Parse(GetValue(settings, SettingKeys.WorkEnd));
         QrRefreshSeconds = int.Parse(GetValue(settings, SettingKeys.QrRefreshSeconds));
         LateToleranceMinutes = int.Parse(GetValue(settings, SettingKeys.LateToleranceMinutes));
+        EmailNotifications = bool.Parse(GetValue(settings, SettingKeys.EmailNotifications));
+        WorkDayReminders = bool.Parse(GetValue(settings, SettingKeys.WorkDayReminders));
     }
 
     // Geç giriş: çalışma başlangıcına tolerans eklenir (09:00 + 15 dk), giriş saati bundan sonraysa geçtir

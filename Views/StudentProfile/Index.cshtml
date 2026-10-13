@@ -11,7 +11,11 @@
         (Label: "Çalışma saati", Value: Model.WorkHours),
         (Label: "Seçili günler", Value: Model.SelectedDays)
     };
-    var notifications = new[] { "Çalışma günü hatırlatması", "Onay sonucu bildirimi" };
+    var notifications = new[]
+    {
+        (Label: "Çalışma günü hatırlatması", Name: "notifyReminder", On: Model.NotifyReminder),
+        (Label: "Onay sonucu bildirimi", Name: "notifyDecision", On: Model.NotifyDecision)
+    };
 }
 
 <h1 class="page-title">Profil</h1>
@@ -43,16 +47,21 @@
     </a>
 </section>
 
-<section class="card profile-notify">
+@* Anahtarlar gizli onay kutularıdır; biri değişince form kendiliğinden gönderilir (profile.js) *@
+<form asp-controller="StudentProfile" asp-action="Notifications" method="post" id="notifyForm" class="card profile-notify">
     <h2 class="card-title">Bildirimler</h2>
-    @foreach (var label in notifications)
+    @foreach (var item in notifications)
     {
-        <div class="profile-notify__row">
-            <span>@label</span>
-            @* Bildirimler şimdilik pasif: anahtar tasarımdaki açık hâliyle sadece görünür, tıklanmaz, bir şey kaydetmez *@
-            <span class="toggle toggle--on" role="switch" aria-checked="true" aria-disabled="true" aria-label="@label"><span class="toggle__knob"></span></span>
-        </div>
+        <label class="profile-notify__row toggle-row">
+            <span>@item.Label</span>
+            <input type="checkbox" class="visually-hidden toggle-input" role="switch" name="@item.Name" value="true" checked="@item.On" />
+            <span class="toggle" aria-hidden="true"><span class="toggle__knob"></span></span>
+        </label>
     }
-</section>
+</form>
 
 <partial name="_LogoutForm" model='"btn btn--danger btn--block profile-logout"' />
+
+@section Scripts {
+    <script src="~/js/profile.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,48 @@
+@model ForgotPasswordViewModel
+@{
+    ViewData["Title"] = "Şifremi unuttum";
+    var idLabel = Model.Role == UserRole.Staff ? "Sicil numarası" : "Öğrenci numarası";
+}
+@* Tasarımda yok: giriş sayfasının aynı düzeni ve bileşenleriyle yapıldı *@
+<div class="login-page">
+    <partial name="_LoginIntro" />
+
+    <section class="login-form-side">
+        <form class="login-form" asp-controller="PasswordReset" asp-action="Forgot" method="post">
+            <div class="login-form__heading">
+                <h2>Şifremi unuttum</h2>
+                <p>Numaranızı girin, kayıtlı e-posta adresinize yeni şifre bağlantısı gönderelim.</p>
+            </div>
+
+            @if (Model.Sent)
+            {
+                <div class="form-message form-message--success" role="status">Numara kayıtlıysa, kayıtlı e-posta adresine bir bağlantı gönderildi. Bağlantı 30 dakika geçerlidir.</div>
+            }
+
+            <div class="segment" role="radiogroup" aria-label="Hesap türü">
+                <label class="segment__option"><input type="radio" asp-for="Role" value="Student" />Öğrenci</label>
+                <label class="segment__option"><input type="radio" asp-for="Role" value="Staff" />Personel</label>
+            </div>
+
+            <div class="field">
+                <label asp-for="LoginNo" id="idLabel">@idLabel</label>
+                <input asp-for="LoginNo" type="text" placeholder="Numaranızı girin" autocomplete="username" required />
+            </div>
+
+            <button type="submit" class="btn btn--block">Bağlantı gönder</button>
+            <a class="login-link" asp-controller="Account" asp-action="Login">Girişe dön</a>
+        </form>
+    </section>
+</div>
+
+@section Scripts {
+    <script>
+        // Hesap türü değişince numara etiketini değiştirir (giriş sayfasındaki gibi)
+        var idLabel = document.getElementById("idLabel");
+        document.querySelectorAll('input[name="Role"]').forEach(function (radio) {
+            radio.addEventListener("change", function () {
+                idLabel.textContent = radio.value === "Staff" ? "Sicil numarası" : "Öğrenci numarası";
+            });
+        });
+    </script>
+}

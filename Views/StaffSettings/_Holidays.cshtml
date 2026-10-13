@@ -17,7 +17,7 @@
             </div>
             <div class="settings-holiday__actions">
                 <span class="chip chip--compact @holiday.ChipClass">@holiday.KindLabel</span>
-                <form asp-controller="StaffSettings" asp-action="DeleteHoliday" method="post">
+                <form asp-controller="StaffHolidays" asp-action="Delete" method="post">
                     <input type="hidden" name="id" value="@holiday.Id" />
                     <button type="submit" class="link-button" aria-label="@holiday.Name sil">Sil</button>
                 </form>
@@ -27,7 +27,7 @@
 
     <button type="button" class="settings-add" id="holidayToggle" hidden="@Model.HolidayFormOpen">Tatil / muafiyet günü ekle</button>
 
-    <form asp-controller="StaffSettings" asp-action="AddHoliday" method="post" id="holidayForm" class="settings-holiday-form" hidden="@(!Model.HolidayFormOpen)">
+    <form asp-controller="StaffHolidays" asp-action="Add" method="post" id="holidayForm" class="settings-holiday-form" hidden="@(!Model.HolidayFormOpen)">
         <div class="settings-field">
             <label for="holidayName">Ad</label>
             <input id="holidayName" type="text" name="NewHoliday.Name" maxlength="100" value="@newHoliday.Name" />

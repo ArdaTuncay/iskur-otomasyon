@@ -1,0 +1,46 @@
+@model ResetPasswordViewModel
+@{
+    ViewData["Title"] = "Yeni şifre";
+}
+@* Tasarımda yok: e-postadaki bağlantıyla açılır, giriş sayfasının düzeniyle yapıldı *@
+<div class="login-page">
+    <partial name="_LoginIntro" />
+
+    <section class="login-form-side">
+        @if (!Model.TokenValid)
+        {
+            <div class="login-form">
+                <div class="login-form__heading">
+                    <h2>Bağlantı geçersiz</h2>
+                    <p>Bağlantının süresi dolmuş ya da daha önce kullanılmış olabilir.</p>
+                </div>
+                <a class="btn btn--block" asp-controller="PasswordReset" asp-action="Forgot">Yeni bağlantı iste</a>
+            </div>
+        }
+        else
+        {
+            <form class="login-form" asp-controller="PasswordReset" asp-action="Reset" method="post">
+                <input type="hidden" asp-for="Token" />
+                <div class="login-form__heading">
+                    <h2>Yeni şifre</h2>
+                    <p>En az 8 karakterlik yeni şifrenizi iki kez yazın.</p>
+                </div>
+
+                <div class="field">
+                    <label asp-for="Password">Yeni şifre</label>
+                    <input asp-for="Password" type="password" autocomplete="new-password" required />
+                </div>
+                <div class="field">
+                    <label asp-for="PasswordRepeat">Yeni şifre (tekrar)</label>
+                    <input asp-for="PasswordRepeat" type="password" autocomplete="new-password" required />
+                </div>
+
+                @if (Model.Error != null)
+                {
+                    <div class="notice notice--error" role="alert">@Model.Error</div>
+                }
+                <button type="submit" class="btn btn--block">Şifreyi değiştir</button>
+            </form>
+        }
+    </section>
+</div>

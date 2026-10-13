@@ -700,6 +700,12 @@ a.profile-link:not([href]) { cursor: default; }
 .toggle__knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
 .toggle--on .toggle__knob { left: 23px; }
 
+/* Tıklanabilir anahtar: gizli onay kutusu + görünen .toggle (Ayarlar ve Profil > Bildirimler) */
+.toggle-row { cursor: pointer; }
+.toggle-input:checked + .toggle { background: var(--color-primary); }
+.toggle-input:checked + .toggle .toggle__knob { left: 23px; }
+.toggle-input:focus-visible + .toggle { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
 .profile-logout { border-width: 2px; }
 
 /* ==========================================================================

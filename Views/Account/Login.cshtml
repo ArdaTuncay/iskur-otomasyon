@@ -2,33 +2,9 @@
 @{
     ViewData["Title"] = "Giriş";
     var idLabel = Model.Role == UserRole.Staff ? "Sicil numarası" : "Öğrenci numarası";
-    var features = new[]
-    {
-        "Çalışma günleri ders programına göre seçilir",
-        "İmza yerine QR ile giriş ve çıkış",
-        "Geçmiş kayıtlar ve raporlar her zaman erişilebilir"
-    };
 }
 <div class="login-page">
-    <section class="login-intro">
-        <div class="login-brand">
-            <div class="login-brand__logo"><partial name="_Icon" model='"qr"' /></div>
-            Selçuk Üniversitesi
-        </div>
-        <div class="login-intro__text">
-            <h1>Öğrenci Çalışma Takip Sistemi</h1>
-            <p>İŞKUR kapsamında çalışan öğrencilerin çalışma günü seçimi, QR ile giriş-çıkış ve devam takibi tek yerde.</p>
-        </div>
-        <ul class="login-features">
-            @foreach (var feature in features)
-            {
-                <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                    @feature
-                </li>
-            }
-        </ul>
-    </section>
+    <partial name="_LoginIntro" />
 
     <section class="login-form-side">
         @* Form etiketi antiforgery (sahte istek) koruması için gizli bir değer ekler; controller bunu doğrular *@
@@ -53,9 +29,13 @@
                 <input asp-for="Password" type="password" placeholder="Şifrenizi girin" autocomplete="current-password" required />
             </div>
 
-            @* Şifremi unuttum şimdilik pasif: bağlantısı yok *@
-            <a class="login-link">Şifremi unuttum</a>
+            <a class="login-link" asp-controller="PasswordReset" asp-action="Forgot">Şifremi unuttum</a>
 
+            @* Şifre yenilendikten sonra bir kez gösterilen mesaj *@
+            @if (TempData["LoginNotice"] is string notice)
+            {
+                <div class="form-message form-message--success" role="status">@notice</div>
+            }
             @if (ViewData["Error"] is string error)
             {
                 <div class="notice notice--error" role="alert">@error</div>

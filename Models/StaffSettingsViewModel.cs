@@ -29,6 +29,10 @@ public class SettingsForm
     public TimeOnly? WorkEnd { get; set; }
     public int QrSeconds { get; set; }
     public int LateTolerance { get; set; }
+
+    // Bildirimler kartındaki anahtarlar (işaretsiz kutu forma hiç gönderilmez, o zaman false kalır)
+    public bool EmailNotifications { get; set; }
+    public bool WorkDayReminders { get; set; }
 }
 
 // "Tatil / muafiyet günü ekle" formu

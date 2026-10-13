@@ -21,4 +21,7 @@ public static class SettingKeys
     public const string WorkEnd = "WorkEnd";
     public const string QrRefreshSeconds = "QrRefreshSeconds";
     public const string LateToleranceMinutes = "LateToleranceMinutes";
+    public const string EmailNotifications = "EmailNotifications";   // "true" / "false": e-posta ile bildirim gönder
+    public const string WorkDayReminders = "WorkDayReminders";       // "true" / "false": bir gün önce hatırlatma
+    public const string LastReminderDate = "LastReminderDate";       // hatırlatmaların en son gönderildiği gün (yyyy-MM-dd)
 }

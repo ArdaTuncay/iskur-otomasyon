@@ -19,8 +19,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | 6 · Cila | Bildirimler, işlem kayıtları, içe aktarma, hata mesajları, temizlik | Başladı (işlem kayıtları ve 404 sayfası bitti) |
 
 **Aşama 6'da kalanlar:**
-- **Bildirimler:** Profil ve Ayarlar'daki anahtarlar pasif, e-posta gönderimi yok.
-- **Pasif düğme:** "Şifremi unuttum".
+- **Pasif kalan:** sadece Ayarlar'daki "SMS ile bildirim gönder" (SMS sağlayıcısı yok).
 - **Hata mesajları ve temizlik:** genel gözden geçirme.
 - **Plan dışı:** otomatik test projesi yok (testler elle yazılan betiklerle yapıldı); uygulama internete yayınlanmadı.
 
@@ -35,13 +34,14 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | `appsettings.Development.example.json` | Yukarıdakinin şifresiz örneği; klonlayan kişi bunu kopyalar. |
 | `dotnet-tools.json` | Projeye özel `dotnet ef` aracını tanımlar. |
 | `Properties/launchSettings.json` | `dotnet run` adresi: http://localhost:5166. |
-| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları; Genel Bakış `/Staff`), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffUnitsController` (Birimler ve Kontenjan, adresi `/Staff/Units`), `StaffStudentsController` (Öğrenciler, adresi `/Staff/Students`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`), `StudentProfileController` (Profil, adresi `/Student/Profile`), `StudentRequestsController` (İzin / Mazeret, adresi `/Student/Requests`), `StudentScheduleController` (Ders Programı, adresi `/Student/Schedule`), `StaffSettingsController` (Ayarlar, adresi `/Staff/Settings`), `StaffReportsController` (Raporlar ve CSV indirme, adresi `/Staff/Reports`). |
+| `Controllers/` | Gelen isteği karşılayan sınıflar: `AccountController` (giriş ve çıkış), `HomeController` (ana adres yönlendirmesi ve hata sayfası), `StudentController` (öğrenci sayfaları; Ana Sayfa'nın veri hazırlığı burada), `StudentSelectionController` (Gün Seçimi, adresi `/Student/Selection`), `StaffController` (personel sayfaları; Genel Bakış `/Staff`), `StaffApprovalsController` (Onaylar, adresi `/Staff/Approvals`), `StaffUnitsController` (Birimler ve Kontenjan, adresi `/Staff/Units`), `StaffStudentsController` (Öğrenciler, adresi `/Staff/Students`), `StaffQrController` (QR Ekranı, adresi `/Staff/Qr`), `StudentQrController` (QR ile giriş/çıkış, adresi `/Student/Qr`), `StudentProfileController` (Profil, adresi `/Student/Profile`), `StudentRequestsController` (İzin / Mazeret, adresi `/Student/Requests`), `StudentScheduleController` (Ders Programı, adresi `/Student/Schedule`), `StaffSettingsController` (Ayarlar, adresi `/Staff/Settings`), `StaffReportsController` (Raporlar ve CSV indirme, adresi `/Staff/Reports`), `StaffHolidaysController` (Ayarlar'daki tatil ekle/sil), `PasswordResetController` (Şifremi unuttum, adresi `/Account/ForgotPassword`). |
 | `Models/` | Her dosya bir veritabanı tablosu (C# sınıfı); `Enums.cs` sabit seçenekleri tutar. Tablo olmayanlar (ekrana veri taşıyan sınıflar): `LoginViewModel` (giriş formu), `StudentHomeViewModel` (Ana Sayfa), `StudentSelectionViewModel` (Gün Seçimi), `StaffApprovalsViewModel` (Onaylar), `StaffDashboardViewModel` (Genel Bakış), `StudentProfileViewModel` (Profil), `StaffUnitsViewModel` (Birimler), `StaffStudentsViewModel` (Öğrenciler), `StudentRequestsViewModel` (İzin / Mazeret formu ve Taleplerim), `StudentScheduleViewModel` (Ders Programı), `StaffSettingsViewModel` (Ayarlar: iki form, tatil ve işlem kaydı satırları), `StaffReportsViewModel` (Raporlar), `QrViewModels.cs` (iki QR sayfası), `ErrorViewModel` (hata sayfası). |
 | `Rules/WorkDayRules.cs` | İş kuralları tek yerde (Ana Sayfa, Gün Seçimi ve Onaylar kullanır): ders çakışması ("yoğun gün"), tatil/muafiyet, dolu kontenjan (bekleyen + onaylı), günün durumu, kayıt öncesi doğrulama (1–3 gün, geçmiş tarih), çalışma saati ve gün sınırları (Settings'ten), haftanın Pazartesi'si. |
 | `Rules/QrToken.cs` | QR'ın içindeki imzalı, süreli değeri üretir ve doğrular (`birimNo.pencereNo.imza`, HMAC-SHA256). Veritabanında saklanmaz. |
 | `Rules/RequestRules.cs` | İzin / mazeret talebinin kuralları: açıklama zorunlu (en fazla 500), tarih kuralları, çakışan talep yasağı. |
 | `Rules/AbsenceRules.cs` | Devamsızlık kuralı (tabloda tutulmaz, hesaplanır): bugünden önceki onaylı gün; o gün giriş yok, tatil/muafiyet değil, onaylı izin/mazeret kapsamıyor. |
 | `Rules/ScheduleCsv.cs` | Ders programı CSV dosyasını okur (kodlama, ayırıcı, başlık satırı) ve satır satır kontrol eder. |
+| `Rules/PasswordResetToken.cs` | "Şifremi unuttum" bağlantısının şifreli, 30 dakika geçerli, tek kullanımlık değeri. |
 | `Rules/SettingsRules.cs` | Ayarlar kaydedilmeden önceki kontroller: gün sayısı 1–5 ve en az ≤ en fazla, başlangıç saati < bitiş, izin verilen QR (15/30/60) ve tolerans (5/15/30) değerleri, dönem ve tatil tarihleri. |
 | `Rules/TurkishText.cs` | Sayılara doğru Türkçe eki getirir: "8'den 10'a", "10'dan 1'e" (işlem kayıtlarındaki cümle için). |
 | `Rules/DateText.cs` | Tarihleri ekranda yazılacak Türkçe metne çevirir: "19 – 23 Ekim", "19 – 23 Ekim haftası". |
@@ -53,6 +53,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | `Data/StudentListLoader.cs` | Öğrenciler sayfası: arama/filtre sonucu, tablo satırları, durum çipi ve seçili öğrencinin detayı (saat, aktif dönemdeki devamsızlık, haftalık yoğunluk). |
 | `Data/ApprovalDecision.cs` | Onaylar'daki Onayla / Reddet / Geri al kararını yazar, Geri al kurallarını (giriş, kontenjan) kontrol eder ve her karar için işlem kaydı ekler. |
 | `Data/AttachmentStore.cs` | İzin / mazeret belgelerini `App_Data/uploads/` klasörüne kaydeder ve okur; dosya türü ve boyut kuralları burada. |
+| `Data/MailSender.cs`, `Data/DecisionMailer.cs`, `Data/ReminderService.cs` | E-posta: gönderim (klasöre ya da SMTP), onay sonucu bildirimi, arka planda çalışan çalışma günü hatırlatması. |
 | `Data/SelectionWeekLoader.cs` | Gün Seçimi'nin haftasını hazırlar (gelecek hafta, her günün durumu). Sayfa gösterilirken ve kayıt doğrulanırken aynı kod kullanılır. |
 | `Data/ApprovalRowLoader.cs` | Onaylar sayfasının listelerini veritabanından okuyup hazırlar (gün seçimlerini öğrenci + hafta + durum bazında gruplar, notları üretir). Controller küçük kalsın diye ayrıldı. |
 | `Data/DashboardLoader.cs` | Genel Bakış'ın dört sayısını, bugünün çalışma listesini ve bekleyen onay sayılarını hazırlar. Bekleyen sayılar Onaylar sayfasıyla aynı olsun diye `ApprovalRowLoader`'dan alınır. |
@@ -73,6 +74,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | `wwwroot/js/units.js` | Birimler sayfasında − / + düğmeleriyle kontenjanı ve toplamı anında günceller, sınırda düğmeyi pasifleştirir; "Yeni birim ekle" formunu açar. |
 | `wwwroot/js/settings.js` | Ayarlar: en az / en fazla gün − / + düğmeleri (1 ≤ en az ≤ en fazla ≤ 5), sınırda düğme soluk; "Tatil / muafiyet günü ekle" formunu açar. |
 | `wwwroot/js/schedule.js` | Ders Programı: dosya seçilince yükleme formunu gönderir. |
+| `wwwroot/js/profile.js` | Profil > Bildirimler: anahtar değişince tercihi kaydeden formu gönderir. |
 | `wwwroot/js/reports.js` | Raporlar: "PDF olarak indir" düğmesi tarayıcının yazdır penceresini açar (`window.print()`). |
 | `wwwroot/js/qr.js` | Personel QR Ekranı: geri sayım, kodu süre dolmadan yenileme, birim seçimi, tam ekran. |
 | `design/` | Tasarım dosyaları ve kuralları (kod değil, referans). |
@@ -100,7 +102,10 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 - **Antiforgery:** Giriş ve çıkış formları gizli bir rastgele değer taşır, controller bunu doğrular; başka bir sitenin bizim adımıza sahte form göndermesi engellenir.
 - **Ana adres (`/`):** `HomeController.Index` girişi yoksa giriş sayfasına, varsa rolün sayfasına yönlendirir. Girişten sonra da kullanıcı buraya yönlendirilir.
 - **Çıkış:** Personel menüsündeki ve öğrenci Profil sayfasındaki "Çıkış Yap" aynı POST formudur (`_LogoutForm.cshtml`).
-- **Şifremi unuttum:** Şimdilik pasif.
+- **Şifremi unuttum** (`PasswordResetController`, tasarımda yok; giriş sayfasının düzeniyle yapıldı, sol tanıtım alanı ortak `_LoginIntro` parçası):
+  - `/Account/ForgotPassword`: hesap türü + numara. Kullanıcı varsa kayıtlı e-postasına bağlantı yazılır. Numara kayıtlı olsun olmasın **aynı mesaj** gösterilir; sayfadan hangi numaraların kayıtlı olduğu öğrenilemez.
+  - Bağlantının değeri (`Rules/PasswordResetToken.cs`): ASP.NET Core'un **Data Protection** özelliğiyle şifrelenir, **30 dakika** geçerlidir. İçinde kullanıcı Id'si ve şifre hash'inin son 16 karakteri vardır; şifre değişince hash değişir ve bağlantı bir daha kullanılamaz. Tablo gerekmez.
+  - `/Account/ResetPassword?token=...`: yeni şifre en az 8 karakter ve iki kez aynı yazılmalı. Başarılıysa `PasswordHasher` ile hash'lenir, işlem kaydı yazılır, giriş sayfasında "Şifreniz değiştirildi" mesajı çıkar. Geçersiz/süresi dolmuş/kullanılmış bağlantıda "Bağlantı geçersiz" ve "Yeni bağlantı iste".
 
 ## Öğrenci Ana Sayfa (`/Student`) verisi nereden gelir
 
@@ -161,7 +166,7 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 - Üstte baş harfler, ad soyad ve "Öğrenci no". Baş harf ve ilk ad hesabı `User` sınıfında (`Initials`, `FirstName`), Ana Sayfa da aynısını kullanır.
 - Bilgi satırları: Bölüm, Çalıştığı birim, Öğrenim türü, Dönem (aktif dönem), Çalışma saati (Settings'ten), Seçili günler (bu haftanın **onaylı** günleri, yoksa "Henüz seçili gün yok").
 - "Ders programım" `/Student/Schedule`'a, "İzin / mazeret taleplerim" `/Student/Requests`'e gider.
-- **Bildirimler:** tasarımdaki gibi görünür ama şimdilik pasif. Anahtarlar düğme değil, tasarımdaki açık hâliyle duran görsellerdir (`aria-disabled`), tıklanmaz ve bir şey kaydedilmez.
+- **Bildirimler:** "Çalışma günü hatırlatması" ve "Onay sonucu bildirimi" öğrencinin kendi tercihidir (`Students.NotifyReminder`, `NotifyDecision`, varsayılan açık). Anahtar gizli bir onay kutusudur; değişince form kendiliğinden gönderilir (`profile.js`), ayrı "Kaydet" düğmesi yok. Mail gitmesi için Ayarlar'daki genel anahtarların da açık olması gerekir.
 - "Çıkış Yap": kırmızı çerçeveli düğme, ortak çıkış formu.
 
 ## Personel Genel Bakış (`/Staff`)
@@ -216,7 +221,8 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 - **"Ayarları kaydet":** tek POST + antiforgery, sadece `Staff`. Önce her şey doğrulanır (`SettingsRules`); biri bile geçersizse hiçbir şey kaydedilmez, kırmızı kutu çıkar ve yazılan değerler yerinde kalır. Başarılıysa yeşil "Ayarlar kaydedildi" çipi. Düğme başlıkta, form aşağıda; HTML'in `form="settingsForm"` özelliği ikisini bağlar.
 - **İşlem kaydı:** değişen her ayar ya da dönem tarihi için bir `AuditLogs` satırı, ayarlarla aynı `SaveChanges` içinde ("Haftalık en fazla gün 3'ten 2'ye değiştirildi"). Değişiklik yoksa satır yazılmaz.
 - **Tatil ve muafiyet günleri:** `Holidays` tablosundan ad, tarih ("29 Ekim 2026", aralıksa "19 – 23 Ekim 2026") ve çip (Resmi tatil gri, Muafiyet sarı). "Tatil / muafiyet günü ekle" aynı kartın içinde küçük bir form açar (ad, başlangıç, bitiş, tür); ad zorunlu, bitiş başlangıçtan önce olamaz. Ekleme ve silme de işlem kaydı yazar. Eklenen gün Gün Seçimi'nde kilitlenir ve devamsızlıktan düşer.
-- **Bildirimler:** Profil'deki gibi pasif (e-posta açık, SMS kapalı, hatırlatma açık), bir şey kaydedilmez.
+- **Bildirimler:** "E-posta ile bildirim gönder" ve "Çalışma günü hatırlatması (bir gün önce)" sistem genelidir, `Settings`'te `EmailNotifications` / `WorkDayReminders` olarak durur ve "Ayarları kaydet" ile kaydedilir (değişiklik işlem kaydına yazılır). E-posta kapalıysa hiçbir bildirim gitmez. "SMS ile bildirim gönder" pasif (sağlayıcı yok).
+- **Tatil ekle / sil** `StaffHolidaysController`'dadır (Ayarlar controller'ı 150 satırı geçmesin diye ayrıldı). Hata olunca aynı Ayarlar görünümü çizildiği için görünümdeki partial'lar tam yolla çağrılır.
 - **İşlem kayıtları:** son 10 kayıt, en yeni üstte: "{işlem}" ve "{kullanıcı} · {gün ay · saat}". Kayıt yoksa "Henüz işlem kaydı yok." Altta KVKK notu.
 - **Tasarımdan farklar:** her tatil satırında küçük "Sil" düğmesi (yanlış girileni geri almak için); ekleme formu ve hata kutuları tasarımda yok.
 
@@ -256,6 +262,15 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 4. PC'de tarayıcıdan **localhost değil, ağ adresiyle** aç: `http://192.168.1.20:5166` (QR içindeki adres istekteki adrese göre yazılır). Personel (`1001`) olarak gir, "QR Ekranı"nda birimi seç.
 5. Telefon aynı Wi-Fi'da olmalı. Telefon kamerasıyla QR'ı okut, öğrenci olarak giriş yap. Öğrencinin bugün o birimde **onaylı** çalışma günü olmalı (Onaylar sayfasından onaylanabilir).
 6. İş bitince kuralı kaldır: `Remove-NetFirewallRule -DisplayName "Iskur Otomasyon 5166"`.
+
+## E-posta bildirimleri
+
+- **Gönderim** (`Data/MailSender.cs`, .NET'in kendi `SmtpClient`'ı, ek paket yok): `appsettings.json` > `Mail:SmtpHost` boşsa mail gönderilmez, `App_Data/mails/` klasörüne `.eml` dosyası olarak yazılır (çift tıklayınca posta programında açılır; klasör `.gitignore`'da). `SmtpHost` doldurulursa gerçek SMTP kullanılır; kullanıcı adı/şifre user-secrets'a (`Mail:SmtpUser`, `Mail:SmtpPassword`) yazılır. Gönderilemeyen mail asıl işlemi (onay, kayıt) bozmaz.
+- **Adresler:** `Users.Email`. Seed her kullanıcıya örnek adres verir: `ogrenci101@example.com`, `personel1001@example.com` (example.com gerçek kimseye gitmez).
+- **Onay sonucu** (`Data/DecisionMailer.cs`): Onaylar'da onay ya da ret kaydedildikten sonra öğrenciye mail ("Çalışma günü seçimin onaylandı: Salı 20 Ekim, Perşembe 22 Ekim" / "İzin talebin reddedildi"). Bir öğrencinin aynı karardaki günleri tek mailde. Geri al için mail yok.
+- **Çalışma günü hatırlatması** (`Data/ReminderService.cs`, `Program.cs`'te `AddHostedService` ile kayıtlı): uygulama açıkken arka planda 15 dakikada bir bakar. Saat `Mail:ReminderHour`'u (17) geçtiyse ve bugün gönderilmediyse, **yarın onaylı günü olan** öğrencilere mail yazar; yarın tatilse göndermez. Gönderildiği gün `Settings.LastReminderDate`'e yazılır, uygulama yeniden başlasa da aynı gün tekrar gitmez. Denemek için uygulama `$env:Mail__ReminderHour = "0"` ile başlatılabilir.
+- **Kurallar:** genel anahtar (Ayarlar) **ve** öğrencinin anahtarı (Profil) açık olmalı.
+- **Migration:** `NotificationPreferences` (`Students.NotifyReminder`, `NotifyDecision`). Migration'daki varsayılan değer `false`; sadece migration'dan önce var olan satırları etkiler, yeni öğrenciler C# tarafında `true` başlar.
 
 ## Değişebilecek kararlar (hocayla konuşulacak)
 

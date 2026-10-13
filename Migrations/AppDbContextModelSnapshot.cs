@@ -258,6 +258,12 @@ namespace IskurOtomasyon.Migrations
                     b.Property<int>("EducationType")
                         .HasColumnType("int");
 
+                    b.Property<bool>("NotifyDecision")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("NotifyReminder")
+                        .HasColumnType("bit");
+
                     b.Property<int>("UnitId")
                         .HasColumnType("int");
 

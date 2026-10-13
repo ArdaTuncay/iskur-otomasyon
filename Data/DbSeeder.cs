@@ -58,7 +58,10 @@ public static class DbSeeder
             new Setting { Key = SettingKeys.WorkStart, Value = "09:00" },
             new Setting { Key = SettingKeys.WorkEnd, Value = "16:00" },
             new Setting { Key = SettingKeys.QrRefreshSeconds, Value = "30" },
-            new Setting { Key = SettingKeys.LateToleranceMinutes, Value = "15" }
+            new Setting { Key = SettingKeys.LateToleranceMinutes, Value = "15" },
+            new Setting { Key = SettingKeys.EmailNotifications, Value = "true" },
+            new Setting { Key = SettingKeys.WorkDayReminders, Value = "true" },
+            new Setting { Key = SettingKeys.LastReminderDate, Value = "" }
         };
 
         db.AddRange(departments);
@@ -99,7 +102,9 @@ public static class DbSeeder
     {
         var password = config[passwordKey]
             ?? throw new InvalidOperationException($"{passwordKey} ayarı bulunamadı (appsettings.Development.json).");
-        var user = new User { Role = role, LoginNo = loginNo, FullName = fullName };
+        // E-posta örnek adrestir (example.com gerçek bir kişiye gitmez); bildirimler bu adrese yazılır
+        var email = (role == UserRole.Student ? "ogrenci" : "personel") + loginNo + "@example.com";
+        var user = new User { Role = role, LoginNo = loginNo, FullName = fullName, Email = email };
         user.PasswordHash = new PasswordHasher<User>().HashPassword(user, password);
         return user;
     }

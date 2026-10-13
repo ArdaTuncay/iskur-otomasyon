@@ -120,8 +120,9 @@
     </form>
 
     <div class="settings-column">
-        <partial name="_Holidays" model="Model" />
-        <partial name="_NotificationsAndLogs" model="Model" />
+        @* Tam yol: bu sayfa tatil hatasında StaffHolidaysController'dan da çizilir *@
+        <partial name="~/Views/StaffSettings/_Holidays.cshtml" model="Model" />
+        <partial name="~/Views/StaffSettings/_NotificationsAndLogs.cshtml" model="Model" />
     </div>
 </div>
 

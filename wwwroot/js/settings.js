@@ -41,6 +41,14 @@
         });
     });
 
+    // Bildirim anahtarı değişince de kaydedilmemiş değişiklik var: "Ayarlar kaydedildi" çipi kalkar
+    document.querySelectorAll(".toggle-input").forEach(function (input) {
+        input.addEventListener("change", function () {
+            var saved = document.getElementById("settingsSaved");
+            if (saved) saved.remove();
+        });
+    });
+
     document.getElementById("term").addEventListener("change", function () {
         var option = this.options[this.selectedIndex];
         document.getElementById("termStart").value = option.dataset.start;

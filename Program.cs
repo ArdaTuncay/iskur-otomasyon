@@ -20,6 +20,9 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.AccessDeniedPath = "/Account/Login";
     });
 
+// Çalışma günü hatırlatma maillerini her akşam gönderen arka plan servisi (Data/ReminderService.cs)
+builder.Services.AddHostedService<ReminderService>();
+
 var app = builder.Build();
 
 // Geliştirme ortamında, veritabanı boşsa örnek veriyi ekle (üretimde demo kullanıcı olmasın diye sadece Development)
