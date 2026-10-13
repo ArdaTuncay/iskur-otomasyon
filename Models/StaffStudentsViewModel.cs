@@ -16,6 +16,7 @@ public class StaffStudentsViewModel
     public List<StudentListRow> Rows { get; set; } = new();
     public int TotalCount { get; set; }
     public StudentDetail? Selected { get; set; }   // sağ panel; sonuç yoksa boş
+    public string? SavedMessage { get; set; }      // düzenleme kaydedildikten sonra bir kez gösterilir
 }
 
 public class StudentListRow
@@ -32,6 +33,7 @@ public class StudentListRow
 
 public class StudentDetail
 {
+    public int Id { get; set; }                    // "Bilgileri düzenle" bağlantısı için
     public string Initials { get; set; } = "";
     public string Name { get; set; } = "";
     public string StudentNo { get; set; } = "";

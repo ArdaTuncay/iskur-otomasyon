@@ -102,6 +102,7 @@ public class StudentListLoader
 
         var detail = new StudentDetail
         {
+            Id = student.Id,
             Initials = student.User.Initials,
             Name = student.User.FullName,
             StudentNo = student.User.LoginNo,

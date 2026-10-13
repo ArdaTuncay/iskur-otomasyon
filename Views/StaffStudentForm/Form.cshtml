@@ -1,0 +1,77 @@
+@model StudentFormViewModel
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = Model.IsNew ? "Yeni öğrenci" : "Öğrenciyi düzenle";
+    var action = Model.IsNew ? "New" : "Edit";
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">@ViewData["Title"]</h1>
+        <p>@(Model.IsNew ? "Öğrencinin bilgilerini girin. Giriş için geçici bir şifre üretilir." : "Öğrencinin bilgilerini güncelleyin.")</p>
+    </div>
+</header>
+
+@* Tasarımda yok: Ayarlar ve Birimler'deki form bileşenleriyle yapıldı. Alanlar satırlar (settings-pair) içinde. *@
+<form asp-controller="StaffStudentForm" asp-action="@action" asp-route-id="@Model.StudentId" method="post" class="card student-form">
+    <div class="settings-pair">
+        <div class="settings-field student-form__wide">
+            <label for="fullName">Ad soyad</label>
+            <input id="fullName" type="text" name="FullName" maxlength="100" value="@Model.FullName" required />
+        </div>
+        <div class="settings-field">
+            <label for="loginNo">Öğrenci numarası</label>
+            <input id="loginNo" type="text" name="LoginNo" maxlength="20" inputmode="numeric" value="@Model.LoginNo" required />
+        </div>
+    </div>
+    <div class="settings-pair">
+        <div class="settings-field">
+            <label for="email">E-posta (bildirimler ve şifre yenileme için, isteğe bağlı)</label>
+            <input id="email" type="email" name="Email" maxlength="100" value="@Model.Email" />
+        </div>
+    </div>
+    <div class="settings-pair">
+        <div class="settings-field student-form__wide">
+            <label for="department">Bölüm</label>
+            <select id="department" name="DepartmentId">
+                <option value="0">Seçin</option>
+                @foreach (var department in Model.Departments)
+                {
+                    <option value="@department.Id" selected="@(department.Id == Model.DepartmentId)">@department.Name</option>
+                }
+            </select>
+        </div>
+        <div class="settings-field">
+            <label for="education">Öğrenim türü</label>
+            <select id="education" name="EducationType">
+                <option value="1" selected="@(Model.EducationType == EducationType.First)">1. Öğretim</option>
+                <option value="2" selected="@(Model.EducationType == EducationType.Second)">2. Öğretim</option>
+            </select>
+        </div>
+    </div>
+    <div class="settings-pair">
+        <div class="settings-field">
+            <label for="unit">Çalıştığı birim</label>
+            <select id="unit" name="UnitId">
+                <option value="0">Seçin</option>
+                @foreach (var unit in Model.Units)
+                {
+                    <option value="@unit.Id" selected="@(unit.Id == Model.UnitId)">@unit.Name</option>
+                }
+            </select>
+        </div>
+    </div>
+    @if (!Model.IsNew)
+    {
+        <p class="settings-muted">Birim değişirse yeni seçimler yeni birime yazılır; mevcut seçimler ve girişler eski biriminde kalır.</p>
+    }
+
+    @if (Model.Error != null)
+    {
+        <div class="form-message form-message--error" role="alert">@Model.Error</div>
+    }
+    <div class="student-form__actions">
+        <a class="btn btn--outline" asp-controller="StaffStudents" asp-action="Index" asp-route-id="@Model.StudentId">Vazgeç</a>
+        <button type="submit" class="btn">@(Model.IsNew ? "Öğrenciyi ekle" : "Değişiklikleri kaydet")</button>
+    </div>
+</form>

@@ -718,6 +718,13 @@ a.profile-link:not([href]) { cursor: default; }
 .units-header__add { padding: 0 18px; }
 .units-header__add[hidden] { display: none; }
 
+/* Öğrenci ekle / düzenle formu ve "Öğrenci eklendi" kartı (tasarımda yok, Ayarlar'ın form bileşenleri) */
+.student-form { display: flex; flex-direction: column; gap: 16px; max-width: 720px; padding: 20px; }
+.student-form__wide { flex: 2 1 260px; }
+.student-form__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.student-form__actions .btn { padding: 0 18px; }
+.student-password { font-family: Consolas, "Courier New", monospace; font-size: 18px; letter-spacing: 1px; }
+
 /* Yeni birim formu ("Yeni birim ekle" düğmesiyle açılır) */
 .unit-add { display: flex; flex-direction: column; gap: 14px; padding: 20px; }
 .unit-add[hidden] { display: none; }
