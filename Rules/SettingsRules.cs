@@ -35,12 +35,17 @@ public static class SettingsRules
         return null;
     }
 
-    public static string? ValidateHoliday(HolidayForm form)
+    // activeTerm: tatil aktif döneme eklenir, tarihleri de o dönemin içinde olmalı
+    public static string? ValidateHoliday(HolidayForm form, Term activeTerm)
     {
         if (string.IsNullOrWhiteSpace(form.Name)) return "Tatil ya da muafiyet adı zorunludur.";
         if (form.Name.Trim().Length > 100) return "Ad en fazla 100 karakter olabilir.";
         if (form.StartDate == null || form.EndDate == null) return "Başlangıç ve bitiş tarihini girin.";
         if (form.EndDate < form.StartDate) return "Bitiş tarihi başlangıçtan önce olamaz.";
+        if (form.StartDate < activeTerm.StartDate || form.EndDate > activeTerm.EndDate)
+        {
+            return $"Tarihler aktif dönemin içinde olmalı ({DateText.Range(activeTerm.StartDate, activeTerm.EndDate)} {activeTerm.EndDate.Year}).";
+        }
         if (!Enum.IsDefined(form.Kind)) return "Tür geçersiz.";
         return null;
     }

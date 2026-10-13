@@ -47,6 +47,16 @@ public class SettingsAndTokenTests
     }
 
     [Fact]
+    public void Holiday_dates_must_be_inside_the_active_term()
+    {
+        var inside = new HolidayForm { Name = "Cumhuriyet Bayramı", StartDate = new(2026, 10, 29), EndDate = new(2026, 10, 29) };
+        var outside = new HolidayForm { Name = "Bahar tatili", StartDate = new(2027, 4, 1), EndDate = new(2027, 4, 2) };
+
+        Assert.Null(SettingsRules.ValidateHoliday(inside, ActiveTerm));
+        Assert.StartsWith("Tarihler aktif dönemin içinde olmalı", SettingsRules.ValidateHoliday(outside, ActiveTerm));
+    }
+
+    [Fact]
     public void Reset_token_works_once_and_breaks_when_password_changes()
     {
         var tokens = new PasswordResetToken(new EphemeralDataProtectionProvider());

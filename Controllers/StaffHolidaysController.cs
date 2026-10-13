@@ -27,7 +27,8 @@ public class StaffHolidaysController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Add(HolidayForm newHoliday)
     {
-        var error = SettingsRules.ValidateHoliday(newHoliday);
+        var term = await _db.Terms.FirstAsync(t => t.IsActive);
+        var error = SettingsRules.ValidateHoliday(newHoliday, term);
         if (error != null)
         {
             var model = await new SettingsPageLoader(_db).LoadAsync();
@@ -37,7 +38,6 @@ public class StaffHolidaysController : Controller
             return View(SettingsView, model);
         }
 
-        var term = await _db.Terms.FirstAsync(t => t.IsActive);
         var name = newHoliday.Name!.Trim();
         var dates = DateText.Range(newHoliday.StartDate!.Value, newHoliday.EndDate!.Value);
         _db.Holidays.Add(new Holiday

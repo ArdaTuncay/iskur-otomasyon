@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Data;
 
-// Ayarlar sayfasını doldurur: dönemler, mevcut ayarlar (WorkDayRules ile okunur), tatiller, son işlem kayıtları.
+// Ayarlar sayfasını doldurur: dönemler, mevcut ayarlar (WorkDayRules ile okunur), aktif dönemin tatilleri, son işlem kayıtları.
 public class SettingsPageLoader
 {
     private const int MaxAuditRows = 10;
@@ -45,7 +45,8 @@ public class SettingsPageLoader
         }
         model.Form = form;
 
-        var holidays = await _db.Holidays.OrderBy(h => h.StartDate).ToListAsync();
+        // Sadece aktif dönemin tatilleri (her tatil bir döneme bağlıdır)
+        var holidays = await _db.Holidays.Where(h => h.Term.IsActive).OrderBy(h => h.StartDate).ToListAsync();
         foreach (var holiday in holidays)
         {
             var isExempt = holiday.Kind == HolidayKind.Exemption;
