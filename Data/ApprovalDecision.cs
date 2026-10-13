@@ -57,6 +57,12 @@ public class ApprovalDecision
                 if (error != null) return error;
             }
 
+            // Geçmiş bir gün onaylanırsa girişi olamayacağı için hemen devamsızlık sayılırdı: sadece reddedilebilir
+            if (decision == "approve" && selections.Any(s => s.WorkDate < DateOnly.FromDateTime(DateTime.Now)))
+            {
+                return "Tarihi geçmiş bir gün onaylanamaz; bu günleri reddedebilirsiniz.";
+            }
+
             changed = await _db.WorkDaySelections
                 .Where(s => ids.Contains(s.Id) && allowedNow.Contains(s.Status))
                 .ExecuteUpdateAsync(set => set

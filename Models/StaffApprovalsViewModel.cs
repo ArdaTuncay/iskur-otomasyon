@@ -9,10 +9,10 @@ public class StaffApprovalsViewModel
     public List<ApprovalRow> Rows { get; set; } = new();
     public string? Notice { get; set; }               // örn. başka bir personel kaydı değiştirmişse uyarı
 
-    public bool HasPending => Rows.Any(r => r.Status == ApprovalStatus.Pending);
-
-    // "Tümünü onayla" düğmesinin göndereceği kayıt numaraları
-    public List<int> PendingIds => Rows.Where(r => r.Status == ApprovalStatus.Pending).SelectMany(r => r.Ids).ToList();
+    // "Tümünü onayla" düğmesinin göndereceği kayıtlar: bekleyen ve tarihi geçmemiş satırlar
+    public List<ApprovalRow> ApprovableRows => Rows.Where(r => r.Status == ApprovalStatus.Pending && !r.IsExpired).ToList();
+    public bool HasApprovable => ApprovableRows.Count > 0;
+    public List<int> ApprovableIds => ApprovableRows.SelectMany(r => r.Ids).ToList();
 }
 
 // Listedeki bir satır. Gün seçimlerinde bir öğrencinin bir haftadaki günleri tek satırdır (Ids birden fazla olabilir),
@@ -29,4 +29,5 @@ public class ApprovalRow
     public ApprovalStatus Status { get; set; }
     public bool CanUndo { get; set; }                 // girişi (Attendance) olan günün kararı geri alınamaz
     public bool HasAttachment { get; set; }           // sadece talepler için: öğrenci belge eklediyse
+    public bool IsExpired { get; set; }               // bekleyen ama günü geçmiş seçim: onaylanamaz, sadece reddedilir
 }

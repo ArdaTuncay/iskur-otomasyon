@@ -29,11 +29,11 @@
         @* Görünen bekleyen kayıtların numaraları gizli alanlarla gönderilir; liste değiştiyse sunucu işlemi yapmaz *@
         <form asp-controller="StaffApprovals" asp-action="ApproveAll" method="post">
             <input type="hidden" name="kind" value="@Model.Tab" />
-            @foreach (var id in Model.PendingIds)
+            @foreach (var id in Model.ApprovableIds)
             {
                 <input type="hidden" name="ids" value="@id" />
             }
-            <button type="submit" class="btn" disabled="@(!Model.HasPending)">Bu sekmedekilerin tümünü onayla</button>
+            <button type="submit" class="btn" disabled="@(!Model.HasApprovable)">Bu sekmedekilerin tümünü onayla</button>
         </form>
     </header>
 
@@ -69,6 +69,11 @@
                     </div>
                     <span class="approval-row__title">@row.Title</span>
                     <span class="approval-row__note">@row.Note</span>
+                    @* Tasarımda yok: günü geçmiş bekleyen seçim onaylanamaz (onaylansa hemen devamsızlık sayılırdı) *@
+                    @if (row.IsExpired)
+                    {
+                        <span class="approval-row__expired">Tarihi geçti: onaylanamaz, sadece reddedilebilir.</span>
+                    }
                     @* Tasarımda yok: öğrencinin eklediği belge (Belge ekle özelliğiyle birlikte eklendi) *@
                     @if (row.HasAttachment)
                     {
@@ -85,7 +90,7 @@
                     @if (row.Status == ApprovalStatus.Pending)
                     {
                         <button type="submit" name="decision" value="reject" class="btn btn--danger">Reddet</button>
-                        <button type="submit" name="decision" value="approve" class="btn">Onayla</button>
+                        <button type="submit" name="decision" value="approve" class="btn" disabled="@row.IsExpired">Onayla</button>
                     }
                     else
                     {

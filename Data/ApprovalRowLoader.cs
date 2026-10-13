@@ -16,7 +16,7 @@ public class ApprovalRowLoader
     }
 
     // Gün seçimi satırları. Aynı öğrencinin aynı haftadaki, aynı durumdaki günleri tek satır olur
-    // ("Salı, Perşembe · 19 – 23 Ekim haftası").
+    // ("Salı, Perşembe · 19 – 23 Ekim haftası"). Tarihi geçmiş bekleyen günler ayrı satırdır: onaylanamaz, reddedilir.
     public async Task<List<ApprovalRow>> GetDayRowsAsync(WorkDayRules rules, DateTime startOfToday)
     {
         var selections = await _db.WorkDaySelections
@@ -35,8 +35,15 @@ public class ApprovalRowLoader
             .Where(a => studentIds.Contains(a.StudentId) && dates.Contains(a.WorkDate))
             .ToListAsync();
 
+        var today = DateOnly.FromDateTime(DateTime.Now);
         var groups = selections
-            .GroupBy(s => new { s.StudentId, Monday = WorkDayRules.StartOfWeek(s.WorkDate), s.Status })
+            .GroupBy(s => new
+            {
+                s.StudentId,
+                Monday = WorkDayRules.StartOfWeek(s.WorkDate),
+                s.Status,
+                IsExpired = s.Status == ApprovalStatus.Pending && s.WorkDate < today
+            })
             .OrderBy(g => g.Min(s => s.WorkDate))
             .ThenBy(g => g.First().Student.User.FullName);
 
@@ -67,7 +74,8 @@ public class ApprovalRowLoader
                 Title = string.Join(", ", days.Select(d => d.WorkDate.ToString("dddd"))) + " · " + DateText.WeekTitle(group.Key.Monday),
                 Note = note,
                 Status = group.Key.Status,
-                CanUndo = !hasEntry
+                CanUndo = !hasEntry,
+                IsExpired = group.Key.IsExpired
             });
         }
         return rows;
