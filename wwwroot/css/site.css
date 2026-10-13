@@ -725,6 +725,9 @@ a.profile-link:not([href]) { cursor: default; }
 .student-form__actions .btn { padding: 0 18px; }
 .student-password { font-family: Consolas, "Courier New", monospace; font-size: 18px; letter-spacing: 1px; }
 
+/* Şifre değiştir formu (öğrenci ve personel düzeninde aynı kart) */
+.password-form { display: flex; flex-direction: column; gap: 16px; max-width: 480px; padding: 20px; }
+
 /* Yeni birim formu ("Yeni birim ekle" düğmesiyle açılır) */
 .unit-add { display: flex; flex-direction: column; gap: 14px; padding: 20px; }
 .unit-add[hidden] { display: none; }

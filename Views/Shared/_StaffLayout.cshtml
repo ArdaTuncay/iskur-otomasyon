@@ -38,6 +38,8 @@
         </nav>
         <div class="staff-side__footer">
             <span>Personel Girişi</span>
+            @* "Şifre değiştir" tasarımda yok (kullanıcı onayıyla); Çıkış Yap ile aynı görünüm *@
+            <a class="staff-logout" asp-controller="PasswordChange" asp-action="Index">Şifre değiştir</a>
             <partial name="_LogoutForm" model='"staff-logout"' />
         </div>
     </aside>

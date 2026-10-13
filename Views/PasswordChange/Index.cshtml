@@ -1,0 +1,50 @@
+@model ChangePasswordViewModel
+@{
+    // Öğrenci ve personel aynı sayfayı kullanır; düzen giriş yapanın rolüne göre seçilir
+    var isStudent = User.IsInRole("Student");
+    Layout = isStudent ? "_StudentLayout" : "_StaffLayout";
+    ViewData["Title"] = "Şifre değiştir";
+    if (isStudent)
+    {
+        // Profil'den açılır: alt menüde Profil sekmesi aktif görünür (Ders Programı gibi)
+        ViewData["NavController"] = "StudentProfile";
+        ViewData["NavAction"] = "Index";
+    }
+}
+
+@if (isStudent)
+{
+    <a asp-controller="StudentProfile" asp-action="Index" class="back-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>Profil
+    </a>
+}
+<header class="dashboard-header">
+    <h1 class="page-title">Şifre değiştir</h1>
+    <p>Mevcut şifrenizi girin, en az 8 karakterlik yeni şifrenizi iki kez yazın.</p>
+</header>
+
+@* Tasarımda yok: giriş sayfasındaki alan bileşenleriyle yapıldı *@
+<form asp-controller="PasswordChange" asp-action="Index" method="post" class="card password-form">
+    <div class="field">
+        <label for="currentPassword">Mevcut şifre</label>
+        <input id="currentPassword" type="password" name="CurrentPassword" autocomplete="current-password" required />
+    </div>
+    <div class="field">
+        <label for="newPassword">Yeni şifre</label>
+        <input id="newPassword" type="password" name="NewPassword" autocomplete="new-password" required />
+    </div>
+    <div class="field">
+        <label for="newPasswordRepeat">Yeni şifre (tekrar)</label>
+        <input id="newPasswordRepeat" type="password" name="NewPasswordRepeat" autocomplete="new-password" required />
+    </div>
+
+    @if (Model.Saved)
+    {
+        <div class="form-message form-message--success" role="status">Şifreniz değiştirildi.</div>
+    }
+    @if (Model.Error != null)
+    {
+        <div class="form-message form-message--error" role="alert">@Model.Error</div>
+    }
+    <button type="submit" class="btn btn--block">Şifreyi değiştir</button>
+</form>

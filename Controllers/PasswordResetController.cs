@@ -15,7 +15,6 @@ namespace IskurOtomasyon.Controllers;
 [Route("Account")]
 public class PasswordResetController : Controller
 {
-    public const int MinPasswordLength = 8;
     private readonly AppDbContext _db;
     private readonly MailSender _mail;
     private readonly PasswordResetToken _tokens;
@@ -68,8 +67,7 @@ public class PasswordResetController : Controller
         if (user == null) return View(new ResetPasswordViewModel { TokenValid = false });
 
         model.TokenValid = true;
-        if ((model.Password ?? "").Length < MinPasswordLength) model.Error = $"Şifre en az {MinPasswordLength} karakter olmalı.";
-        else if (model.Password != model.PasswordRepeat) model.Error = "İki şifre aynı değil.";
+        model.Error = PasswordRules.ValidateNew(model.Password, model.PasswordRepeat);   // en az 8 karakter, iki kez aynı
         if (model.Error != null) return View(model);
 
         // Hash değişince aynı bağlantı bir daha kullanılamaz

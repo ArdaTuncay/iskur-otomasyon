@@ -56,6 +56,15 @@ public class SettingsAndTokenTests
         Assert.StartsWith("Tarihler aktif dönemin içinde olmalı", SettingsRules.ValidateHoliday(outside, ActiveTerm));
     }
 
+    [Theory]
+    [InlineData("kisa", "kisa", "Şifre en az 8 karakter olmalı.")]
+    [InlineData("YeniSifre1", "Baska12345", "İki şifre aynı değil.")]
+    [InlineData("YeniSifre1", "YeniSifre1", null)]
+    public void New_password_needs_eight_characters_typed_twice(string password, string repeat, string? expected)
+    {
+        Assert.Equal(expected, PasswordRules.ValidateNew(password, repeat));
+    }
+
     [Fact]
     public void Reset_token_works_once_and_breaks_when_password_changes()
     {
