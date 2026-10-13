@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Controllers;
@@ -32,8 +33,10 @@ public class AccountController : Controller
 
     // ValidateAntiForgeryToken (antiforgery): formdaki gizli rastgele değeri kontrol eder.
     // Başka bir sitenin bizim adımıza sahte form göndermesini engeller.
+    // EnableRateLimiting: aynı IP'den dakikada en fazla 10 deneme (Program.cs'teki "login" kuralı).
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [EnableRateLimiting("login")]
     public async Task<IActionResult> Login(LoginViewModel model)
     {
         var loginNo = model.LoginNo?.Trim() ?? "";

@@ -4,12 +4,14 @@ using IskurOtomasyon.Rules;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Controllers;
 
 // "Şifremi unuttum": numara girilir, kayıtlı e-postaya 30 dakika geçerli bir bağlantı yazılır (MailSender),
 // bağlantıdan yeni şifre belirlenir. Bağlantının değeri PasswordResetToken'dadır; tablo gerekmez.
+// İki POST da giriş gibi deneme sınırına tabidir (Program.cs'teki "login" kuralı).
 [Route("Account")]
 public class PasswordResetController : Controller
 {
@@ -35,6 +37,7 @@ public class PasswordResetController : Controller
     // Numara kayıtlı olsun olmasın aynı mesaj gösterilir: sayfadan hangi numaraların kayıtlı olduğu öğrenilemesin
     [HttpPost("ForgotPassword")]
     [ValidateAntiForgeryToken]
+    [EnableRateLimiting("login")]
     public async Task<IActionResult> Forgot(ForgotPasswordViewModel model)
     {
         var loginNo = model.LoginNo?.Trim() ?? "";
@@ -58,6 +61,7 @@ public class PasswordResetController : Controller
 
     [HttpPost("ResetPassword")]
     [ValidateAntiForgeryToken]
+    [EnableRateLimiting("login")]
     public async Task<IActionResult> Reset(ResetPasswordViewModel model)
     {
         var user = await FindUserAsync(model.Token);

@@ -98,6 +98,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 ## Giriş ve yetkilendirme
 
 - **Giriş:** `AccountController.Login` seçilen role ve numaraya göre `Users` tablosundan kullanıcıyı bulur, şifreyi `PasswordHasher` ile doğrular. Hatalıysa her durumda tek mesaj verir: "Numara veya şifre hatalı".
+- **Deneme sınırı:** giriş, Şifremi unuttum ve Yeni şifre POST'ları aynı IP adresinden dakikada en fazla 10 kez yapılabilir (`Program.cs` > `AddRateLimiter`, "login" kuralı; controller'da `[EnableRateLimiting("login")]`). ASP.NET Core'un kendi özelliği, ek paket yok. Aşılırsa 429 döner ve hata sayfası "Çok fazla deneme · Bir dakika bekleyip tekrar deneyin" yazar. Sayaç bellektedir, uygulama yeniden başlayınca sıfırlanır.
 - **Cookie authentication:** Giriş doğruysa tarayıcıya kimlik bilgisi taşıyan bir cookie verilir; sonraki isteklerde kullanıcı bununla tanınır, şifre tekrar sorulmaz.
 - **Claim:** Cookie'nin içindeki tek satırlık kimlik bilgileri: kullanıcı numarası (Id), ad ve rol (`Student` ya da `Staff`).
 - **`[Authorize(Roles = ...)]`:** `StudentController` sadece `Student`, `StaffController` sadece `Staff` rolüne açıktır. Girişsiz ya da yanlış roldeki kişi giriş sayfasına yönlendirilir.

@@ -8,5 +8,8 @@ public class ErrorViewModel
     // Olmayan bir adres açıldıysa "Sayfa bulunamadı" gösterilir
     public bool IsNotFound { get; set; }
 
-    public bool ShowRequestId => !IsNotFound && !string.IsNullOrEmpty(RequestId);
+    // Deneme sınırı aşıldıysa (429) "Çok fazla deneme" gösterilir
+    public bool IsTooManyRequests { get; set; }
+
+    public bool ShowRequestId => !IsNotFound && !IsTooManyRequests && !string.IsNullOrEmpty(RequestId);
 }

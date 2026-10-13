@@ -1,6 +1,6 @@
 @model ErrorViewModel
 @{
-    ViewData["Title"] = Model.IsNotFound ? "Sayfa bulunamadı" : "Hata";
+    ViewData["Title"] = Model.IsNotFound ? "Sayfa bulunamadı" : Model.IsTooManyRequests ? "Çok fazla deneme" : "Hata";
 }
 
 <main class="error-page">
@@ -8,6 +8,11 @@
     {
         <h1 class="page-title">Sayfa bulunamadı</h1>
         <p>Aradığınız sayfa yok ya da adresi değişmiş.</p>
+    }
+    else if (Model.IsTooManyRequests)
+    {
+        <h1 class="page-title">Çok fazla deneme</h1>
+        <p>Kısa sürede çok fazla deneme yapıldı. Bir dakika bekleyip tekrar deneyin.</p>
     }
     else
     {
