@@ -23,7 +23,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 - **Hata mesajları ve temizlik:** genel gözden geçirme.
 - **Plan dışı:** uygulama internete yayınlanmadı. Yeni dönem oluşturma ekranı yok (tasarımda yok; dönemler seed'den gelir).
 
-**Testler:** `tests/IskurOtomasyon.Tests` (xUnit, 39 test). Sadece `Rules/` altındaki kuralları dener, veritabanı gerekmez: ders çakışması, geç giriş, gün durumu sırası, kontenjan, seçim doğrulaması, devamsızlık, izin/mazeret tarihleri, ayarlar, Türkçe ekler, CSV okuma, şifre yenileme bağlantısı. Çalıştırma: `dotnet test tests/IskurOtomasyon.Tests`. Ana proje `tests/` klasörünü derlemez (`IskurOtomasyon.csproj` içinde `Compile Remove`). Sayfaların uçtan uca denemeleri her özellikten sonra elle yazılan betiklerle yapıldı.
+**Testler:** `tests/IskurOtomasyon.Tests` (xUnit, 55 test). Sadece `Rules/` altındaki kuralları dener, veritabanı gerekmez: ders çakışması, geç giriş, gün durumu sırası (dönem dışı dahil), kontenjan, seçim doğrulaması, devamsızlık, izin/mazeret tarihleri, ayarlar ve tatil tarihleri, Türkçe ekler, CSV okuma, şifre kuralları ve yenileme bağlantısı, öğrenci formu, geçici şifre. Çalıştırma: `dotnet test tests/IskurOtomasyon.Tests`. Ana proje `tests/` klasörünü derlemez (`IskurOtomasyon.csproj` içinde `Compile Remove`). Sayfaların uçtan uca denemeleri her özellikten sonra elle yazılan betiklerle yapıldı.
 
 ## Klasörler ve önemli dosyalar
 
@@ -84,6 +84,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | `design/` | Tasarım dosyaları ve kuralları (kod değil, referans). |
 | `docs/` | Plan ve komut listesi. |
 | `CLAUDE.md` | Claude Code'un okuduğu proje kuralları. |
+| `ornek-veri-yenile.ps1` | Örnek veriyi tek komutla yeniler (sunumdan önce): 5166'daki IskurOtomasyon sürecini durdurur, veritabanını silip migration'larla kurar, `App_Data`'yı (yüklenen belgeler, deneme mailleri) siler, uygulamayı başlatır. Çalıştırma: `powershell -ExecutionPolicy Bypass -File .\ornek-veri-yenile.ps1`. |
 
 ## Bir isteğin yolu
 

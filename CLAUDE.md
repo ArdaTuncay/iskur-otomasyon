@@ -54,7 +54,7 @@ Proje kökünde çalıştır (proje adı `IskurOtomasyon`, .NET 10).
 - Yerel ayar: `appsettings.Development.example.json` dosyasını `appsettings.Development.json` olarak kopyala (bağlantı dizesi LocalDB için hazır, dosya .gitignore'da).
 - Migration ekle: `dotnet ef migrations add <Ad>` (dotnet-ef aracı migration adımında projeye yerel araç olarak eklenecek)
 - Veritabanını güncelle: `dotnet ef database update`
-- Örnek veriyi yenile (tarihler seed gününe göre hesaplanır, birkaç gün sonra bayatlar): `dotnet ef database drop --force`, `dotnet ef database update`, sonra uygulamayı çalıştır. Sadece yerel geliştirme veritabanı için.
+- Örnek veriyi yenile (tarihler seed gününe göre hesaplanır, birkaç gün sonra bayatlar): `powershell -ExecutionPolicy Bypass -File .\ornek-veri-yenile.ps1` (uygulamayı durdurur, veritabanını silip kurar, App_Data'yı temizler, uygulamayı başlatır). Elle: `dotnet ef database drop --force`, `dotnet ef database update`, sonra uygulamayı çalıştır. Sadece yerel geliştirme veritabanı için.
 - Test: `dotnet test tests/IskurOtomasyon.Tests` (xUnit, kuralların birim testleri; veritabanı gerekmez)
 
 ## Planlar

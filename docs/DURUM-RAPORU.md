@@ -33,7 +33,7 @@ dotnet run --launch-profile http          # http://localhost:5166
 ```
 
 - **Yerel ayar dosyası:** `appsettings.Development.example.json` → `appsettings.Development.json` olarak kopyalanır (git'e girmez). İçinde bağlantı dizesi, demo şifreleri (`DemoPasswords:Staff`, `DemoPasswords:Student`) ve QR imza anahtarı (`QrSigningKey`) var. **Şifre ve anahtar hiçbir yere (sohbet, commit, rapor) yazılmaz.**
-- **Örnek veri:** sadece `Development` ortamında, uygulama açılırken veritabanı boşsa eklenir. Tarihler eklendiği güne göre hesaplanır, birkaç gün sonra bayatlar. Yenilemek için: uygulamayı durdur → `dotnet ef database drop --force` → `dotnet ef database update` → uygulamayı başlat.
+- **Örnek veri:** sadece `Development` ortamında, uygulama açılırken veritabanı boşsa eklenir. Tarihler eklendiği güne göre hesaplanır, birkaç gün sonra bayatlar. Yenilemek için tek komut: `powershell -ExecutionPolicy Bypass -File .\ornek-veri-yenile.ps1` (uygulamayı durdurur, veritabanını yeniden kurar, `App_Data`'yı temizler, uygulamayı başlatır).
 - **Telefonla test (QR):** bilgisayar ve telefon aynı ağda (iPhone hotspot'u kullanıldı) olmalı. Bilgisayarda güvenlik duvarına 5166 için gelen bağlantı kuralı bir kez eklendi (`Iskur Otomasyon 5166`, Public+Private). Uygulama ağa açık başlatılır:
   `$env:ASPNETCORE_ENVIRONMENT = "Development"; dotnet run --no-launch-profile --urls "http://0.0.0.0:5166"`.
   Bilgisayarda sayfa **IP adresiyle** açılmalı, çünkü QR'ın içindeki adres istekteki adresten üretiliyor. Ağ ve güvenlik duvarı komutlarını kullanıcı kendisi çalıştırır.
@@ -153,7 +153,7 @@ Settings anahtarları (`SettingKeys`): `MinDaysPerWeek`=1, `MaxDaysPerWeek`=3, `
 
 ## 9. Test durumu
 
-- Otomatik test: `dotnet test tests/IskurOtomasyon.Tests` (xUnit, 39 test, sadece `Rules/` altındaki kurallar, veritabanı gerekmez).
+- Otomatik test: `dotnet test tests/IskurOtomasyon.Tests` (xUnit, 55 test, sadece `Rules/` altındaki kurallar, veritabanı gerekmez).
 - Ayrıca her özellikten sonra PowerShell + `curl.exe` + SQL sorgularıyla uçtan uca betikler yazıldı ve çalıştırıldı. Betikler projede değil, geçiciydi.
 - Denenenler:
   - Sunucu doğrulamaları (geçersiz girişler hiçbir şey kaydetmez).
@@ -170,7 +170,8 @@ Settings anahtarları (`SettingKeys`): `MinDaysPerWeek`=1, `MaxDaysPerWeek`=3, `
 
 - Bitenler: Onaylar işlem kaydı, Geri al kontenjan kontrolü, 404 sayfası, yeni birim ekleme, izin/mazeret belgesi, ders programı CSV yükleme, aktif dönem değiştirme ve arşiv raporu, e-posta bildirimleri (onay sonucu, çalışma günü hatırlatması), Şifremi unuttum, xUnit test projesi.
 - Demo öğrenci numaraları artık `101`–`109`.
-- Kalanlar: SMS (sağlayıcı yok), yeni dönem oluşturma ekranı (tasarımda yok), internete yayınlama, genel hata mesajı gözden geçirmesi.
+- İkinci tur (13 Ekim): Gün Seçimi'nde dönem dışı günler kilitli; Ayarlar'da sadece aktif dönemin tatilleri (yeni tatil dönem içinde olmalı); tarihi geçmiş bekleyen gün onaylanamaz; giriş ve şifre yenilemeye deneme sınırı (IP başına dakikada 10); personel öğrenci ekler/düzenler (geçici şifre bir kez gösterilir); Şifre değiştir (öğrenci + personel); `ornek-veri-yenile.ps1`.
+- Kalanlar: SMS (sağlayıcı yok), yeni dönem oluşturma ekranı (tasarımda yok), internete yayınlama (HTTPS yönlendirmesi o zaman eklenmeli), genel hata mesajı gözden geçirmesi.
 
 Hocayla konuşulacak kararlar (`PROJE-REHBERI.md` → "Değişebilecek kararlar"):
 - Gün Seçimi gelecek hafta mı, bu hafta mı, aylık mı?
