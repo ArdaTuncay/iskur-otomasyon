@@ -129,12 +129,13 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 
 **Bir gün kartının durumu** (`WorkDayRules.GetDayStatus`, bu sırayla):
 1. Onaylandı: personel onayladı, öğrenci değiştiremez (işaretli, kilitli).
-2. Resmi tatil / Muafiyet: `Holidays` tablosundaki bir aralığa düşüyor, seçilemez.
-3. Yoğun gün: dersi çalışma saatiyle çakışıyor (Ana Sayfa ile aynı kural), seçilemez.
-4. Limit doldu: aynı birimdeki diğer öğrencilerin bekleyen + onaylı seçimleri kontenjana ulaştı. Öğrencinin o güne **kendi bekleyen** seçimi varsa korunur (kontenjan sonradan düşürülmüş olabilir); sadece yeni seçim engellenir.
-5. Seçilebilir. 3 gün işaretlenince seçili olmayan seçilebilir günler de "Limit doldu" olur.
+2. Dönem dışı: gün aktif dönemin başlangıç–bitiş tarihleri dışında (tasarımda yok; gri "Dönem dışı" çipiyle kilitli). Dönem bitince sonraki haftalar seçilemez.
+3. Resmi tatil / Muafiyet: `Holidays` tablosundaki bir aralığa düşüyor, seçilemez.
+4. Yoğun gün: dersi çalışma saatiyle çakışıyor (Ana Sayfa ile aynı kural), seçilemez.
+5. Limit doldu: aynı birimdeki diğer öğrencilerin bekleyen + onaylı seçimleri kontenjana ulaştı. Öğrencinin o güne **kendi bekleyen** seçimi varsa korunur (kontenjan sonradan düşürülmüş olabilir); sadece yeni seçim engellenir.
+6. Seçilebilir. 3 gün işaretlenince seçili olmayan seçilebilir günler de "Limit doldu" olur.
 
-**Kayıt (`Submit`) sunucuda yeniden kontrol eder:** geçmiş tarih, haftanın dışındaki gün, yoğun gün, tatil, kontenjan ve en az/en fazla gün (Settings'ten). Onaylı günler toplama sayılır. Bir hata varsa hiçbir şey kaydedilmez, hata mesajı gösterilir.
+**Kayıt (`Submit`) sunucuda yeniden kontrol eder:** geçmiş tarih, haftanın dışındaki gün, dönem dışı gün, yoğun gün, tatil, kontenjan ve en az/en fazla gün (Settings'ten). Onaylı günler toplama sayılır. Bir hata varsa hiçbir şey kaydedilmez, hata mesajı gösterilir.
 
 **Kaydederken:** yeni gün `Pending` olarak eklenir; reddedilmiş gün yeniden seçilirse eski satır `Pending`'e çevrilir (aynı öğrenci + tarih tek satır olabilir); işareti kaldırılan `Pending` gün silinir; onaylı güne dokunulmaz.
 

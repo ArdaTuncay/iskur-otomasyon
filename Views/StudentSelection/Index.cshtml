@@ -54,6 +54,12 @@
             chipText = day.Status == SelectionDayStatus.Exempt ? "Muafiyet" : "Resmi tatil";
             noteText = day.HolidayName + " nedeniyle seçilemez"; noteClass = "day-card__note--warning";
         }
+        else if (day.Status == SelectionDayStatus.OutOfTerm)
+        {
+            @* Tasarımda yok: dönem bittikten (ya da başlamadan) sonraki günler kilitli görünür *@
+            state = "locked"; cardClass = "day-card--locked"; chipClass = "chip--muted"; chipText = "Dönem dışı";
+            noteText = "Aktif dönemin tarihleri dışında"; noteClass = "day-card__note--muted"; disabled = true;
+        }
         else if (day.Status == SelectionDayStatus.QuotaFull)
         {
             state = "full"; chipClass = "chip--muted"; chipText = "Limit doldu";

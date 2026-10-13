@@ -28,7 +28,8 @@ public enum SelectionDayStatus
     Busy,             // Dersi çalışma saatiyle çakışıyor
     OfficialHoliday,  // Resmi tatil
     Exempt,           // Muafiyet günü
-    QuotaFull         // Birimin günlük kontenjanı doldu
+    QuotaFull,        // Birimin günlük kontenjanı doldu
+    OutOfTerm         // Aktif dönemin başlangıç-bitiş tarihleri dışında
 }
 
 // Sayfadaki bir gün kartı

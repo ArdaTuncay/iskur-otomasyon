@@ -52,7 +52,7 @@ public class SelectionWeekLoader
             var date = monday.AddDays(i);
             var own = ownSelections.FirstOrDefault(s => s.WorkDate == date);
             var othersCount = othersSelections.Count(s => s.WorkDate == date);
-            var status = rules.GetDayStatus(date, lessons, holidays, own, othersCount, student.Unit.DailyQuota);
+            var status = rules.GetDayStatus(date, term, lessons, holidays, own, othersCount, student.Unit.DailyQuota);
 
             days.Add(new SelectionDay
             {

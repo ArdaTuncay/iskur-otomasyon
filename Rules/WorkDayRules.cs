@@ -63,13 +63,14 @@ public class WorkDayRules
         return holidays.FirstOrDefault(h => h.StartDate <= date && date <= h.EndDate);
     }
 
-    // Bir günün temel durumu. Sıra önemli: önce onay, sonra tatil, ders çakışması, kontenjan.
+    // Bir günün temel durumu. Sıra önemli: önce onay, sonra dönem dışı, tatil, ders çakışması, kontenjan.
     // othersCount: aynı birimdeki DİĞER öğrencilerin o güne bekleyen + onaylı seçimi (öğrencinin kendisi sayılmaz).
     public SelectionDayStatus GetDayStatus(
-        DateOnly date, List<Lesson> lessons, List<Holiday> holidays,
+        DateOnly date, Term term, List<Lesson> lessons, List<Holiday> holidays,
         WorkDaySelection? ownSelection, int othersCount, int dailyQuota)
     {
         if (ownSelection?.Status == ApprovalStatus.Approved) return SelectionDayStatus.Approved;
+        if (date < term.StartDate || date > term.EndDate) return SelectionDayStatus.OutOfTerm;
 
         var holiday = FindHoliday(date, holidays);
         if (holiday != null)
@@ -108,6 +109,7 @@ public class WorkDayRules
                 return $"{name}: tatil ya da muafiyet günü olduğu için seçilemez.";
             }
             if (day.Status == SelectionDayStatus.QuotaFull) return $"{name}: birim kontenjanı doldu.";
+            if (day.Status == SelectionDayStatus.OutOfTerm) return $"{name}: dönem dışında olduğu için seçilemez.";
         }
 
         // Onaylı günler öğrenci işaretlemese de haftanın toplamına sayılır

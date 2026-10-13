@@ -59,6 +59,9 @@ public class WorkDayRulesTests
         Assert.Equal(DateOnly.Parse(monday), WorkDayRules.StartOfWeek(DateOnly.Parse(date)));
     }
 
+    // 2026–2027 Güz: 21 Eylül 2026 – 31 Ocak 2027
+    private static readonly Term FallTerm = new() { StartDate = new(2026, 9, 21), EndDate = new(2027, 1, 31), IsActive = true };
+
     [Fact]
     public void GetDayStatus_approved_comes_before_holiday()
     {
@@ -66,8 +69,8 @@ public class WorkDayRulesTests
         var holidays = new List<Holiday> { new() { StartDate = date, EndDate = date, Kind = HolidayKind.OfficialHoliday } };
         var approved = new WorkDaySelection { WorkDate = date, Status = ApprovalStatus.Approved };
 
-        Assert.Equal(SelectionDayStatus.Approved, DefaultRules().GetDayStatus(date, new(), holidays, approved, 0, 5));
-        Assert.Equal(SelectionDayStatus.OfficialHoliday, DefaultRules().GetDayStatus(date, new(), holidays, null, 0, 5));
+        Assert.Equal(SelectionDayStatus.Approved, DefaultRules().GetDayStatus(date, FallTerm, new(), holidays, approved, 0, 5));
+        Assert.Equal(SelectionDayStatus.OfficialHoliday, DefaultRules().GetDayStatus(date, FallTerm, new(), holidays, null, 0, 5));
     }
 
     [Fact]
@@ -76,8 +79,27 @@ public class WorkDayRulesTests
         var date = new DateOnly(2026, 10, 20);
         var pending = new WorkDaySelection { WorkDate = date, Status = ApprovalStatus.Pending };
 
-        Assert.Equal(SelectionDayStatus.QuotaFull, DefaultRules().GetDayStatus(date, new(), new(), null, 3, 3));
-        Assert.Equal(SelectionDayStatus.Open, DefaultRules().GetDayStatus(date, new(), new(), pending, 3, 3));
+        Assert.Equal(SelectionDayStatus.QuotaFull, DefaultRules().GetDayStatus(date, FallTerm, new(), new(), null, 3, 3));
+        Assert.Equal(SelectionDayStatus.Open, DefaultRules().GetDayStatus(date, FallTerm, new(), new(), pending, 3, 3));
+    }
+
+    [Theory]
+    [InlineData("2027-02-01", SelectionDayStatus.OutOfTerm)]   // dönem bittikten sonra
+    [InlineData("2026-09-18", SelectionDayStatus.OutOfTerm)]   // dönem başlamadan önce
+    [InlineData("2027-01-29", SelectionDayStatus.Open)]        // dönemin son haftası
+    public void GetDayStatus_locks_days_outside_the_term(string date, SelectionDayStatus expected)
+    {
+        Assert.Equal(expected, DefaultRules().GetDayStatus(DateOnly.Parse(date), FallTerm, new(), new(), null, 0, 5));
+    }
+
+    [Fact]
+    public void ValidateSelection_rejects_out_of_term_day()
+    {
+        // Gün adı uygulamadaki gibi Türkçe yazılsın (uygulamada her istek tr-TR ile çalışır)
+        System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("tr-TR");
+        var monday = new DateOnly(2027, 2, 1);
+        var days = new List<SelectionDay> { new() { Date = monday, Status = SelectionDayStatus.OutOfTerm } };
+        Assert.Equal("Pazartesi: dönem dışında olduğu için seçilemez.", DefaultRules().ValidateSelection(new() { monday }, days, monday));
     }
 
     [Fact]
