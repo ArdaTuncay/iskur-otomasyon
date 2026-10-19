@@ -1,0 +1,104 @@
+using IskurOtomasyon.Models;
+using IskurOtomasyon.Rules;
+using Microsoft.AspNetCore.Identity;
+
+namespace IskurOtomasyon.Data;
+
+// İlk kurulum verisi: ayarlar, bölümler, birimler, aktif dönem ve ilk personel hesabı. Uygulama her açılışta çağırır,
+// ama sadece eksik olanı ekler (Settings boşsa temel veri, personel yoksa ilk personel), yani veri çiftlenmez.
+// Personelin numarası, adı ve şifresi koddan değil yapılandırmadan gelir (appsettings.{Ortam}.json > "Setup").
+public static class SetupSeeder
+{
+    public static void Run(AppDbContext db, IConfiguration config, ILogger logger)
+    {
+        if (!db.Settings.Any())
+        {
+            AddBasics(db, config);
+            db.SaveChanges();
+            logger.LogInformation("Kurulum: ayarlar, bölümler, birimler ve aktif dönem eklendi.");
+        }
+
+        if (!db.Users.Any(u => u.Role == UserRole.Staff))
+        {
+            var error = AddFirstStaff(db, config);
+            if (error != null)
+            {
+                logger.LogWarning("Kurulum: ilk personel hesabı oluşturulmadı. {Error}", error);
+                return;
+            }
+            db.SaveChanges();
+            logger.LogInformation("Kurulum: ilk personel hesabı oluşturuldu ({LoginNo}).", config["Setup:StaffLoginNo"] ?? "1001");
+        }
+    }
+
+    // Ayarların varsayılanları, tasarımdaki bölüm ve birimler (kontenjanlarıyla) ve aktif dönem
+    private static void AddBasics(AppDbContext db, IConfiguration config)
+    {
+        var settings = new (string Key, string Value)[]
+        {
+            (SettingKeys.MinDaysPerWeek, "1"), (SettingKeys.MaxDaysPerWeek, "3"),
+            (SettingKeys.WorkStart, "09:00"), (SettingKeys.WorkEnd, "16:00"),
+            (SettingKeys.QrRefreshSeconds, "30"), (SettingKeys.LateToleranceMinutes, "15"),
+            (SettingKeys.EmailNotifications, "true"), (SettingKeys.WorkDayReminders, "true"),
+            (SettingKeys.LastReminderDate, "")
+        };
+        foreach (var setting in settings)
+        {
+            db.Settings.Add(new Setting { Key = setting.Key, Value = setting.Value });
+        }
+
+        var departments = new[]
+        {
+            "Bilgisayar Mühendisliği", "Mekatronik Mühendisliği", "Elektrik-Elektronik Mühendisliği",
+            "Makine Mühendisliği", "Metalurji ve Malzeme Mühendisliği"
+        };
+        foreach (var name in departments)
+        {
+            db.Departments.Add(new Department { Name = name });
+        }
+
+        // Birimler ve günlük kontenjanlar (Personel-Birimler.dc.html'deki değerler)
+        var units = new (string Name, int Quota)[]
+        {
+            ("Elektrik Elektronik Müh.", 14), ("Mekatronik Müh.", 12), ("Malzeme Müh.", 6),
+            ("Bilgisayar Müh.", 13), ("Makina Müh.", 12), ("Bilgi İşlem", 7), ("Dekanlık", 10),
+            ("Öğrenci İşleri", 8), ("TÜBİTAK", 7), ("İŞKUR", 4), ("Teknisyen", 5), ("Tahakkuk", 4),
+            ("Taşınır", 3), ("Evrak Kayıt", 3), ("Personel", 4), ("Dijital Veri Merkezi", 6),
+            ("Eğitim Komisyonu", 4), ("İş Sağlığı Güvenliği", 2), ("Sağlık Kültür", 4), ("ARDEK", 4),
+            ("İLTEK", 2), ("Sosyal Medya ve Siber Güvenlik", 5)
+        };
+        foreach (var unit in units)
+        {
+            db.Units.Add(new Unit { Name = unit.Name, DailyQuota = unit.Quota });
+        }
+
+        // Aktif dönem: yapılandırmada yoksa 2026–2027 Güz. Tarihler sonra Ayarlar ekranından değişebilir.
+        db.Terms.Add(new Term
+        {
+            Name = config["Setup:TermName"] ?? "2026–2027 Güz",
+            StartDate = DateOnly.Parse(config["Setup:TermStart"] ?? "2026-09-21"),
+            EndDate = DateOnly.Parse(config["Setup:TermEnd"] ?? "2027-01-31"),
+            IsActive = true
+        });
+    }
+
+    // İlk personel: şifre zorunlu ve en az 8 karakter (Şifre değiştir ile aynı kural). Hata varsa mesajı döner.
+    private static string? AddFirstStaff(AppDbContext db, IConfiguration config)
+    {
+        var password = config["Setup:StaffPassword"];
+        if (string.IsNullOrEmpty(password)) return "Setup:StaffPassword ayarı yok.";
+        var error = PasswordRules.ValidateNew(password, password);
+        if (error != null) return "Setup:StaffPassword: " + error;
+
+        var user = new User
+        {
+            Role = UserRole.Staff,
+            LoginNo = config["Setup:StaffLoginNo"] ?? "1001",
+            FullName = config["Setup:StaffName"] ?? "Personel",
+            Email = config["Setup:StaffEmail"]
+        };
+        user.PasswordHash = new PasswordHasher<User>().HashPassword(user, password);
+        db.Users.Add(user);
+        return null;
+    }
+}

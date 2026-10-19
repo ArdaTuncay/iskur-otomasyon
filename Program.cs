@@ -36,11 +36,10 @@ builder.Services.AddRateLimiter(options =>
 
 var app = builder.Build();
 
-// Geliştirme ortamında, veritabanı boşsa örnek veriyi ekle (üretimde demo kullanıcı olmasın diye sadece Development)
-if (app.Environment.IsDevelopment())
+// İlk kurulum (her ortamda): eksikse ayarlar, bölümler, birimler, aktif dönem ve ilk personel eklenir (Data/SetupSeeder.cs)
+using (var scope = app.Services.CreateScope())   // DbContext "scoped" olduğu için kısa bir kapsam açılır
 {
-    using var scope = app.Services.CreateScope();   // DbContext "scoped" olduğu için kısa bir kapsam açılır
-    DbSeeder.Seed(scope.ServiceProvider.GetRequiredService<AppDbContext>(), app.Configuration);
+    SetupSeeder.Run(scope.ServiceProvider.GetRequiredService<AppDbContext>(), app.Configuration, app.Logger);
 }
 
 // Üretimde hata sayfasını göster ve tarayıcıya hep HTTPS kullanmasını söyle (HSTS)
