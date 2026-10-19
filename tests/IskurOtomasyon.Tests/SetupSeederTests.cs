@@ -43,7 +43,7 @@ public class SetupSeederTests : IDisposable
     public void Staff_is_added_later_when_password_appears_without_duplicating_basics()
     {
         SetupSeeder.Run(_db, Config(null), NullLogger.Instance);       // şifre yok
-        SetupSeeder.Run(_db, Config("kisa"), NullLogger.Instance);     // 8 karakterden kısa
+        SetupSeeder.Run(_db, Config("abc"), NullLogger.Instance);      // 4 karakterden kısa
         Assert.Equal((9, 5, 22, 1, 0), Counts());
 
         SetupSeeder.Run(_db, Config("Deneme12345"), NullLogger.Instance);

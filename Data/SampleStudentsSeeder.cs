@@ -22,7 +22,7 @@ public static class SampleStudentsSeeder
         var staff = db.Users.FirstOrDefault(u => u.Role == UserRole.Staff);
         if (PasswordRules.ValidateNew(password, password) != null)
         {
-            warnings.Add("Örnek öğrenciler eklenmedi: Setup:SamplePassword en az 8 karakter olmalı.");
+            warnings.Add("Örnek öğrenciler eklenmedi: Setup:SamplePassword en az 4 karakter olmalı.");
         }
         else if (term == null || staff == null)
         {

@@ -67,7 +67,7 @@ public class PasswordResetController : Controller
         if (user == null) return View(new ResetPasswordViewModel { TokenValid = false });
 
         model.TokenValid = true;
-        model.Error = PasswordRules.ValidateNew(model.Password, model.PasswordRepeat);   // en az 8 karakter, iki kez aynı
+        model.Error = PasswordRules.ValidateNew(model.Password, model.PasswordRepeat);   // en az 4 karakter, iki kez aynı
         if (model.Error != null) return View(model);
 
         // Hash değişince aynı bağlantı bir daha kullanılamaz

@@ -67,7 +67,7 @@ public class SampleStudentsSeederTests : IDisposable
     [Fact]
     public void Short_sample_password_adds_nothing()
     {
-        var config = TestDatabase.Config(new() { ["StaffPassword"] = "Deneme12345", ["SamplePassword"] = "kisa" });
+        var config = TestDatabase.Config(new() { ["StaffPassword"] = "Deneme12345", ["SamplePassword"] = "abc" });
         var warnings = SampleStudentsSeeder.Run(_db, config, NullLogger.Instance, Tuesday);
 
         Assert.Single(warnings);

@@ -57,10 +57,11 @@ public class SettingsAndTokenTests
     }
 
     [Theory]
-    [InlineData("kisa", "kisa", "Şifre en az 8 karakter olmalı.")]
+    [InlineData("abc", "abc", "Şifre en az 4 karakter olmalı.")]
     [InlineData("YeniSifre1", "Baska12345", "İki şifre aynı değil.")]
     [InlineData("YeniSifre1", "YeniSifre1", null)]
-    public void New_password_needs_eight_characters_typed_twice(string password, string repeat, string? expected)
+    [InlineData("1234", "1234", null)]
+    public void New_password_needs_four_characters_typed_twice(string password, string repeat, string? expected)
     {
         Assert.Equal(expected, PasswordRules.ValidateNew(password, repeat));
     }

@@ -83,7 +83,7 @@ public static class SetupSeeder
         });
     }
 
-    // İlk personel: şifre zorunlu ve en az 8 karakter (Şifre değiştir ile aynı kural). Hata varsa mesajı döner.
+    // İlk personel: şifre zorunlu ve en az 4 karakter (Şifre değiştir ile aynı kural). Hata varsa mesajı döner.
     private static string? AddFirstStaff(AppDbContext db, IConfiguration config)
     {
         var password = config["Setup:StaffPassword"];
