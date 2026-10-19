@@ -1,10 +1,15 @@
-// Uygulamanın başlangıç noktası: servisleri kurar, geliştirmede örnek veriyi ekler ve adres kurallarını tanımlar.
+// Uygulamanın başlangıç noktası: servisleri kurar, ilk kurulum verisini ekler ve adres kurallarını tanımlar.
 using System.Threading.RateLimiting;
 using IskurOtomasyon.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Demo, Production ortamında da derleme çıktısından (publish edilmeden) çalışır. CSS/JS'nin sıkıştırılmış kopyaları
+// obj klasöründedir ve ASP.NET Core onları sadece Development'ta kendiliğinden bulur; bu satır her ortamda bulmasını sağlar.
+// (Olmadan tarayıcı sıkıştırılmış CSS istediğinde boş cevap gelir ve sayfa stilsiz görünür.)
+builder.WebHost.UseStaticWebAssets();
 
 // MVC (controller + view) servislerini ekle
 builder.Services.AddControllersWithViews();
