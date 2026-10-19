@@ -43,7 +43,7 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 - Öğrencinin dersi 09:00–16:00 ile çakışan gün seçilemez (kilitli).
 - Her birimin günlük kontenjanı var, dolan gün seçilemez.
 - Seçimler personel onayına gider, personel onaylar veya reddeder.
-- Giriş/çıkış QR ile: birimdeki ekranda 30 saniyede yenilenen QR gösterilir, öğrenci okutur.
+- Giriş/çıkış QR ile: birimdeki ekranda düzenli yenilenen QR gösterilir (varsayılan 60 sn, Ayarlar'dan 15/30/60), öğrenci okutur.
 - Seçimleri hafta/gün şeklinde değil, **gerçek tarih** olarak sakla. Hoca aylık seçime geçmeyi isteyebilir.
 
 ## Komutlar

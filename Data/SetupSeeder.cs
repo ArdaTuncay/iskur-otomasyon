@@ -31,14 +31,15 @@ public static class SetupSeeder
         }
     }
 
-    // Ayarların varsayılanları, tasarımdaki bölüm ve birimler (kontenjanlarıyla) ve aktif dönem
+    // Ayarların varsayılanları, tasarımdaki bölüm ve birimler (kontenjanlarıyla) ve aktif dönem.
+    // QR yenileme 60 sn: telefonla okutup "Onayla"ya basmak için daha geniş süre (Ayarlar'dan 15/30/60 seçilebilir).
     private static void AddBasics(AppDbContext db, IConfiguration config)
     {
         var settings = new (string Key, string Value)[]
         {
             (SettingKeys.MinDaysPerWeek, "1"), (SettingKeys.MaxDaysPerWeek, "3"),
             (SettingKeys.WorkStart, "09:00"), (SettingKeys.WorkEnd, "16:00"),
-            (SettingKeys.QrRefreshSeconds, "30"), (SettingKeys.LateToleranceMinutes, "15"),
+            (SettingKeys.QrRefreshSeconds, "60"), (SettingKeys.LateToleranceMinutes, "15"),
             (SettingKeys.EmailNotifications, "true"), (SettingKeys.WorkDayReminders, "true"),
             (SettingKeys.LastReminderDate, "")
         };

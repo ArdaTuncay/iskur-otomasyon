@@ -39,12 +39,29 @@ if (Test-Path "App_Data") {
     Write-Host "App_Data (yüklenen belgeler ve mailler) temizlendi."
 }
 
-# 5. Telefondan açılacak adresler (bilgisayar ve telefon aynı ağda, ör. telefonun hotspot'u)
+# 5. Sunum bilgileri: Wi-Fi IP'si, telefon ve QR Ekranı adresleri, şifrelerin bulunduğu ayar anahtarları.
+#    Şifrelerin kendisi yazdırılmaz; appsettings.Production.json dosyasından okunur.
+$config = Get-Content "appsettings.Production.json" -Raw -Encoding UTF8 | ConvertFrom-Json
+$wifi = Get-NetIPAddress -AddressFamily IPv4 -InterfaceAlias "Wi-Fi*" -ErrorAction SilentlyContinue |
+    Where-Object { $_.IPAddress -notlike "169.254.*" } | Select-Object -First 1
 Write-Host ""
-Write-Host "Telefondan ve QR Ekranı için kullanılacak adres (Wi-Fi olanı; QR Ekranı'nı da bu adresle açın, localhost ile değil):"
-Get-NetIPAddress -AddressFamily IPv4 |
-    Where-Object { $_.IPAddress -notlike "127.*" -and $_.IPAddress -notlike "169.254.*" } |
-    ForEach-Object { Write-Host ("  {0}: http://{1}:5166" -f $_.InterfaceAlias, $_.IPAddress) }
+Write-Host "==================== Sunum bilgileri ===================="
+if ($wifi) {
+    Write-Host "Wi-Fi IP adresi  : $($wifi.IPAddress)"
+    Write-Host "Telefondan giriş : http://$($wifi.IPAddress):5166"
+    Write-Host "QR Ekranı        : http://$($wifi.IPAddress):5166/Staff/Qr  (bilgisayarda da bu adresle açın, localhost ile değil)"
+} else {
+    Write-Host "Wi-Fi bağlantısı bulunamadı. Bilgisayarı telefonun hotspot'una bağlayın. Diğer adresler:"
+    Get-NetIPAddress -AddressFamily IPv4 |
+        Where-Object { $_.IPAddress -notlike "127.*" -and $_.IPAddress -notlike "169.254.*" } |
+        ForEach-Object { Write-Host ("  {0}: http://{1}:5166" -f $_.InterfaceAlias, $_.IPAddress) }
+}
+Write-Host "Şifreler appsettings.Production.json dosyasında (değerleri burada yazılmaz):"
+Write-Host ("  {0,-24} -> Setup:StaffPassword" -f "Personel $($config.Setup.StaffLoginNo)")
+if ($config.Setup.SampleStudents) {
+    Write-Host ("  {0,-24} -> Setup:SamplePassword" -f "Örnek öğrenciler 101-103")
+}
+Write-Host "========================================================="
 Write-Host ""
 
 # 6. Uygulamayı başlat; kurulum verisi açılışta eklenir, uyarılar ("Kurulum: ...") bu pencerede görünür. Durdurmak: Ctrl+C

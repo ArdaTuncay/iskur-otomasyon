@@ -70,7 +70,7 @@ Ortak kalıplar: POST + `[ValidateAntiForgeryToken]`, Post-Redirect-Get, tek sef
 - `docs/PLAN.md`'deki taslaktan farklar: `QrTokens` tablosu yok (imzalı süreli token kullanılıyor); `StudentNo` ayrı alan değil, `Users.LoginNo`; seçim ve giriş tablolarında `UnitId` var.
 - **Şema değişikliği her zaman yeni migration ile yapılır**, elle SQL ile değil.
 
-Settings anahtarları (`SettingKeys`): `MinDaysPerWeek`=1, `MaxDaysPerWeek`=3, `WorkStart`=09:00, `WorkEnd`=16:00, `QrRefreshSeconds`=30, `LateToleranceMinutes`=15. Bütün sayfalar bunları `new WorkDayRules(settings)` ile okur. Ayarlar sayfasında değişince her yere hemen yansır.
+Settings anahtarları (`SettingKeys`): `MinDaysPerWeek`=1, `MaxDaysPerWeek`=3, `WorkStart`=09:00, `WorkEnd`=16:00, `QrRefreshSeconds`=60 (19 Ekim'e kadar 30), `LateToleranceMinutes`=15. Bütün sayfalar bunları `new WorkDayRules(settings)` ile okur. Ayarlar sayfasında değişince her yere hemen yansır.
 
 ## 6. Sayfalar
 

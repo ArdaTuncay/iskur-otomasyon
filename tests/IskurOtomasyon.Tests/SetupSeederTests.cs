@@ -30,6 +30,16 @@ public class SetupSeederTests : IDisposable
     }
 
     [Fact]
+    public void Default_qr_refresh_is_60_seconds_and_rules_can_read_all_settings()
+    {
+        SetupSeeder.Run(_db, Config("Deneme12345"), NullLogger.Instance);
+
+        var rules = new IskurOtomasyon.Rules.WorkDayRules(_db.Settings.ToList());   // eksik ayar olsaydı hata verirdi
+        Assert.Equal(60, rules.QrRefreshSeconds);
+        Assert.Equal(7, rules.HoursPerDay);
+    }
+
+    [Fact]
     public void Staff_is_added_later_when_password_appears_without_duplicating_basics()
     {
         SetupSeeder.Run(_db, Config(null), NullLogger.Instance);       // şifre yok
