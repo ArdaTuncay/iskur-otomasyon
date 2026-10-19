@@ -37,9 +37,15 @@ builder.Services.AddRateLimiter(options =>
 var app = builder.Build();
 
 // İlk kurulum (her ortamda): eksikse ayarlar, bölümler, birimler, aktif dönem ve ilk personel eklenir (Data/SetupSeeder.cs)
+// Setup:SampleStudents açıksa ve hiç öğrenci yoksa demo için 3 örnek öğrenci de eklenir (Data/SampleStudentsSeeder.cs)
 using (var scope = app.Services.CreateScope())   // DbContext "scoped" olduğu için kısa bir kapsam açılır
 {
-    SetupSeeder.Run(scope.ServiceProvider.GetRequiredService<AppDbContext>(), app.Configuration, app.Logger);
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    SetupSeeder.Run(db, app.Configuration, app.Logger);
+    if (app.Configuration.GetValue<bool>("Setup:SampleStudents"))
+    {
+        SampleStudentsSeeder.Run(db, app.Configuration, app.Logger, DateOnly.FromDateTime(DateTime.Now));
+    }
 }
 
 // Üretimde hata sayfasını göster ve tarayıcıya hep HTTPS kullanmasını söyle (HSTS)

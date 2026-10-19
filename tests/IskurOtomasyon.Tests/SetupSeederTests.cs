@@ -1,32 +1,20 @@
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace IskurOtomasyon.Tests;
 
-// SetupSeeder'ın veriyi çiftlemediğini gerçek şemayla dener: LocalDB'de geçici bir veritabanı migration'larla kurulur,
-// seeder birkaç kez çalıştırılır, test bitince veritabanı silinir. LocalDB gerektirdiği için "Veritabani"
-// kategorisindedir; LocalDB olmayan bir makinede: dotnet test --filter "Category!=Veritabani"
+// SetupSeeder'ın veriyi çiftlemediğini gerçek şemayla dener (LocalDB'de geçici veritabanı, bkz. TestDatabase).
+// LocalDB gerektirdiği için "Veritabani" kategorisindedir; LocalDB olmayan makinede: dotnet test --filter "Category!=Veritabani"
 [Trait("Category", "Veritabani")]
 public class SetupSeederTests : IDisposable
 {
-    private readonly AppDbContext _db;
-
-    public SetupSeederTests()
-    {
-        var options = new DbContextOptionsBuilder<AppDbContext>()
-            .UseSqlServer($"Server=(localdb)\\MSSQLLocalDB;Database=IskurTest_{Guid.NewGuid():N};Trusted_Connection=True;TrustServerCertificate=True")
-            .Options;
-        _db = new AppDbContext(options);
-        _db.Database.Migrate();
-    }
+    private readonly AppDbContext _db = TestDatabase.Create();
 
     public void Dispose()
     {
-        _db.Database.EnsureDeleted();
-        _db.Dispose();
+        TestDatabase.Drop(_db);
     }
 
     [Fact]
@@ -54,9 +42,7 @@ public class SetupSeederTests : IDisposable
 
     private static IConfiguration Config(string? staffPassword)
     {
-        return new ConfigurationBuilder()
-            .AddInMemoryCollection(new Dictionary<string, string?> { ["Setup:StaffPassword"] = staffPassword })
-            .Build();
+        return TestDatabase.Config(new() { ["StaffPassword"] = staffPassword });
     }
 
     private (int Settings, int Departments, int Units, int Terms, int Staff) Counts()
