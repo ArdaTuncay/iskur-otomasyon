@@ -82,7 +82,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | `design/` | Tasarım dosyaları ve kuralları (kod değil, referans). |
 | `docs/` | Plan ve komut listesi. |
 | `CLAUDE.md` | Claude Code'un okuduğu proje kuralları. |
-| `ornek-veri-yenile.ps1` | Örnek veriyi tek komutla yeniler (sunumdan önce): 5166'daki IskurOtomasyon sürecini durdurur, veritabanını silip migration'larla kurar, `App_Data`'yı (yüklenen belgeler, deneme mailleri) siler, uygulamayı başlatır. Çalıştırma: `powershell -ExecutionPolicy Bypass -File .\ornek-veri-yenile.ps1`. |
+| `kurulum.ps1` | Sıfırdan kurulum (sunum günü sabahı): `appsettings.Production.json` var ve doldurulmuş mu bakar, 5166'daki IskurOtomasyon sürecini durdurur, veritabanını Production ayarlarıyla silip migration'larla kurar, `App_Data`'yı siler, telefondan açılacak adresleri yazar ve uygulamayı Production'da `http://0.0.0.0:5166` ile başlatır. Kurulum verisi açılışta eklenir. Çalıştırma: `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1`. 19 Ekim'de boş veritabanında uçtan uca denendi. |
 
 ## Bir isteğin yolu
 

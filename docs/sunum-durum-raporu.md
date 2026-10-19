@@ -1,5 +1,7 @@
 # Sunum Durum Raporu ve Öneri Planı
 
+> **Güncelleme (19 Ekim, rapordan sonra):** Eylem planının 1–5. maddeleri yapıldı: push, `SetupSeeder` (ilk kurulum), `SampleStudentsSeeder` (3 örnek öğrenci), `appsettings.Production.json` (gitignore'da, örnek dosya repoda), `kurulum.ps1` (`ornek-veri-yenile.ps1`'in yerine). Production'da HTTP ile giriş ve QR çalışıyor. Aşağıdaki metin raporun yazıldığı anki durumu anlatır.
+
 Tarih: 19 Ekim 2026. Hedef: hocaya yüz yüze, **sorunsuz ve inandırıcı bir canlı demo**. Uygulama bu bilgisayarda çalışacak, telefondan açılacak, QR telefonla denenecek. Veritabanı sıfırdan kurulabilmeli ve sistem demo veriyle değil, gerçek bir kurulum gibi açılmalı.
 
 Bu rapor yazılırken kodda, veritabanında ve yapılandırmada **hiçbir değişiklik yapılmadı**. Yapılanlar:

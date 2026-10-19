@@ -33,7 +33,7 @@ dotnet run --launch-profile http          # http://localhost:5166
 ```
 
 - **Yerel ayar dosyası:** `appsettings.Development.example.json` → `appsettings.Development.json` olarak kopyalanır (git'e girmez). İçinde bağlantı dizesi, demo şifreleri (`DemoPasswords:Staff`, `DemoPasswords:Student`) ve QR imza anahtarı (`QrSigningKey`) var. **Şifre ve anahtar hiçbir yere (sohbet, commit, rapor) yazılmaz.**
-- **Örnek veri:** sadece `Development` ortamında, uygulama açılırken veritabanı boşsa eklenir. Tarihler eklendiği güne göre hesaplanır, birkaç gün sonra bayatlar. Yenilemek için tek komut: `powershell -ExecutionPolicy Bypass -File .\ornek-veri-yenile.ps1` (uygulamayı durdurur, veritabanını yeniden kurar, `App_Data`'yı temizler, uygulamayı başlatır).
+- **Örnek veri:** sadece `Development` ortamında, uygulama açılırken veritabanı boşsa eklenir. Tarihler eklendiği güne göre hesaplanır, birkaç gün sonra bayatlar. (19 Ekim'den itibaren) Demo verisi yerine kurulum: `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1` — ayrıntı `PROJE-REHBERI.md` ve `docs/sunum-durum-raporu.md`.
 - **Telefonla test (QR):** bilgisayar ve telefon aynı ağda (iPhone hotspot'u kullanıldı) olmalı. Bilgisayarda güvenlik duvarına 5166 için gelen bağlantı kuralı bir kez eklendi (`Iskur Otomasyon 5166`, Public+Private). Uygulama ağa açık başlatılır:
   `$env:ASPNETCORE_ENVIRONMENT = "Development"; dotnet run --no-launch-profile --urls "http://0.0.0.0:5166"`.
   Bilgisayarda sayfa **IP adresiyle** açılmalı, çünkü QR'ın içindeki adres istekteki adresten üretiliyor. Ağ ve güvenlik duvarı komutlarını kullanıcı kendisi çalıştırır.
