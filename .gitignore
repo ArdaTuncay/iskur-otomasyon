@@ -10,6 +10,7 @@ publish/
 
 # Gizli ayarlar: demo şifreleri ve yerel bağlantı bilgisi burada durur
 appsettings.Development.json
+appsettings.Production.json
 
 # Öğrencilerin yüklediği belgeler (gerçek kişi verisi repoya girmez)
 App_Data/

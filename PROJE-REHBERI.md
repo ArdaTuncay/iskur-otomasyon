@@ -96,6 +96,14 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 6. Sayfa, `Views/Student/_ViewStart.cshtml`'in seçtiği `_StudentLayout` içine yerleşir; o da `_Layout` içine yerleşir.
 7. Ortaya çıkan **HTML**, `site.css` ile birlikte tarayıcıya döner.
 
+## Ortamlar ve ayar dosyaları
+
+- **Development** (`dotnet run --launch-profile http`): `appsettings.Development.json`. Hata olursa geliştirici hata sayfası (kod ayrıntısı) görünür.
+- **Production** (sunum/demo): `appsettings.Production.json`. Hata olursa kullanıcı dostu hata sayfası görünür, QR Ekranı'ndaki "deneme bağlantısı" gizlenir.
+- İki dosya da `.gitignore`'dadır; repoda sadece yer tutuculu `*.example.json` dosyaları var. İçerik: bağlantı dizesi, `QrSigningKey`, `Setup` bölümü (ilk personel, örnek öğrenciler, aktif dönem). Şifreler en az 8 karakter.
+- **HTTP ile çalışma:** uygulamada HTTPS'e yönlendirme yok. HSTS başlığı sadece HTTPS isteklerine eklenir. Cookie'ler isteğe uyar (`SameAsRequest`), HTTP'de `Secure` bayrağı konmaz. Bu yüzden `http://0.0.0.0:5166` ile Production'da telefondan giriş ve QR çalışır. 19 Ekim'de Wi-Fi IP'si üzerinden denendi: giriş, cookie bayrakları, CSS, QR ile giriş ve çıkış, süresi dolmuş/sahte kod, 404 sayfası.
+- İnternete yayınlanırsa HTTPS yönlendirmesi ve `Secure` cookie eklenmeli (şimdilik bilerek yok).
+
 ## Giriş ve yetkilendirme
 
 - **Giriş:** `AccountController.Login` seçilen role ve numaraya göre `Users` tablosundan kullanıcıyı bulur, şifreyi `PasswordHasher` ile doğrular. Hatalıysa her durumda tek mesaj verir: "Numara veya şifre hatalı".

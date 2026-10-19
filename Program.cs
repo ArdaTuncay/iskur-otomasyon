@@ -48,7 +48,8 @@ using (var scope = app.Services.CreateScope())   // DbContext "scoped" olduğu i
     }
 }
 
-// Üretimde hata sayfasını göster ve tarayıcıya hep HTTPS kullanmasını söyle (HSTS)
+// Üretimde hata ayrıntısı yerine hata sayfası gösterilir. HSTS başlığı sadece HTTPS isteklerine eklenir; demo HTTP ile
+// (http://0.0.0.0:5166) çalışır, HTTPS'e yönlendirme yoktur. Cookie'ler isteğe uyar: HTTP'de "Secure" bayrağı konmaz.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");

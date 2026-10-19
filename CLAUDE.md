@@ -52,6 +52,7 @@ Proje kökünde çalıştır (proje adı `IskurOtomasyon`, .NET 10).
 - Derle: `dotnet build`
 - Çalıştır: `dotnet run --launch-profile http` → http://localhost:5166
 - Yerel ayar: `appsettings.Development.example.json` dosyasını `appsettings.Development.json` olarak kopyala (bağlantı dizesi LocalDB için hazır, dosya .gitignore'da).
+- Production (demo/sunum) ayarı: `appsettings.Production.example.json` → `appsettings.Production.json` (gitignore'da); `BURAYA-...` yer tutucularını doldur (QR anahtarı, personel ve örnek öğrenci şifreleri en az 8 karakter). Production'da ağa açık çalıştırma: `$env:ASPNETCORE_ENVIRONMENT = "Production"; dotnet run --no-launch-profile --urls "http://0.0.0.0:5166"`
 - Migration ekle: `dotnet ef migrations add <Ad>` (dotnet-ef aracı migration adımında projeye yerel araç olarak eklenecek)
 - Veritabanını güncelle: `dotnet ef database update`
 - Örnek veriyi yenile (tarihler seed gününe göre hesaplanır, birkaç gün sonra bayatlar): `powershell -ExecutionPolicy Bypass -File .\ornek-veri-yenile.ps1` (uygulamayı durdurur, veritabanını silip kurar, App_Data'yı temizler, uygulamayı başlatır). Elle: `dotnet ef database drop --force`, `dotnet ef database update`, sonra uygulamayı çalıştır. Sadece yerel geliştirme veritabanı için.
