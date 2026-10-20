@@ -12,6 +12,12 @@ public class StudentFormViewModel
     public int DepartmentId { get; set; }
     public EducationType EducationType { get; set; } = EducationType.First;
 
+    // Yalnız düzenlemede: öğrencinin kayıt formunda girdiği bilgiler (Fakülte Yönetimi düzeltir)
+    public string? NationalId { get; set; }
+    public string? Iban { get; set; }
+    public string? Phone { get; set; }
+    public int? EnrollmentYear { get; set; }
+
     public List<Department> Departments { get; set; } = new();
     public string? Error { get; set; }
 }

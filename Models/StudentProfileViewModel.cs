@@ -13,6 +13,13 @@ public class StudentProfileViewModel
     public string WorkHours { get; set; } = "";       // "09:00–16:00"
     public string SelectedDays { get; set; } = "";    // "Salı · Perşembe" ya da "Henüz seçili gün yok"
 
+    // Kayıt formundaki bilgiler: öğrenci kendisininkinin tam hâlini görür (ekranda okunur biçimde)
+    public string NationalId { get; set; } = "";
+    public string Iban { get; set; } = "";
+    public string Phone { get; set; } = "";
+    public string Email { get; set; } = "";
+    public string EnrollmentYear { get; set; } = "";
+
     // Bildirimler kartı: öğrencinin kendi e-posta tercihleri
     public bool NotifyReminder { get; set; }
     public bool NotifyDecision { get; set; }

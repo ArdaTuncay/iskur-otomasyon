@@ -1,0 +1,59 @@
+@model RegistrationViewModel
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Kayıt formu";
+    ViewData["HideNav"] = true;   // form tamamlanmadan diğer sayfalar açılmadığı için alt menü gösterilmez
+    var infoRows = new[]
+    {
+        (Label: "Ad soyad", Value: Model.FullName),
+        (Label: "Öğrenci no", Value: Model.StudentNo),
+        (Label: "Bölüm", Value: Model.Department)
+    };
+}
+
+@* Tasarımda yok (kullanıcı onayıyla): Profil'in satırları ve İzin / Mazeret formunun alanlarıyla yapıldı *@
+<div class="selection-header">
+    <h1 class="page-title">Kayıt formu</h1>
+    <p>Devam etmeden önce bilgilerinizi tamamlayın.</p>
+</div>
+
+<section class="card profile-list">
+    @foreach (var row in infoRows)
+    {
+        <div class="profile-row">
+            <span class="profile-row__label">@row.Label</span>
+            <span class="profile-row__value">@row.Value</span>
+        </div>
+    }
+</section>
+
+<form asp-controller="StudentRegistration" asp-action="Index" method="post" class="request-page">
+    <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
+    <section class="card request-card">
+        <div class="field">
+            <label for="nationalId">T.C. kimlik no</label>
+            <input id="nationalId" type="text" name="NationalId" value="@Model.NationalId" maxlength="11" inputmode="numeric" autocomplete="off" required />
+        </div>
+        <div class="field">
+            <label for="iban">IBAN</label>
+            <input id="iban" type="text" name="Iban" value="@Model.Iban" maxlength="34" placeholder="TR00 0000 0000 0000 0000 0000 00" autocomplete="off" required />
+        </div>
+        <div class="field">
+            <label for="phone">Cep telefonu</label>
+            <input id="phone" type="tel" name="Phone" value="@Model.Phone" maxlength="20" placeholder="05XX XXX XX XX" required />
+        </div>
+        <div class="field">
+            <label for="email">E-posta</label>
+            <input id="email" type="email" name="Email" value="@Model.Email" maxlength="100" required />
+        </div>
+        <div class="field">
+            <label for="enrollmentYear">Üniversiteye kayıt yılı</label>
+            <input id="enrollmentYear" type="number" name="EnrollmentYear" value="@Model.EnrollmentYear" min="1990" max="@DateTime.Now.Year" required />
+        </div>
+        @if (Model.Error != null)
+        {
+            <div class="notice notice--error" role="alert">@Model.Error</div>
+        }
+        <button type="submit" class="btn btn--block">Kaydı tamamla</button>
+    </section>
+</form>

@@ -1,0 +1,36 @@
+@model RegistrationViewModel
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Bilgilerimi düzenle";
+    ViewData["NavController"] = "StudentProfile";   // Profil'in alt sayfası: alt menüde Profil sekmesi aktif
+    ViewData["NavAction"] = "Index";
+}
+
+@* Tasarımda yok (kullanıcı onayıyla): kayıt formunun alanlarıyla yapıldı *@
+<div class="selection-header">
+    <h1 class="page-title">Bilgilerimi düzenle</h1>
+    <p>T.C. kimlik no ve kayıt yılı yanlışsa Fakülte Yönetimi'ne başvurun.</p>
+</div>
+
+<form asp-controller="StudentContact" asp-action="Index" method="post" class="request-page">
+    <section class="card request-card">
+        <div class="field">
+            <label for="iban">IBAN</label>
+            <input id="iban" type="text" name="Iban" value="@Model.Iban" maxlength="34" autocomplete="off" required />
+        </div>
+        <div class="field">
+            <label for="phone">Cep telefonu</label>
+            <input id="phone" type="tel" name="Phone" value="@Model.Phone" maxlength="20" placeholder="05XX XXX XX XX" required />
+        </div>
+        <div class="field">
+            <label for="email">E-posta</label>
+            <input id="email" type="email" name="Email" value="@Model.Email" maxlength="100" required />
+        </div>
+        @if (Model.Error != null)
+        {
+            <div class="notice notice--error" role="alert">@Model.Error</div>
+        }
+        <button type="submit" class="btn btn--block">Kaydet</button>
+        <a class="btn btn--outline btn--block" asp-controller="StudentProfile" asp-action="Index">Vazgeç</a>
+    </section>
+</form>

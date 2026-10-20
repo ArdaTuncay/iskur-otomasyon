@@ -50,6 +50,31 @@
         </div>
     </div>
     @* Birim bu formda değil: Fakülte Yönetimi öğrencinin detayından "Birim ata" ile sonradan atar *@
+    @if (!Model.IsNew)
+    {
+        @* Öğrencinin ilk girişte kayıt formunda girdiği bilgiler; yanlışsa Fakülte Yönetimi buradan düzeltir *@
+        <div class="settings-pair">
+            <div class="settings-field">
+                <label for="nationalId">T.C. kimlik no</label>
+                <input id="nationalId" type="text" name="NationalId" maxlength="11" inputmode="numeric" value="@Model.NationalId" autocomplete="off" />
+            </div>
+            <div class="settings-field">
+                <label for="enrollmentYear">Üniversiteye kayıt yılı</label>
+                <input id="enrollmentYear" type="number" name="EnrollmentYear" min="1990" max="@DateTime.Now.Year" value="@Model.EnrollmentYear" />
+            </div>
+        </div>
+        <div class="settings-pair">
+            <div class="settings-field student-form__wide">
+                <label for="iban">IBAN</label>
+                <input id="iban" type="text" name="Iban" maxlength="34" value="@Model.Iban" autocomplete="off" />
+            </div>
+            <div class="settings-field">
+                <label for="phone">Cep telefonu</label>
+                <input id="phone" type="tel" name="Phone" maxlength="20" value="@Model.Phone" />
+            </div>
+        </div>
+        <p class="settings-muted">Bu bilgileri öğrenci ilk girişte kayıt formunda girer; boşsa öğrenci formu henüz doldurmamıştır.</p>
+    }
     @if (Model.IsNew)
     {
         <p class="settings-muted">Çalışacağı birim, öğrenci eklendikten sonra öğrencinin detayından atanır.</p>

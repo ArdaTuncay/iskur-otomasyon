@@ -69,7 +69,11 @@ public class StaffStudentFormController : Controller
             LoginNo = student.User.LoginNo,
             Email = student.User.Email,
             DepartmentId = student.DepartmentId,
-            EducationType = student.EducationType
+            EducationType = student.EducationType,
+            NationalId = student.NationalId,
+            Iban = student.Iban == null ? null : RegistrationRules.FormatIban(student.Iban),
+            Phone = student.User.Phone,
+            EnrollmentYear = student.EnrollmentYear
         };
         return View("Form", await FillListsAsync(form));
     }
@@ -82,9 +86,20 @@ public class StaffStudentFormController : Controller
         if (student == null) return NotFound();
 
         form.StudentId = id;
-        form.Error = await ValidateAsync(form, student.UserId);
+        form.Error = await ValidateAsync(form, student.UserId)
+            ?? RegistrationRules.ValidateOptional(form.NationalId, form.Iban, form.Phone, form.EnrollmentYear, DateTime.Now.Year);
+        var nationalId = string.IsNullOrWhiteSpace(form.NationalId) ? null : form.NationalId.Trim();
+        if (form.Error == null && nationalId != null && await _db.Students.AnyAsync(s => s.NationalId == nationalId && s.Id != id))
+        {
+            form.Error = "Bu T.C. kimlik numarasıyla kayıtlı başka bir öğrenci var.";
+        }
         if (form.Error != null) return View("Form", await FillListsAsync(form));
 
+        // Kayıt formu bilgileri: boş bırakılan alan boş kalır (öğrenci formu henüz doldurmamış olabilir)
+        student.NationalId = nationalId;
+        student.Iban = string.IsNullOrWhiteSpace(form.Iban) ? null : RegistrationRules.NormalizeIban(form.Iban);
+        student.User.Phone = string.IsNullOrWhiteSpace(form.Phone) ? null : RegistrationRules.NormalizePhone(form.Phone);
+        student.EnrollmentYear = form.EnrollmentYear;
         student.User.FullName = form.FullName!.Trim();
         student.User.LoginNo = form.LoginNo!.Trim();
         student.User.Email = EmailRules.Clean(form.Email);

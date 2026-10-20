@@ -56,7 +56,12 @@ public class StudentProfileController : Controller
             WorkHours = $"{rules.WorkStart:HH:mm}–{rules.WorkEnd:HH:mm}",
             SelectedDays = dayNames.Count > 0 ? string.Join(" · ", dayNames) : "Henüz seçili gün yok",
             NotifyReminder = student.NotifyReminder,
-            NotifyDecision = student.NotifyDecision
+            NotifyDecision = student.NotifyDecision,
+            NationalId = student.NationalId ?? "—",
+            Iban = RegistrationRules.FormatIban(student.Iban),
+            Phone = RegistrationRules.FormatPhone(student.User.Phone),
+            Email = student.User.Email ?? "—",
+            EnrollmentYear = student.EnrollmentYear?.ToString() ?? "—"
         };
         return View(model);
     }

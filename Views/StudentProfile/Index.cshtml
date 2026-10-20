@@ -11,6 +11,15 @@
         (Label: "Çalışma saati", Value: Model.WorkHours),
         (Label: "Seçili günler", Value: Model.SelectedDays)
     };
+    // Tasarımda yok (kullanıcı onayıyla): ilk girişteki kayıt formunun bilgileri
+    var personalRows = new[]
+    {
+        (Label: "T.C. kimlik no", Value: Model.NationalId),
+        (Label: "IBAN", Value: Model.Iban),
+        (Label: "Cep telefonu", Value: Model.Phone),
+        (Label: "E-posta", Value: Model.Email),
+        (Label: "Üniversiteye kayıt yılı", Value: Model.EnrollmentYear)
+    };
     var notifications = new[]
     {
         (Label: "Çalışma günü hatırlatması", Name: "notifyReminder", On: Model.NotifyReminder),
@@ -19,6 +28,10 @@
 }
 
 <h1 class="page-title">Profil</h1>
+@if (TempData["ProfileSaved"] != null)
+{
+    <div class="form-message form-message--success" role="status">Bilgileriniz kaydedildi.</div>
+}
 
 <section class="card profile-head">
     <div class="profile-head__avatar">@Model.Initials</div>
@@ -37,6 +50,21 @@
 </section>
 
 <section class="card profile-list">
+    @foreach (var row in personalRows)
+    {
+        <div class="profile-row">
+            <span class="profile-row__label">@row.Label</span>
+            <span class="profile-row__value">@row.Value</span>
+        </div>
+    }
+</section>
+
+<section class="card profile-list">
+    @* Tasarımda yok (kullanıcı onayıyla): IBAN, telefon ve e-postayı değiştirme *@
+    <a asp-controller="StudentContact" asp-action="Index" class="profile-link">
+        Bilgilerimi düzenle
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </a>
     <a asp-controller="StudentSchedule" asp-action="Index" class="profile-link">
         Ders programım
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>

@@ -20,6 +20,9 @@
     </main>
     @* İsteğe bağlı alt çubuk: sayfa kaydırılsa da menünün hemen üstünde sabit durur (Gün Seçimi'ndeki gönder düğmesi) *@
     @await RenderSectionAsync("BottomBar", required: false)
+    @* Kayıt formu alt menüyü gizler (ViewData["HideNav"]): form bitmeden diğer sekmeler zaten açılmaz *@
+    @if (ViewData["HideNav"] is not true)
+    {
     <nav class="student-nav" aria-label="Ana menü">
         @foreach (var tab in tabs)
         {
@@ -37,6 +40,7 @@
             </a>
         }
     </nav>
+    }
 </div>
 
 @* Sayfanın Scripts bölümünü üst düzene (_Layout) iletir *@

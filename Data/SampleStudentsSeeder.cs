@@ -7,7 +7,7 @@ namespace IskurOtomasyon.Data;
 
 // Demo için 3 örnek öğrenci (tasarımdaki uydurma isimler). Sadece Setup:SampleStudents açıksa ve hiç öğrenci yokken eklenir.
 // Tarihler kurulum gününe göre hesaplanır: Elif'in bugün onaylı günü var (QR demosu), Mert'in gelecek hafta onay bekleyen
-// iki günü var (Onaylar), Zeynep gelecek haftaya izin istemiş. Kurulum günü uygun değilse uyarı log'a yazılır ve döner.
+// iki günü var (Onaylar), Zeynep gelecek haftaya izin istemiş ve kayıt formunu henüz doldurmamış. Kurulum günü uygun değilse uyarı log'a yazılır ve döner.
 public static class SampleStudentsSeeder
 {
     private static readonly CultureInfo Turkish = new("tr-TR");
@@ -68,6 +68,10 @@ public static class SampleStudentsSeeder
         var mert = NewStudent(db, password, term, "102", "Mert Yıldız", "Metalurji ve Malzeme Mühendisliği", EducationType.First, "Dekanlık");
         var zeynep = NewStudent(db, password, term, "103", "Zeynep Aydın", "Bilgisayar Mühendisliği", EducationType.Second, "Bilgi İşlem");
 
+        // Elif ve Mert kayıt formunu doldurmuş sayılır; Zeynep'inki eksik (ilk girişte kayıt formu demosu)
+        Register(elif, "10000000146", "TR420006100000000012345678", "05550000001");
+        Register(mert, "23456789138", "TR270001000000000087654321", "05550000002");
+
         // Dersler: Elif ve Zeynep'in dersleri çalışma saatinin dışında, Mert'in Pazartesi'si "Yoğun gün"
         AddLesson(db, elif, term, DayOfWeek.Tuesday, "16:00", "18:00", "Mesleki İngilizce");
         AddLesson(db, elif, term, DayOfWeek.Friday, "16:00", "18:00", "Atatürk İlkeleri ve İnkılap Tarihi");
@@ -96,11 +100,7 @@ public static class SampleStudentsSeeder
         // Zeynep: gelecek haftanın Pazartesi–Salı'sı için bekleyen izin talebi
         db.AbsenceRequests.Add(new AbsenceRequest
         {
-            Student = zeynep,
-            Type = RequestType.Leave,
-            StartDate = nextMonday,
-            EndDate = nextMonday.AddDays(1),
-            Description = "Ailevi nedenler"
+            Student = zeynep, Type = RequestType.Leave, StartDate = nextMonday, EndDate = nextMonday.AddDays(1), Description = "Ailevi nedenler"
         });
     }
 
@@ -117,12 +117,19 @@ public static class SampleStudentsSeeder
         return student;
     }
 
+    // Kayıt formu bilgileri: T.C. ve IBAN uydurmadır ama kontrol hanelerinden geçer (gerçek kişilere ait değil)
+    private static void Register(Student student, string nationalId, string iban, string phone)
+    {
+        student.NationalId = nationalId;
+        student.Iban = iban;
+        student.User.Phone = phone;
+        student.EnrollmentYear = 2023;
+        student.RegisteredAt = DateTime.UtcNow;
+    }
+
     private static void AddLesson(AppDbContext db, Student student, Term term, DayOfWeek day, string start, string end, string title)
     {
-        var lesson = new Lesson { Student = student, Term = term, DayOfWeek = day, Title = title };
-        lesson.StartTime = TimeOnly.Parse(start);
-        lesson.EndTime = TimeOnly.Parse(end);
-        db.Lessons.Add(lesson);
+        db.Lessons.Add(new Lesson { Student = student, Term = term, DayOfWeek = day, Title = title, StartTime = TimeOnly.Parse(start), EndTime = TimeOnly.Parse(end) });
     }
 
     // Onaylı seçimin kararı bir hafta önce verilmiş sayılır; "bugün" olsaydı Onaylar listesinde bugünün kararı gibi görünürdü

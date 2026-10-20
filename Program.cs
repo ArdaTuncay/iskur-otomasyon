@@ -1,6 +1,7 @@
 // Uygulamanın başlangıç noktası: servisleri kurar, ilk kurulum verisini ekler ve adres kurallarını tanımlar.
 using System.Threading.RateLimiting;
 using IskurOtomasyon.Data;
+using IskurOtomasyon.Filters;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
@@ -11,8 +12,9 @@ var builder = WebApplication.CreateBuilder(args);
 // (Olmadan tarayıcı sıkıştırılmış CSS istediğinde boş cevap gelir ve sayfa stilsiz görünür.)
 builder.WebHost.UseStaticWebAssets();
 
-// MVC (controller + view) servislerini ekle
-builder.Services.AddControllersWithViews();
+// MVC (controller + view) servislerini ekle. Filtre: kayıt formunu doldurmamış öğrenci, öğrenci sayfaları yerine
+// kayıt formuna yönlendirilir (Filters/RegistrationRequiredFilter.cs)
+builder.Services.AddControllersWithViews(options => options.Filters.Add<RegistrationRequiredFilter>());
 
 // Veritabanı bağlantısı: bağlantı dizesi appsettings.Development.json'dan okunur
 builder.Services.AddDbContext<AppDbContext>(options =>
