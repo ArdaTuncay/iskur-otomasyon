@@ -1,57 +1,66 @@
 # Plan
 
-Tek geliştirici olduğun için sistem küçük adımlarla, her adımda çalışır durumda ilerler.
+Yeni gereksinimlere (`docs/GEREKSINIMLER.md`) göre yeniden planlandı (20 Ekim 2026). İlk sürümün aşamaları (0–6: iki rol, haftalık gün seçimi) bitti; kodu `v1-haftalik` git etiketinde, anlatımı `PROJE-REHBERI.md`'de.
+
+Sistem küçük adımlarla ilerler. Bir aşamaya başlamadan önce kısa plan yazılır ve onaylanır. Her aşama derlenir, testleri geçer ve çalışır durumda commit'lenir. Her aşamada ayrıca: onaylı şemaya göre migration, `SetupSeeder` / `SampleStudentsSeeder` ve `kurulum.ps1`'in yeni yapıya uyarlanması, testlerin güncellenmesi, `PROJE-REHBERI.md`.
 
 ## Aşamalar
 
-**Aşama 0 · Kurulum**
-Proje iskeleti, git, veritabanı bağlantısı. Henüz özellik yok.
+**A · Analiz** (şu an)
+1. Karar soruları: bitti (aşağıda Kararlar).
+2. `CLAUDE.md` ve bu dosyanın yeni kapsama göre güncellenmesi: bitti.
+3. Veritabanı şeması: bütün tablolar, alanlar, PK/FK ve ilişki diyagramı. Onaylanmadan migration yazılmaz.
 
-**Aşama 1 · Temel**
-Veritabanı şeması + migration, örnek veri (bölümler, 22 birim, demo kullanıcılar), kimlik doğrulama ve roller, iki ana düzen (öğrenci: alt menü, personel: yan menü), Giriş sayfası.
-Tasarım: `Main.dc.html`
+**B · Roller ve profil**
+Dört rol ve role göre menü/yönlendirme. Veri kapsamı sınıfı (bölüm başkanı kendi bölümü, danışman kendi öğrencileri). Fakülte Yönetimi: bölüm başkanı ve danışman hesabı ekleme, öğrenci ekleme (numara, ad, e-posta, geçici şifre), birim atama. Bölüm başkanı: danışman atama. Atamalar geçmişiyle. Öğrenci: ilk giriş kayıt formu (T.C., IBAN, telefon, kayıt yılı), profil düzenleme. Aktif/pasif ve programa katılım dönemleri. T.C./IBAN maskeleme ve erişim kaydı.
 
-**Aşama 2 · Çekirdek (bu aşama bitince sistem kullanılabilir)**
-- Öğrenci Ana Sayfa, Gün Seçimi (kurallarıyla), QR Giriş/Çıkış
-- Personel Onaylar, QR Ekranı
-Tasarım: `Ogrenci-Ana`, `Ogrenci-Secim`, `Ogrenci-QR`, `Personel-Onay`, `Personel-QR`
+**C · Aylık plan**
+Gün Seçimi yerine aylık takvim (yeşil/kırmızı/sarı/gri + metin), tam ve yarım gün, dersli günde zorunlu not, sınav dönemi, plan girme/düzeltme tarihleri, plan bazında gönder–onayla–reddet (gerekçeli), değişiklik geçmişi, kontenjan. QR ve devam hesabının yarım güne uyarlanması; QR varsayılanı 30 sn ve yalnızca çalışma günü ve saatinde. Ana Sayfa, Onaylar ve Genel Bakış'ın yeni plana bağlanması.
 
-**Aşama 3 · Yönetim**
-Personel Genel Bakış, Öğrenciler, Birimler ve Kontenjan, Ayarlar.
-Tasarım: `Personel-Dashboard`, `Personel-Ogrenciler`, `Personel-Birimler`, `Personel-Ayarlar`
+**D · İzin hakkı ve devam**
+İzin türleri (izin, mazeret, sağlık raporu), gerekçe + açıklama, süre karşılığı. İzin hakkı ve uyarı eşiği (Ayarlar), formda kullanılan/bekleyen/kalan gün. Devamsızlık sınırı ve uyarılar (Fakülte Yönetimi ekranlarında belirgin). Devam kaydı düzeltme (neden + kullanıcı). Öğrencinin kendi devam listesi.
 
-**Aşama 4 · Öğrenci tarafı tamamlama**
-İzin/Mazeret, Ders Programı, Profil.
-Tasarım: `Ogrenci-Talep`, `Ogrenci-Program`, `Ogrenci-Profil`
+**E · Danışman ve görev**
+Görevler (açıklama, atanma, hedef tarih, Tamamlandı/Tamamlanmadı), tarihli değerlendirme notları, devamsızlık bildirimi zinciri (danışman → bölüm başkanı → dekanlık), ilişik kesme karar kaydı, bölüm başkanının görev ve notları görmesi.
 
-**Aşama 5 · Raporlar**
-Puantaj, doluluk, birim grafikleri, Excel/PDF indirme.
-Tasarım: `Personel-Rapor`
+**F · Raporlar ve filtreler**
+Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtreleri ekranda ve CSV'de, ay sonu dökümü, geçmiş ay ve yıllar, yıllık görünüm.
 
-**Aşama 6 · Cila**
-Bildirimler (e-posta), işlem kayıtları, Excel'den içe aktarma, hata mesajları, temizlik.
+**G · Güvenlik ve teslim**
+Kişisel veri erişim kaydının tamamlanması, yedekleme ve geri yükleme betiği, testler (hatalı veri, yetkisiz erişim, gün sınırları, izin hesabı, QR geçerliliği, rapor doğruluğu), gereksinim analizi dokümanı, veritabanı şemasının son hâli, kullanım kılavuzu.
 
-## Veritabanı taslağı
+## Kararlar
 
-İlişkisel; ilk adımda Claude Code bunu gözden geçirip iyileştirebilir.
+20 Ekim 2026'da verildi. Kuralların çalışan hâli `CLAUDE.md` > İş kuralları'nda; burada karar ve nedeni durur.
 
-- **Users:** Id, Role (Student/Staff), LoginNo (öğrenci no veya sicil no), PasswordHash, FullName, Email, Phone
-- **Departments:** Id, Name
-- **Units:** Id, Name, DailyQuota
-- **Terms:** Id, Name (örn. 2026–2027 Güz), StartDate, EndDate, IsActive
-- **Students:** Id, UserId, StudentNo, DepartmentId, EducationType (1 veya 2), UnitId
-- **Lessons:** Id, StudentId, TermId, DayOfWeek, StartTime, EndTime, Title
-- **WorkDaySelections:** Id, StudentId, TermId, WorkDate (gerçek tarih), Status (Pending/Approved/Rejected), CreatedAt, DecidedByUserId, DecidedAt
-- **Attendance:** Id, StudentId, WorkDate, CheckInAt, CheckOutAt, IsLate, HasLessonConflict
-- **QrTokens:** Id, UnitId, Token, ExpiresAt (veya imzalı/zamanlı token üretimi)
-- **Requests:** Id, StudentId, Type (Leave/Excuse), StartDate, EndDate, Description, AttachmentPath, Status, DecidedByUserId, DecidedAt
-- **Holidays:** Id, TermId, Name, StartDate, EndDate, Kind (Resmi tatil / Muafiyet)
-- **Settings:** Key, Value (min/max gün, çalışma saatleri, QR süresi, geç giriş toleransı, bildirim anahtarları)
-- **AuditLogs:** Id, UserId, Action, Detail, CreatedAt
+| Konu | Karar | Neden |
+|---|---|---|
+| Yeni ekranların tasarımı | Mevcut tasarım dilinde üretilir; her yeni ekranın yerleşimi kodlamadan önce onaylanır | Yeni ekranların tasarım dosyası yok; görünüm bütünlüğü korunur |
+| Roller | Kişi başına tek rol: `Student`, `Staff` (Fakülte Yönetimi), `DepartmentHead`, `Advisor`. Bölüm başkanı danışman olarak da atanabilir | Dokümanda Dekanlık ve Fakülte Sekreterliği'nin yetkileri aynı; tek rol alanı en az kod |
+| İlk kayıt | Fakülte Yönetimi numara, ad, e-postayla ekler (geçici şifre); öğrenci ilk girişte T.C., IBAN, telefon ve kayıt yılını tamamlar | Programdan onay alan öğrencilerin listesi dekanlıkta; dışarıdan kayıt olmaz |
+| Plan onayı | Ay bazında tek onay, gerekçeli ret, düzeltip yeniden gönderme; plan tarihleri Ayarlar'da | Doküman planın onay durumunu istiyor; gün gün onay çok satır demek |
+| Yarım gün | 0,5 gün ve 3,5 saat (09:00–12:30 / 12:30–16:00); haftalık sınırda 0,5 sayılır | Haftalık sınır iş yükünü ölçer |
+| İzin hakkı | İzin aralığındaki planlı çalışma günleri düşer (yarım gün 0,5); tatil ve plansız gün düşmez; sağlık raporu düşmez, ayrı gösterilir; hak (10) ve uyarı eşiği Ayarlar'da | Öğrenci yalnızca çalışacağı günler için izin kullanmış olur |
+| T.C. ve IBAN | Tam hâli öğrenci ve Fakülte Yönetimi görür; listelerde maskeli; erişim kaydı; veritabanında düz metin | Doküman erişim kontrolü ve kayıt istiyor; şifreleme anahtar yönetimi ve tekrar kontrolü sorunu getirir |
+| Dersli gün | Kilit kalkar: sarı görünür, not zorunlu | Doküman (§4.1, madde 5) boş günü olmayan öğrenciye not yazarak seçme hakkı veriyor |
+| Sınav dönemi | Ayarlar'da tanımlanır; o haftalarda en az gün kuralı aranmaz | Doküman §4.1, madde 6 |
+| QR | Varsayılan 30 sn (15/30/60 kalır); kod yalnızca çalışma günü ve saatinde üretilir | Doküman §6 |
+| Dışa aktarma | CSV, yeni paket yok | Doküman "Excel veya CSV" diyor; CSV Excel'de açılır |
+| Kontenjan, öğrenim türü | Kalır | Dokümanla çelişmez, mevcut tasarımda var |
+| Bildirimler | Sistem içi liste + mevcut e-posta | Doküman bildirim ekranı istiyor; e-posta altyapısı hazır |
+| Devamsızlık sınırı | Ayarlar'da parametre; varsayılanı Aşama D'de belirlenecek | Doküman sınırları mevzuata göre yetkili birimin kesinleştireceğini söylüyor |
+
+İlk sürümden değişmeden kalan kararlar: devamsızlık tabloda tutulmaz, hesaplanır; kontenjana bekleyen ve onaylı kayıtlar sayılır; QR değeri imzalı ve zamanlıdır (tablo yok); şifre en az 4 karakter.
+
+## Veritabanı
+
+Kesin şema Aşama A3'te buraya yazılacak: tablolar, alanlar, PK/FK ve ilişki diyagramı. Taslak: `docs/GEREKSINIM-FARK-RAPORU.md` Bölüm 4. İlk sürümün 12 tablosu: `PROJE-REHBERI.md` > Tablolar.
 
 ## Dikkat edilecekler
 
-- **QR güvenliği:** QR içindeki değer sunucuda üretilmeli ve kısa sürede geçersiz olmalı. Okutma isteğinde sunucu tokenin birime ait ve süresi dolmamış olduğunu, öğrencinin o gün için onaylı seçimi olduğunu kontrol etmeli.
-- **Kurallar sunucuda da doğrulanmalı:** 1–3 gün sınırı, ders çakışması ve kontenjan kontrolü yalnızca ekranda değil, sunucuda da yapılmalı.
-- **Yetki:** Öğrenci başka öğrencinin verisine, personel olmayan kullanıcı personel sayfalarına erişememeli.
-- **Kişisel veri:** Gerçek öğrenci verisi repoya girmez. KVKK notu Ayarlar'da var.
+- **Kurallar sunucuda da doğrulanır:** haftalık gün sınırı (yarım gün 0,5), dersli gün notu, kontenjan, plan tarihleri ve izin hakkı yalnızca ekranda değil sunucuda da kontrol edilir.
+- **Yetki iki katmanlı:** rol + veri kapsamı. Her yeni sayfada başka bölümün ya da başka danışmanın öğrencisinin adres değiştirilerek açılamadığı denenir.
+- **QR güvenliği:** değer sunucuda üretilir, kısa sürede geçersiz olur; okutmada token, birim, onaylı plan ve aralık kontrol edilir.
+- **Geçmiş korunur:** kayıt silinmez, pasife alınır; atamalar, plan değişiklikleri, izin kararları ve düzeltmeler geçmişiyle saklanır.
+- **Kişisel veri:** gerçek öğrenci verisi repoya girmez; T.C. ve IBAN maskeli gösterilir, erişimi kayda geçer. KVKK notu Ayarlar'da var.
+- **Sistem karar vermez:** izin ve devamsızlık sınırları için uyarı üretir; ilişik kesme kararını yetkili kişi kaydeder.

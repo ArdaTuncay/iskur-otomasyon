@@ -1,26 +1,33 @@
 # İŞKUR Öğrenci Çalışma Takip Otomasyonu
 
 ## Proje
-Selçuk Üniversitesi'nde İŞKUR kapsamında çalışan öğrencilerin çalışma günü seçimi, QR ile giriş-çıkış ve devam takibi için web uygulaması. Ders projesi (2026–2027 Güz). Tek geliştirici: Arda Tuncay.
+Selçuk Üniversitesi Teknoloji Fakültesi'nde İŞKUR programındaki öğrencilerin kaydı, aylık çalışma planı, QR ile devam takibi, izin hakkı, danışman/görev takibi ve aylık raporları için web uygulaması. Ders projesi (2026–2027 Güz). Tek geliştirici: Arda Tuncay.
+
+- Gereksinimler `docs/GEREKSINIMLER.md`'de (20 Ekim 2026'da geldi, proje buna göre değiştiriliyor). İlk sürümle farkları: `docs/GEREKSINIM-FARK-RAPORU.md`.
+- İlk sürüm (iki rol, haftalık gün seçimi) `v1-haftalik` git etiketinde durur.
+- Kaynaklar çelişirse öncelik: bu dosya ve `docs/PLAN.md` > Kararlar → `docs/GEREKSINIMLER.md` → `design/README.md`. `design/README.md`'deki bazı ekran kuralları (haftalık seçim, dersli günün kilitlenmesi) ilk sürüme aittir.
 
 ## Teknoloji
 - ASP.NET Core MVC (Razor views), güncel LTS .NET sürümü
 - Entity Framework Core, Code First + migrations
 - SQL Server (geliştirmede LocalDB veya SQL Server Express)
-- Kimlik doğrulama: cookie auth, iki rol: `Student` ve `Staff`
+- Kimlik doğrulama: cookie auth. Dört rol, kişi başına tek rol: `Student` (Öğrenci), `Staff` (Fakülte Yönetimi: Dekanlık ve Fakülte Sekreterliği), `DepartmentHead` (Bölüm Başkanı), `Advisor` (Danışman). `Staff` adı korunur, çünkü mevcut personel ekranları bu rolün ekranlarıdır.
 - Ön yüz: Razor + tek `wwwroot/css/site.css` (tasarım değişkenleri CSS variable olarak) + az miktarda vanilla JS. Ağır JS framework kullanma.
-- QR: sunucuda QRCoder (NuGet) ile üret, öğrenci tarafında tarayıcı kamerasıyla oku
+- QR: sunucuda QRCoder (NuGet) ile üretilir; içinde öğrenci sayfasının adresi vardır, öğrenci telefonunun kamerasıyla okutur.
+- Dışa aktarma: CSV (Excel açar), ek paket yok.
 
-## En önemli kural: tasarım birebir aynı olacak
-- Tüm ekranlar `design/screens/` altında. Bir sayfayı yapmadan önce ilgili `.dc.html` dosyasını oku, ayrıca `design/README.md`'deki kurallara uy.
+## En önemli kural: tasarım birebir, yeni ekranlar aynı dilde
+- Mevcut ekranlar `design/screens/` altında. Bir sayfayı yapmadan önce ilgili `.dc.html` dosyasını oku, ayrıca `design/README.md`'deki kurallara uy (çelişkide yukarıdaki öncelik geçerli).
 - Renk, boşluk, yazı tipi, köşe yuvarlaklığı, metinler ve etiketler (Türkçe) tasarımdaki gibi olacak.
 - `.dc.html` dosyaları özel bir biçim (`<x-dc>`, `<sc-if>`, `<sc-for>`, `{{ }}` delikleri). Çalıştırılmazlar, referanstır: stilleri ve yerleşimi al, Razor'a çevir. `{{ }}` yerleri veritabanından gelecek veridir.
 - Tasarımdaki örnek veriler (isimler, sayılar) uydurmadır, gerçek veri değil.
-- Tasarımda olmayan bir şey eklemeden veya değiştirmeden önce bana sor.
+- Tasarımı olmayan yeni ekranlar (kayıt formu, aylık plan takvimi, bölüm başkanı ve danışman ekranları, görevler, izin hakkı vb.) mevcut tasarım dilinde yapılır: aynı CSS değişkenleri, bileşenler (kart, çip, segment, stepper, toggle, tablo), düzenler ve metin üslubu. Kodlamadan önce yerleşimini kısaca yaz, onay al.
+- Gereksinim yüzünden değişen mevcut ekranlarda (ör. Gün Seçimi → aylık takvim) önce neyin değişeceğini yaz, onay al; değişmeyen kısımlar tasarıma birebir kalır.
+- Gereksinimlerde ve tasarımda olmayan bir şey eklemeden önce bana sor.
 - `Kapak.dc.html` ve `Ogrenci-Panel.dc.html` uygulamaya dahil değil (teslim için hazırlanmış kapak ve birleşik prototip).
 
 ## Çalışma şekli
-- Bir seferde bir sayfa veya özellik. İş bitince derle, çalıştır, tasarımla karşılaştır ve farkları madde madde yaz.
+- Aşamalar `docs/PLAN.md`'de. Bir seferde bir sayfa veya özellik. İş bitince derle, çalıştır, tasarımla (yeni ekranda onaylanan yerleşimle) karşılaştır ve farkları madde madde yaz.
 - Her özellikten sonra git commit (kısa, Türkçe mesaj).
 - Şema değişikliği her zaman yeni migration ile. Elle SQL ile şema değiştirme.
 - Şifreler hash'li (ASP.NET Core `PasswordHasher`). Gerçek öğrenci verisi repoya konmaz. Seed yalnızca örnek veri içerir. Demo şifreleri `appsettings.Development.json` veya user-secrets'ta tut, repoya düz yazma.
@@ -34,17 +41,50 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 - Bir dosya tek iş yapsın ve kod dosyaları 150 satırı geçmesin (`wwwroot/css/site.css` hariç). Geçecekse nedenini söyle.
 - Akıllı kısayol yerine okunur kod yaz (karmaşık LINQ zinciri yerine adım adım).
 - Her controller ve sınıfın başına 1-2 satır Türkçe yorum yaz: ne işe yarar.
-- Sadece tasarımdaki özellikleri yap. Ekstra özellik, ayar veya soyutlama ekleme.
+- Sadece gereksinimlerdeki ve tasarımdaki özellikleri yap. Ekstra özellik, ayar veya soyutlama ekleme.
 - Her adımdan sonra `PROJE-REHBERI.md` dosyasını güncelle.
 
-## İş kuralları (özet, ayrıntı `design/README.md`'de)
-- Haftada en az 1, en fazla 3 çalışma günü seçilir (sınırlar Ayarlar'dan değişir).
-- Çalışma saati sabit: 09:00–16:00 (günde 7 saat).
-- Öğrencinin dersi 09:00–16:00 ile çakışan gün seçilemez (kilitli).
-- Her birimin günlük kontenjanı var, dolan gün seçilemez.
-- Seçimler personel onayına gider, personel onaylar veya reddeder.
-- Giriş/çıkış QR ile: birimdeki ekranda düzenli yenilenen QR gösterilir (varsayılan 60 sn, Ayarlar'dan 15/30/60), öğrenci okutur.
-- Seçimleri hafta/gün şeklinde değil, **gerçek tarih** olarak sakla. Hoca aylık seçime geçmeyi isteyebilir.
+## Yetki ve kişisel veri
+- Her sayfa rolle (`[Authorize(Roles = ...)]`) **ve** veri kapsamıyla korunur: bölüm başkanı yalnızca kendi bölümünün, danışman yalnızca kendisine atanmış öğrencilerin, öğrenci yalnızca kendi verisini görür. Kapsam filtresi tek küçük sınıftadır (örn. `StudentScope`); öğrenci verisi okuyan her sorgu oradan geçer.
+- Giriş yapan kullanıcı her zaman cookie'den bulunur, formdan ya da adresten değil.
+- T.C. kimlik no ve IBAN'ın tam hâlini yalnızca öğrencinin kendisi ve `Staff` görür; listelerde maskelidir (`*******1234`). Görüntüleme, değiştirme ve dışa aktarma `AuditLogs`'a yazılır. Veritabanında düz metin durur.
+- Geçmiş korunur: ayrılan öğrenci silinmez, pasife alınır; birim/danışman atamaları, plan değişiklikleri, kararlar ve düzeltmeler geçmişiyle saklanır.
+
+## İş kuralları (özet; kararların nedenleri `docs/PLAN.md` > Kararlar'da)
+**Kayıt ve atama**
+- Fakülte Yönetimi öğrenciyi temel bilgileriyle (numara, ad, e-posta) ekler; geçici şifre ekranda bir kez gösterilir.
+- Öğrenci ilk girişte kayıt formunu (T.C., IBAN, telefon, kayıt yılı) doldurmadan başka sayfaya geçemez.
+- Birimi Fakülte Yönetimi, danışmanı bölüm başkanı sonradan atar. Bölüm başkanı danışman olarak da atanabilir.
+- Öğrencinin programa katılım dönemleri (başlangıç, bitiş) ve aktif/pasif durumu tutulur.
+
+**Aylık plan**
+- Her ay ayrı plan; plan girme ve düzeltme tarihleri Ayarlar'dan.
+- Haftada en az 1, en fazla 3 gün (sınırlar Ayarlar'dan); yarım gün 0,5 sayılır. Sınav döneminde (Ayarlar'da tanımlı) en az gün kuralı aranmaz.
+- Tam gün 09:00–16:00 (7 saat). Yarım gün: öğleden önce 09:00–12:30, öğleden sonra 12:30–16:00 (3,5 saat). Saatler Ayarlar'dan.
+- Resmî tatil seçilemez. Birimin günlük kontenjanı dolan gün seçilemez (gönderilmiş ve onaylı planlar sayılır).
+- Dersi çalışma saatiyle çakışan gün kilitli değildir: sarı görünür, öğrenci not yazmadan seçemez. Dersler öğrencinin yüklediği ders programından gelir.
+- Takvim renkleri: yeşil uygun/seçili, kırmızı tatil/uygun değil, sarı dersli/not gerekli, gri belirlenmemiş. Rengin yanında metin ya da simge de olur.
+- Onay ay bazındadır: Fakülte Yönetimi planın tamamını onaylar ya da gerekçeyle reddeder, öğrenci düzeltip yeniden gönderir. Planın durumu ve değişiklik tarihleri saklanır.
+- Tarihler hafta/gün olarak değil, **gerçek tarih** olarak saklanır.
+
+**Devam (QR)**
+- Birimdeki ekranda 30 sn'de yenilenen QR (Ayarlar'dan 15/30/60); kod yalnızca çalışma günü ve saatinde üretilir.
+- Sunucu öğrenciyi, tarihi, saati, onaylı planı ve kodun süresini kontrol eder. Aynı aralıkta (gün ya da yarım gün) tek giriş, tek çıkış.
+- Yetkilinin yaptığı düzeltme, nedeni ve düzelten kullanıcıyla saklanır.
+
+**İzin ve devamsızlık**
+- Türler: izin, mazeret, sağlık raporu (liste Aşama D'de kesinleşir). Durum: Bekliyor / Onaylandı / Reddedildi; kararı Fakülte Yönetimi verir.
+- İzin hakkı Ayarlar'da (varsayılan 10 gün). Haktan izin aralığındaki planlı çalışma günleri düşer (yarım gün 0,5); tatil ve plansız gün düşmez. Sağlık raporu haktan düşmez, ayrı gösterilir.
+- Devamsızlık tabloda tutulmaz, hesaplanır: onaylı planlı gün, giriş yok, tatil ya da onaylı izin değil.
+- İzin hakkına ya da devamsızlık sınırına yaklaşan/aşan öğrenci uyarıyla gösterilir (eşikler Ayarlar'da). Sistem yalnızca uyarır; ilişik kesme kararını Fakülte Yönetimi verir ve kaydeder.
+
+**Danışman ve görev**
+- Danışman görev atar (açıklama, atanma ve hedef tarih), Tamamlandı/Tamamlanmadı işaretler, tarihli not ekler; eski değerlendirmeler silinmez.
+- Devamsızlık bildirimi: danışman → bölüm başkanı → gerekirse dekanlık. Sistem içi listede görünür, ayrıca e-posta gider.
+
+**Raporlar**
+- Filtreler (yıl, ay, bölüm, danışman, öğrenci, durum) ekrana ve CSV'ye aynı uygulanır.
+- Ay sonu dökümü: T.C., ad soyad, IBAN, bölüm, birim, ay/yıl, planlanan gün, gerçekleşen gün, toplam saat, izinli gün.
 
 ## Komutlar
 Proje kökünde çalıştır (proje adı `IskurOtomasyon`, .NET 10).
@@ -59,5 +99,6 @@ Proje kökünde çalıştır (proje adı `IskurOtomasyon`, .NET 10).
 - Test: `dotnet test tests/IskurOtomasyon.Tests` (xUnit, kuralların birim testleri; veritabanı gerekmez)
 
 ## Planlar
-- Aşamalar ve veritabanı taslağı: `docs/PLAN.md`
-- Kullanılacak komutlar: `docs/PROMPTLAR.md`
+- Gereksinimler: `docs/GEREKSINIMLER.md`; ilk sürümle farkları: `docs/GEREKSINIM-FARK-RAPORU.md`
+- Aşamalar, kararlar ve veritabanı: `docs/PLAN.md`
+- İlk sürümde kullanılan komutlar: `docs/PROMPTLAR.md`

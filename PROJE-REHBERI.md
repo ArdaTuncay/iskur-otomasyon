@@ -2,11 +2,13 @@
 
 Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 
+**20 Ekim 2026:** yeni gereksinim dokümanı geldi (`docs/GEREKSINIMLER.md`). Proje dört rol, aylık plan, izin hakkı ve danışman/görev modülüyle yeniden planlandı (`docs/PLAN.md`). Bu rehber şimdilik ilk sürümün (`v1-haftalik` etiketi) kodunu anlatır; kod değiştikçe güncellenir.
+
 **Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, İzin / Mazeret, Profil, Ders Programı, Personel Genel Bakış, Öğrenciler, Birimler ve Kontenjan, Personel Onaylar, Raporlar, Ayarlar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor. Tasarımdaki bütün uygulama sayfaları yapıldı.
 
 ## Aşama durumu
 
-Aşamalar `docs/PLAN.md`'deki plana göre.
+Aşağıdakiler ilk sürümün aşamaları (0–6). Yeni gereksinimlere göre aşamalar (A–G) `docs/PLAN.md`'de; şu an **A · Analiz**: kararlar ve kurallar bitti, sırada veritabanı şeması.
 
 | Aşama | Kapsam | Durum |
 |---|---|---|
@@ -293,6 +295,8 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 - **Migration:** `NotificationPreferences` (`Students.NotifyReminder`, `NotifyDecision`). Migration'daki varsayılan değer `false`; sadece migration'dan önce var olan satırları etkiler, yeni öğrenciler C# tarafında `true` başlar.
 
 ## Değişebilecek kararlar (hocayla konuşulacak)
+
+20 Ekim kararlarıyla bunların çoğu değişiyor (aylık plan, dersli gün kilidinin kalkması, izin ile plan ilişkisi); bkz. `docs/PLAN.md` > Kararlar. Kod değişene kadar aşağıdakiler ilk sürümün davranışıdır.
 
 - **Gün Seçimi hangi haftayı gösterir:** şu an gelecek hafta. Hoca "bu hafta" ya da aylık seçim isterse `SelectionWeekLoader.LoadAsync` içindeki Pazartesi hesabı (`.AddDays(7)`) ve 5 günlük döngü değişir. Seçimler gerçek tarih olarak saklandığı için veritabanı değişmez.
 - **Yoğun gün eşiği:** şu an çalışma saatiyle (Ayarlar, varsayılan 09:00–16:00) bir dakika bile çakışan ders günü kilitler (`WorkDayRules.HasLessonConflict`).
