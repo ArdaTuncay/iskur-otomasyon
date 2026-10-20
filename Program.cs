@@ -42,7 +42,8 @@ builder.Services.AddRateLimiter(options =>
 var app = builder.Build();
 
 // İlk kurulum (her ortamda): eksikse ayarlar, bölümler, birimler, aktif dönem ve ilk personel eklenir (Data/SetupSeeder.cs)
-// Setup:SampleStudents açıksa ve hiç öğrenci yoksa demo için 3 örnek öğrenci de eklenir (Data/SampleStudentsSeeder.cs)
+// Setup:SampleStudents açıksa demo verisi de eklenir: hiç öğrenci yoksa 3 örnek öğrenci (Data/SampleStudentsSeeder.cs),
+// hiç bölüm başkanı/danışman yoksa örnek bölüm başkanı ve danışman (Data/SampleStaffSeeder.cs)
 using (var scope = app.Services.CreateScope())   // DbContext "scoped" olduğu için kısa bir kapsam açılır
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -50,6 +51,7 @@ using (var scope = app.Services.CreateScope())   // DbContext "scoped" olduğu i
     if (app.Configuration.GetValue<bool>("Setup:SampleStudents"))
     {
         SampleStudentsSeeder.Run(db, app.Configuration, app.Logger, DateOnly.FromDateTime(DateTime.Now));
+        SampleStaffSeeder.Run(db, app.Configuration, app.Logger);   // öğrencilerden sonra: Elif'e danışman atanır
     }
 }
 

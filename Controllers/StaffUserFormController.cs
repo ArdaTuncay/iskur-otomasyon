@@ -103,6 +103,12 @@ public class StaffUserFormController : Controller
         {
             return "Bu sicil numarasıyla kayıtlı başka bir personel var.";
         }
+        // Öğrencisi olan danışman Fakülte Yönetimi'ne ya da başka bölüme geçirilemez: öğrencinin danışmanı bölümünden olmalı
+        if (existing != null && await _db.AdvisorAssignments.AnyAsync(a => a.AdvisorUserId == existing.Id && a.EndDate == null))
+        {
+            var stillAdvisor = form.Role != UserRole.Staff && form.DepartmentId == existing.DepartmentId;
+            if (!stillAdvisor) return "Bu kişinin danışmanı olduğu öğrenciler var; önce bu öğrencilere başka danışman atanmalı.";
+        }
         if (form.Role == UserRole.Staff) return null;
 
         if (!await _db.Departments.AnyAsync(d => d.Id == form.DepartmentId)) return "Bölüm başkanı ve danışman için bölümü seçin.";

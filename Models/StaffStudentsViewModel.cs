@@ -18,6 +18,7 @@ public class StaffStudentsViewModel
     public StudentDetail? Selected { get; set; }   // sağ panel; sonuç yoksa boş
     public string? SavedMessage { get; set; }      // düzenleme kaydedildikten sonra bir kez gösterilir
     public bool CanEdit { get; set; }              // "Yeni öğrenci" ve "Bilgileri düzenle" yalnız Fakülte Yönetimi'nde
+    public bool CanAssignAdvisor { get; set; }     // "Danışman ata" yalnız bölüm başkanında (kendi bölümünün öğrencileri)
 }
 
 public class StudentListRow
@@ -45,6 +46,16 @@ public class StudentDetail
     public int WorkedHours { get; set; }
     public int Absences { get; set; }
     public List<DensityDay> Week { get; set; } = new();
+    public string Advisor { get; set; } = "";                  // güncel danışman ya da "Atanmadı"
+    public List<AdvisorRow> Advisors { get; set; } = new();    // danışman geçmişi, en yeni önce
+}
+
+// Danışman geçmişinde bir satır: danışmanın adı ve atamanın tarih aralığı
+public class AdvisorRow
+{
+    public string Name { get; set; } = "";
+    public string Period { get; set; } = "";
+    public bool IsCurrent { get; set; }
 }
 
 // Haftalık ders yoğunluğu şeridinde bir gün: "Pzt" + "Yoğun" / "Çalışma" / "Müsait"

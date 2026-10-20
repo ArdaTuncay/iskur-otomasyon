@@ -88,6 +88,7 @@
                 (Label: "Bölüm", Value: s.Department),
                 (Label: "Öğrenim türü", Value: s.Education),
                 (Label: "Birim", Value: s.Unit),
+                (Label: "Danışman", Value: s.Advisor),
                 (Label: "Çalışma günleri", Value: s.WorkDays),
                 (Label: "Bu ay çalışılan", Value: s.WorkedHours + " saat"),
                 (Label: "Devamsızlık", Value: s.Absences.ToString())
@@ -115,6 +116,21 @@
                         }
                     </div>
                 </div>
+                @* Tasarımda yok (kullanıcı onayıyla): danışman geçmişi; güncel danışman yukarıdaki satırda *@
+                @if (s.Advisors.Count > 1)
+                {
+                    <div class="student-detail__rows">
+                        <span class="student-detail__week-title">Danışman geçmişi</span>
+                        @foreach (var advisor in s.Advisors)
+                        {
+                            <div class="student-detail__row"><span>@advisor.Period</span><strong>@advisor.Name</strong></div>
+                        }
+                    </div>
+                }
+                @if (Model.CanAssignAdvisor)
+                {
+                    <a class="text-link" asp-controller="StaffAdvisor" asp-action="Index" asp-route-id="@s.Id">@(s.Advisor == "Atanmadı" ? "Danışman ata" : "Danışmanı değiştir")</a>
+                }
                 @* Tasarımda yok: öğrencinin bilgilerini düzenleme formu (yalnız Fakülte Yönetimi) *@
                 @if (Model.CanEdit)
                 {

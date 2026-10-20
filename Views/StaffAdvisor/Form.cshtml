@@ -1,0 +1,53 @@
+@model AdvisorFormViewModel
+@using IskurOtomasyon.Rules
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Danışman ata";
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Danışman ata</h1>
+        <p>@Model.StudentName için danışman öğretim elemanını seçin. Önceki atama silinmez, geçmişte kalır.</p>
+    </div>
+</header>
+
+@* Tasarımda yok (kullanıcı onayıyla): öğrenci formunun bileşenleriyle yapıldı *@
+<form asp-controller="StaffAdvisor" asp-action="Index" asp-route-id="@Model.StudentId" method="post" class="card student-form">
+    <div class="settings-pair">
+        <div class="settings-field student-form__wide">
+            <label for="advisor">Danışman</label>
+            <select id="advisor" name="AdvisorUserId">
+                <option value="0">Seçin</option>
+                @foreach (var user in Model.Options)
+                {
+                    <option value="@user.Id" selected="@(user.Id == Model.AdvisorUserId)">@user.FullName (@UserFormRules.RoleName(user.Role))</option>
+                }
+            </select>
+        </div>
+    </div>
+    @if (Model.Options.Count == 0)
+    {
+        <p class="settings-muted">Bölümünüzde danışman hesabı yok. Fakülte Yönetimi, Kullanıcılar sayfasından danışman ekleyebilir.</p>
+    }
+
+    @if (Model.Advisors.Count > 0)
+    {
+        <div class="student-detail__rows">
+            <span class="student-detail__week-title">Danışman geçmişi</span>
+            @foreach (var advisor in Model.Advisors)
+            {
+                <div class="student-detail__row"><span>@advisor.Period</span><strong>@advisor.Name</strong></div>
+            }
+        </div>
+    }
+
+    @if (Model.Error != null)
+    {
+        <div class="form-message form-message--error" role="alert">@Model.Error</div>
+    }
+    <div class="student-form__actions">
+        <a class="btn btn--outline" asp-controller="StaffStudents" asp-action="Index" asp-route-id="@Model.StudentId">Vazgeç</a>
+        <button type="submit" class="btn">Kaydet</button>
+    </div>
+</form>

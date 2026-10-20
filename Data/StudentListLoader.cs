@@ -110,8 +110,10 @@ public class StudentListLoader
             Unit = student.Unit.Name,
             WorkDays = WorkDaysText(weekApproved, student.Id),
             WorkedHours = await AttendanceHistory.GetWorkedHoursThisMonthAsync(_db, student.Id, rules.HoursPerDay),
-            Absences = AbsenceRules.CountAbsences(approved, attendances, holidays, approvedRequests, today)
+            Absences = AbsenceRules.CountAbsences(approved, attendances, holidays, approvedRequests, today),
+            Advisors = await AdvisorHistory.LoadAsync(_db, student.Id)
         };
+        detail.Advisor = detail.Advisors.FirstOrDefault(a => a.IsCurrent)?.Name ?? "Atanmadı";
 
         // Pazartesi–Cuma: dersi çalışma saatiyle çakışıyorsa Yoğun, bu hafta onaylıysa Çalışma, değilse Müsait
         for (var i = 0; i < 5; i++)

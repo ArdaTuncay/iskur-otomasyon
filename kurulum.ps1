@@ -60,6 +60,7 @@ Write-Host "Şifreler appsettings.Production.json dosyasında (değerleri burada
 Write-Host ("  {0,-24} -> Setup:StaffPassword" -f "Personel $($config.Setup.StaffLoginNo)")
 if ($config.Setup.SampleStudents) {
     Write-Host ("  {0,-24} -> Setup:SamplePassword" -f "Örnek öğrenciler 101-103")
+    Write-Host ("  {0,-24} -> Setup:SamplePassword" -f "Bölüm başk. 2001, danışman 2002")
 }
 Write-Host "========================================================="
 Write-Host ""
