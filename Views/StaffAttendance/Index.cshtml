@@ -1,0 +1,95 @@
+@model AttendanceFormViewModel
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Devam kayıtları";
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Devam kayıtları</h1>
+        <p>@Model.StudentName · onaylı plan günleri. Düzeltmeler nedeni ve düzelten kişiyle saklanır.</p>
+    </div>
+    @if (Model.Saved)
+    {
+        <span class="chip units-saved">Düzeltme kaydedildi</span>
+    }
+</header>
+
+@* Tasarımda yok (gereksinim §6): Genel Bakış tablosu ve öğrenci formunun bileşenleriyle yapıldı *@
+@if (Model.PlanDayId != null)
+{
+    <form asp-controller="StaffAttendance" asp-action="Index" asp-route-id="@Model.StudentId" method="post" class="card student-form">
+        <input type="hidden" name="PlanDayId" value="@Model.PlanDayId" />
+        <div class="dashboard-line"><span>Düzeltilecek gün</span><strong>@Model.SelectedDay</strong></div>
+        <div class="settings-pair">
+            <div class="settings-field">
+                <label for="checkIn">Giriş saati</label>
+                <input id="checkIn" type="time" name="CheckIn" value="@Model.CheckIn?.ToString("HH:mm")" required />
+            </div>
+            <div class="settings-field">
+                <label for="checkOut">Çıkış saati (isteğe bağlı)</label>
+                <input id="checkOut" type="time" name="CheckOut" value="@Model.CheckOut?.ToString("HH:mm")" />
+            </div>
+        </div>
+        <div class="settings-pair">
+            <div class="settings-field student-form__wide">
+                <label for="reason">Düzeltme nedeni</label>
+                <input id="reason" type="text" name="Reason" maxlength="500" value="@Model.Reason" placeholder="Örn. QR okutulamadı, birim sorumlusu onayladı" required />
+            </div>
+        </div>
+        <p class="settings-muted">Çıkış girilirse vardiyanın saati yazılır (tam gün 7, yarım gün 3,5); geç giriş yeniden hesaplanır.</p>
+        @if (Model.Error != null)
+        {
+            <div class="form-message form-message--error" role="alert">@Model.Error</div>
+        }
+        <div class="student-form__actions">
+            <a class="btn btn--outline" asp-controller="StaffAttendance" asp-action="Index" asp-route-id="@Model.StudentId">Vazgeç</a>
+            <button type="submit" class="btn">Düzeltmeyi kaydet</button>
+        </div>
+    </form>
+}
+
+<section class="card dashboard-list">
+    <h2 class="dashboard-title">Plan günleri</h2>
+    @if (Model.Days.Count == 0)
+    {
+        <p class="dashboard-empty">Bu katılım döneminde onaylı plan günü yok</p>
+    }
+    else
+    {
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead><tr><th>Tarih</th><th>Vardiya</th><th>Giriş</th><th>Çıkış</th><th>Durum</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var day in Model.Days)
+                    {
+                        <tr>
+                            <td class="data-table__strong">@day.DateText</td>
+                            <td>@day.Shift</td>
+                            <td>@day.CheckIn</td>
+                            <td>@day.CheckOut</td>
+                            <td><span class="chip chip--compact @day.ChipClass">@day.Status@(day.IsCorrected ? " · düzeltildi" : "")</span></td>
+                            <td><a class="text-link" asp-controller="StaffAttendance" asp-action="Index" asp-route-id="@Model.StudentId" asp-route-day="@day.PlanDayId">Düzelt</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+<section class="card dashboard-card">
+    <h2 class="dashboard-title">Düzeltme geçmişi</h2>
+    @if (Model.Corrections.Count == 0)
+    {
+        <p class="dashboard-empty">Henüz düzeltme yok</p>
+    }
+    @foreach (var correction in Model.Corrections)
+    {
+        <div class="dashboard-warning">
+            <span class="dashboard-warning__who"><strong>@correction.Title</strong><span>@correction.Meta</span></span>
+        </div>
+    }
+</section>
+
+<a class="text-link" asp-controller="StaffStudents" asp-action="Index" asp-route-id="@Model.StudentId">Öğrenciler sayfasına dön</a>

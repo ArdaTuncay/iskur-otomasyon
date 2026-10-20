@@ -3,7 +3,7 @@ using IskurOtomasyon.Rules;
 
 namespace IskurOtomasyon.Tests;
 
-// Devamsızlık hesabı (AbsenceRules) ve izin / mazeret talebi kuralları (RequestRules).
+// Devamsızlık hesabı ve uyarısı (AbsenceRules), izin / mazeret / rapor talebi ve izin hakkı (RequestRules, LeaveRules), devam düzeltmesi (CorrectionRules).
 public class AbsenceAndRequestRulesTests
 {
     private static readonly DateOnly Today = new(2026, 10, 13);
@@ -135,5 +135,16 @@ public class AbsenceAndRequestRulesTests
 
         existing.Status = ApprovalStatus.Rejected;
         Assert.Null(RequestRules.Validate(RequestType.Leave, Today.AddDays(3), Today.AddDays(4), "Aile", null, new() { existing }, Today));
+    }
+
+    [Fact]
+    public void Correction_needs_reason_check_in_and_later_check_out()
+    {
+        var nine = new TimeOnly(9, 0);
+        Assert.Null(CorrectionRules.Validate(Today, nine, new TimeOnly(16, 0), "QR okutulamadı", Today));
+        Assert.Equal("Düzeltme nedeni zorunludur.", CorrectionRules.Validate(Today, nine, null, " ", Today));
+        Assert.Equal("Giriş saatini girin.", CorrectionRules.Validate(Today, null, null, "Neden", Today));
+        Assert.Equal("Çıkış saati girişten sonra olmalı.", CorrectionRules.Validate(Today, nine, nine, "Neden", Today));
+        Assert.Equal("Gelecek bir günün kaydı düzeltilemez.", CorrectionRules.Validate(Today.AddDays(1), nine, null, "Neden", Today));
     }
 }
