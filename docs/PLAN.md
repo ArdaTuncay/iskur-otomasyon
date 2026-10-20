@@ -42,7 +42,7 @@ Görevler (açıklama, atanma, hedef tarih, Tamamlandı/Tamamlanmadı), tarihli 
 Kararlar (20 Ekim): öğrenci görev durumunu görür, notları görmez; Fakülte Yönetimi görev ve notları salt okunur görür.
 
 1. E1 · Görevler ve notlar: şema (migration `AdvisorTasks`), danışman görev atar, değerlendirir, not ekler; bölüm başkanı ve Fakülte Yönetimi okur: bitti.
-2. E2 · Öğrencinin Görevlerim sayfası.
+2. E2 · Öğrencinin Görevlerim sayfası: bitti.
 3. E3 · Devamsızlık bildirimi: danışman → bölüm başkanı → dekanlık, sistem içi liste ve e-posta.
 4. E4 · İlişik kesme karar kaydı (Fakülte Yönetimi, gerekçe zorunlu).
 

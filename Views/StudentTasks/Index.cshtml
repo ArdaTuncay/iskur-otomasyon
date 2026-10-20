@@ -1,0 +1,33 @@
+@model StudentTasksViewModel
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Görevlerim";
+}
+
+<div class="qr-header">
+    <h1 class="page-title">Görevlerim</h1>
+    <p>Danışmanınızın verdiği görevler ve durumları.</p>
+</div>
+
+@* Tasarımda yok (gereksinim): İzin / Mazeret sayfasındaki "Taleplerim" listesinin bileşenleriyle yapıldı *@
+<section class="card home-card activity">
+    <h2 class="card-title">Görevler</h2>
+    @if (Model.Tasks.Count == 0)
+    {
+        <p class="activity-empty">Henüz görev verilmedi.</p>
+    }
+    @foreach (var task in Model.Tasks)
+    {
+        <div class="request-row">
+            <div class="request-row__text">
+                <span class="request-row__type">@task.Title</span>
+                @if (task.Description != null)
+                {
+                    <span class="request-row__date">@task.Description</span>
+                }
+                <span class="request-row__date">@task.Dates</span>
+            </div>
+            <span class="chip @task.ChipClass">@task.Status</span>
+        </div>
+    }
+</section>
