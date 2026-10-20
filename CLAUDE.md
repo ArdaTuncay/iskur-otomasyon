@@ -52,7 +52,7 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 
 ## İş kuralları (özet; kararların nedenleri `docs/PLAN.md` > Kararlar'da)
 **Kayıt ve atama**
-- Fakülte Yönetimi öğrenciyi temel bilgileriyle (numara, ad, e-posta) ekler; geçici şifre ekranda bir kez gösterilir.
+- Fakülte Yönetimi öğrenciyi temel bilgileriyle (numara, ad, e-posta, bölüm, öğrenim türü) ekler; geçici şifre ekranda bir kez gösterilir. Bölümü Fakülte Yönetimi seçer, çünkü bölüm başkanının hangi öğrencileri göreceğini bu belirler.
 - Öğrenci ilk girişte kayıt formunu (T.C., IBAN, telefon, kayıt yılı) doldurmadan başka sayfaya geçemez.
 - Birimi Fakülte Yönetimi, danışmanı bölüm başkanı sonradan atar. Bölüm başkanı danışman olarak da atanabilir.
 - Öğrencinin programa katılım dönemleri (başlangıç, bitiş) ve aktif/pasif durumu tutulur.

@@ -9,13 +9,13 @@ Sistem küçük adımlarla ilerler. Bir aşamaya başlamadan önce kısa plan ya
 **A · Analiz** (şu an)
 1. Karar soruları: bitti (aşağıda Kararlar).
 2. `CLAUDE.md` ve bu dosyanın yeni kapsama göre güncellenmesi: bitti.
-3. Veritabanı şeması: bütün tablolar, alanlar, PK/FK ve ilişki diyagramı. Onaylanmadan migration yazılmaz.
+3. Veritabanı şeması: `docs/VERITABANI.md` (21 tablo, ilişki diyagramı, aşamalara göre migration'lar). Onay bekliyor; onaylanmadan migration yazılmaz.
 
 **B · Roller ve profil**
-Dört rol ve role göre menü/yönlendirme. Veri kapsamı sınıfı (bölüm başkanı kendi bölümü, danışman kendi öğrencileri). Fakülte Yönetimi: bölüm başkanı ve danışman hesabı ekleme, öğrenci ekleme (numara, ad, e-posta, geçici şifre), birim atama. Bölüm başkanı: danışman atama. Atamalar geçmişiyle. Öğrenci: ilk giriş kayıt formu (T.C., IBAN, telefon, kayıt yılı), profil düzenleme. Aktif/pasif ve programa katılım dönemleri. T.C./IBAN maskeleme ve erişim kaydı.
+Dört rol ve role göre menü/yönlendirme. Veri kapsamı sınıfı (bölüm başkanı kendi bölümü, danışman kendi öğrencileri). Fakülte Yönetimi: bölüm başkanı ve danışman hesabı ekleme, öğrenci ekleme (numara, ad, e-posta, bölüm, öğrenim türü, geçici şifre), birim atama. Bölüm başkanı: danışman atama (geçmişiyle). Birim geçmişi C'de tutulmaya başlar, çünkü birimi kullanan kodun çoğu orada yeniden yazılıyor. Öğrenci: ilk giriş kayıt formu (T.C., IBAN, telefon, kayıt yılı), profil düzenleme. Aktif/pasif ve programa katılım dönemleri. T.C./IBAN maskeleme ve erişim kaydı.
 
 **C · Aylık plan**
-Gün Seçimi yerine aylık takvim (yeşil/kırmızı/sarı/gri + metin), tam ve yarım gün, dersli günde zorunlu not, sınav dönemi, plan girme/düzeltme tarihleri, plan bazında gönder–onayla–reddet (gerekçeli), değişiklik geçmişi, kontenjan. QR ve devam hesabının yarım güne uyarlanması; QR varsayılanı 30 sn ve yalnızca çalışma günü ve saatinde. Ana Sayfa, Onaylar ve Genel Bakış'ın yeni plana bağlanması.
+Gün Seçimi yerine aylık takvim (yeşil/kırmızı/sarı/gri + metin), tam ve yarım gün, dersli günde zorunlu not, sınav dönemi (dönemin vize/final tarihleri), birim geçmişi, plan girme/düzeltme tarihleri, plan bazında gönder–onayla–reddet (gerekçeli), değişiklik geçmişi, kontenjan. QR ve devam hesabının yarım güne uyarlanması; QR varsayılanı 30 sn ve yalnızca çalışma günü ve saatinde. Ana Sayfa, Onaylar ve Genel Bakış'ın yeni plana bağlanması.
 
 **D · İzin hakkı ve devam**
 İzin türleri (izin, mazeret, sağlık raporu), gerekçe + açıklama, süre karşılığı. İzin hakkı ve uyarı eşiği (Ayarlar), formda kullanılan/bekleyen/kalan gün. Devamsızlık sınırı ve uyarılar (Fakülte Yönetimi ekranlarında belirgin). Devam kaydı düzeltme (neden + kullanıcı). Öğrencinin kendi devam listesi.
@@ -54,7 +54,7 @@ Kişisel veri erişim kaydının tamamlanması, yedekleme ve geri yükleme beti�
 
 ## Veritabanı
 
-Kesin şema Aşama A3'te buraya yazılacak: tablolar, alanlar, PK/FK ve ilişki diyagramı. Taslak: `docs/GEREKSINIM-FARK-RAPORU.md` Bölüm 4. İlk sürümün 12 tablosu: `PROJE-REHBERI.md` > Tablolar.
+Şema `docs/VERITABANI.md`'de: 21 tablonun alanları, PK/FK ve benzersizlik kuralları, ilişki diyagramı, dokümanla eşleşme ve hangi migration'ın hangi aşamada geleceği. İlk sürümün 12 tablosu: `PROJE-REHBERI.md` > Tablolar.
 
 ## Dikkat edilecekler
 

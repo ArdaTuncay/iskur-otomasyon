@@ -193,6 +193,8 @@ Bunlar `CLAUDE.md` ya da daha önce verdiğin kararlardır; değişmeden önce o
 
 ## 4. Önerilen veri modeli değişiklikleri (taslak)
 
+**Not:** bu ilk taslaktır, kesin hâli `docs/VERITABANI.md`'de. Oradaki farklar: rol adı `Staff` olarak kaldı; aktif/pasif durumu ve ilişik kesme kararı `ProgramPeriods`'a, sınav dönemi `Terms`'e girdi; devam kaydı doğrudan plan gününe bağlandı; ayrı bildirim ve ilişik kesme tabloları yok.
+
 Her biri yeni migration ile. Mevcut veri sadece örnek olduğu için `kurulum.ps1` ile sıfırdan kurulabilir.
 
 - **Users:** `Role` dört değer: `Student`, `Faculty` (Dekanlık/Fakülte Sekreterliği), `DepartmentHead`, `Advisor`. Personel için `DepartmentId` (bölüm başkanı ve danışmanın bölümü).
