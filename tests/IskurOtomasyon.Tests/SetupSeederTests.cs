@@ -37,7 +37,7 @@ public class SetupSeederTests : IDisposable
         var rules = new IskurOtomasyon.Rules.WorkDayRules(_db.Settings.ToList());   // eksik ayar olsaydı hata verirdi
         Assert.Equal(30, rules.QrRefreshSeconds);   // gereksinim dokümanı §6
         Assert.Equal(new TimeOnly(12, 30), rules.HalfDaySplit);
-        Assert.Equal(7, rules.HoursPerDay);
+        Assert.Equal(15, rules.PlanOpenDay);
     }
 
     [Fact]

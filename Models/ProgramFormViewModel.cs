@@ -6,7 +6,7 @@ public class ProgramFormViewModel
     public int StudentId { get; set; }
     public string StudentName { get; set; } = "";
     public bool IsActive { get; set; }
-    public List<AdvisorRow> Periods { get; set; } = new();   // aynı satır görünümü: tarih aralığı + açıklama
+    public List<HistoryRow> Periods { get; set; } = new();   // aynı satır görünümü: tarih aralığı + açıklama
 
     // Programdan çıkarma (öğrenci aktifken)
     public DateOnly? EndDate { get; set; }

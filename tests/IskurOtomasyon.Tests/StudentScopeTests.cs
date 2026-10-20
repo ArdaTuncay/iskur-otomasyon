@@ -80,7 +80,8 @@ public class StudentScopeTests : IDisposable
 
     private Student AddStudent(string loginNo, Department department, Unit unit)
     {
-        var student = new Student { User = AddUser(UserRole.Student, loginNo, null), Department = department, Unit = unit, EducationType = EducationType.First };
+        var student = new Student { User = AddUser(UserRole.Student, loginNo, null), Department = department, EducationType = EducationType.First };
+        _db.UnitAssignments.Add(new UnitAssignment { Student = student, Unit = unit, StartDate = new DateOnly(2026, 9, 21) });
         _db.Students.Add(student);
         return student;
     }

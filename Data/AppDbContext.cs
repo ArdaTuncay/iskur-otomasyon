@@ -16,7 +16,6 @@ public class AppDbContext : DbContext
     public DbSet<Term> Terms => Set<Term>();
     public DbSet<Student> Students => Set<Student>();
     public DbSet<Lesson> Lessons => Set<Lesson>();
-    public DbSet<WorkDaySelection> WorkDaySelections => Set<WorkDaySelection>();
     public DbSet<Attendance> Attendances => Set<Attendance>();
     public DbSet<AbsenceRequest> AbsenceRequests => Set<AbsenceRequest>();
     public DbSet<Holiday> Holidays => Set<Holiday>();

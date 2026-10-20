@@ -58,19 +58,21 @@ public class ReminderService : BackgroundService
         var holiday = WorkDayRules.FindHoliday(tomorrow, await db.Holidays.ToListAsync());
         if (rules.EmailNotifications && rules.WorkDayReminders && holiday == null)
         {
-            var selections = await db.WorkDaySelections
-                .Include(s => s.Student).ThenInclude(st => st.User)
-                .Include(s => s.Unit)
-                .Where(s => s.WorkDate == tomorrow && s.Status == ApprovalStatus.Approved && s.Student.NotifyReminder)
+            var planDays = await PlanDayQueries.Approved(db)
+                .Include(d => d.MonthlyPlan.Student.User)
+                .Include(d => d.Unit)
+                .Where(d => d.WorkDate == tomorrow && d.MonthlyPlan.Student.NotifyReminder)
                 .ToListAsync();
 
             var mail = new MailSender(_config, _env.ContentRootPath);
-            foreach (var selection in selections)
+            foreach (var planDay in planDays)
             {
-                await mail.SendAsync(selection.Student.User.Email, "Yarın çalışma günün var",
-                    $"Merhaba {selection.Student.User.FirstName},\n\n" +
-                    $"Yarın ({tomorrow:d MMMM dddd}) {selection.Unit.Name} biriminde çalışma günün var. " +
-                    $"Çalışma saati {rules.WorkStart:HH:mm}–{rules.WorkEnd:HH:mm}. Giriş ve çıkışta birimdeki QR kodu okutmayı unutma." +
+                var student = planDay.MonthlyPlan.Student;
+                var (start, end) = PlanRules.Times(planDay.Shift, rules);   // yarım günde vardiyanın saatleri
+                await mail.SendAsync(student.User.Email, "Yarın çalışma günün var",
+                    $"Merhaba {student.User.FirstName},\n\n" +
+                    $"Yarın ({tomorrow:d MMMM dddd}) {planDay.Unit.Name} biriminde çalışma günün var. " +
+                    $"Çalışma saati {start:HH:mm}–{end:HH:mm}. Giriş ve çıkışta birimdeki QR kodu okutmayı unutma." +
                     "\n\nİŞKUR Öğrenci Çalışma Takip Sistemi");
             }
         }

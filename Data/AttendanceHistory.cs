@@ -4,31 +4,32 @@ using Microsoft.EntityFrameworkCore;
 namespace IskurOtomasyon.Data;
 
 // Öğrencinin giriş/çıkış geçmişi. "Son hareketler" (Ana Sayfa, QR) ve "Bu ay çalışılan" (Ana Sayfa, Öğrenciler)
-// her yerde aynı koddan gelir.
+// her yerde aynı koddan gelir. Devam kaydı plan gününe bağlı olduğu için öğrenci ve tarih plan gününden okunur.
 public static class AttendanceHistory
 {
     // Bu ay çalışılan saat
-    public static async Task<int> GetWorkedHoursThisMonthAsync(AppDbContext db, int studentId, int hoursPerDay)
+    public static Task<decimal> GetWorkedHoursThisMonthAsync(AppDbContext db, int studentId)
     {
         var today = DateOnly.FromDateTime(DateTime.Now);
         var monthStart = new DateOnly(today.Year, today.Month, 1);
-        return await GetWorkedHoursAsync(db, studentId, hoursPerDay, monthStart, monthStart.AddMonths(1).AddDays(-1));
+        return GetWorkedHoursAsync(db, studentId, monthStart, monthStart.AddMonths(1).AddDays(-1));
     }
 
-    // İki tarih arasında (ikisi de dahil) çıkışı yapılmış (tamamlanmış) her gün, günlük çalışma saati kadar sayılır
-    // (09:00–16:00 için 7). Raporlar'daki dönem görünümü de bunu kullanır.
-    public static async Task<int> GetWorkedHoursAsync(AppDbContext db, int studentId, int hoursPerDay, DateOnly from, DateOnly to)
+    // İki tarih arasında (ikisi de dahil) çıkışı yapılmış her günün saati toplanır (tam gün 7, yarım gün 3,5;
+    // saat çıkışta kayda yazılır). Raporlar da bunu kullanır.
+    public static Task<decimal> GetWorkedHoursAsync(AppDbContext db, int studentId, DateOnly from, DateOnly to)
     {
-        var completedDays = await db.Attendances.CountAsync(a =>
-            a.StudentId == studentId && a.CheckOutAt != null && a.WorkDate >= from && a.WorkDate <= to);
-        return completedDays * hoursPerDay;
+        return db.Attendances
+            .Where(a => a.PlanDay.MonthlyPlan.StudentId == studentId && a.CheckOutAt != null)
+            .Where(a => a.PlanDay.WorkDate >= from && a.PlanDay.WorkDate <= to)
+            .SumAsync(a => a.Hours ?? 0);
     }
 
     // Son 3 giriş/çıkış hareketi. Her kayıt en fazla iki hareket üretir (giriş ve çıkış).
     public static async Task<List<ActivityItem>> GetRecentActivitiesAsync(AppDbContext db, int studentId)
     {
         var recentRecords = await db.Attendances
-            .Where(a => a.StudentId == studentId)
+            .Where(a => a.PlanDay.MonthlyPlan.StudentId == studentId)
             .OrderByDescending(a => a.CheckInAt)
             .Take(3)
             .ToListAsync();

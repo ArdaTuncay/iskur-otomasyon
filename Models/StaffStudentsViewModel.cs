@@ -44,7 +44,7 @@ public class StudentDetail
     public string Education { get; set; } = "";
     public string Unit { get; set; } = "";
     public string WorkDays { get; set; } = "";
-    public int WorkedHours { get; set; }
+    public decimal WorkedHours { get; set; }
     public int Absences { get; set; }
     public List<DensityDay> Week { get; set; } = new();
     public string Advisor { get; set; } = "";                  // güncel danışman ya da "Atanmadı"
@@ -52,11 +52,11 @@ public class StudentDetail
     public bool IsActive { get; set; }
     public string NationalId { get; set; } = "";               // maskeli: "*******0146" (yalnız Fakülte Yönetimi'ne gösterilir)
     public string Iban { get; set; } = "";                     // maskeli
-    public List<AdvisorRow> Advisors { get; set; } = new();    // danışman geçmişi, en yeni önce
+    public List<HistoryRow> Advisors { get; set; } = new();    // danışman geçmişi, en yeni önce
 }
 
-// Danışman geçmişinde bir satır: danışmanın adı ve atamanın tarih aralığı
-public class AdvisorRow
+// Geçmiş listelerinde bir satır (danışman, birim, katılım dönemi): ad/açıklama ve tarih aralığı
+public class HistoryRow
 {
     public string Name { get; set; } = "";
     public string Period { get; set; } = "";

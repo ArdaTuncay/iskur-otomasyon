@@ -3,7 +3,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Models;
 
-// Öğrencinin profili: bölümü, öğretim türü, çalıştığı birim ve ilk girişteki kayıt formunun bilgileri.
+// Öğrencinin profili: bölümü, öğretim türü ve ilk girişteki kayıt formunun bilgileri. Birimi UnitAssignments'ta
+// (güncel birim: bitişi boş satır; atanana kadar yoktur ve öğrenci plan gönderemez).
 // Giriş bilgileri bağlı olduğu User'dadır; öğrenci numarası ayrıca tutulmaz (User.LoginNo aynı bilgi).
 // T.C. kimlik no benzersizdir; boş olan satırlar bu kurala girmez (EF boş olabilen sütunun indeksine IS NOT NULL ekler).
 [Index(nameof(UserId), IsUnique = true)]
@@ -19,10 +20,6 @@ public class Student
     public Department Department { get; set; } = null!;
 
     public EducationType EducationType { get; set; }
-
-    // Çalıştığı birim: Fakülte Yönetimi kayıttan sonra atar, atanana kadar boştur (gün seçimi yapılamaz)
-    public int? UnitId { get; set; }
-    public Unit? Unit { get; set; }
 
     // İlk girişteki kayıt formunda öğrenci doldurur; form tamamlanana kadar boştur
     [MaxLength(11)]

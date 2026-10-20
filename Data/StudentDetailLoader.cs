@@ -15,13 +15,17 @@ public class StudentDetailLoader
         _db = db;
     }
 
-    public async Task<StudentDetail> LoadAsync(Student student, List<WorkDaySelection> weekApproved, DateOnly monday, DateOnly today)
+    // weekApproved: bu haftanın onaylı plan günleri (liste ile ortak); unitName: güncel birim ya da "Atanmadı"
+    public async Task<StudentDetail> LoadAsync(Student student, List<PlanDay> weekApproved, DateOnly monday, DateOnly today, string unitName)
     {
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
         var lessons = await _db.Lessons.Where(l => l.StudentId == student.Id && l.Term.IsActive).ToListAsync();
-        var approved = await _db.WorkDaySelections
-            .Where(s => s.StudentId == student.Id && s.Status == ApprovalStatus.Approved && s.Term.IsActive).ToListAsync();   // sadece aktif dönem
-        var attendances = await _db.Attendances.Where(a => a.StudentId == student.Id).ToListAsync();
+        var term = await _db.Terms.FirstOrDefaultAsync(t => t.IsActive);
+        var termStart = term?.StartDate ?? today;
+        var termEnd = term?.EndDate ?? today;
+        var approved = await PlanDayQueries.Approved(_db).Include(d => d.MonthlyPlan).Include(d => d.Attendance)
+            .Where(d => d.MonthlyPlan.StudentId == student.Id && d.WorkDate >= termStart && d.WorkDate <= termEnd)   // sadece aktif dönem
+            .ToListAsync();
         var holidays = await _db.Holidays.ToListAsync();
         var approvedRequests = await _db.AbsenceRequests
             .Where(r => r.StudentId == student.Id && r.Status == ApprovalStatus.Approved).ToListAsync();
@@ -36,10 +40,10 @@ public class StudentDetailLoader
             StudentNo = student.User.LoginNo,
             Department = student.Department.Name,
             Education = student.EducationType == EducationType.First ? "1. Öğretim" : "2. Öğretim",
-            Unit = student.Unit?.Name ?? "Atanmadı",
+            Unit = unitName,
             WorkDays = WorkDaysText(weekApproved, student.Id),
-            WorkedHours = await AttendanceHistory.GetWorkedHoursThisMonthAsync(_db, student.Id, rules.HoursPerDay),
-            Absences = AbsenceRules.CountAbsences(approved, attendances, holidays, approvedRequests, today),
+            WorkedHours = await AttendanceHistory.GetWorkedHoursThisMonthAsync(_db, student.Id),
+            Absences = AbsenceRules.CountAbsences(approved, holidays, approvedRequests, today),
             Advisors = await AdvisorHistory.LoadAsync(_db, student.Id),
             IsActive = lastPeriod != null && lastPeriod.EndDate == null,
             NationalId = PersonalDataRules.MaskNationalId(student.NationalId),
@@ -58,7 +62,7 @@ public class StudentDetailLoader
                 day.Label = "Yoğun";
                 day.CssClass = "density--busy";
             }
-            else if (weekApproved.Any(s => s.StudentId == student.Id && s.WorkDate == date))
+            else if (weekApproved.Any(d => d.MonthlyPlan.StudentId == student.Id && d.WorkDate == date))
             {
                 day.Label = "Çalışma";
                 day.CssClass = "density--work";
@@ -76,10 +80,11 @@ public class StudentDetailLoader
         return $"Pasif · {ProgramPeriodRules.EndKindName(period.EndKind)} ({period.EndDate.Value:d MMM yyyy})";
     }
 
-    // Bu haftanın onaylı günleri: "Salı · Perşembe", yoksa "—" (liste satırları da kullanır)
-    public static string WorkDaysText(List<WorkDaySelection> weekApproved, int studentId)
+    // Bu haftanın onaylı plan günleri: "Salı · Perşembe (½)", yoksa "—"; ½ yarım gün (liste satırları da kullanır)
+    public static string WorkDaysText(List<PlanDay> weekApproved, int studentId)
     {
-        var names = weekApproved.Where(s => s.StudentId == studentId).Select(s => s.WorkDate.ToString("dddd")).ToList();
+        var names = weekApproved.Where(d => d.MonthlyPlan.StudentId == studentId)
+            .Select(d => d.WorkDate.ToString("dddd") + (d.Shift == WorkShift.Full ? "" : " (½)")).ToList();
         return names.Count > 0 ? string.Join(" · ", names) : "—";
     }
 }

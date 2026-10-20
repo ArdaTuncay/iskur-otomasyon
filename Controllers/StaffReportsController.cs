@@ -41,7 +41,7 @@ public class StaffReportsController : Controller
         csv.AppendLine("Öğrenci;Çalışılan gün;Toplam saat;Geç giriş;Devamsızlık");
         foreach (var row in model.Rows)
         {
-            csv.AppendLine($"{Cell(row.Name)};{row.WorkedDays};{row.Hours};{row.LateCount};{row.Absences}");
+            csv.AppendLine($"{Cell(row.Name)};{row.WorkedDays};{row.Hours:0.#};{row.LateCount};{row.Absences}");
         }
 
         var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(csv.ToString())).ToArray();

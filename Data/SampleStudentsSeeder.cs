@@ -6,8 +6,9 @@ using Microsoft.AspNetCore.Identity;
 namespace IskurOtomasyon.Data;
 
 // Demo için 3 örnek öğrenci (tasarımdaki uydurma isimler). Sadece Setup:SampleStudents açıksa ve hiç öğrenci yokken eklenir.
-// Tarihler kurulum gününe göre hesaplanır: Elif'in bugün onaylı günü var (QR demosu), Mert'in gelecek hafta onay bekleyen
-// iki günü var (Onaylar), Zeynep gelecek haftaya izin istemiş ve kayıt formunu henüz doldurmamış. Kurulum günü uygun değilse uyarı log'a yazılır ve döner.
+// Tarihler kurulum gününe göre hesaplanır: Elif'in bu ayın onaylı planında bugün çalışma günü var (QR demosu), Mert'in gelecek
+// ayın planı onay bekliyor (Onaylar), Zeynep gelecek haftaya izin istemiş ve kayıt formunu henüz doldurmamış. Planlar ve
+// girişler Data/SamplePlans.cs'te. Kurulum günü uygun değilse uyarı log'a yazılır.
 public static class SampleStudentsSeeder
 {
     private static readonly CultureInfo Turkish = new("tr-TR");
@@ -78,25 +79,10 @@ public static class SampleStudentsSeeder
         AddLesson(db, mert, term, DayOfWeek.Monday, "09:00", "12:00", "Malzeme Bilimi");
         AddLesson(db, zeynep, term, DayOfWeek.Wednesday, "17:00", "20:00", "Bilgisayar Ağları");
 
-        // Elif: bugün onaylı (QR ile giriş/çıkış), önceki iki iş günü onaylı ve giriş-çıkışlı (Ana Sayfa, Raporlar)
-        AddSelection(db, term, elif, today, ApprovalStatus.Approved, staff);
-        var day = today;
-        var found = 0;
-        while (found < 2)
-        {
-            day = day.AddDays(-1);
-            if (day.DayOfWeek == DayOfWeek.Saturday || day.DayOfWeek == DayOfWeek.Sunday) continue;
-            found++;
-            if (day < term.StartDate) continue;   // dönem başlamadan önceki güne kayıt yazılmaz
-            AddSelection(db, term, elif, day, ApprovalStatus.Approved, staff);
-            AddAttendance(db, elif, day);
-        }
+        // Aylık planlar ve girişler (Elif: bu ayın onaylı planı ve QR demosu; Mert: gelecek ayın bekleyen planı)
+        SamplePlans.Add(db, elif, mert, staff, today);
 
-        // Mert: gelecek haftanın Salı ve Perşembe'si onay bekliyor
         var nextMonday = WorkDayRules.StartOfWeek(today).AddDays(7);
-        AddSelection(db, term, mert, nextMonday.AddDays(1), ApprovalStatus.Pending, null);
-        AddSelection(db, term, mert, nextMonday.AddDays(3), ApprovalStatus.Pending, null);
-
         // Zeynep: gelecek haftanın Pazartesi–Salı'sı için bekleyen izin talebi
         db.AbsenceRequests.Add(new AbsenceRequest
         {
@@ -111,8 +97,8 @@ public static class SampleStudentsSeeder
         user.PasswordHash = new PasswordHasher<User>().HashPassword(user, password);
         var student = new Student { User = user, EducationType = type };
         student.Department = db.Departments.First(d => d.Name == department);
-        student.Unit = db.Units.First(u => u.Name == unit);
         db.Students.Add(student);
+        db.UnitAssignments.Add(new UnitAssignment { Student = student, Unit = db.Units.First(u => u.Name == unit), StartDate = term.StartDate });
         db.ProgramPeriods.Add(new ProgramPeriod { Student = student, StartDate = term.StartDate });   // dönem başından beri programda (aktif)
         return student;
     }
@@ -130,28 +116,5 @@ public static class SampleStudentsSeeder
     private static void AddLesson(AppDbContext db, Student student, Term term, DayOfWeek day, string start, string end, string title)
     {
         db.Lessons.Add(new Lesson { Student = student, Term = term, DayOfWeek = day, Title = title, StartTime = TimeOnly.Parse(start), EndTime = TimeOnly.Parse(end) });
-    }
-
-    // Onaylı seçimin kararı bir hafta önce verilmiş sayılır; "bugün" olsaydı Onaylar listesinde bugünün kararı gibi görünürdü
-    private static void AddSelection(AppDbContext db, Term term, Student student, DateOnly date, ApprovalStatus status, User? staff)
-    {
-        db.WorkDaySelections.Add(new WorkDaySelection
-        {
-            Student = student, Term = term, Unit = student.Unit!, WorkDate = date, Status = status,
-            CreatedAt = DateTime.UtcNow.AddDays(-8),
-            DecidedByUser = staff,
-            DecidedAt = staff == null ? null : DateTime.UtcNow.AddDays(-7)
-        });
-    }
-
-    // Saatler yerel saat olarak düşünülür, veritabanına UTC yazılır (diğer bütün zamanlar gibi)
-    private static void AddAttendance(AppDbContext db, Student student, DateOnly date)
-    {
-        db.Attendances.Add(new Attendance
-        {
-            Student = student, Unit = student.Unit!, WorkDate = date,
-            CheckInAt = date.ToDateTime(new TimeOnly(8, 56), DateTimeKind.Local).ToUniversalTime(),
-            CheckOutAt = date.ToDateTime(new TimeOnly(16, 2), DateTimeKind.Local).ToUniversalTime()
-        });
     }
 }

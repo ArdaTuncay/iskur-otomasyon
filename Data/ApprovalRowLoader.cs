@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace IskurOtomasyon.Data;
 
 // Onaylar sayfasındaki satırları veritabanından okuyup hazırlar (controller 150 satırı geçmesin diye ayrıldı).
-// İki liste de aynı kuralı izler: bekleyen kayıtlar + bugün karar verilenler.
+// İki liste de aynı kuralı izler: bekleyen kayıtlar + bugün karar verilenler (aylık planlar ve izin/mazeret talepleri).
 public class ApprovalRowLoader
 {
     private readonly AppDbContext _db;
@@ -15,67 +15,57 @@ public class ApprovalRowLoader
         _db = db;
     }
 
-    // Gün seçimi satırları. Aynı öğrencinin aynı haftadaki, aynı durumdaki günleri tek satır olur
-    // ("Salı, Perşembe · 19 – 23 Ekim haftası"). Tarihi geçmiş bekleyen günler ayrı satırdır: onaylanamaz, reddedilir.
-    public async Task<List<ApprovalRow>> GetDayRowsAsync(WorkDayRules rules, DateTime startOfToday)
+    // Aylık plan satırları, her plan bir satır: "Kasım 2026 planı · 12 gün (2 yarım) · 77 saat". Notta dersli günler ve
+    // öğrencinin açıklaması, birim ve kontenjanı aşan günler yer alır. Ayı geçmiş bekleyen plan onaylanamaz, reddedilir.
+    public async Task<List<ApprovalRow>> GetPlanRowsAsync(WorkDayRules rules, DateTime startOfToday)
     {
-        var selections = await _db.WorkDaySelections
-            .Include(s => s.Student.User)
-            .Include(s => s.Student.Department)
-            .Include(s => s.Unit)
-            .Where(s => s.Status == ApprovalStatus.Pending || s.DecidedAt >= startOfToday)
+        var plans = await _db.MonthlyPlans
+            .Include(p => p.Student.User).Include(p => p.Student.Department)
+            .Include(p => p.Days).ThenInclude(d => d.Unit)
+            .Include(p => p.Days).ThenInclude(d => d.Attendance)
+            .Where(p => p.Status == ApprovalStatus.Pending || p.DecidedAt >= startOfToday)
+            .OrderBy(p => p.Year).ThenBy(p => p.Month)
             .ToListAsync();
 
-        // Satırların notu için gereken yan bilgiler: dersler, aynı günlerdeki tüm seçimler (kontenjan), girişler
-        var studentIds = selections.Select(s => s.StudentId).Distinct().ToList();
-        var dates = selections.Select(s => s.WorkDate).Distinct().ToList();
-        var lessons = await _db.Lessons.Where(l => studentIds.Contains(l.StudentId) && l.Term.IsActive).ToListAsync();
-        var sameDaySelections = await _db.WorkDaySelections.Where(s => dates.Contains(s.WorkDate)).ToListAsync();
-        var attendances = await _db.Attendances
-            .Where(a => studentIds.Contains(a.StudentId) && dates.Contains(a.WorkDate))
+        // Kontenjan: bu planlardaki günlerin birim+tarihine düşen yer tutan (bekleyen + onaylı) gün sayısı
+        var dates = plans.SelectMany(p => p.Days).Select(d => d.WorkDate).Distinct().ToList();
+        var holding = await PlanDayQueries.Holding(_db).Where(d => dates.Contains(d.WorkDate))
+            .GroupBy(d => new { d.UnitId, d.WorkDate }).Select(g => new { g.Key.UnitId, g.Key.WorkDate, Count = g.Count() })
             .ToListAsync();
 
         var today = DateOnly.FromDateTime(DateTime.Now);
-        var groups = selections
-            .GroupBy(s => new
-            {
-                s.StudentId,
-                Monday = WorkDayRules.StartOfWeek(s.WorkDate),
-                s.Status,
-                IsExpired = s.Status == ApprovalStatus.Pending && s.WorkDate < today
-            })
-            .OrderBy(g => g.Min(s => s.WorkDate))
-            .ThenBy(g => g.First().Student.User.FullName);
-
         var rows = new List<ApprovalRow>();
-        foreach (var group in groups)
+        foreach (var plan in plans.OrderBy(p => p.Student.User.FullName, TurkishText.Comparer))
         {
-            var days = group.OrderBy(s => s.WorkDate).ToList();
-            var first = days[0];
+            var days = plan.Days.OrderBy(d => d.WorkDate).ToList();
+            var weight = days.Sum(d => PlanRules.Weight(d.Shift));
+            var hours = days.Sum(d => PlanRules.Hours(d.Shift, rules));
+            var halfCount = days.Count(d => d.Shift != WorkShift.Full);
+            var monthTitle = new DateOnly(plan.Year, plan.Month, 1).ToString("MMMM yyyy");
 
-            var conflictDays = days
-                .Where(d => rules.HasLessonConflict(lessons.Where(l => l.StudentId == d.StudentId && l.DayOfWeek == d.WorkDate.DayOfWeek)))
-                .Select(d => d.WorkDate.ToString("dddd"))
-                .ToList();
-            var note = "Ders çakışması yok";
-            if (conflictDays.Count > 0) note = "Ders çakışması var (" + string.Join(", ", conflictDays) + ")";
-
-            var quotas = days.Select(d => $"{d.WorkDate:dddd} {rules.CountQuotaUsed(sameDaySelections, d.UnitId, d.WorkDate)}/{d.Unit.DailyQuota}");
-            note += $" · {first.Unit.Name} kontenjanı: {string.Join(", ", quotas)}";
-
-            // Girişi (Attendance) olan bir günün kararı geri alınamaz
-            var hasEntry = days.Any(d => attendances.Any(a => a.StudentId == d.StudentId && a.WorkDate == d.WorkDate));
+            var conflicts = days.Where(d => d.HasLessonConflict).Select(d => $"{d.WorkDate:d MMMM} ({PlanRules.ShiftName(d.Shift).ToLower()})").ToList();
+            var note = conflicts.Count == 0 ? "Ders çakışması yok" : "Dersli gün: " + string.Join(", ", conflicts);
+            if (plan.StudentNote != null) note += " · Öğrenci açıklaması: " + plan.StudentNote;
+            var unit = days.FirstOrDefault()?.Unit;
+            if (unit != null)
+            {
+                note += $" · Birim: {unit.Name} (günlük kontenjan {unit.DailyQuota})";
+                var over = days.Where(d => holding.Any(h => h.UnitId == d.UnitId && h.WorkDate == d.WorkDate && h.Count > d.Unit.DailyQuota)).ToList();
+                if (over.Count > 0) note += " · Kontenjanı aşan gün: " + string.Join(", ", over.Select(d => d.WorkDate.ToString("d MMMM")));
+            }
+            if (plan.Status == ApprovalStatus.Rejected && plan.RejectReason != null) note += " · Ret gerekçesi: " + plan.RejectReason;
 
             rows.Add(new ApprovalRow
             {
-                Ids = days.Select(d => d.Id).ToList(),
-                StudentName = first.Student.User.FullName,
-                Department = first.Student.Department.Name,
-                Title = string.Join(", ", days.Select(d => d.WorkDate.ToString("dddd"))) + " · " + DateText.WeekTitle(group.Key.Monday),
+                Ids = new List<int> { plan.Id },
+                StudentName = plan.Student.User.FullName,
+                Department = plan.Student.Department.Name,
+                Title = $"{monthTitle} planı · {weight:0.#} gün" + (halfCount > 0 ? $" ({halfCount} yarım)" : "") + $" · {hours:0.#} saat",
                 Note = note,
-                Status = group.Key.Status,
-                CanUndo = !hasEntry,
-                IsExpired = group.Key.IsExpired
+                Status = plan.Status,
+                CanUndo = days.All(d => d.Attendance == null),   // girişi olan planın kararı geri alınamaz
+                IsExpired = plan.Status == ApprovalStatus.Pending && days.Count > 0 && days.Max(d => d.WorkDate) < today,
+                NeedsReason = true
             });
         }
         return rows;

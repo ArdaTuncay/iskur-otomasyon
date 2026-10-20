@@ -97,14 +97,12 @@ public class StudentQrController : Controller
             var lessonsToday = await _db.Lessons
                 .Where(l => l.StudentId == student.Id && l.Term.IsActive && l.DayOfWeek == now.DayOfWeek)
                 .ToListAsync();
-            isLate = scan.Rules!.IsLate(time);
-            hasLessonConflict = scan.Rules.IsDuringLesson(lessonsToday, time);
+            isLate = PlanRules.IsLate(scan.PlanDay!.Shift, time, scan.Rules!);   // vardiya başlangıcı + tolerans
+            hasLessonConflict = scan.Rules!.IsDuringLesson(lessonsToday, time);
 
             _db.Attendances.Add(new Attendance
             {
-                StudentId = student.Id,
-                UnitId = scan.Unit!.Id,
-                WorkDate = DateOnly.FromDateTime(now),
+                PlanDayId = scan.PlanDay.Id,
                 CheckInAt = DateTime.UtcNow,
                 IsLate = isLate,
                 HasLessonConflict = hasLessonConflict
@@ -112,7 +110,9 @@ public class StudentQrController : Controller
         }
         else
         {
+            // Çıkışta vardiyanın saati yazılır (tam gün 7, yarım gün 3,5): ayarlar sonradan değişse de kayıt bozulmaz
             scan.Attendance!.CheckOutAt = DateTime.UtcNow;
+            scan.Attendance.Hours = PlanRules.Hours(scan.PlanDay!.Shift, scan.Rules!);
         }
 
         try
@@ -121,7 +121,7 @@ public class StudentQrController : Controller
         }
         catch (DbUpdateException)
         {
-            // Aynı anda iki okutma geldi (çift tıklama): (öğrenci, gün) tekil olduğu için ikincisi buraya düşer
+            // Aynı anda iki okutma geldi (çift tıklama): plan gününe tek kayıt olabildiği için ikincisi buraya düşer
             TempData["QrError"] = "Bu işlem zaten kaydedilmiş. Son hareketlerinizi kontrol edin.";
             return RedirectToAction("Index");
         }

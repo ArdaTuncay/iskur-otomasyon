@@ -57,15 +57,15 @@ public class StaffQrController : Controller
     {
         var today = DateOnly.FromDateTime(DateTime.Now);
         var records = await _db.Attendances
-            .Include(a => a.Student.User)
-            .Where(a => a.UnitId == unitId && a.WorkDate == today)
+            .Include(a => a.PlanDay.MonthlyPlan.Student.User)
+            .Where(a => a.PlanDay.UnitId == unitId && a.PlanDay.WorkDate == today)
             .ToListAsync();
 
         var scans = new List<(DateTime Time, QrScanItem Item)>();
         foreach (var record in records)
         {
             var checkInTime = record.CheckInAt.ToLocalTime();
-            var checkIn = new QrScanItem { StudentName = record.Student.User.FullName, Label = "Giriş", ChipClass = "chip--success" };
+            var checkIn = new QrScanItem { StudentName = record.PlanDay.MonthlyPlan.Student.User.FullName, Label = "Giriş", ChipClass = "chip--success" };
             if (record.IsLate)
             {
                 checkIn.Label = "Geç giriş";
@@ -77,7 +77,7 @@ public class StaffQrController : Controller
             if (record.CheckOutAt != null)
             {
                 var checkOutTime = record.CheckOutAt.Value.ToLocalTime();
-                var checkOut = new QrScanItem { StudentName = record.Student.User.FullName, Label = "Çıkış", ChipClass = "" };
+                var checkOut = new QrScanItem { StudentName = record.PlanDay.MonthlyPlan.Student.User.FullName, Label = "Çıkış", ChipClass = "" };
                 checkOut.TimeText = checkOutTime.ToString("HH:mm");
                 scans.Add((checkOutTime, checkOut));
             }

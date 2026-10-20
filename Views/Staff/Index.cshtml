@@ -27,7 +27,7 @@
     <div class="card stat-box">
         <span class="stat-box__label">Bekleyen onay</span>
         <span class="stat-box__value">@Model.PendingTotal</span>
-        <span class="stat-box__hint">@Model.PendingDayCount gün seçimi, @Model.PendingRequestCount talep</span>
+        <span class="stat-box__hint">@Model.PendingPlanCount aylık plan, @Model.PendingRequestCount talep</span>
     </div>
 </div>
 
@@ -69,7 +69,7 @@
     <div class="dashboard-side">
         <section class="card dashboard-card">
             <h2 class="dashboard-title">Bekleyen onaylar</h2>
-            <div class="dashboard-line"><span>Gün seçimi</span><strong>@Model.PendingDayCount</strong></div>
+            <div class="dashboard-line"><span>Aylık plan</span><strong>@Model.PendingPlanCount</strong></div>
             <div class="dashboard-line"><span>İzin talebi</span><strong>@Model.PendingLeaveCount</strong></div>
             <div class="dashboard-line"><span>Mazeret bildirimi</span><strong>@Model.PendingExcuseCount</strong></div>
             <a asp-controller="StaffApprovals" asp-action="Index" class="btn">Onaylara git</a>

@@ -7,9 +7,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Controllers;
 
-// Öğrencinin gelecek hafta için çalışma günü seçtiği sayfa (/Student/Selection).
-// Student sayfaları 150 satırı geçmesin diye StudentController'dan ayrıldı. Kurallar WorkDayRules'ta,
-// haftanın günlerini hazırlayan kod SelectionWeekLoader'dadır.
+// Öğrencinin aylık çalışma planı (Günlerim, /Student/Selection). Takvimde ayın iş günleri renkli görünür; öğrenci her gün
+// için tam gün ya da yarım gün seçer ve planı onaya gönderir. Kurallar sunucuda yeniden kontrol edilir (PlanRules).
+// Düzenleme: sonraki ayın planı plan girme döneminde (Ayarlar, varsayılan her ayın 15–25'i); bu ayın planı yalnız hiç planı
+// olmayan ya da planı reddedilen öğrenci için (ay ortasında katılan), kalan günlere.
 [Authorize(Roles = "Student")]
 [Route("Student/Selection")]
 public class StudentSelectionController : Controller
@@ -21,113 +22,103 @@ public class StudentSelectionController : Controller
         _db = db;
     }
 
+    // month: "current" (bu ay) ya da "next" (gelecek ay); boşsa plan girme dönemindeyse gelecek ay, değilse bu ay
     [HttpGet("")]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? month)
     {
         var student = await GetStudentAsync();
         if (student == null) return Forbid();
-        var closedMessage = await ClosedMessageAsync(student);
+        var unit = await CurrentUnit.ForStudentAsync(_db, student.Id);
+        var closedMessage = await ClosedMessageAsync(student, unit);
         if (closedMessage != null)
         {
             ViewData["Message"] = closedMessage;
             return View("Closed");
         }
 
-        var week = await new SelectionWeekLoader(_db).LoadAsync(student);
-        var model = new StudentSelectionViewModel
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        var rules = new WorkDayRules(await _db.Settings.ToListAsync());
+        var isNext = month == "next" || (month == null && PlanRules.IsWindowOpen(today, rules));
+        var target = isNext ? new DateOnly(today.Year, today.Month, 1).AddMonths(1) : new DateOnly(today.Year, today.Month, 1);
+
+        var data = await new PlanMonthLoader(_db).LoadAsync(student, unit!, target.Year, target.Month, today);
+        var model = new StudentPlanViewModel
         {
-            Monday = week.Monday,
-            WorkHours = $"{week.Rules.WorkStart:HH:mm}–{week.Rules.WorkEnd:HH:mm}",
-            MinDays = week.Rules.MinDaysPerWeek,
-            MaxDays = week.Rules.MaxDaysPerWeek,
-            Days = week.Days,
-            // TempData: bir yönlendirmeden sonra sadece bir kez okunabilen mesaj kutusu
+            Year = target.Year,
+            Month = target.Month,
+            MonthTitle = target.ToString("MMMM yyyy"),
+            IsNextMonth = isNext,
+            CanEdit = PlanRules.CanEdit(data.Plan?.Status, isNext, today, rules),
+            WindowText = $"Gelecek ayın planı her ayın {rules.PlanOpenDay}. ile {rules.PlanCloseDay}. günleri arasında girilir ve düzeltilir.",
+            WorkHours = $"Tam gün {rules.WorkStart:HH:mm}–{rules.WorkEnd:HH:mm} · öğleden önce {rules.WorkStart:HH:mm}–{rules.HalfDaySplit:HH:mm} · öğleden sonra {rules.HalfDaySplit:HH:mm}–{rules.WorkEnd:HH:mm}",
+            MinDays = rules.MinDaysPerWeek,
+            MaxDays = rules.MaxDaysPerWeek,
+            Days = data.Days,
+            Status = data.Plan?.Status,
+            RejectReason = data.Plan?.RejectReason,
+            StudentNote = data.Plan?.StudentNote,
             Saved = TempData["Saved"] != null,
             ErrorMessage = TempData["Error"] as string
         };
         return View(model);
     }
 
-    // Seçimi Onaya Gönder. Kurallar burada, sunucuda yeniden kontrol edilir.
+    // Planı Onaya Gönder. days: "yyyy-MM-dd" -> "Full" / "Morning" / "Afternoon" (boşsa o gün plana girmez)
     [HttpPost("")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Submit(List<DateOnly>? selectedDates)
+    public async Task<IActionResult> Submit(int year, int month, Dictionary<string, string>? days, string? note)
     {
         var student = await GetStudentAsync();
         if (student == null) return Forbid();
-        if (await ClosedMessageAsync(student) != null) return RedirectToAction("Index");   // sunucu da reddeder
-        var requested = (selectedDates ?? new List<DateOnly>()).Distinct().ToList();
+        var unit = await CurrentUnit.ForStudentAsync(_db, student.Id);
+        if (await ClosedMessageAsync(student, unit) != null) return RedirectToAction("Index");   // sunucu da reddeder
 
-        // Transaction: işlemin hepsi birlikte kaydedilir ya da hiçbiri. Hata olursa (return) otomatik geri alınır.
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        var thisMonth = new DateOnly(today.Year, today.Month, 1);
+        var isNext = year == thisMonth.AddMonths(1).Year && month == thisMonth.AddMonths(1).Month;
+        if (!isNext && (year != thisMonth.Year || month != thisMonth.Month)) return RedirectToAction("Index");
+        var monthKey = isNext ? "next" : "current";
+
+        // Transaction + birim satırı kilidi: aynı birimden iki öğrenci aynı anda gönderirse ikincisi birincisini bekler ve
+        // güncel kontenjanı görür; son yer iki kişiye birden verilmez
         await using var transaction = await _db.Database.BeginTransactionAsync();
+        await _db.Units.FromSqlInterpolated($"SELECT * FROM Units WITH (UPDLOCK) WHERE Id = {unit!.Id}").ToListAsync();
 
-        // Birimin satırı kilitlenir. Aynı birimden iki öğrenci aynı anda gönderirse ikincisi birincisi bitene kadar
-        // bekler, sonra güncel kontenjanı görür; böylece son yer iki kişiye birden verilmez.
-        await _db.Units.FromSqlInterpolated($"SELECT * FROM Units WITH (UPDLOCK) WHERE Id = {student.UnitId}").ToListAsync();
-
-        var week = await new SelectionWeekLoader(_db).LoadAsync(student);
-        var error = week.Rules.ValidateSelection(requested, week.Days, DateOnly.FromDateTime(DateTime.Now));
+        var data = await new PlanMonthLoader(_db).LoadAsync(student, unit, year, month, today);
+        var error = PlanRules.CanEdit(data.Plan?.Status, isNext, today, data.Rules) ? null : "Bu ayın planı şu an değiştirilemez.";
+        PlanRules.ApplyChoices(data.Days, days);
+        error ??= PlanRules.Validate(data.Days, note, data.OtherMonthWeights, data.Rules);
+        if (error == null && data.Plan != null && await _db.Attendances.AnyAsync(a => a.PlanDay.MonthlyPlanId == data.Plan.Id))
+        {
+            error = "Giriş yapılmış günü olan plan değiştirilemez.";
+        }
         if (error != null)
         {
             TempData["Error"] = error;
-            return RedirectToAction("Index");
+            return RedirectToAction("Index", new { month = monthKey });
         }
 
-        ApplyChanges(student, week, requested);
+        var plan = PlanWriter.Save(_db, student, data, year, month, note);
+        var weight = data.Days.Where(d => d.Shift != null).Sum(d => PlanRules.Weight(d.Shift!.Value));
+        Audit.Add(_db, student.UserId, "Plan gönderildi", $"{student.User.FullName} {plan.Month:00}/{plan.Year} planını onaya gönderdi ({weight:0.#} gün)", student);
         await _db.SaveChangesAsync();
         await transaction.CommitAsync();
 
         TempData["Saved"] = true;
-        return RedirectToAction("Index");
+        return RedirectToAction("Index", new { month = monthKey });
     }
 
-    // Gün seçimi kapalıysa nedeni: birim atanmamış (kontenjan birime göre) ya da programa katılım sona ermiş (pasif)
-    private async Task<string?> ClosedMessageAsync(Student student)
+    // Plan sayfası kapalıysa nedeni: programa katılım sona ermiş (pasif) ya da birim atanmamış (kontenjan birime göre)
+    private async Task<string?> ClosedMessageAsync(Student student, Unit? unit)
     {
-        if (!await ProgramStatus.IsActiveAsync(_db, student.Id)) return "Programa katılımınız sona erdi; çalışma günü seçemezsiniz.";
-        if (student.Unit == null) return "Biriminiz henüz atanmadı. Fakülte Yönetimi biriminizi atadığında çalışma günlerinizi seçebilirsiniz.";
+        if (!await ProgramStatus.IsActiveAsync(_db, student.Id)) return "Programa katılımınız sona erdi; çalışma planı giremezsiniz.";
+        if (unit == null) return "Biriminiz henüz atanmadı. Fakülte Yönetimi biriminizi atadığında çalışma planınızı girebilirsiniz.";
         return null;
     }
 
-    private async Task<Student?> GetStudentAsync()
+    private Task<Student?> GetStudentAsync()
     {
         var userId = CurrentUser.Id(User);
-        return await _db.Students.Include(s => s.Unit).FirstOrDefaultAsync(s => s.UserId == userId);
-    }
-
-    // Seçimi veritabanına yansıtır: yeni gün eklenir, reddedilen gün yeniden bekliyora döner,
-    // işaretini kaldırdığı bekleyen gün silinir. Onaylı günlere dokunulmaz.
-    private void ApplyChanges(Student student, SelectionWeekLoader.WeekData week, List<DateOnly> requested)
-    {
-        foreach (var day in week.Days)
-        {
-            var own = week.OwnSelections.FirstOrDefault(s => s.WorkDate == day.Date);
-            if (own?.Status == ApprovalStatus.Approved) continue;
-
-            var wanted = requested.Contains(day.Date);
-            if (wanted && own == null)
-            {
-                _db.WorkDaySelections.Add(new WorkDaySelection
-                {
-                    StudentId = student.Id,
-                    TermId = week.Term.Id,
-                    UnitId = student.Unit!.Id,   // Submit, birimi olmayanı baştan geri çevirir
-                    WorkDate = day.Date
-                });
-            }
-            else if (wanted && own != null && own.Status == ApprovalStatus.Rejected)
-            {
-                // Yeni satır açılmaz (aynı öğrenci + tarih tek satır olabilir), eski satır yeniden bekliyora döner
-                own.Status = ApprovalStatus.Pending;
-                own.UnitId = student.Unit!.Id;
-                own.CreatedAt = DateTime.UtcNow;
-                own.DecidedByUserId = null;
-                own.DecidedAt = null;
-            }
-            else if (!wanted && own != null && own.Status == ApprovalStatus.Pending)
-            {
-                _db.WorkDaySelections.Remove(own);
-            }
-        }
+        return _db.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.UserId == userId);
     }
 }

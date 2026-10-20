@@ -1,0 +1,69 @@
+@model StaffStudentsViewModel
+@* Öğrenciler sayfasının sağdaki detay paneli (seçili öğrenci). Index.cshtml 150 satırı geçmesin diye ayrı dosyada. *@
+@{
+    var s = Model.Selected!;
+    var detailRows = new List<(string Label, string Value)>
+    {
+        (Label: "Durum", Value: s.Status),
+        (Label: "Bölüm", Value: s.Department),
+        (Label: "Öğrenim türü", Value: s.Education),
+        (Label: "Birim", Value: s.Unit),
+        (Label: "Danışman", Value: s.Advisor),
+        (Label: "Çalışma günleri", Value: s.WorkDays),
+        (Label: "Bu ay çalışılan", Value: s.WorkedHours.ToString("0.#") + " saat"),
+        (Label: "Devamsızlık", Value: s.Absences.ToString())
+    };
+    // T.C. ve IBAN yalnız Fakülte Yönetimi'ne, maskeli; tam hâli "Kişisel bilgileri göster" ile açılır ve işlem kaydına yazılır
+    if (Model.CanEdit)
+    {
+        detailRows.Add((Label: "T.C. kimlik no", Value: s.NationalId));
+        detailRows.Add((Label: "IBAN", Value: s.Iban));
+    }
+}
+<section class="card student-detail">
+    <div class="student-detail__head">
+        <div class="student-detail__avatar">@s.Initials</div>
+        <div class="student-detail__who">
+            <span class="student-detail__name">@s.Name</span>
+            <span class="student-detail__no">Öğrenci no: @s.StudentNo</span>
+        </div>
+    </div>
+    <div class="student-detail__rows">
+        @foreach (var item in detailRows)
+        {
+            <div class="student-detail__row"><span>@item.Label</span><strong>@item.Value</strong></div>
+        }
+    </div>
+    <div class="student-detail__week">
+        <span class="student-detail__week-title">Haftalık ders yoğunluğu</span>
+        <div class="density">
+            @foreach (var day in s.Week)
+            {
+                <div class="density__day @day.CssClass"><strong>@day.DayName</strong><span>@day.Label</span></div>
+            }
+        </div>
+    </div>
+    @* Tasarımda yok (kullanıcı onayıyla): danışman geçmişi; güncel danışman yukarıdaki satırda *@
+    @if (s.Advisors.Count > 1)
+    {
+        <div class="student-detail__rows">
+            <span class="student-detail__week-title">Danışman geçmişi</span>
+            @foreach (var advisor in s.Advisors)
+            {
+                <div class="student-detail__row"><span>@advisor.Period</span><strong>@advisor.Name</strong></div>
+            }
+        </div>
+    }
+    @if (Model.CanAssignAdvisor)
+    {
+        <a class="text-link" asp-controller="StaffAdvisor" asp-action="Index" asp-route-id="@s.Id">@(s.Advisor == "Atanmadı" ? "Danışman ata" : "Danışmanı değiştir")</a>
+    }
+    @* Tasarımda yok: öğrencinin bilgilerini düzenleme formu (yalnız Fakülte Yönetimi) *@
+    @if (Model.CanEdit)
+    {
+        <a class="text-link" asp-controller="StaffStudentUnit" asp-action="Index" asp-route-id="@s.Id">@(s.Unit == "Atanmadı" ? "Birim ata" : "Birimi değiştir")</a>
+        <a class="text-link" asp-controller="StaffStudentForm" asp-action="Edit" asp-route-id="@s.Id">Bilgileri düzenle</a>
+        <a class="text-link" asp-controller="StaffPersonalData" asp-action="Index" asp-route-id="@s.Id">Kişisel bilgileri göster</a>
+        <a class="text-link" asp-controller="StaffProgram" asp-action="Index" asp-route-id="@s.Id">@(s.IsActive ? "Programdan çıkar" : "Programa yeniden başlat")</a>
+    }
+</section>

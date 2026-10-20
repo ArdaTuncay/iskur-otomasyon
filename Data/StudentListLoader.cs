@@ -24,13 +24,13 @@ public class StudentListLoader
         model.Departments = await _db.Departments.OrderBy(d => d.Id).ToListAsync();
 
         // Arama ve filtreler sunucuda, adım adım uygulanır
-        var students = visible.Include(s => s.User).Include(s => s.Department).Include(s => s.Unit).AsQueryable();
+        var students = visible.Include(s => s.User).Include(s => s.Department).AsQueryable();
         if (!string.IsNullOrWhiteSpace(query))
         {
             var text = query.Trim();
             students = students.Where(s => s.User.FullName.Contains(text) || s.User.LoginNo.Contains(text));
         }
-        if (unitId != null) students = students.Where(s => s.UnitId == unitId);
+        if (unitId != null) students = students.Where(s => s.UnitAssignments.Any(a => a.EndDate == null && a.UnitId == unitId));
         if (departmentId != null) students = students.Where(s => s.DepartmentId == departmentId);
         if (education != null)
         {
@@ -46,10 +46,8 @@ public class StudentListLoader
         // Bu haftanın onaylı günleri ve süren/gelecek izin-mazeret talepleri (durum çipi için)
         var today = DateOnly.FromDateTime(DateTime.Now);
         var monday = WorkDayRules.StartOfWeek(today);
-        var weekApproved = await _db.WorkDaySelections
-            .Where(s => s.Status == ApprovalStatus.Approved && s.WorkDate >= monday && s.WorkDate <= monday.AddDays(6))
-            .OrderBy(s => s.WorkDate)
-            .ToListAsync();
+        var weekApproved = await PlanDayQueries.ApprovedThisWeekAsync(_db, monday);
+        var unitNames = await CurrentUnit.NamesAsync(_db);
         var openRequests = await _db.AbsenceRequests
             .Where(r => (r.Status == ApprovalStatus.Pending || r.Status == ApprovalStatus.Approved) && r.EndDate >= today)
             .ToListAsync();
@@ -65,7 +63,7 @@ public class StudentListLoader
                 Id = student.Id,
                 Name = student.User.FullName,
                 Department = student.Department.Name,
-                Unit = student.Unit?.Name ?? "Atanmadı",
+                Unit = unitNames.GetValueOrDefault(student.Id, "Atanmadı"),
                 WorkDays = StudentDetailLoader.WorkDaysText(weekApproved, student.Id),
                 Status = "Aktif",
                 ChipClass = "chip--success",
@@ -91,7 +89,7 @@ public class StudentListLoader
 
         if (selected != null)
         {
-            model.Selected = await new StudentDetailLoader(_db).LoadAsync(selected, weekApproved, monday, today);
+            model.Selected = await new StudentDetailLoader(_db).LoadAsync(selected, weekApproved, monday, today, unitNames.GetValueOrDefault(selected.Id, "Atanmadı"));
         }
         return model;
     }

@@ -21,34 +21,35 @@ public class DashboardLoader
         var today = DateOnly.FromDateTime(DateTime.Now);
         var model = new StaffDashboardViewModel { Today = today };
 
-        // Bugün onaylı seçimi olanlar, bugünkü girişler ve bugüne denk gelen mazeretler
-        var selections = await _db.WorkDaySelections
-            .Include(s => s.Student.User)
-            .Include(s => s.Student.Department)
-            .Include(s => s.Unit)
-            .Where(s => s.WorkDate == today && s.Status == ApprovalStatus.Approved)
+        // Bugün onaylı plan günü olanlar (girişleriyle birlikte) ve bugüne denk gelen mazeretler
+        var planDays = await PlanDayQueries.Approved(_db)
+            .Include(d => d.MonthlyPlan.Student.User)
+            .Include(d => d.MonthlyPlan.Student.Department)
+            .Include(d => d.Unit)
+            .Include(d => d.Attendance)
+            .Where(d => d.WorkDate == today)
             .ToListAsync();
-        var attendances = await _db.Attendances.Where(a => a.WorkDate == today).ToListAsync();
         var excuses = await _db.AbsenceRequests
             .Where(r => r.Type == RequestType.Excuse && r.StartDate <= today && today <= r.EndDate)
             .Where(r => r.Status == ApprovalStatus.Pending || r.Status == ApprovalStatus.Approved)
             .ToListAsync();
 
         var rows = new List<DashboardRow>();
-        foreach (var selection in selections)
+        foreach (var planDay in planDays)
         {
-            var attendance = attendances.FirstOrDefault(a => a.StudentId == selection.StudentId);
+            var student = planDay.MonthlyPlan.Student;
+            var attendance = planDay.Attendance;
             var row = new DashboardRow
             {
-                StudentName = selection.Student.User.FullName,
-                Department = selection.Student.Department.Name,
-                Unit = selection.Unit.Name,
+                StudentName = student.User.FullName,
+                Department = student.Department.Name,
+                Unit = planDay.Unit.Name + (planDay.Shift == WorkShift.Full ? "" : $" ({PlanRules.ShiftName(planDay.Shift).ToLower()})"),
                 Status = "Bekleniyor",
                 ChipClass = "chip--warning",
                 SortOrder = 0
             };
 
-            if (attendance == null && excuses.Any(e => e.StudentId == selection.StudentId))
+            if (attendance == null && excuses.Any(e => e.StudentId == student.Id))
             {
                 row.Status = "Mazeret bildirdi";
                 row.ChipClass = "chip--error";
@@ -73,7 +74,7 @@ public class DashboardLoader
         model.WorkingCount = rows.Count(r => r.SortOrder == 1);
         model.NotArrivedCount = rows.Count(r => r.SortOrder == 0);
         // Sadece bugün onaylı çalışma günü olan öğrencilerin mazeretleri; diğerleri Onaylar sayfasında kalır
-        model.ExcuseCount = excuses.Count(e => selections.Any(s => s.StudentId == e.StudentId));
+        model.ExcuseCount = excuses.Count(e => planDays.Any(d => d.MonthlyPlan.StudentId == e.StudentId));
         model.TotalQuota = await _db.Units.SumAsync(u => u.DailyQuota);
 
         // Önce gelmeyenler, sonra çalışanlar, en son tamamlayanlar; ilk 20 satır
@@ -84,9 +85,9 @@ public class DashboardLoader
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
         var startOfToday = DateTime.Today.ToUniversalTime();
         var approvals = new ApprovalRowLoader(_db);
-        var dayRows = await approvals.GetDayRowsAsync(rules, startOfToday);
+        var planRows = await approvals.GetPlanRowsAsync(rules, startOfToday);
         var requestRows = await approvals.GetRequestRowsAsync(startOfToday);
-        model.PendingDayCount = dayRows.Count(r => r.Status == ApprovalStatus.Pending);
+        model.PendingPlanCount = planRows.Count(r => r.Status == ApprovalStatus.Pending);
         model.PendingLeaveCount = requestRows.Count(r => r.Status == ApprovalStatus.Pending && r.RequestType == RequestType.Leave);
         model.PendingExcuseCount = requestRows.Count(r => r.Status == ApprovalStatus.Pending && r.RequestType == RequestType.Excuse);
         return model;

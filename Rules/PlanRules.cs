@@ -6,8 +6,6 @@ namespace IskurOtomasyon.Rules;
 // Sayılar Settings'ten gelir (WorkDayRules okur). Kayıt öncesi kontrol sunucuda burada yapılır; ekran sadece kolaylıktır.
 public static class PlanRules
 {
-    public static readonly WorkShift[] Shifts = { WorkShift.Full, WorkShift.Morning, WorkShift.Afternoon };
-
     // Haftalık sınırda tam gün 1, yarım gün 0,5 sayılır (kullanıcı kararı)
     public static decimal Weight(WorkShift shift) => shift == WorkShift.Full ? 1m : 0.5m;
 
@@ -32,6 +30,12 @@ public static class PlanRules
         return (decimal)(end - start).TotalHours;
     }
 
+    // Geç giriş: vardiya başlangıcına tolerans eklenir (09:00 + 15 dk; öğleden sonra 12:30 + 15 dk)
+    public static bool IsLate(WorkShift shift, TimeOnly checkInTime, WorkDayRules rules)
+    {
+        return checkInTime > Times(shift, rules).Start.AddMinutes(rules.LateToleranceMinutes);
+    }
+
     // Vardiyanın saatleri o günün bir dersiyle bir dakika bile çakışıyor mu
     public static bool HasLessonConflict(WorkShift shift, IEnumerable<Lesson> lessonsOfTheDay, WorkDayRules rules)
     {
@@ -43,6 +47,29 @@ public static class PlanRules
     public static bool IsWindowOpen(DateOnly today, WorkDayRules rules)
     {
         return today.Day >= rules.PlanOpenDay && today.Day <= rules.PlanCloseDay;
+    }
+
+    // Plan düzenlenebilir mi: gelecek ayın planı plan girme döneminde; bu ayın planı yalnız hiç planı olmayan ya da planı
+    // reddedilen öğrenci için (ay ortasında katılan öğrenci kalan günlere plan girebilsin)
+    public static bool CanEdit(ApprovalStatus? currentStatus, bool isNextMonth, DateOnly today, WorkDayRules rules)
+    {
+        if (isNextMonth) return IsWindowOpen(today, rules);
+        return currentStatus == null || currentStatus == ApprovalStatus.Rejected;
+    }
+
+    // Formdaki seçimler ("yyyy-MM-dd" -> "Full" / "Morning" / "Afternoon") takvim günlerine yazılır; geçmiş ve bugünkü
+    // günler plana giremez, boş ya da tanınmayan değer "seçilmedi" sayılır
+    public static void ApplyChoices(List<PlanCalendarDay> days, Dictionary<string, string>? form)
+    {
+        foreach (var day in days)
+        {
+            day.Shift = null;
+            if (day.Status == PlanDayStatus.Past || form == null) continue;
+            if (form.TryGetValue(day.Date.ToString("yyyy-MM-dd"), out var value) && Enum.TryParse<WorkShift>(value, out var shift))
+            {
+                day.Shift = shift;
+            }
+        }
     }
 
     // Ayın hafta içi günleri (Pazartesi–Cuma)
@@ -77,6 +104,7 @@ public static class PlanRules
             var name = day.Date.ToString("d MMMM dddd");
             if (day.Status == PlanDayStatus.Holiday) return $"{name}: tatil ya da muafiyet günü seçilemez.";
             if (day.Status == PlanDayStatus.OutOfTerm) return $"{name}: dönem dışında olduğu için seçilemez.";
+            if (day.Status == PlanDayStatus.Past) return $"{name}: geçmiş ya da bugünkü gün plana eklenemez.";
             if (day.Status == PlanDayStatus.QuotaFull) return $"{name}: birim kontenjanı doldu.";
         }
 

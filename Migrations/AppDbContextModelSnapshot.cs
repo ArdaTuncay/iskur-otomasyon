@@ -135,27 +135,12 @@ namespace IskurOtomasyon.Migrations
                     b.Property<bool>("IsLate")
                         .HasColumnType("bit");
 
-                    b.Property<int?>("PlanDayId")
+                    b.Property<int>("PlanDayId")
                         .HasColumnType("int");
-
-                    b.Property<int>("StudentId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("UnitId")
-                        .HasColumnType("int");
-
-                    b.Property<DateOnly>("WorkDate")
-                        .HasColumnType("date");
 
                     b.HasKey("Id");
 
                     b.HasIndex("PlanDayId")
-                        .IsUnique()
-                        .HasFilter("[PlanDayId] IS NOT NULL");
-
-                    b.HasIndex("UnitId");
-
-                    b.HasIndex("StudentId", "WorkDate")
                         .IsUnique();
 
                     b.ToTable("Attendances");
@@ -463,9 +448,6 @@ namespace IskurOtomasyon.Migrations
                     b.Property<DateTime?>("RegisteredAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<int?>("UnitId")
-                        .HasColumnType("int");
-
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
@@ -476,8 +458,6 @@ namespace IskurOtomasyon.Migrations
                     b.HasIndex("NationalId")
                         .IsUnique()
                         .HasFilter("[NationalId] IS NOT NULL");
-
-                    b.HasIndex("UnitId");
 
                     b.HasIndex("UserId")
                         .IsUnique();
@@ -644,52 +624,6 @@ namespace IskurOtomasyon.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("IskurOtomasyon.Models.WorkDaySelection", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime?>("DecidedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int?>("DecidedByUserId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Status")
-                        .HasColumnType("int");
-
-                    b.Property<int>("StudentId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("TermId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("UnitId")
-                        .HasColumnType("int");
-
-                    b.Property<DateOnly>("WorkDate")
-                        .HasColumnType("date");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("DecidedByUserId");
-
-                    b.HasIndex("TermId");
-
-                    b.HasIndex("UnitId");
-
-                    b.HasIndex("StudentId", "WorkDate")
-                        .IsUnique();
-
-                    b.ToTable("WorkDaySelections");
-                });
-
             modelBuilder.Entity("IskurOtomasyon.Models.AbsenceRequest", b =>
                 {
                     b.HasOne("IskurOtomasyon.Models.User", "DecidedByUser")
@@ -739,25 +673,10 @@ namespace IskurOtomasyon.Migrations
                     b.HasOne("IskurOtomasyon.Models.PlanDay", "PlanDay")
                         .WithOne("Attendance")
                         .HasForeignKey("IskurOtomasyon.Models.Attendance", "PlanDayId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("IskurOtomasyon.Models.Student", "Student")
-                        .WithMany()
-                        .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("IskurOtomasyon.Models.Unit", "Unit")
-                        .WithMany()
-                        .HasForeignKey("UnitId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("PlanDay");
-
-                    b.Navigation("Student");
-
-                    b.Navigation("Unit");
                 });
 
             modelBuilder.Entity("IskurOtomasyon.Models.AuditLog", b =>
@@ -870,11 +789,6 @@ namespace IskurOtomasyon.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("IskurOtomasyon.Models.Unit", "Unit")
-                        .WithMany()
-                        .HasForeignKey("UnitId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
                     b.HasOne("IskurOtomasyon.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
@@ -882,8 +796,6 @@ namespace IskurOtomasyon.Migrations
                         .IsRequired();
 
                     b.Navigation("Department");
-
-                    b.Navigation("Unit");
 
                     b.Navigation("User");
                 });
@@ -922,40 +834,6 @@ namespace IskurOtomasyon.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Department");
-                });
-
-            modelBuilder.Entity("IskurOtomasyon.Models.WorkDaySelection", b =>
-                {
-                    b.HasOne("IskurOtomasyon.Models.User", "DecidedByUser")
-                        .WithMany()
-                        .HasForeignKey("DecidedByUserId")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("IskurOtomasyon.Models.Student", "Student")
-                        .WithMany()
-                        .HasForeignKey("StudentId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("IskurOtomasyon.Models.Term", "Term")
-                        .WithMany()
-                        .HasForeignKey("TermId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.HasOne("IskurOtomasyon.Models.Unit", "Unit")
-                        .WithMany()
-                        .HasForeignKey("UnitId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
-                    b.Navigation("DecidedByUser");
-
-                    b.Navigation("Student");
-
-                    b.Navigation("Term");
-
-                    b.Navigation("Unit");
                 });
 
             modelBuilder.Entity("IskurOtomasyon.Models.MonthlyPlan", b =>

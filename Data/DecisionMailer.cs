@@ -25,19 +25,17 @@ public class DecisionMailer
         if (!rules.EmailNotifications) return;
 
         var result = decision == "approve" ? "onaylandı" : "reddedildi";
-        if (kind == "day")
+        if (kind == "plan")
         {
-            var selections = await _db.WorkDaySelections.Include(s => s.Student).ThenInclude(st => st.User)
-                .Where(s => ids.Contains(s.Id)).OrderBy(s => s.WorkDate).ToListAsync();
-
-            // Bir öğrencinin aynı karardaki günleri tek mailde: "Salı 20 Ekim, Perşembe 22 Ekim"
-            foreach (var group in selections.GroupBy(s => s.StudentId))
+            var plans = await _db.MonthlyPlans.Include(p => p.Student).ThenInclude(st => st.User)
+                .Where(p => ids.Contains(p.Id)).ToListAsync();
+            foreach (var plan in plans)
             {
-                var student = group.First().Student;
-                if (!student.NotifyDecision) continue;
-                var days = string.Join(", ", group.Select(s => s.WorkDate.ToString("dddd d MMMM")));
-                await _mail.SendAsync(student.User.Email, $"Çalışma günü seçimin {result}",
-                    $"Merhaba {student.User.FirstName},\n\nŞu çalışma günlerin {result}: {days}.{Signature}");
+                if (!plan.Student.NotifyDecision) continue;
+                var month = new DateOnly(plan.Year, plan.Month, 1).ToString("MMMM yyyy");
+                var reason = plan.RejectReason == null ? "" : $" Gerekçe: {plan.RejectReason}. Planını düzeltip yeniden gönderebilirsin.";
+                await _mail.SendAsync(plan.Student.User.Email, $"{month} çalışma planın {result}",
+                    $"Merhaba {plan.Student.User.FirstName},\n\n{month} çalışma planın {result}.{reason}{Signature}");
             }
         }
         else

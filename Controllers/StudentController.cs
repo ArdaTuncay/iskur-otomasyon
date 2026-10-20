@@ -19,50 +19,47 @@ public class StudentController : Controller
         _db = db;
     }
 
-    // Ana Sayfa: giriş yapan öğrencinin bugünkü durumu, bu haftanın günleri, aylık saati ve son hareketleri
+    // Ana Sayfa: giriş yapan öğrencinin bugünkü durumu, bu haftanın plan günleri, aylık saati ve son hareketleri
     public async Task<IActionResult> Index()
     {
         // Girişte cookie'ye yazdığımız kullanıcı numarasından (claim) öğrenciyi buluruz.
-        // Include: bağlı tabloları (kullanıcı, bölüm, birim) aynı sorguda getirir.
+        // Include: bağlı tabloları (kullanıcı, bölüm) aynı sorguda getirir.
         var userId = CurrentUser.Id(User);
         var student = await _db.Students
             .Include(s => s.User)
             .Include(s => s.Department)
-            .Include(s => s.Unit)
             .FirstOrDefaultAsync(s => s.UserId == userId);
         if (student == null) return Forbid();
 
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
         var today = DateOnly.FromDateTime(DateTime.Now);
         var monday = WorkDayRules.StartOfWeek(today);
+        var unit = await CurrentUnit.ForStudentAsync(_db, student.Id);
+        var lessons = await _db.Lessons.Where(l => l.StudentId == student.Id && l.Term.IsActive).ToListAsync();
 
-        var lessons = await _db.Lessons
-            .Where(l => l.StudentId == student.Id && l.Term.IsActive)
+        // Bu haftanın plan günleri (bekleyen ve onaylı planlardan; reddedilen plan sayılmaz)
+        var weekDays = await PlanDayQueries.Holding(_db)
+            .Include(d => d.MonthlyPlan).Include(d => d.Attendance).Include(d => d.Unit)
+            .Where(d => d.MonthlyPlan.StudentId == student.Id && d.WorkDate >= monday && d.WorkDate <= monday.AddDays(6))
             .ToListAsync();
-
-        // Bu haftanın seçimleri (reddedilenler sayılmaz)
-        var weekSelections = await _db.WorkDaySelections
-            .Where(s => s.StudentId == student.Id && s.WorkDate >= monday && s.WorkDate <= monday.AddDays(6))
-            .Where(s => s.Status != ApprovalStatus.Rejected)
-            .ToListAsync();
-
-        var todayAttendance = await _db.Attendances
-            .FirstOrDefaultAsync(a => a.StudentId == student.Id && a.WorkDate == today);
+        var todayDay = weekDays.FirstOrDefault(d => d.WorkDate == today && d.MonthlyPlan.Status == ApprovalStatus.Approved);
+        var (start, end) = PlanRules.Times(todayDay?.Shift ?? WorkShift.Full, rules);
 
         var model = new StudentHomeViewModel
         {
             FirstName = student.User.FirstName,
             Initials = student.User.Initials,
             DepartmentName = student.Department.Name,
-            UnitName = student.Unit?.Name,   // birimi atanmamışsa boş; view "Birim atanmadı" yazar
+            UnitName = unit?.Name,   // birimi atanmamışsa boş; view "Birim atanmadı" yazar
+            TodayUnitName = todayDay?.Unit.Name,
             Today = today,
-            IsWorkDayToday = weekSelections.Any(s => s.WorkDate == today && s.Status == ApprovalStatus.Approved),
-            TodayStatus = GetCheckStatus(todayAttendance),
-            WorkHours = $"{rules.WorkStart:HH:mm} – {rules.WorkEnd:HH:mm}",
-            WeekDays = GetWeekDays(monday, weekSelections, lessons, rules),
-            SelectedDays = weekSelections.Count,
+            IsWorkDayToday = todayDay != null,
+            TodayStatus = GetCheckStatus(todayDay?.Attendance),
+            WorkHours = $"{start:HH:mm} – {end:HH:mm}",
+            WeekDays = GetWeekDays(monday, weekDays, lessons, rules),
+            SelectedDays = weekDays.Sum(d => PlanRules.Weight(d.Shift)),
             MaxDays = rules.MaxDaysPerWeek,
-            WorkedHoursThisMonth = await AttendanceHistory.GetWorkedHoursThisMonthAsync(_db, student.Id, rules.HoursPerDay),
+            WorkedHoursThisMonth = await AttendanceHistory.GetWorkedHoursThisMonthAsync(_db, student.Id),
             RecentActivities = await AttendanceHistory.GetRecentActivitiesAsync(_db, student.Id)
         };
         return View(model);
@@ -78,23 +75,22 @@ public class StudentController : Controller
         return CheckStatus.CheckedOut;
     }
 
-    // Pazartesi–Cuma için her günün durumu: önce seçim, yoksa ders yoğunluğu, yoksa açık
-    private static List<WeekDayItem> GetWeekDays(
-        DateOnly monday, List<WorkDaySelection> selections, List<Lesson> lessons, WorkDayRules rules)
+    // Pazartesi–Cuma için her günün durumu: önce plan (onaylı / bekliyor), yoksa ders yoğunluğu, yoksa açık
+    private static List<WeekDayItem> GetWeekDays(DateOnly monday, List<PlanDay> planDays, List<Lesson> lessons, WorkDayRules rules)
     {
         var days = new List<WeekDayItem>();
         for (var i = 0; i < 5; i++)
         {
             var date = monday.AddDays(i);
-            var selection = selections.FirstOrDefault(s => s.WorkDate == date);
+            var planDay = planDays.FirstOrDefault(d => d.WorkDate == date);
             var lessonsOfTheDay = lessons.Where(l => l.DayOfWeek == date.DayOfWeek);
 
             var status = WeekDayStatus.Open;
-            if (selection?.Status == ApprovalStatus.Approved) status = WeekDayStatus.Approved;
-            else if (selection?.Status == ApprovalStatus.Pending) status = WeekDayStatus.Pending;
+            if (planDay?.MonthlyPlan.Status == ApprovalStatus.Approved) status = WeekDayStatus.Approved;
+            else if (planDay != null) status = WeekDayStatus.Pending;
             else if (rules.HasLessonConflict(lessonsOfTheDay)) status = WeekDayStatus.Busy;
 
-            days.Add(new WeekDayItem { Date = date, Status = status });
+            days.Add(new WeekDayItem { Date = date, Status = status, IsHalfDay = planDay != null && planDay.Shift != WorkShift.Full });
         }
         return days;
     }

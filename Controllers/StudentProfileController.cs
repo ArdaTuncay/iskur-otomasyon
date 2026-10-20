@@ -28,21 +28,17 @@ public class StudentProfileController : Controller
         var student = await _db.Students
             .Include(s => s.User)
             .Include(s => s.Department)
-            .Include(s => s.Unit)
             .FirstOrDefaultAsync(s => s.UserId == userId);
         if (student == null) return Forbid();
 
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
         var term = await _db.Terms.FirstOrDefaultAsync(t => t.IsActive);
 
-        // Bu haftanın onaylı günleri: "Salı · Perşembe"
+        // Bu haftanın onaylı plan günleri: "Salı · Perşembe (½)"; ½ yarım gün
         var monday = WorkDayRules.StartOfWeek(DateOnly.FromDateTime(DateTime.Now));
-        var approvedDays = await _db.WorkDaySelections
-            .Where(s => s.StudentId == student.Id && s.Status == ApprovalStatus.Approved)
-            .Where(s => s.WorkDate >= monday && s.WorkDate <= monday.AddDays(6))
-            .OrderBy(s => s.WorkDate)
-            .ToListAsync();
-        var dayNames = approvedDays.Select(s => s.WorkDate.ToString("dddd")).ToList();
+        var weekApproved = await PlanDayQueries.ApprovedThisWeekAsync(_db, monday);
+        var daysText = StudentDetailLoader.WorkDaysText(weekApproved, student.Id);
+        var unit = await CurrentUnit.ForStudentAsync(_db, student.Id);
 
         var model = new StudentProfileViewModel
         {
@@ -50,11 +46,11 @@ public class StudentProfileController : Controller
             FullName = student.User.FullName,
             StudentNo = student.User.LoginNo,
             Department = student.Department.Name,
-            Unit = student.Unit?.Name ?? "Atanmadı",
+            Unit = unit?.Name ?? "Atanmadı",
             EducationType = student.EducationType == EducationType.First ? "1. Öğretim" : "2. Öğretim",
             TermName = term?.Name ?? "",
             WorkHours = $"{rules.WorkStart:HH:mm}–{rules.WorkEnd:HH:mm}",
-            SelectedDays = dayNames.Count > 0 ? string.Join(" · ", dayNames) : "Henüz seçili gün yok",
+            SelectedDays = daysText == "—" ? "Bu hafta çalışma günü yok" : daysText,
             NotifyReminder = student.NotifyReminder,
             NotifyDecision = student.NotifyDecision,
             NationalId = student.NationalId ?? "—",

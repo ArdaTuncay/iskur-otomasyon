@@ -48,5 +48,6 @@ public enum PlanDayStatus
     LessonDay,    // sarı: dersi var, seçilirse açıklama gerekir
     Holiday,      // kırmızı: resmî tatil / muafiyet
     QuotaFull,    // kırmızı: birim kontenjanı dolu
-    OutOfTerm     // gri: aktif dönemin dışında
+    OutOfTerm,    // gri: aktif dönemin dışında
+    Past          // gri: geçmiş ya da bugünkü gün (plana eklenemez, mevcut seçim değişmez)
 }

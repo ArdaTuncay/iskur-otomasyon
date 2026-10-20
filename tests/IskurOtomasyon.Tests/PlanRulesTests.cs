@@ -19,6 +19,15 @@ public class PlanRulesTests
     }
 
     [Fact]
+    public void Late_check_in_uses_shift_start_plus_tolerance()
+    {
+        Assert.False(PlanRules.IsLate(WorkShift.Full, new TimeOnly(9, 15), Rules));
+        Assert.True(PlanRules.IsLate(WorkShift.Full, new TimeOnly(9, 16), Rules));
+        Assert.False(PlanRules.IsLate(WorkShift.Afternoon, new TimeOnly(12, 45), Rules));   // 12:30 + 15 dk
+        Assert.True(PlanRules.IsLate(WorkShift.Afternoon, new TimeOnly(12, 46), Rules));
+    }
+
+    [Fact]
     public void Afternoon_lesson_blocks_full_and_afternoon_but_not_morning()
     {
         var lessons = new List<Lesson> { new() { StartTime = new TimeOnly(13, 0), EndTime = new TimeOnly(15, 0) } };

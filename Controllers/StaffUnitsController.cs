@@ -77,7 +77,7 @@ public class StaffUnitsController : Controller
     private async Task<StaffUnitsViewModel> BuildModelAsync()
     {
         var units = await _db.Units.OrderBy(u => u.Id).ToListAsync();
-        var students = await _db.Students.ToListAsync();
+        var currentUnits = await _db.UnitAssignments.Where(a => a.EndDate == null).Select(a => a.UnitId).ToListAsync();   // güncel birimler
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
 
         var model = new StaffUnitsViewModel
@@ -95,7 +95,7 @@ public class StaffUnitsController : Controller
             {
                 Id = unit.Id,
                 Name = unit.Name,
-                StudentCount = students.Count(s => s.UnitId == unit.Id),
+                StudentCount = currentUnits.Count(id => id == unit.Id),
                 DailyQuota = unit.DailyQuota
             });
         }

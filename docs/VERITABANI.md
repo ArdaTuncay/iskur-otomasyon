@@ -1,6 +1,6 @@
 # Veritabanı Tasarımı
 
-Yeni gereksinimlere (`docs/GEREKSINIMLER.md` §9) göre hedef şema. SQL Server, EF Core Code First. Şemanın tamamı burada; migration'lar aşama aşama eklenir (Bölüm 6). Durum: 20 Ekim 2026'da onaylandı; ilk migration (`RolesAndProfile`, B1) uygulandı.
+Yeni gereksinimlere (`docs/GEREKSINIMLER.md` §9) göre hedef şema. SQL Server, EF Core Code First. Şemanın tamamı burada; migration'lar aşama aşama eklenir (Bölüm 6). Durum: 20 Ekim 2026'da onaylandı; `RolesAndProfile` (B1), `StudentUnitOptional` (B4), `MonthlyPlans` ve `PlanSwitch` (C) uygulandı.
 
 **Özet:** 21 tablo. İlk sürümün 12 tablosundan 3'ü aynen kalır, 2'sine küçük kural eklenir, 6'sı değişir, 1'i (`WorkDaySelections`) kalkar; 10 tablo yeni.
 
@@ -586,7 +586,8 @@ Yerine `MonthlyPlans` + `PlanDays` geliyor. Neden: onay artık ay bazında ve g�
 |---|---|---|
 | B1 | `RolesAndProfile` (uygulandı) | Users: yeni rol değerleri, DepartmentId, giriş indeksleri; Departments ve Units ad benzersizliği; Students: NationalId, Iban, EnrollmentYear, RegisteredAt; ProgramPeriods; AdvisorAssignments; AuditLogs.StudentId |
 | B4 | `StudentUnitOptional` (uygulandı) | Students.UnitId boş bırakılabilir |
-| C | `MonthlyPlans` | MonthlyPlans, PlanDays, UnitAssignments (Students.UnitId kalkar), Attendances yeni yapı, Terms vize/final tarihleri, WorkDaySelections kalkar |
+| C1 | `MonthlyPlans` (uygulandı) | MonthlyPlans, PlanDays, UnitAssignments (Students.UnitId'den kopyalanır), Attendances.PlanDayId, Terms vize/final tarihleri |
+| C2 | `PlanSwitch` (uygulandı) | WorkDaySelections, Students.UnitId ve Attendances'ın eski sütunları (StudentId, UnitId, WorkDate) kalkar; PlanDayId zorunlu ve tekil. Plan gününe bağlanamayan eski girişler silinir |
 | D | `LeaveAllowance` | AbsenceRequests: Reason, DurationDays, Description isteğe bağlı; AttendanceCorrections |
 | E | `AdvisorTasks` | StudentTasks, TaskUpdates, StudentNotes, AbsenceReports |
 

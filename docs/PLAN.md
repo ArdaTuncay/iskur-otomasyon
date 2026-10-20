@@ -22,6 +22,10 @@ Sistem küçük adımlarla ilerler. Bir aşamaya başlamadan önce kısa plan ya
 **C · Aylık plan** (şu an)
 Gün Seçimi yerine aylık takvim (yeşil/kırmızı/sarı/gri + metin), tam ve yarım gün, dersli günde zorunlu not, sınav dönemi (dönemin vize/final tarihleri), birim geçmişi, plan girme/düzeltme tarihleri, plan bazında gönder–onayla–reddet (gerekçeli), değişiklik geçmişi, kontenjan. QR ve devam hesabının yarım güne uyarlanması; QR varsayılanı 30 sn ve yalnızca çalışma günü ve saatinde. Ana Sayfa, Onaylar ve Genel Bakış'ın yeni plana bağlanması.
 
+1. C1 · Şema: `MonthlyPlans`, `PlanDays`, `UnitAssignments`, dönem vize/final tarihleri, devam kaydının plan gününe bağlanması; plan kuralları (`PlanRules`) ve yeni ayarlar (yarım gün ayrımı, plan girme günleri): bitti.
+2. C2 · Geçiş: aylık takvim ekranı, plan onayı (ret gerekçeli), QR vardiyaya göre, Ana Sayfa / Genel Bakış / raporlar / hatırlatmalar plan günlerinden; `WorkDaySelections` kalktı (migration `PlanSwitch`): bitti.
+3. C3 · Ayarlar: yarım gün ayrımı, plan girme günleri ve sınav tarihleri Ayarlar'da; QR yalnızca çalışma günü ve saatinde üretilir.
+
 **D · İzin hakkı ve devam**
 İzin türleri (izin, mazeret, sağlık raporu), gerekçe + açıklama, süre karşılığı. İzin hakkı ve uyarı eşiği (Ayarlar), formda kullanılan/bekleyen/kalan gün. Devamsızlık sınırı ve uyarılar (Fakülte Yönetimi ekranlarında belirgin). Devam kaydı düzeltme (neden + kullanıcı). Öğrencinin kendi devam listesi.
 

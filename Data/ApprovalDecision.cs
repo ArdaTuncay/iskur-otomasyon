@@ -15,14 +15,18 @@ public class ApprovalDecision
         _db = db;
     }
 
-    // kind: "day" ya da "request"; decision: "approve", "reject" ya da "undo". Hata varsa mesajını, yoksa null döner.
+    // kind: "plan" ya da "request"; decision: "approve", "reject" ya da "undo"; reason: plan reddinde gerekçe (zorunlu).
+    // Hata varsa mesajını, yoksa null döner.
     // Eşzamanlılık: güncelleme "UPDATE ... WHERE Status = beklenen durum" olarak tek komutta yapılır. İki personel aynı
     // kaydı aynı anda değiştirmeye çalışırsa ikincisinin koşulu artık tutmaz, kayıt değişmez ve hiçbir şey kaydedilmez.
-    public async Task<string?> ApplyAsync(string kind, List<int> ids, string decision, int staffId)
+    public async Task<string?> ApplyAsync(string kind, List<int> ids, string decision, int staffId, string? reason = null)
     {
         ids = ids.Distinct().ToList();
         if (ids.Count == 0) return null;
-        if ((kind != "day" && kind != "request") || (decision != "approve" && decision != "reject" && decision != "undo"))
+        reason = string.IsNullOrWhiteSpace(reason) ? null : reason.Trim();
+        if (kind == "plan" && decision == "reject" && reason == null) return "Planı reddederken gerekçe yazın.";
+        if (reason?.Length > 500) return "Gerekçe en fazla 500 karakter olabilir.";
+        if ((kind != "plan" && kind != "request") || (decision != "approve" && decision != "reject" && decision != "undo"))
         {
             return "Geçersiz işlem.";
         }
@@ -47,32 +51,36 @@ public class ApprovalDecision
         await using var transaction = await _db.Database.BeginTransactionAsync();
 
         int changed;
-        if (kind == "day")
+        if (kind == "plan")
         {
-            var selections = await _db.WorkDaySelections.Include(s => s.Student).ThenInclude(st => st.User)
-                .Where(s => ids.Contains(s.Id)).ToListAsync();
+            var plans = await _db.MonthlyPlans.Include(p => p.Student).ThenInclude(st => st.User).Include(p => p.Days)
+                .Where(p => ids.Contains(p.Id)).ToListAsync();
             if (undo)
             {
-                var error = await CheckDayUndoAsync(selections);
+                var error = await CheckPlanUndoAsync(plans);
                 if (error != null) return error;
             }
 
-            // Geçmiş bir gün onaylanırsa girişi olamayacağı için hemen devamsızlık sayılırdı: sadece reddedilebilir
-            if (decision == "approve" && selections.Any(s => s.WorkDate < DateOnly.FromDateTime(DateTime.Now)))
+            // Ayı tamamen geçmiş bir plan onaylanırsa girişleri olamayacağı için anlamsız olurdu: sadece reddedilebilir
+            var today = DateOnly.FromDateTime(DateTime.Now);
+            if (decision == "approve" && plans.Any(p => p.Days.Count > 0 && p.Days.Max(d => d.WorkDate) < today))
             {
-                return "Tarihi geçmiş bir gün onaylanamaz; bu günleri reddedebilirsiniz.";
+                return "Ayı geçmiş bir plan onaylanamaz; reddedebilirsiniz.";
             }
 
-            changed = await _db.WorkDaySelections
-                .Where(s => ids.Contains(s.Id) && allowedNow.Contains(s.Status))
+            var rejectReason = decision == "reject" ? reason : null;
+            changed = await _db.MonthlyPlans
+                .Where(p => ids.Contains(p.Id) && allowedNow.Contains(p.Status))
                 .ExecuteUpdateAsync(set => set
-                    .SetProperty(s => s.Status, newStatus)
-                    .SetProperty(s => s.DecidedByUserId, decidedBy)
-                    .SetProperty(s => s.DecidedAt, decidedAt));
+                    .SetProperty(p => p.Status, newStatus)
+                    .SetProperty(p => p.DecidedByUserId, decidedBy)
+                    .SetProperty(p => p.DecidedAt, decidedAt)
+                    .SetProperty(p => p.RejectReason, rejectReason));
 
-            foreach (var s in selections)
+            foreach (var p in plans)
             {
-                AddLog(staffId, $"{TurkishText.Genitive(s.Student.User.FullName)} {s.WorkDate:d MMMM} çalışma günü {resultText}");
+                var gerekce = rejectReason == null ? "" : $" (gerekçe: {rejectReason})";
+                Audit.Add(_db, staffId, "Onay kararı", $"{TurkishText.Genitive(p.Student.User.FullName)} {p.Month:00}/{p.Year} planı {resultText}{gerekce}", p.Student);
             }
         }
         else
@@ -90,7 +98,7 @@ public class ApprovalDecision
             foreach (var r in requests)
             {
                 var typeText = r.Type == RequestType.Leave ? "izin" : "mazeret";
-                AddLog(staffId, $"{TurkishText.Genitive(r.Student.User.FullName)} {typeText} talebi {resultText}");
+                Audit.Add(_db, staffId, "Onay kararı", $"{TurkishText.Genitive(r.Student.User.FullName)} {typeText} talebi {resultText}", r.Student);
             }
         }
 
@@ -103,35 +111,24 @@ public class ApprovalDecision
         return null;
     }
 
-    // Gün seçiminde Geri al kuralları: girişi yapılmış günün kararı değişmez; reddedilen gün bekliyora dönerken
-    // birimin o günkü kontenjanında yer olmalı (onaylı gün zaten yer tuttuğu için onu kontrol etmeye gerek yok).
-    private async Task<string?> CheckDayUndoAsync(List<WorkDaySelection> selections)
+    // Planda Geri al kuralları: girişi yapılmış günü olan planın kararı değişmez; reddedilen plan bekliyora dönerken
+    // günlerinin birim kontenjanında yer olmalı (onaylı plan zaten yer tuttuğu için onu kontrol etmeye gerek yok).
+    private async Task<string?> CheckPlanUndoAsync(List<MonthlyPlan> plans)
     {
-        foreach (var selection in selections)
+        foreach (var plan in plans)
         {
-            if (await _db.Attendances.AnyAsync(a => a.StudentId == selection.StudentId && a.WorkDate == selection.WorkDate))
-            {
-                return "Girişi yapılmış bir günün kararı geri alınamaz.";
-            }
-            if (selection.Status != ApprovalStatus.Rejected) continue;
+            var dayIds = plan.Days.Select(d => d.Id).ToList();
+            if (await _db.Attendances.AnyAsync(a => dayIds.Contains(a.PlanDayId))) return "Girişi yapılmış günü olan planın kararı geri alınamaz.";
+            if (plan.Status != ApprovalStatus.Rejected) continue;
 
-            // Birim satırı kilitlenir (Gün Seçimi'ndeki gibi): bu sırada bir öğrenci aynı son yeri alamaz
-            var unit = (await _db.Units
-                .FromSqlInterpolated($"SELECT * FROM Units WITH (UPDLOCK) WHERE Id = {selection.UnitId}")
-                .ToListAsync()).Single();
-            var used = await _db.WorkDaySelections.CountAsync(s => s.UnitId == selection.UnitId &&
-                s.WorkDate == selection.WorkDate &&
-                (s.Status == ApprovalStatus.Pending || s.Status == ApprovalStatus.Approved));
-            if (used >= unit.DailyQuota)
+            foreach (var day in plan.Days)
             {
-                return $"{selection.WorkDate:d MMMM}: birim kontenjanı dolu, ret kararı geri alınamaz.";
+                // Birim satırı kilitlenir (plan gönderimindeki gibi): bu sırada bir öğrenci aynı son yeri alamaz
+                var unit = (await _db.Units.FromSqlInterpolated($"SELECT * FROM Units WITH (UPDLOCK) WHERE Id = {day.UnitId}").ToListAsync()).Single();
+                var used = await PlanDayQueries.Holding(_db).CountAsync(d => d.UnitId == day.UnitId && d.WorkDate == day.WorkDate);
+                if (used >= unit.DailyQuota) return $"{day.WorkDate:d MMMM}: birim kontenjanı dolu, ret kararı geri alınamaz.";
             }
         }
         return null;
-    }
-
-    private void AddLog(int staffId, string detail)
-    {
-        Audit.Add(_db, staffId, "Onay kararı", detail);
     }
 }

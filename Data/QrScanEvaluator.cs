@@ -31,27 +31,27 @@ public class QrScanEvaluator
         // Programa katılımı sona eren (pasif) öğrenci giriş/çıkış yapamaz
         if (!await ProgramStatus.IsActiveAsync(_db, student.Id)) return Fail("Programa katılımın sona erdi; giriş/çıkış yapılamaz.");
 
-        // 2) Bugün için onaylı seçim
+        // 2) Bugün için onaylı plan günü
         var today = DateOnly.FromDateTime(DateTime.Now);
-        var selection = await _db.WorkDaySelections.Include(s => s.Unit).FirstOrDefaultAsync(s =>
-            s.StudentId == student.Id && s.WorkDate == today && s.Status == ApprovalStatus.Approved);
-        if (selection == null) return Fail("Bugün için onaylı bir çalışma günün yok.");
+        var planDay = await PlanDayQueries.Approved(_db).Include(d => d.Unit).Include(d => d.Attendance)
+            .FirstOrDefaultAsync(d => d.MonthlyPlan.StudentId == student.Id && d.WorkDate == today);
+        if (planDay == null) return Fail("Bugün için onaylı bir çalışma günün yok.");
 
-        // 3) Doğru birim
-        if (selection.UnitId != unitId)
+        // 3) Doğru birim (plan günündeki birim)
+        if (planDay.UnitId != unitId)
         {
-            return Fail($"Bu kod başka bir birime ait. {selection.Unit.Name} biriminin kodunu okutmalısın.");
+            return Fail($"Bu kod başka bir birime ait. {planDay.Unit.Name} biriminin kodunu okutmalısın.");
         }
 
         // 4) Sıra: kayıt yoksa giriş, girişli ve çıkışsızsa çıkış. Yön otomatiktir, çift giriş ya da girişsiz çıkış olamaz.
-        var attendance = await _db.Attendances.FirstOrDefaultAsync(a => a.StudentId == student.Id && a.WorkDate == today);
+        var attendance = planDay.Attendance;
         if (attendance != null && attendance.CheckOutAt != null) return Fail("Bugünkü giriş ve çıkışın tamamlandı.");
         if (attendance != null && qr.WindowOf(attendance.CheckInAt) == window)
         {
             return Fail("Girişi bu kodla yaptın. Çıkış için kodun yenilenmesini bekleyip kodu yeniden okutmalısın.");
         }
 
-        return new QrScan { IsCheckIn = attendance == null, Unit = selection.Unit, Attendance = attendance, Rules = rules };
+        return new QrScan { IsCheckIn = attendance == null, Unit = planDay.Unit, Attendance = attendance, Rules = rules, PlanDay = planDay };
     }
 
     private static QrScan Fail(string message)
@@ -68,4 +68,5 @@ public class QrScan
     public Unit? Unit { get; set; }
     public Attendance? Attendance { get; set; }   // çıkışta güncellenecek bugünkü kayıt
     public WorkDayRules? Rules { get; set; }
+    public PlanDay? PlanDay { get; set; }         // bugünkü onaylı plan günü (vardiya: geç giriş ve saat için)
 }

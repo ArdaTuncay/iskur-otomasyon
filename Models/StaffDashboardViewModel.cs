@@ -13,11 +13,11 @@ public class StaffDashboardViewModel
     public int ExcuseCount { get; set; }       // bugün çalışacak öğrencilerin bugüne denk gelen (bekleyen/onaylı) mazeretleri
 
     // Bekleyen onaylar (Onaylar sayfasındaki bekleyen satırlar)
-    public int PendingDayCount { get; set; }
+    public int PendingPlanCount { get; set; }   // bekleyen aylık plan
     public int PendingLeaveCount { get; set; }
     public int PendingExcuseCount { get; set; }
     public int PendingRequestCount => PendingLeaveCount + PendingExcuseCount;
-    public int PendingTotal => PendingDayCount + PendingRequestCount;
+    public int PendingTotal => PendingPlanCount + PendingRequestCount;
 
     // Bugünün çalışma listesi (en fazla 20 satır gösterilir)
     public List<DashboardRow> Rows { get; set; } = new();

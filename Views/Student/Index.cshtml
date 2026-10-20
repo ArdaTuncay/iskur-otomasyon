@@ -32,7 +32,7 @@
         <span class="today__date">BUGÜN · @Model.Today.ToString("dddd, d MMMM").ToUpper()</span>
         <div class="today__text">
             <span class="today__title">Çalışma günü</span>
-            <span class="today__hours">@Model.WorkHours · @Model.UnitName</span>
+            <span class="today__hours">@Model.WorkHours · @Model.TodayUnitName</span>
         </div>
         <span class="chip @statusClass">@statusText</span>
         @* Giriş yapılmadıysa "Giriş Yap", giriş yapıldıysa "Çıkış Yap"; çıkış da yapıldıysa düğme gizlenir *@
@@ -55,7 +55,7 @@ else
 <section class="card home-card home-week">
     <div class="home-card__head">
         <h2 class="card-title">Bu haftanın çalışma günleri</h2>
-        <span>@Model.SelectedDays / @Model.MaxDays gün</span>
+        <span>@Model.SelectedDays.ToString("0.#") / @Model.MaxDays gün</span>
     </div>
     <div class="week">
         @foreach (var day in Model.WeekDays)
@@ -79,21 +79,21 @@ else
             }
             <div class="day-chip @dayClass">
                 <span class="day-chip__name">@day.Date.ToString("ddd")</span>
-                <span class="day-chip__label">@dayLabel</span>
+                <span class="day-chip__label">@dayLabel@(day.IsHalfDay ? " · ½" : "")</span>
             </div>
         }
     </div>
-    <a asp-controller="StudentSelection" asp-action="Index" class="text-link">Günleri düzenle</a>
+    <a asp-controller="StudentSelection" asp-action="Index" class="text-link">Çalışma planına git</a>
 </section>
 
 <div class="stats">
     <div class="card stat-card">
         <span class="stat-card__label">Bu ay çalışılan</span>
-        <span class="stat-card__value">@Model.WorkedHoursThisMonth sa</span>
+        <span class="stat-card__value">@Model.WorkedHoursThisMonth.ToString("0.#") sa</span>
     </div>
     <div class="card stat-card">
-        <span class="stat-card__label">Kalan seçim hakkı</span>
-        <span class="stat-card__value">@Model.RemainingDays gün</span>
+        <span class="stat-card__label">Bu hafta kalan hak</span>
+        <span class="stat-card__value">@Model.RemainingDays.ToString("0.#") gün</span>
     </div>
 </div>
 

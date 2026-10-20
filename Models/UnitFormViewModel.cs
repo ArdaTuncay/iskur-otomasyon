@@ -9,5 +9,6 @@ public class UnitFormViewModel
     public int UnitId { get; set; }                 // formda seçilen; birimi varsa o seçili gelir
 
     public List<Unit> Units { get; set; } = new();
+    public List<HistoryRow> History { get; set; } = new();   // birim geçmişi, en yeni önce
     public string? Error { get; set; }
 }

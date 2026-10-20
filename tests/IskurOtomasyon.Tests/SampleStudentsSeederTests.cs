@@ -1,5 +1,7 @@
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
+using IskurOtomasyon.Rules;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -39,13 +41,18 @@ public class SampleStudentsSeederTests : IDisposable
         Assert.Equal(3, _db.ProgramPeriods.Count(p => p.EndDate == null));   // üçü de aktif: açık katılım dönemi var
         // Elif ve Mert kayıt formunu doldurmuş, Zeynep'inki eksik (ilk giriş demosu)
         Assert.Equal(new[] { "101", "102" }, _db.Students.Where(s => s.RegisteredAt != null).Select(s => s.User.LoginNo).OrderBy(n => n).ToArray());
-        // Elif: bugün onaylı (QR), önceki iki iş günü (Pazartesi ve geçen Cuma) giriş-çıkışlı
-        Assert.True(_db.WorkDaySelections.Any(s => s.WorkDate == Tuesday && s.Status == ApprovalStatus.Approved));
+        // Elif: Ekim'in onaylı planında bugün (Salı), önceki iki iş günü (geçen Cuma ve Pazartesi) giriş-çıkışlı
+        var approvedDays = _db.PlanDays.Where(d => d.MonthlyPlan.Status == ApprovalStatus.Approved).Select(d => d.WorkDate).ToList();
+        Assert.Contains(Tuesday, approvedDays);
         Assert.Equal(new[] { new DateOnly(2026, 10, 16), new DateOnly(2026, 10, 19) },
-            _db.Attendances.OrderBy(a => a.WorkDate).Select(a => a.WorkDate).ToArray());
-        // Mert: gelecek haftanın Salı ve Perşembe'si bekliyor; Zeynep: gelecek Pazartesi'den izin talebi
-        Assert.Equal(new[] { new DateOnly(2026, 10, 27), new DateOnly(2026, 10, 29) },
-            _db.WorkDaySelections.Where(s => s.Status == ApprovalStatus.Pending).OrderBy(s => s.WorkDate).Select(s => s.WorkDate).ToArray());
+            _db.Attendances.OrderBy(a => a.PlanDay.WorkDate).Select(a => a.PlanDay.WorkDate).ToArray());
+        Assert.All(_db.Attendances.ToList(), a => Assert.Equal(7m, a.Hours));
+        // Mert: Kasım planı bekliyor (her hafta Salı tam gün + Perşembe öğleden sonra, ilk Pazartesi sabahı dersli)
+        var mertPlan = _db.MonthlyPlans.Include(p => p.Days).Single(p => p.Status == ApprovalStatus.Pending);
+        Assert.Equal((2026, 11), (mertPlan.Year, mertPlan.Month));
+        Assert.Equal(new DateOnly(2026, 11, 2), mertPlan.Days.Single(d => d.HasLessonConflict).WorkDate);
+        Assert.Null(PlanRules.Validate(November(mertPlan), mertPlan.StudentNote, new(), WorkDayRulesTests.DefaultRules()));   // kurallara uyar
+        // Zeynep: gelecek Pazartesi'den izin talebi
         Assert.Equal(new DateOnly(2026, 10, 26), _db.AbsenceRequests.Single().StartDate);
     }
 
@@ -75,5 +82,17 @@ public class SampleStudentsSeederTests : IDisposable
 
         Assert.Single(warnings);
         Assert.Equal(0, _db.Students.Count());
+    }
+
+    // Planın günleri, PlanRules.Validate'in beklediği takvim günlerine çevrilir (Kasım 2026 iş günleri)
+    private static List<PlanCalendarDay> November(MonthlyPlan plan)
+    {
+        return PlanRules.WorkDaysOfMonth(2026, 11).Select(date => new PlanCalendarDay
+        {
+            Date = date,
+            Status = PlanDayStatus.Open,
+            Shift = plan.Days.FirstOrDefault(d => d.WorkDate == date)?.Shift,
+            MorningConflict = date == new DateOnly(2026, 11, 2)
+        }).ToList();
     }
 }

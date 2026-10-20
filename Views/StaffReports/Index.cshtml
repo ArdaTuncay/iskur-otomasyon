@@ -21,7 +21,7 @@
 <div class="stat-grid">
     <div class="card stat-box">
         <span class="stat-box__label">Toplam çalışma saati</span>
-        <span class="stat-box__value stat-box__value--sm">@Model.TotalHours.ToString("N0")</span>
+        <span class="stat-box__value stat-box__value--sm">@Model.TotalHours.ToString("N1")</span>
     </div>
     <div class="card stat-box">
         <span class="stat-box__label">Çalışan öğrenci</span>
@@ -51,7 +51,7 @@
                     }
                     @foreach (var row in Model.Rows.Take(maxRows))
                     {
-                        <tr><td class="data-table__strong">@row.Name</td><td>@row.WorkedDays</td><td>@row.Hours</td><td>@row.LateCount</td><td>@row.Absences</td></tr>
+                        <tr><td class="data-table__strong">@row.Name</td><td>@row.WorkedDays</td><td>@row.Hours.ToString("0.#")</td><td>@row.LateCount</td><td>@row.Absences</td></tr>
                     }
                 </tbody>
             </table>

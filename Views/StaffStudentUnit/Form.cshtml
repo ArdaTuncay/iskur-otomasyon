@@ -26,7 +26,17 @@
             </select>
         </div>
     </div>
-    <p class="settings-muted">Birim değişirse yeni seçimler yeni birime yazılır; mevcut seçimler ve girişler eski biriminde kalır.</p>
+    <p class="settings-muted">Birim değişirse yeni planlar yeni birime yazılır; gönderilmiş planların günleri ve girişler eski biriminde kalır.</p>
+    @if (Model.History.Count > 0)
+    {
+        <div class="student-detail__rows">
+            <span class="student-detail__week-title">Birim geçmişi</span>
+            @foreach (var row in Model.History)
+            {
+                <div class="student-detail__row"><span>@row.Period</span><strong>@row.Name</strong></div>
+            }
+        </div>
+    }
 
     @if (Model.Error != null)
     {

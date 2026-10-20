@@ -81,12 +81,12 @@ public class StaffProgramController : Controller
     private async Task<ProgramFormViewModel> FillAsync(ProgramFormViewModel form, Student student)
     {
         var periods = await _db.ProgramPeriods.Where(p => p.StudentId == student.Id).OrderByDescending(p => p.StartDate).ToListAsync();
-        form.Periods = new List<AdvisorRow>();
+        form.Periods = new List<HistoryRow>();
         foreach (var period in periods)
         {
             var end = period.EndDate == null ? "devam ediyor" : period.EndDate.Value.ToString("d MMM yyyy");
             var kind = period.EndDate == null ? "Aktif" : ProgramPeriodRules.EndKindName(period.EndKind);
-            form.Periods.Add(new AdvisorRow { Period = $"{period.StartDate:d MMM yyyy} – {end}", Name = kind, IsCurrent = period.EndDate == null });
+            form.Periods.Add(new HistoryRow { Period = $"{period.StartDate:d MMM yyyy} – {end}", Name = kind, IsCurrent = period.EndDate == null });
         }
         form.StudentId = student.Id;
         form.StudentName = student.User.FullName;

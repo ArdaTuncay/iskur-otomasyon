@@ -6,7 +6,7 @@ public class StaffReportsViewModel
     public int? TermId { get; set; }                 // arşivden açıldıysa dönem; null ise bu ay
     public bool IsTerm => TermId != null;
     public string PeriodText { get; set; } = "";     // "Ekim 2026 · 1 – 8 Ekim · Tüm birimler"
-    public int TotalHours { get; set; }
+    public decimal TotalHours { get; set; }
     public int WorkingStudents { get; set; }
     public int LateCount { get; set; }
     public int AbsenceCount { get; set; }
@@ -22,7 +22,7 @@ public class ReportRow
 {
     public string Name { get; set; } = "";
     public int WorkedDays { get; set; }
-    public int Hours { get; set; }
+    public decimal Hours { get; set; }
     public int LateCount { get; set; }
     public int Absences { get; set; }
 }

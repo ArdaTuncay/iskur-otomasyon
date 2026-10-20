@@ -8,6 +8,6 @@ public class AdvisorFormViewModel
     public int AdvisorUserId { get; set; }            // formda seçilen; güncel danışman varsa o seçili gelir
 
     public List<User> Options { get; set; } = new();  // bölümün danışmanları ve bölüm başkanı
-    public List<AdvisorRow> Advisors { get; set; } = new();
+    public List<HistoryRow> Advisors { get; set; } = new();
     public string? Error { get; set; }
 }

@@ -8,25 +8,39 @@ public class AbsenceAndRequestRulesTests
 {
     private static readonly DateOnly Today = new(2026, 10, 13);
 
-    private static WorkDaySelection Approved(DateOnly date) => new() { WorkDate = date, Status = ApprovalStatus.Approved };
+    // Onaylı planın bir günü; plan bir ay önce onaylanmış (onaydan sonraki günler devamsızlık sayılabilir)
+    private static PlanDay Approved(DateOnly date, DateTime? decidedAt = null, bool attended = false)
+    {
+        var plan = new MonthlyPlan { Status = ApprovalStatus.Approved, DecidedAt = decidedAt ?? new DateTime(2026, 9, 1) };
+        return new PlanDay { WorkDate = date, MonthlyPlan = plan, Attendance = attended ? new Attendance() : null };
+    }
 
     [Fact]
     public void CountAbsences_counts_only_unexcused_past_days()
     {
-        var attended = Today.AddDays(-6);
-        var absent = Today.AddDays(-5);
         var holiday = Today.AddDays(-4);
         var onLeave = Today.AddDays(-1);
-        var selections = new List<WorkDaySelection> { Approved(attended), Approved(absent), Approved(holiday), Approved(onLeave), Approved(Today) };
+        var days = new List<PlanDay>
+        {
+            Approved(Today.AddDays(-6), attended: true), Approved(Today.AddDays(-5)), Approved(holiday), Approved(onLeave), Approved(Today)
+        };
 
         var count = AbsenceRules.CountAbsences(
-            selections,
-            new List<Attendance> { new() { WorkDate = attended } },
+            days,
             new List<Holiday> { new() { StartDate = holiday, EndDate = holiday } },
             new List<AbsenceRequest> { new() { StartDate = onLeave, EndDate = onLeave } },
             Today);
 
-        Assert.Equal(1, count);   // sadece "absent"; bugün henüz devamsızlık sayılmaz
+        Assert.Equal(1, count);   // sadece -5. gün; bugün henüz devamsızlık sayılmaz
+    }
+
+    [Fact]
+    public void Days_before_mid_month_approval_are_not_absences()
+    {
+        // Plan 10 Ekim'de onaylandı: 8 Ekim sayılmaz, 12 Ekim sayılır
+        var decided = new DateTime(2026, 10, 10, 9, 0, 0, DateTimeKind.Utc);
+        var days = new List<PlanDay> { Approved(new DateOnly(2026, 10, 8), decided), Approved(new DateOnly(2026, 10, 12), decided) };
+        Assert.Equal(1, AbsenceRules.CountAbsences(days, new(), new(), Today));
     }
 
     [Fact]

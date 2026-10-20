@@ -3,8 +3,8 @@ namespace IskurOtomasyon.Models;
 // Personel Onaylar sayfasının göstereceği veriler: controller doldurur, view sadece gösterir. Tablo değildir.
 public class StaffApprovalsViewModel
 {
-    public string Tab { get; set; } = "day";          // "day" (gün seçimleri) ya da "request" (izin / mazeret)
-    public int PendingDayCount { get; set; }          // sekme başlığındaki sayılar: bekleyen satır sayısı
+    public string Tab { get; set; } = "plan";         // "plan" (aylık planlar) ya da "request" (izin / mazeret)
+    public int PendingPlanCount { get; set; }         // sekme başlığındaki sayılar: bekleyen satır sayısı
     public int PendingRequestCount { get; set; }
     public List<ApprovalRow> Rows { get; set; } = new();
     public string? Notice { get; set; }               // örn. başka bir personel kaydı değiştirmişse uyarı
@@ -15,8 +15,7 @@ public class StaffApprovalsViewModel
     public List<int> ApprovableIds => ApprovableRows.SelectMany(r => r.Ids).ToList();
 }
 
-// Listedeki bir satır. Gün seçimlerinde bir öğrencinin bir haftadaki günleri tek satırdır (Ids birden fazla olabilir),
-// izin/mazeret talebinde her talep bir satırdır.
+// Listedeki bir satır: bir aylık plan ya da bir izin/mazeret talebi (Ids tek kayıt; toplu onay için liste).
 public class ApprovalRow
 {
     public List<int> Ids { get; set; } = new();
@@ -27,7 +26,8 @@ public class ApprovalRow
     public string Title { get; set; } = "";
     public string Note { get; set; } = "";
     public ApprovalStatus Status { get; set; }
-    public bool CanUndo { get; set; }                 // girişi (Attendance) olan günün kararı geri alınamaz
+    public bool CanUndo { get; set; }                 // girişi (Attendance) olan planın kararı geri alınamaz
     public bool HasAttachment { get; set; }           // sadece talepler için: öğrenci belge eklediyse
-    public bool IsExpired { get; set; }               // bekleyen ama günü geçmiş seçim: onaylanamaz, sadece reddedilir
+    public bool IsExpired { get; set; }               // bekleyen ama ayı geçmiş plan: onaylanamaz, sadece reddedilir
+    public bool NeedsReason { get; set; }             // plan reddedilirken gerekçe zorunlu (gerekçe kutusu gösterilir)
 }
