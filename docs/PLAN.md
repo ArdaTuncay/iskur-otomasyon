@@ -46,7 +46,7 @@ Kararlar (20 Ekim): öğrenci görev durumunu görür, notları görmez; Fakült
 3. E3 · Devamsızlık bildirimi: danışman → bölüm başkanı → dekanlık, sistem içi liste ve e-posta: bitti.
 4. E4 · İlişik kesme karar kaydı (Fakülte Yönetimi, gerekçe zorunlu): bitti.
 
-**F · Raporlar ve filtreler** (şu an)
+**F · Raporlar ve filtreler** (bitti: `/Staff/Reports/Lists`, 11 rapor + ay sonu dökümü, filtreler ekranda ve CSV'de aynı)
 Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtreleri ekranda ve CSV'de, ay sonu dökümü, geçmiş ay ve yıllar, yıllık görünüm.
 
 **G · Güvenlik ve teslim**

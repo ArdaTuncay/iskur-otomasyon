@@ -1,0 +1,97 @@
+@model ReportListViewModel
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Filtreli raporlar";
+    var f = Model.Filter;
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Filtreli raporlar</h1>
+        <p>@Model.Title · @(f.Month == null ? f.Year.ToString() : new DateOnly(f.Year, f.Month.Value, 1).ToString("MMMM yyyy")) · @Model.Table.Rows.Count satır</p>
+    </div>
+    @if (User.IsInRole("Staff"))
+    {
+        <a class="btn btn--outline units-header__add" asp-controller="StaffReports" asp-action="Index">Aylık özet</a>
+    }
+</header>
+
+@* Tasarımda yok (gereksinim §7): Öğrenciler sayfasındaki filtre çubuğuyla aynı bileşen. Tek GET formu; "CSV indir"
+   aynı alanları Csv adresine gönderir, böylece ekran ve dosya aynı filtreyi kullanır. *@
+<form method="get" asp-controller="StaffReportLists" asp-action="Index" class="filter-bar">
+    <select name="report" aria-label="Rapor" class="filter-bar__search">
+        @foreach (var report in Model.Reports)
+        {
+            <option value="@report.Key" selected="@(report.Key == f.Report)">@report.Title</option>
+        }
+    </select>
+    <input type="number" name="year" value="@f.Year" min="2000" max="2100" aria-label="Yıl" class="filter-bar__education" />
+    <select name="month" aria-label="Ay" class="filter-bar__education">
+        <option value="">Tüm yıl</option>
+        @for (var m = 1; m <= 12; m++)
+        {
+            <option value="@m" selected="@(m == f.Month)">@(new DateOnly(2026, m, 1).ToString("MMMM"))</option>
+        }
+    </select>
+    @if (Model.CanFilterDepartment)
+    {
+        <select name="departmentId" aria-label="Bölüm" class="filter-bar__department">
+            <option value="">Tüm bölümler</option>
+            @foreach (var department in Model.Departments)
+            {
+                <option value="@department.Id" selected="@(department.Id == f.DepartmentId)">@department.Name</option>
+            }
+        </select>
+    }
+    <select name="advisorId" aria-label="Danışman" class="filter-bar__department">
+        <option value="">Tüm danışmanlar</option>
+        @foreach (var advisor in Model.Advisors)
+        {
+            <option value="@advisor.Id" selected="@(advisor.Id == f.AdvisorId)">@advisor.FullName</option>
+        }
+    </select>
+    <input type="search" name="student" value="@f.Student" aria-label="Öğrenci" placeholder="Öğrenci adı veya no" class="filter-bar__unit" />
+    <select name="status" aria-label="Program durumu" class="filter-bar__education">
+        <option value="">Aktif ve pasif</option>
+        <option value="1" selected="@(f.Status == 1)">Aktif</option>
+        <option value="2" selected="@(f.Status == 2)">Pasif</option>
+    </select>
+    @if (f.Report == "advisor-tasks")
+    {
+        <select name="task" aria-label="Görev durumu" class="filter-bar__education">
+            <option value="">Tüm görevler</option>
+            <option value="1" selected="@(f.Task == 1)">Tamamlanmayan</option>
+            <option value="2" selected="@(f.Task == 2)">Tamamlanan</option>
+        </select>
+    }
+    <button type="submit" class="btn">Göster</button>
+    <button type="submit" class="btn btn--outline" formaction="@Url.Action("Csv", "StaffReportLists")">CSV indir</button>
+</form>
+
+<section class="card dashboard-list">
+    @if (Model.Table.Rows.Count == 0)
+    {
+        <p class="dashboard-empty">Bu filtrelerle kayıt yok</p>
+    }
+    else
+    {
+        <div class="table-scroll">
+            <table class="data-table">
+                <thead><tr>@foreach (var column in Model.Table.Columns) { <th>@column</th> }</tr></thead>
+                <tbody>
+                    @foreach (var row in Model.Table.Rows)
+                    {
+                        <tr>
+                            <td class="data-table__strong">@row[0]</td>
+                            @for (var i = 1; i < row.Length; i++) { <td>@row[i]</td> }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    @if (Model.Table.Note != null)
+    {
+        <p class="settings-muted">@Model.Table.Note</p>
+    }
+</section>

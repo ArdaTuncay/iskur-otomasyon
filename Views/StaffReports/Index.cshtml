@@ -12,6 +12,8 @@
         <p>@Model.PeriodText</p>
     </div>
     <div class="reports-actions">
+        @* Tasarımda yok (gereksinim §7): filtreli raporlara geçiş *@
+        <a class="btn btn--outline reports-actions__button" asp-controller="StaffReportLists" asp-action="Index">Filtreli raporlar</a>
         @* Tasarımdaki adlar korundu: ilki CSV indirir, ikincisi yazdır penceresini açar *@
         <a class="btn btn--outline reports-actions__button" asp-controller="StaffReports" asp-action="Csv" asp-route-termId="@Model.TermId">Excel olarak indir</a>
         <button type="button" class="btn reports-actions__button" id="printButton">PDF olarak indir</button>
