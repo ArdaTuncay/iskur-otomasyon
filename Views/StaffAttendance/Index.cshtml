@@ -7,7 +7,7 @@
 <header class="units-header">
     <div class="units-header__text">
         <h1 class="page-title">Devam kayıtları</h1>
-        <p>@Model.StudentName · onaylı plan günleri. Düzeltmeler nedeni ve düzelten kişiyle saklanır.</p>
+        <p>@Model.StudentName · onaylı plan günleri. @(Model.CanCorrect ? "Düzeltmeler nedeni ve düzelten kişiyle saklanır." : "Salt okunur; düzeltmeyi Fakülte Yönetimi yapar.")</p>
     </div>
     @if (Model.Saved)
     {
@@ -59,7 +59,7 @@
     {
         <div class="table-scroll">
             <table class="data-table">
-                <thead><tr><th>Tarih</th><th>Vardiya</th><th>Giriş</th><th>Çıkış</th><th>Durum</th><th></th></tr></thead>
+                <thead><tr><th>Tarih</th><th>Vardiya</th><th>Giriş</th><th>Çıkış</th><th>Durum</th>@if (Model.CanCorrect) { <th></th> }</tr></thead>
                 <tbody>
                     @foreach (var day in Model.Days)
                     {
@@ -69,7 +69,10 @@
                             <td>@day.CheckIn</td>
                             <td>@day.CheckOut</td>
                             <td><span class="chip chip--compact @day.ChipClass">@day.Status@(day.IsCorrected ? " · düzeltildi" : "")</span></td>
-                            <td><a class="text-link" asp-controller="StaffAttendance" asp-action="Index" asp-route-id="@Model.StudentId" asp-route-day="@day.PlanDayId">Düzelt</a></td>
+                            @if (Model.CanCorrect)
+                            {
+                                <td><a class="text-link" asp-controller="StaffAttendance" asp-action="Index" asp-route-id="@Model.StudentId" asp-route-day="@day.PlanDayId">Düzelt</a></td>
+                            }
                         </tr>
                     }
                 </tbody>

@@ -11,6 +11,8 @@
 
 @* Tasarımda yok (gereksinim §5): Profil ve İzin / Mazeret sayfalarının bileşenleriyle yapıldı *@
 <section class="card profile-list">
+    <div class="profile-row"><span class="profile-row__label">Planlanan (bu katılım dönemi)</span><span class="profile-row__value">@Model.Planned</span></div>
+    <div class="profile-row"><span class="profile-row__label">Gerçekleşen</span><span class="profile-row__value">@Model.Actual</span></div>
     <div class="profile-row"><span class="profile-row__label">Devamsızlık (bu katılım dönemi)</span><span class="profile-row__value">@Model.Absences</span></div>
     @if (Model.Warning != null)
     {

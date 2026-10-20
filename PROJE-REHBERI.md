@@ -201,7 +201,7 @@ Gereksinim gereği haftalık gün seçiminin yerine **aylık plan** geldi (tasar
 ## Öğrenci Devam kayıtlarım (`/Student/Attendance`, D4)
 
 Tasarımda yok (gereksinim §5); Profil'deki "Devam kayıtlarım" bağlantısıyla açılır, Profil ve İzin / Mazeret sayfalarının bileşenleriyle yapıldı.
-- **Özet:** bu katılım dönemindeki devamsızlık ("1 / 5 gün", yarım gün 0,5) ve varsa uyarı çipi (Genel Bakış ile aynı kural, `StudentStandings`).
+- **Özet:** bu katılım dönemindeki planlanan ve gerçekleşen gün/saat ("5 gün · 35 saat" / "2 gün · 14 saat"; gereksinim §2.4), devamsızlık ("1 / 5 gün", yarım gün 0,5) ve varsa uyarı çipi (Genel Bakış ile aynı kural, `StudentStandings`).
 - **Plan günleri:** personelin düzeltme sayfasıyla aynı liste (`AttendanceDays`): tarih, vardiya, giriş, çıkış, durum; düzeltilen günde "düzeltildi" notu. Öğrenci giriş yapan kullanıcıdan bulunur; pasif öğrenci de görebilir.
 
 ## Öğrenci Görevlerim (`/Student/Tasks`, E2)
@@ -331,7 +331,7 @@ Tasarımda yok (gereksinim §8). Öğrenciler > detay panelindeki "Görevler ve 
 
 ## Devam kaydı düzeltme (`/Staff/Students/{id}/Attendance`, D3)
 
-Tasarımda yok (gereksinim §6), yalnız Fakülte Yönetimi. Öğrenciler > detay panelindeki "Devam kayıtları" bağlantısıyla açılır.
+Tasarımda yok (gereksinim §6). Öğrenciler > detay panelindeki "Devam kayıtları" bağlantısıyla açılır. Fakülte Yönetimi düzeltir; bölüm başkanı ve danışman kendi kapsamlarındaki öğrencinin kayıtlarını **salt okur** (G3: gereksinim §2.2–2.3 "devam durumunu takip etme"; düzeltme formu ve POST yalnız `Staff`).
 - **Plan günleri tablosu:** öğrencinin güncel katılım dönemindeki onaylı plan günleri, bugüne kadar, en yeni önce (en fazla 40): tarih, vardiya, giriş, çıkış, durum çipi (`Data/AttendanceDays.cs`; durumlar devamsızlık kuralıyla aynı) ve "Düzelt".
 - **Düzeltme formu:** "Düzelt" sayfayı `?day=` ile açar; giriş saati (zorunlu), çıkış saati (isteğe bağlı), neden (zorunlu). Kayıt yoksa (öğrenci geldi ama okutamadı) yeni devam kaydı açılır. Çıkış girilirse saat QR'daki gibi vardiyanın saatidir (tam gün 7, yarım gün 3,5); geç giriş yeniden hesaplanır. Saatler yerel girilir, UTC saklanır.
 - **Güvenlik:** plan günü bu öğrencinin **onaylı** planından olmalı (formdaki kimliğe güvenilmez; başka öğrencinin günü "Listeden bir gün seçin." hatası verir).

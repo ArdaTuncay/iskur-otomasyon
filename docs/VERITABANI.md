@@ -1,6 +1,6 @@
 # Veritabanı Tasarımı
 
-Yeni gereksinimlere (`docs/GEREKSINIMLER.md` §9) göre hedef şema. SQL Server, EF Core Code First. Şemanın tamamı burada; migration'lar aşama aşama eklenir (Bölüm 6). Durum: 20 Ekim 2026'da onaylandı; `RolesAndProfile` (B1), `StudentUnitOptional` (B4), `MonthlyPlans` ve `PlanSwitch` (C), `LeaveAllowance` (D1), `AdvisorTasks` (E1) uygulandı.
+Gereksinimlere (`docs/GEREKSINIMLER.md` §9) göre şemanın **son hâli** (G3). SQL Server, EF Core Code First. 20 Ekim 2026'da onaylandı; Bölüm 6'daki bütün migration'lar uygulandı ve şema bu belgeyle aynıdır (kaynak: `Models/`, `Data/AppDbContext.cs`, `Migrations/`).
 
 **Özet:** 21 tablo. İlk sürümün 12 tablosundan 3'ü aynen kalır, 2'sine küçük kural eklenir, 6'sı değişir, 1'i (`WorkDaySelections`) kalkar; 10 tablo yeni.
 
@@ -546,7 +546,7 @@ Yerine `MonthlyPlans` + `PlanDays` geliyor. Neden: onay artık ay bazında ve g�
 | HolidayKind | OfficialHoliday, Exemption | Holidays |
 | WorkShift (yeni) | Full, Morning, Afternoon | PlanDays |
 | ProgramEndKind (yeni) | Completed, Left, Dismissed | ProgramPeriods |
-| ReportStatus (yeni) | AtHead, AtDean, Closed | AbsenceReports |
+| ReportStatus (yeni) | AtDepartmentHead, AtDean, Closed | AbsenceReports |
 
 ## 5. Dokümanla eşleşme
 
@@ -578,11 +578,11 @@ Yerine `MonthlyPlans` + `PlanDays` geliyor. Neden: onay artık ay bazında ve g�
 | 5. İzin, onay ve düzeltme geçmişi | Kararlar AuditLogs'ta öğrenciye bağlı; düzeltmeler AttendanceCorrections'ta |
 | 6. Ayrılan öğrencinin kaydı silinmez | Katılım dönemi kapanır (EndKind), FK'ler `Restrict` |
 | 7. Mükerrer kayıt engeli | Benzersiz indeksler: öğrenci no, sicil no, T.C., plan (öğrenci+ay), plan günü, devam (plan günü) |
-| 8. Yedekleme ve kurtarma | Aşama G: yedekleme ve geri yükleme betiği |
+| 8. Yedekleme ve kurtarma | `yedekle.ps1` (BACKUP … WITH CHECKSUM) ve `geri-yukle.ps1` (asıl veritabanına ya da ayrı bir kopyaya geri yükleme) |
 
 ## 6. Aşamalara göre migration'lar
 
-| Aşama | Migration (geçici ad) | İçerik |
+| Aşama | Migration | İçerik |
 |---|---|---|
 | B1 | `RolesAndProfile` (uygulandı) | Users: yeni rol değerleri, DepartmentId, giriş indeksleri; Departments ve Units ad benzersizliği; Students: NationalId, Iban, EnrollmentYear, RegisteredAt; ProgramPeriods; AdvisorAssignments; AuditLogs.StudentId |
 | B4 | `StudentUnitOptional` (uygulandı) | Students.UnitId boş bırakılabilir |
@@ -591,20 +591,19 @@ Yerine `MonthlyPlans` + `PlanDays` geliyor. Neden: onay artık ay bazında ve g�
 | D | `LeaveAllowance` (uygulandı; eski açıklama gerekçeye taşınır, süre plan günlerinden hesaplanır) | AbsenceRequests: Reason, DurationDays, Description isteğe bağlı; AttendanceCorrections |
 | E | `AdvisorTasks` (uygulandı) | StudentTasks, TaskUpdates, StudentNotes, AbsenceReports |
 
-F ve G aşamalarında şema değişikliği beklenmiyor.
+F ve G aşamalarında şema değişmedi.
 
-**Geçiş notları** (her biri ilgili aşamada onayına sunulacak):
+**Geçiş notları:**
 - **B1 (yapıldı):** mevcut öğrencilere aktif dönemin başından birer açık katılım dönemi açıldı, böylece aktif kaldılar. `RegisteredAt` boş olduğu için B5'ten sonra ilk girişte kayıt formunu dolduracaklar.
-- **C:** öğrencilerin mevcut birimi (`Students.UnitId`) migration içinde `UnitAssignments`'a kopyalanır, sonra sütun kaldırılır. Bu, şema değil veri kopyalama işidir.
-- **C:** ilk sürümün gün seçimleri ve devam kayıtları yeni yapıya taşınmaz (sadece örnek veri). Migration bu iki tabloyu boşaltır, örnek veri seeder'dan yeniden gelir. `kurulum.ps1` zaten veritabanını sıfırdan kurar.
+- **C1 (yapıldı):** öğrencilerin mevcut birimi (`Students.UnitId`) migration içinde `UnitAssignments`'a kopyalandı, C2'de sütun kaldırıldı. Bu, şema değil veri kopyalama işidir.
+- **C2 (yapıldı):** ilk sürümün gün seçimleri ve plan gününe bağlanamayan devam kayıtları taşınmadı (sadece örnek veriydi); örnek veri seeder'dan yeniden gelir, `kurulum.ps1` veritabanını sıfırdan kurar.
+- **D1 (yapıldı):** eski taleplerin açıklaması gerekçeye taşındı, süreleri plan günlerinden hesaplandı.
 
-## 7. İlgili aşamada sorulacaklar
+## 7. Verilen kararlar
 
-- **B:** "Kayıt yılı" üniversiteye kayıt yılı mı? (Öneri: evet; programa katılım zaten `ProgramPeriods`'ta.)
-- **B:** Öğrenci profilde hangi alanları değiştirebilir? (Öneri: telefon, e-posta, IBAN; T.C. ve ad soyadı yalnızca Fakülte Yönetimi değiştirir.)
-- **B:** Pasif öğrenci giriş yapabilir mi? (Öneri: evet, yalnızca geçmişini görür.)
-- **C:** `PlanOpenDay`–`PlanCloseDay` varsayılanları. Onaylı plan bu süre içinde değişirse yeniden onaya düşer mi? (Öneri: evet.)
-- **C:** Ayın başındaki ve sonundaki yarım haftalarda haftalık kural nasıl uygulanır? Dönem arasında plan yapılabilir mi?
-- **C:** Birim değişirse ileri tarihli plan günleri yeni birime mi geçer?
-- **D:** Mazeret haktan düşer mi (öneri: evet)? Uyarı eşikleri ve devamsızlık sınırı varsayılanları, sağlık raporunda belge zorunlu mu?
-- **E:** Öğrenci danışman notlarını görür mü? (Öneri: görev durumunu görür, notları görmez.)
+Aşamalarda sorulan sorular ve cevapları (ayrıntı ve nedenler `docs/PLAN.md` > Kararlar'da):
+
+- **B:** "Kayıt yılı" üniversiteye kayıt yılıdır. Öğrenci profilde telefon, e-posta ve IBAN'ı değiştirir; T.C., ad, numara, bölüm ve kayıt yılı yalnız Fakülte Yönetimi'nde. Pasif öğrenci giriş yapıp geçmişini görür; plan giremez, QR okutamaz, talep gönderemez.
+- **C:** Plan girme günleri ayın 15'i–25'i (Ayarlar). Sonraki ayın planı bu sürede onaylı olsa da düzeltilebilir ve yeniden onaya düşer (`Pending`). Ayın başındaki/sonundaki yarım haftalarda en az gün aranmaz, en fazla günde komşu ayın planı da sayılır; dönem dışındaki günler seçilemez. Birim değişince gönderilmiş planların günleri ve girişler plan anındaki birimde kalır, yeni planlar yeni birime yazılır.
+- **D:** Mazeret izin hakkından düşer, sağlık raporu düşmez. İzin hakkı katılım dönemi başına 10 gün (2 gün kala uyarı), devamsızlık sınırı katılım dönemi başına 5 gün (4. günde uyarı). Sağlık raporunda belge zorunlu değil.
+- **E:** Öğrenci görevlerini ve durumunu görür, danışman notlarını görmez. Fakülte Yönetimi görev ve notları salt okunur görür; yazan yalnız öğrencinin güncel danışmanıdır.

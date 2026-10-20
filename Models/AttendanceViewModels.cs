@@ -9,6 +9,7 @@ public class AttendanceFormViewModel
     public List<AttendanceDayRow> Days { get; set; } = new();
     public List<CorrectionRow> Corrections { get; set; } = new();
     public bool Saved { get; set; }
+    public bool CanCorrect { get; set; }                // yalnız Fakülte Yönetimi düzeltir; diğerleri okur
 
     // Düzeltme formu: listeden seçilen plan günü ve yeni saatler
     public int? PlanDayId { get; set; }
@@ -22,6 +23,8 @@ public class AttendanceFormViewModel
 public class StudentAttendanceViewModel
 {
     public string Absences { get; set; } = "";          // "1 / 5 gün"
+    public string Planned { get; set; } = "";           // "5 gün · 35 saat" (onaylı plan günleri, bu katılım dönemi)
+    public string Actual { get; set; } = "";            // "2 gün · 14 saat" (çıkışı yapılmış günler)
     public string? Warning { get; set; }
     public string WarningChip { get; set; } = "";
     public List<AttendanceDayRow> Days { get; set; } = new();

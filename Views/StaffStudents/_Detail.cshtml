@@ -58,6 +58,7 @@
         </div>
     }
     @* Tasarımda yok (gereksinim §8): görevler ve danışman notları; üç personel rolü de açar (yazma yalnız danışmanda) *@
+    <a class="text-link" asp-controller="StaffAttendance" asp-action="Index" asp-route-id="@s.Id">Devam kayıtları</a>
     <a class="text-link" asp-controller="StaffTasks" asp-action="Index" asp-route-id="@s.Id">Görevler ve notlar</a>
     @if (Model.IsAdvisorOfSelected)
     {
@@ -72,7 +73,6 @@
     {
         <a class="text-link" asp-controller="StaffStudentUnit" asp-action="Index" asp-route-id="@s.Id">@(s.Unit == "Atanmadı" ? "Birim ata" : "Birimi değiştir")</a>
         <a class="text-link" asp-controller="StaffStudentForm" asp-action="Edit" asp-route-id="@s.Id">Bilgileri düzenle</a>
-        <a class="text-link" asp-controller="StaffAttendance" asp-action="Index" asp-route-id="@s.Id">Devam kayıtları</a>
         <a class="text-link" asp-controller="StaffPersonalData" asp-action="Index" asp-route-id="@s.Id">Kişisel bilgileri göster</a>
         <a class="text-link" asp-controller="StaffProgram" asp-action="Index" asp-route-id="@s.Id">@(s.IsActive ? "Programdan çıkar" : "Programa yeniden başlat")</a>
     }

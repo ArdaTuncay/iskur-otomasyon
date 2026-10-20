@@ -10,7 +10,8 @@ namespace IskurOtomasyon.Controllers;
 // Fakülte Yönetimi'nin devam kaydı düzeltme sayfası (/Staff/Students/{id}/Attendance). Tasarımda yok (gereksinim §6):
 // onaylı plan günleri listelenir, bir gün seçilip giriş/çıkış saati nedeniyle düzeltilir. Öğrenci geldiği hâlde okutamadıysa
 // yeni devam kaydı açılır. Eski ve yeni değerler, neden ve düzelten kullanıcı AttendanceCorrections'ta saklanır, silinmez.
-[Authorize(Roles = "Staff")]
+// Bölüm başkanı ve danışman kendi kapsamlarındaki öğrencinin kayıtlarını salt okur (gereksinim §2.2, §2.3).
+[Authorize(Roles = "Staff,DepartmentHead,Advisor")]
 [Route("Staff/Students/{id:int}/Attendance")]
 public class StaffAttendanceController : Controller
 {
@@ -24,10 +25,12 @@ public class StaffAttendanceController : Controller
     [HttpGet("")]
     public async Task<IActionResult> Index(int id, int? day)
     {
-        var student = await _db.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.Id == id);
+        var visible = await StudentScope.ForAsync(_db, User);
+        var student = await visible.Include(s => s.User).FirstOrDefaultAsync(s => s.Id == id);
         if (student == null) return NotFound();
+        if (!User.IsInRole("Staff")) day = null;   // düzeltme formu yalnız Fakülte Yönetimi'ne
 
-        var form = new AttendanceFormViewModel { PlanDayId = day, Saved = TempData["AttendanceSaved"] != null };
+        var form = new AttendanceFormViewModel { PlanDayId = day, CanCorrect = User.IsInRole("Staff"), Saved = TempData["AttendanceSaved"] != null };
         var planDay = day == null ? null : await FindPlanDayAsync(id, day.Value);
         if (planDay?.Attendance != null)
         {
@@ -39,6 +42,7 @@ public class StaffAttendanceController : Controller
 
     [HttpPost("")]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Staff")]
     public async Task<IActionResult> Index(int id, AttendanceFormViewModel form)
     {
         var student = await _db.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.Id == id);
@@ -101,6 +105,7 @@ public class StaffAttendanceController : Controller
     {
         form.StudentId = student.Id;
         form.StudentName = student.User.FullName;
+        form.CanCorrect = User.IsInRole("Staff");
         form.Days = await AttendanceDays.LoadAsync(_db, student.Id);
         if (selected != null) form.SelectedDay = $"{selected.WorkDate:d MMMM dddd} · {PlanRules.ShiftName(selected.Shift)}";
 
