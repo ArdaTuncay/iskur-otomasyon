@@ -1,0 +1,37 @@
+@model StudentAttendanceViewModel
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Devam kayıtlarım";
+}
+
+<div class="qr-header">
+    <h1 class="page-title">Devam kayıtlarım</h1>
+    <p>Onaylı plan günleriniz ve QR giriş/çıkışlarınız.</p>
+</div>
+
+@* Tasarımda yok (gereksinim §5): Profil ve İzin / Mazeret sayfalarının bileşenleriyle yapıldı *@
+<section class="card profile-list">
+    <div class="profile-row"><span class="profile-row__label">Devamsızlık (bu katılım dönemi)</span><span class="profile-row__value">@Model.Absences</span></div>
+    @if (Model.Warning != null)
+    {
+        <div class="profile-row"><span class="profile-row__label">Uyarı</span><span class="chip chip--compact @Model.WarningChip">@Model.Warning</span></div>
+    }
+</section>
+
+<section class="card home-card activity">
+    <h2 class="card-title">Plan günleri</h2>
+    @if (Model.Days.Count == 0)
+    {
+        <p class="activity-empty">Henüz onaylı plan gününüz yok.</p>
+    }
+    @foreach (var day in Model.Days)
+    {
+        <div class="request-row">
+            <div class="request-row__text">
+                <span class="request-row__type">@day.DateText</span>
+                <span class="request-row__date">@day.Shift · giriş @day.CheckIn · çıkış @day.CheckOut@(day.IsCorrected ? " · düzeltildi" : "")</span>
+            </div>
+            <span class="chip @day.ChipClass">@day.Status</span>
+        </div>
+    }
+</section>
