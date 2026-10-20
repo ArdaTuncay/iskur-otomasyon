@@ -39,8 +39,7 @@ public class StaffProgramController : Controller
         var open = await _db.ProgramPeriods.FirstOrDefaultAsync(p => p.StudentId == id && p.EndDate == null);
         if (student == null || open == null) return NotFound();
 
-        form.Error = ProgramPeriodRules.ValidateEnd(open.StartDate, form.EndDate, form.EndKind, DateOnly.FromDateTime(DateTime.Now));
-        if (form.Error == null && form.EndReason?.Trim().Length > 500) form.Error = "Açıklama en fazla 500 karakter olabilir.";
+        form.Error = ProgramPeriodRules.ValidateEnd(open.StartDate, form.EndDate, form.EndKind, form.EndReason, DateOnly.FromDateTime(DateTime.Now));
         if (form.Error != null) return View("Form", await FillAsync(form, student));
 
         open.EndDate = form.EndDate;
@@ -49,7 +48,7 @@ public class StaffProgramController : Controller
         open.EndedByUserId = CurrentUser.Id(User);
         open.EndedAt = DateTime.UtcNow;
         var kind = ProgramPeriodRules.EndKindName(form.EndKind);
-        Audit.Add(_db, CurrentUser.Id(User), "Programdan çıkış", $"{TurkishText.Genitive(student.User.FullName)} programa katılımı bitti: {kind} ({form.EndDate:d MMMM yyyy})", student);
+        Audit.Add(_db, CurrentUser.Id(User), "Programdan çıkış", $"{TurkishText.Genitive(student.User.FullName)} programa katılımı bitti: {kind} ({form.EndDate:d MMMM yyyy}){ReasonText(open.EndReason)}", student);
         await _db.SaveChangesAsync();
 
         TempData["StudentSaved"] = $"Öğrencinin programa katılımı bitirildi ({kind}).";
@@ -93,4 +92,6 @@ public class StaffProgramController : Controller
         form.IsActive = periods.Any(p => p.EndDate == null);
         return form;
     }
+
+    private static string ReasonText(string? reason) => reason == null ? "" : $", gerekçe: {reason}";
 }

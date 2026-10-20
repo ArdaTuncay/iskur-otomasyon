@@ -36,7 +36,7 @@ Kararlar (20 Ekim): izin hakkı ve devamsızlık sınırı katılım dönemi ba�
 3. D3 · Devam kaydı düzeltme: Fakülte Yönetimi, neden + kullanıcı, geçmiş saklanır: bitti.
 4. D4 · Öğrencinin kendi devam listesi: bitti.
 
-**E · Danışman ve görev** (şu an)
+**E · Danışman ve görev** (bitti)
 Görevler (açıklama, atanma, hedef tarih, Tamamlandı/Tamamlanmadı), tarihli değerlendirme notları, devamsızlık bildirimi zinciri (danışman → bölüm başkanı → dekanlık), ilişik kesme karar kaydı, bölüm başkanının görev ve notları görmesi.
 
 Kararlar (20 Ekim): öğrenci görev durumunu görür, notları görmez; Fakülte Yönetimi görev ve notları salt okunur görür.
@@ -44,9 +44,9 @@ Kararlar (20 Ekim): öğrenci görev durumunu görür, notları görmez; Fakült
 1. E1 · Görevler ve notlar: şema (migration `AdvisorTasks`), danışman görev atar, değerlendirir, not ekler; bölüm başkanı ve Fakülte Yönetimi okur: bitti.
 2. E2 · Öğrencinin Görevlerim sayfası: bitti.
 3. E3 · Devamsızlık bildirimi: danışman → bölüm başkanı → dekanlık, sistem içi liste ve e-posta: bitti.
-4. E4 · İlişik kesme karar kaydı (Fakülte Yönetimi, gerekçe zorunlu).
+4. E4 · İlişik kesme karar kaydı (Fakülte Yönetimi, gerekçe zorunlu): bitti.
 
-**F · Raporlar ve filtreler**
+**F · Raporlar ve filtreler** (şu an)
 Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtreleri ekranda ve CSV'de, ay sonu dökümü, geçmiş ay ve yıllar, yıllık görünüm.
 
 **G · Güvenlik ve teslim**

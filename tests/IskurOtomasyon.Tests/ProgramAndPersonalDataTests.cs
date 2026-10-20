@@ -12,11 +12,12 @@ public class ProgramAndPersonalDataTests
     [Fact]
     public void End_needs_kind_and_date_between_start_and_today()
     {
-        Assert.Null(ProgramPeriodRules.ValidateEnd(Start, Today, ProgramEndKind.Completed, Today));
-        Assert.Equal("Bitiş türünü seçin.", ProgramPeriodRules.ValidateEnd(Start, Today, null, Today));
-        Assert.Equal("Bitiş türünü seçin.", ProgramPeriodRules.ValidateEnd(Start, Today, ProgramEndKind.Dismissed, Today));   // E'de gelir
-        Assert.Equal("Bitiş tarihi, başlangıçtan önce olamaz.", ProgramPeriodRules.ValidateEnd(Start, Start.AddDays(-1), ProgramEndKind.Left, Today));
-        Assert.Equal("Bitiş tarihi ileri bir tarih olamaz.", ProgramPeriodRules.ValidateEnd(Start, Today.AddDays(1), ProgramEndKind.Left, Today));
+        Assert.Null(ProgramPeriodRules.ValidateEnd(Start, Today, ProgramEndKind.Completed, null, Today));
+        Assert.Equal("Bitiş türünü seçin.", ProgramPeriodRules.ValidateEnd(Start, Today, null, null, Today));
+        Assert.Equal("İlişik kesmede karar gerekçesi zorunludur.", ProgramPeriodRules.ValidateEnd(Start, Today, ProgramEndKind.Dismissed, " ", Today));
+        Assert.Null(ProgramPeriodRules.ValidateEnd(Start, Today, ProgramEndKind.Dismissed, "Devamsızlık sınırı aşıldı, kurul kararı", Today));
+        Assert.Equal("Bitiş tarihi, başlangıçtan önce olamaz.", ProgramPeriodRules.ValidateEnd(Start, Start.AddDays(-1), ProgramEndKind.Left, null, Today));
+        Assert.Equal("Bitiş tarihi ileri bir tarih olamaz.", ProgramPeriodRules.ValidateEnd(Start, Today.AddDays(1), ProgramEndKind.Left, null, Today));
     }
 
     [Fact]

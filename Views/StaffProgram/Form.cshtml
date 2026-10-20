@@ -43,11 +43,13 @@
             </div>
             <div class="settings-pair">
                 <div class="settings-field student-form__wide">
-                    <label for="endReason">Açıklama (isteğe bağlı)</label>
-                    <input id="endReason" type="text" name="EndReason" maxlength="500" value="@Model.EndReason" />
+                    <label for="endReason">Açıklama / karar gerekçesi</label>
+                    <input id="endReason" type="text" name="EndReason" maxlength="@ProgramPeriodRules.MaxReasonLength" value="@Model.EndReason" />
                 </div>
             </div>
             <p class="settings-muted">Pasif öğrenci giriş yapıp geçmişini görebilir; gün seçemez, QR okutamaz, yeni talep gönderemez.</p>
+            @* Gereksinim §2.1: ilişik kesme kararını Fakülte Yönetimi verir ve kaydeder; sistem yalnızca uyarır *@
+            <p class="settings-muted">İlişik kesildi: Fakülte Yönetimi'nin kararıdır, gerekçe zorunludur ve işlem kaydına yazılır. Açıklama diğer türlerde isteğe bağlıdır.</p>
             @if (Model.Error != null)
             {
                 <div class="form-message form-message--error" role="alert">@Model.Error</div>
