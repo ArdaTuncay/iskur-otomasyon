@@ -6,7 +6,7 @@ public class StudentHomeViewModel
     public string FirstName { get; set; } = "";
     public string Initials { get; set; } = "";
     public string DepartmentName { get; set; } = "";
-    public string UnitName { get; set; } = "";
+    public string? UnitName { get; set; }   // birimi atanmamışsa boş
 
     // Bugün kartı
     public DateOnly Today { get; set; }

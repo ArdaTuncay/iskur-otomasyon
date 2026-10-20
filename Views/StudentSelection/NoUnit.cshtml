@@ -1,0 +1,12 @@
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Çalışma Günü Seçimi";
+}
+
+@* Tasarımda yok (kullanıcı onayıyla): birimi henüz atanmamış öğrenci gün seçemez, çünkü kontenjan birime göre sayılır *@
+<div class="selection-header">
+    <h1 class="page-title">Çalışma Günü Seçimi</h1>
+</div>
+<div class="notice notice--warning" role="status">
+    Biriminiz henüz atanmadı. Fakülte Yönetimi biriminizi atadığında çalışma günlerinizi seçebilirsiniz.
+</div>

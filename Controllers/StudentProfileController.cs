@@ -50,7 +50,7 @@ public class StudentProfileController : Controller
             FullName = student.User.FullName,
             StudentNo = student.User.LoginNo,
             Department = student.Department.Name,
-            Unit = student.Unit.Name,
+            Unit = student.Unit?.Name ?? "Atanmadı",
             EducationType = student.EducationType == EducationType.First ? "1. Öğretim" : "2. Öğretim",
             TermName = term?.Name ?? "",
             WorkHours = $"{rules.WorkStart:HH:mm}–{rules.WorkEnd:HH:mm}",

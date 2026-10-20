@@ -369,7 +369,7 @@ namespace IskurOtomasyon.Migrations
                     b.Property<DateTime?>("RegisteredAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("UnitId")
+                    b.Property<int?>("UnitId")
                         .HasColumnType("int");
 
                     b.Property<int>("UserId")
@@ -684,8 +684,7 @@ namespace IskurOtomasyon.Migrations
                     b.HasOne("IskurOtomasyon.Models.Unit", "Unit")
                         .WithMany()
                         .HasForeignKey("UnitId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("IskurOtomasyon.Models.User", "User")
                         .WithMany()

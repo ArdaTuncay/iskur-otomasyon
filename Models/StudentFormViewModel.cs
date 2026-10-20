@@ -11,10 +11,8 @@ public class StudentFormViewModel
     public string? Email { get; set; }
     public int DepartmentId { get; set; }
     public EducationType EducationType { get; set; } = EducationType.First;
-    public int UnitId { get; set; }
 
     public List<Department> Departments { get; set; } = new();
-    public List<Unit> Units { get; set; } = new();
     public string? Error { get; set; }
 }
 

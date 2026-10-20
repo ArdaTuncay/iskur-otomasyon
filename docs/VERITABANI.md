@@ -585,7 +585,7 @@ Yerine `MonthlyPlans` + `PlanDays` geliyor. Neden: onay artık ay bazında ve g�
 | Aşama | Migration (geçici ad) | İçerik |
 |---|---|---|
 | B1 | `RolesAndProfile` (uygulandı) | Users: yeni rol değerleri, DepartmentId, giriş indeksleri; Departments ve Units ad benzersizliği; Students: NationalId, Iban, EnrollmentYear, RegisteredAt; ProgramPeriods; AdvisorAssignments; AuditLogs.StudentId |
-| B4 | `StudentUnitOptional` | Students.UnitId boş bırakılabilir |
+| B4 | `StudentUnitOptional` (uygulandı) | Students.UnitId boş bırakılabilir |
 | C | `MonthlyPlans` | MonthlyPlans, PlanDays, UnitAssignments (Students.UnitId kalkar), Attendances yeni yapı, Terms vize/final tarihleri, WorkDaySelections kalkar |
 | D | `LeaveAllowance` | AbsenceRequests: Reason, DurationDays, Description isteğe bağlı; AttendanceCorrections |
 | E | `AdvisorTasks` | StudentTasks, TaskUpdates, StudentNotes, AbsenceReports |

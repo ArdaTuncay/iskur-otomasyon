@@ -1,0 +1,39 @@
+@model UnitFormViewModel
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Birim ata";
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Birim ata</h1>
+        <p>@Model.StudentName için çalışacağı birimi seçin.</p>
+    </div>
+</header>
+
+@* Tasarımda yok (kullanıcı onayıyla): danışman atama formuyla aynı bileşenler *@
+<form asp-controller="StaffStudentUnit" asp-action="Index" asp-route-id="@Model.StudentId" method="post" class="card student-form">
+    <div class="dashboard-line"><span>Güncel birim</span><strong>@Model.CurrentUnit</strong></div>
+    <div class="settings-pair">
+        <div class="settings-field student-form__wide">
+            <label for="unit">Çalışacağı birim</label>
+            <select id="unit" name="UnitId">
+                <option value="0">Seçin</option>
+                @foreach (var unit in Model.Units)
+                {
+                    <option value="@unit.Id" selected="@(unit.Id == Model.UnitId)">@unit.Name</option>
+                }
+            </select>
+        </div>
+    </div>
+    <p class="settings-muted">Birim değişirse yeni seçimler yeni birime yazılır; mevcut seçimler ve girişler eski biriminde kalır.</p>
+
+    @if (Model.Error != null)
+    {
+        <div class="form-message form-message--error" role="alert">@Model.Error</div>
+    }
+    <div class="student-form__actions">
+        <a class="btn btn--outline" asp-controller="StaffStudents" asp-action="Index" asp-route-id="@Model.StudentId">Vazgeç</a>
+        <button type="submit" class="btn">Kaydet</button>
+    </div>
+</form>

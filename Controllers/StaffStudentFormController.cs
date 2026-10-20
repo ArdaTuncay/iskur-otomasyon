@@ -40,7 +40,7 @@ public class StaffStudentFormController : Controller
         var password = TemporaryPassword.Create();
         var user = new User { Role = UserRole.Student, LoginNo = form.LoginNo!.Trim(), FullName = form.FullName!.Trim(), Email = EmailRules.Clean(form.Email) };
         user.PasswordHash = new PasswordHasher<User>().HashPassword(user, password);
-        var student = new Student { User = user, DepartmentId = form.DepartmentId, EducationType = form.EducationType, UnitId = form.UnitId };
+        var student = new Student { User = user, DepartmentId = form.DepartmentId, EducationType = form.EducationType };   // birim sonradan atanır
         _db.Students.Add(student);
         _db.ProgramPeriods.Add(new ProgramPeriod { Student = student, StartDate = DateOnly.FromDateTime(DateTime.Now) });   // bugün başlar: aktif
         Log("Öğrenci eklendi", $"{user.FullName} öğrenci olarak eklendi ({user.LoginNo})");
@@ -69,13 +69,11 @@ public class StaffStudentFormController : Controller
             LoginNo = student.User.LoginNo,
             Email = student.User.Email,
             DepartmentId = student.DepartmentId,
-            EducationType = student.EducationType,
-            UnitId = student.UnitId
+            EducationType = student.EducationType
         };
         return View("Form", await FillListsAsync(form));
     }
 
-    // Birim değişirse yeni seçimler yeni birime yazılır; mevcut seçimler ve girişler eski biriminde kalır
     [HttpPost("{id:int}/Edit")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, StudentFormViewModel form)
@@ -92,7 +90,6 @@ public class StaffStudentFormController : Controller
         student.User.Email = EmailRules.Clean(form.Email);
         student.DepartmentId = form.DepartmentId;
         student.EducationType = form.EducationType;
-        student.UnitId = form.UnitId;
         Log("Öğrenci güncellendi", $"{TurkishText.Genitive(student.User.FullName)} bilgileri güncellendi");
         await _db.SaveChangesAsync();
 
@@ -100,7 +97,7 @@ public class StaffStudentFormController : Controller
         return RedirectToAction("Index", "StaffStudents", new { id });
     }
 
-    // Biçim kuralları StudentFormRules'ta; numara başka bir öğrencide var mı ve bölüm/birim gerçekten var mı burada
+    // Biçim kuralları StudentFormRules'ta; numara başka bir öğrencide var mı ve bölüm gerçekten var mı burada
     private async Task<string?> ValidateAsync(StudentFormViewModel form, int? ownUserId)
     {
         var error = StudentFormRules.Validate(form.FullName, form.LoginNo, form.Email, form.EducationType);
@@ -112,15 +109,13 @@ public class StaffStudentFormController : Controller
             return "Bu numarayla kayıtlı başka bir öğrenci var.";
         }
         if (!await _db.Departments.AnyAsync(d => d.Id == form.DepartmentId)) return "Bölümü seçin.";
-        if (!await _db.Units.AnyAsync(u => u.Id == form.UnitId)) return "Birimi seçin.";
         return null;
     }
 
-    // Açılır listeler: bölümler kayıt sırasıyla, birimler Türkçe alfabe sırasıyla (Öğrenciler sayfasındaki gibi)
+    // Bölüm listesi kayıt sırasıyla (Öğrenciler sayfasındaki gibi)
     private async Task<StudentFormViewModel> FillListsAsync(StudentFormViewModel form)
     {
         form.Departments = await _db.Departments.OrderBy(d => d.Id).ToListAsync();
-        form.Units = (await _db.Units.ToListAsync()).OrderBy(u => u.Name, TurkishText.Comparer).ToList();
         return form;
     }
 

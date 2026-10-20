@@ -130,7 +130,7 @@ public static class SampleStudentsSeeder
     {
         db.WorkDaySelections.Add(new WorkDaySelection
         {
-            Student = student, Term = term, Unit = student.Unit, WorkDate = date, Status = status,
+            Student = student, Term = term, Unit = student.Unit!, WorkDate = date, Status = status,
             CreatedAt = DateTime.UtcNow.AddDays(-8),
             DecidedByUser = staff,
             DecidedAt = staff == null ? null : DateTime.UtcNow.AddDays(-7)
@@ -142,7 +142,7 @@ public static class SampleStudentsSeeder
     {
         db.Attendances.Add(new Attendance
         {
-            Student = student, Unit = student.Unit, WorkDate = date,
+            Student = student, Unit = student.Unit!, WorkDate = date,
             CheckInAt = date.ToDateTime(new TimeOnly(8, 56), DateTimeKind.Local).ToUniversalTime(),
             CheckOutAt = date.ToDateTime(new TimeOnly(16, 2), DateTimeKind.Local).ToUniversalTime()
         });

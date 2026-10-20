@@ -49,21 +49,10 @@
             </select>
         </div>
     </div>
-    <div class="settings-pair">
-        <div class="settings-field">
-            <label for="unit">Çalıştığı birim</label>
-            <select id="unit" name="UnitId">
-                <option value="0">Seçin</option>
-                @foreach (var unit in Model.Units)
-                {
-                    <option value="@unit.Id" selected="@(unit.Id == Model.UnitId)">@unit.Name</option>
-                }
-            </select>
-        </div>
-    </div>
-    @if (!Model.IsNew)
+    @* Birim bu formda değil: Fakülte Yönetimi öğrencinin detayından "Birim ata" ile sonradan atar *@
+    @if (Model.IsNew)
     {
-        <p class="settings-muted">Birim değişirse yeni seçimler yeni birime yazılır; mevcut seçimler ve girişler eski biriminde kalır.</p>
+        <p class="settings-muted">Çalışacağı birim, öğrenci eklendikten sonra öğrencinin detayından atanır.</p>
     }
 
     @if (Model.Error != null)

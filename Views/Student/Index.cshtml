@@ -24,7 +24,7 @@
     </div>
     <a asp-controller="StudentProfile" asp-action="Index" class="avatar" aria-label="Profil">@Model.Initials</a>
 </div>
-<p class="home-subtitle">@Model.DepartmentName · @Model.UnitName Birimi</p>
+<p class="home-subtitle">@Model.DepartmentName · @(Model.UnitName == null ? "Birim atanmadı" : Model.UnitName + " Birimi")</p>
 
 @if (Model.IsWorkDayToday)
 {

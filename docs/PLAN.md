@@ -15,7 +15,7 @@ Sistem küçük adımlarla ilerler. Bir aşamaya başlamadan önce kısa plan ya
 1. B1 · Şema: yeni alanlar, `ProgramPeriods`, `AdvisorAssignments`, migration `RolesAndProfile`: bitti.
 2. B2 · Personel rolleri: Fakülte Yönetimi'ne Kullanıcılar sayfası (bölüm başkanı ve danışman hesabı), girişte üç personel rolü, role göre yan menü, veri kapsamı sınıfı (`StudentScope`) ile süzülmüş Öğrenciler listesi (bölüm başkanı kendi bölümü, danışman kendi öğrencileri): bitti.
 3. B3 · Danışman atama: bölüm başkanı danışman atar ve değiştirir, geçmiş görünür: bitti. Kurulumda örnek bölüm başkanı ve danışman da açılır.
-4. B4 · Öğrenci ekleme ve birim: yeni öğrenci birimsiz eklenir (numara, ad, e-posta, bölüm, öğrenim türü, geçici şifre), birim ayrıca atanır. `Students.UnitId` boş bırakılabilir olur (ayrı küçük migration; 12 dosyayı etkiliyor). Birim geçmişi C'de tutulmaya başlar, çünkü birimi kullanan kodun çoğu orada yeniden yazılıyor.
+4. B4 · Öğrenci ekleme ve birim: yeni öğrenci birimsiz eklenir (numara, ad, e-posta, bölüm, öğrenim türü, geçici şifre), birim ayrıca atanır. `Students.UnitId` boş bırakılabilir olur (ayrı küçük migration; 12 dosyayı etkiliyor). Birim geçmişi C'de tutulmaya başlar, çünkü birimi kullanan kodun çoğu orada yeniden yazılıyor: bitti.
 5. B5 · İlk giriş kayıt formu ve profil: T.C., IBAN, telefon, kayıt yılı (doğrulamalı); profil düzenleme.
 6. B6 · Aktif/pasif ve kişisel veri: katılım dönemini bitirme ve yeniden başlatma, T.C./IBAN maskeleme, görüntüleme ve dışa aktarma kaydı. Bu adımda işlem kaydı yazan, dört controller'da tekrarlanan `Log` metotları da tek yerde toplanır.
 

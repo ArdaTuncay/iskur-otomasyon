@@ -20,8 +20,9 @@ public class Student
 
     public EducationType EducationType { get; set; }
 
-    public int UnitId { get; set; }
-    public Unit Unit { get; set; } = null!;
+    // Çalıştığı birim: Fakülte Yönetimi kayıttan sonra atar, atanana kadar boştur (gün seçimi yapılamaz)
+    public int? UnitId { get; set; }
+    public Unit? Unit { get; set; }
 
     // İlk girişteki kayıt formunda öğrenci doldurur; form tamamlanana kadar boştur
     [MaxLength(11)]

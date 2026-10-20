@@ -134,6 +134,7 @@
                 @* Tasarımda yok: öğrencinin bilgilerini düzenleme formu (yalnız Fakülte Yönetimi) *@
                 @if (Model.CanEdit)
                 {
+                    <a class="text-link" asp-controller="StaffStudentUnit" asp-action="Index" asp-route-id="@s.Id">@(s.Unit == "Atanmadı" ? "Birim ata" : "Birimi değiştir")</a>
                     <a class="text-link" asp-controller="StaffStudentForm" asp-action="Edit" asp-route-id="@s.Id">Bilgileri düzenle</a>
                 }
             </section>

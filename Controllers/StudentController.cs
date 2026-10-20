@@ -54,7 +54,7 @@ public class StudentController : Controller
             FirstName = student.User.FirstName,
             Initials = student.User.Initials,
             DepartmentName = student.Department.Name,
-            UnitName = student.Unit.Name,
+            UnitName = student.Unit?.Name,   // birimi atanmamışsa boş; view "Birim atanmadı" yazar
             Today = today,
             IsWorkDayToday = weekSelections.Any(s => s.WorkDate == today && s.Status == ApprovalStatus.Approved),
             TodayStatus = GetCheckStatus(todayAttendance),

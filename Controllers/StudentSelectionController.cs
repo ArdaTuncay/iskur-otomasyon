@@ -26,6 +26,7 @@ public class StudentSelectionController : Controller
     {
         var student = await GetStudentAsync();
         if (student == null) return Forbid();
+        if (student.Unit == null) return View("NoUnit");   // birimi atanmadan gün seçilemez (kontenjan birime göre)
 
         var week = await new SelectionWeekLoader(_db).LoadAsync(student);
         var model = new StudentSelectionViewModel
@@ -49,6 +50,7 @@ public class StudentSelectionController : Controller
     {
         var student = await GetStudentAsync();
         if (student == null) return Forbid();
+        if (student.Unit == null) return RedirectToAction("Index");   // sunucu da reddeder: birimi olmayan seçim gönderemez
         var requested = (selectedDates ?? new List<DateOnly>()).Distinct().ToList();
 
         // Transaction: işlemin hepsi birlikte kaydedilir ya da hiçbiri. Hata olursa (return) otomatik geri alınır.
@@ -96,7 +98,7 @@ public class StudentSelectionController : Controller
                 {
                     StudentId = student.Id,
                     TermId = week.Term.Id,
-                    UnitId = student.UnitId,
+                    UnitId = student.Unit!.Id,   // Submit, birimi olmayanı baştan geri çevirir
                     WorkDate = day.Date
                 });
             }
@@ -104,7 +106,7 @@ public class StudentSelectionController : Controller
             {
                 // Yeni satır açılmaz (aynı öğrenci + tarih tek satır olabilir), eski satır yeniden bekliyora döner
                 own.Status = ApprovalStatus.Pending;
-                own.UnitId = student.UnitId;
+                own.UnitId = student.Unit!.Id;
                 own.CreatedAt = DateTime.UtcNow;
                 own.DecidedByUserId = null;
                 own.DecidedAt = null;
