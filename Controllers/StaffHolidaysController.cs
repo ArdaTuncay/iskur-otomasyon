@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
@@ -71,7 +70,7 @@ public class StaffHolidaysController : Controller
 
     private void Log(string action, string detail)
     {
-        var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var userId = CurrentUser.Id(User);
         _db.AuditLogs.Add(new AuditLog { UserId = userId, Action = action, Detail = detail });
     }
 }

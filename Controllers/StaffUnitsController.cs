@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
@@ -48,7 +47,7 @@ public class StaffUnitsController : Controller
             return View("Index", model);
         }
 
-        var staffId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var staffId = CurrentUser.Id(User);
         _db.Units.Add(new Unit { Name = name, DailyQuota = newUnitQuota!.Value });
         _db.AuditLogs.Add(new AuditLog
         {
@@ -114,7 +113,7 @@ public class StaffUnitsController : Controller
     public async Task<IActionResult> Save(Dictionary<int, int> quotas)
     {
         var units = await _db.Units.ToListAsync();
-        var staffId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var staffId = CurrentUser.Id(User);
 
         // Önce hepsini kontrol et: biri bile sınır dışıysa hiçbir şey kaydedilmez
         foreach (var pair in quotas)

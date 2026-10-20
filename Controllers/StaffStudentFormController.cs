@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
@@ -39,7 +38,7 @@ public class StaffStudentFormController : Controller
         if (form.Error != null) return View("Form", await FillListsAsync(form));
 
         var password = TemporaryPassword.Create();
-        var user = new User { Role = UserRole.Student, LoginNo = form.LoginNo!.Trim(), FullName = form.FullName!.Trim(), Email = CleanEmail(form.Email) };
+        var user = new User { Role = UserRole.Student, LoginNo = form.LoginNo!.Trim(), FullName = form.FullName!.Trim(), Email = EmailRules.Clean(form.Email) };
         user.PasswordHash = new PasswordHasher<User>().HashPassword(user, password);
         var student = new Student { User = user, DepartmentId = form.DepartmentId, EducationType = form.EducationType, UnitId = form.UnitId };
         _db.Students.Add(student);
@@ -90,7 +89,7 @@ public class StaffStudentFormController : Controller
 
         student.User.FullName = form.FullName!.Trim();
         student.User.LoginNo = form.LoginNo!.Trim();
-        student.User.Email = CleanEmail(form.Email);
+        student.User.Email = EmailRules.Clean(form.Email);
         student.DepartmentId = form.DepartmentId;
         student.EducationType = form.EducationType;
         student.UnitId = form.UnitId;
@@ -120,20 +119,14 @@ public class StaffStudentFormController : Controller
     // Açılır listeler: bölümler kayıt sırasıyla, birimler Türkçe alfabe sırasıyla (Öğrenciler sayfasındaki gibi)
     private async Task<StudentFormViewModel> FillListsAsync(StudentFormViewModel form)
     {
-        var turkish = StringComparer.Create(new System.Globalization.CultureInfo("tr-TR"), ignoreCase: false);
         form.Departments = await _db.Departments.OrderBy(d => d.Id).ToListAsync();
-        form.Units = (await _db.Units.ToListAsync()).OrderBy(u => u.Name, turkish).ToList();
+        form.Units = (await _db.Units.ToListAsync()).OrderBy(u => u.Name, TurkishText.Comparer).ToList();
         return form;
-    }
-
-    private static string? CleanEmail(string? email)
-    {
-        return string.IsNullOrWhiteSpace(email) ? null : email.Trim();
     }
 
     private void Log(string action, string detail)
     {
-        var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var userId = CurrentUser.Id(User);
         _db.AuditLogs.Add(new AuditLog { UserId = userId, Action = action, Detail = detail });
     }
 }

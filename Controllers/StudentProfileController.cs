@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
@@ -25,7 +24,7 @@ public class StudentProfileController : Controller
     [HttpGet("")]
     public async Task<IActionResult> Index()
     {
-        var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var userId = CurrentUser.Id(User);
         var student = await _db.Students
             .Include(s => s.User)
             .Include(s => s.Department)
@@ -67,7 +66,7 @@ public class StudentProfileController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Notifications(bool notifyReminder, bool notifyDecision)
     {
-        var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var userId = CurrentUser.Id(User);
         var student = await _db.Students.FirstOrDefaultAsync(s => s.UserId == userId);
         if (student == null) return Forbid();
 

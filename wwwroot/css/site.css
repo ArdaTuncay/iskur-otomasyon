@@ -119,7 +119,6 @@ button:disabled { cursor: not-allowed; }
   cursor: pointer;
 }
 .btn--outline { border: 2px solid var(--color-primary); background: var(--color-surface); color: var(--color-primary); }
-.btn--neutral { border: 1px solid var(--color-control-border); background: var(--color-surface); color: var(--color-text); }
 .btn--light { background: #fff; color: var(--color-navy); }   /* koyu kart üzerinde */
 .btn--danger { border: 2px solid var(--color-error-text); background: var(--color-surface); color: var(--color-error-text); }
 .btn--block { display: flex; width: 100%; height: 52px; border-radius: var(--radius-control-lg); font-size: 16px; }
@@ -697,9 +696,7 @@ a.profile-link:not([href]) { cursor: default; }
   font-size: 14px;
 }
 .toggle { position: relative; flex: none; display: block; width: 48px; height: 28px; margin-right: 4px; border-radius: 14px; background: var(--color-control-border); }
-.toggle--on { background: var(--color-primary); }
 .toggle__knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
-.toggle--on .toggle__knob { left: 23px; }
 
 /* Tıklanabilir anahtar: gizli onay kutusu + görünen .toggle (Ayarlar ve Profil > Bildirimler) */
 .toggle-row { cursor: pointer; }

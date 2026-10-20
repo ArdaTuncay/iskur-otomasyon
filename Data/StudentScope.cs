@@ -11,7 +11,7 @@ public static class StudentScope
 {
     public static async Task<IQueryable<Student>> ForAsync(AppDbContext db, ClaimsPrincipal principal)
     {
-        var userId = int.Parse(principal.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var userId = CurrentUser.Id(principal);
         var user = await db.Users.FirstOrDefaultAsync(u => u.Id == userId);
         return Visible(db, user);
     }

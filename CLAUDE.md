@@ -100,5 +100,4 @@ Proje kökünde çalıştır (proje adı `IskurOtomasyon`, .NET 10).
 
 ## Planlar
 - Gereksinimler: `docs/GEREKSINIMLER.md`; ilk sürümle farkları: `docs/GEREKSINIM-FARK-RAPORU.md`
-- Aşamalar, kararlar ve veritabanı: `docs/PLAN.md`
-- İlk sürümde kullanılan komutlar: `docs/PROMPTLAR.md`
+- Aşamalar, kararlar ve veritabanı: `docs/PLAN.md`, şema: `docs/VERITABANI.md`

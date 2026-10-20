@@ -3,7 +3,7 @@ using IskurOtomasyon.Rules;
 
 namespace IskurOtomasyon.Tests;
 
-// Türkçe ekler (TurkishText) ve ders programı CSV okuma (ScheduleCsv).
+// Türkçe ekler ve Türkçe sıralama (TurkishText), e-posta temizleme (EmailRules) ve ders programı CSV okuma (ScheduleCsv).
 public class TextAndCsvTests
 {
     [Theory]
@@ -60,5 +60,21 @@ public class TextAndCsvTests
 
         Assert.Equal("Çarşamba", ScheduleCsv.Decode(windows1254));
         Assert.Equal("Çarşamba", ScheduleCsv.Decode(utf8WithBom));
+    }
+
+    [Fact]
+    public void Turkish_comparer_puts_turkish_letters_in_alphabet_order()
+    {
+        var names = new[] { "Öğrenci İşleri", "Dekanlık", "Çevre", "Cami", "İLTEK", "Işık", "Ofis" };
+        var sorted = names.OrderBy(n => n, TurkishText.Comparer).ToArray();
+        Assert.Equal(new[] { "Cami", "Çevre", "Dekanlık", "Işık", "İLTEK", "Ofis", "Öğrenci İşleri" }, sorted);
+    }
+
+    [Fact]
+    public void Email_clean_trims_and_turns_blank_into_null()
+    {
+        Assert.Equal("elif@example.com", EmailRules.Clean("  elif@example.com "));
+        Assert.Null(EmailRules.Clean("   "));
+        Assert.Null(EmailRules.Clean(null));
     }
 }

@@ -1,9 +1,14 @@
+using System.Globalization;
+
 namespace IskurOtomasyon.Rules;
 
-// Türkçe ek getiren küçük yardımcı: sayılara "6'dan 8'e", isimlere "Elif Kaya'nın".
-// Ek, okunuşun son hecesine göre değişir.
+// Türkçe metin yardımcıları: sayılara ve isimlere ek getirir ("6'dan 8'e", "Elif Kaya'nın"; ek, okunuşun son hecesine
+// göre değişir) ve listeleri Türkçe alfabe sırasıyla sıralar (Ç, Ğ, İ, Ö, Ş, Ü doğru yerde).
 public static class TurkishText
 {
+    // Birim, öğrenci ve kullanıcı listelerinde ada göre sıralama için
+    public static readonly StringComparer Comparer = StringComparer.Create(CultureInfo.GetCultureInfo("tr-TR"), ignoreCase: false);
+
     // Son basamağın okunuşuna göre ekler: 1 bir, 2 iki, 3 üç, 4 dört, 5 beş, 6 altı, 7 yedi, 8 sekiz, 9 dokuz
     private static readonly string[] FromSuffix = { "", "den", "den", "ten", "ten", "ten", "dan", "den", "den", "dan" };
     private static readonly string[] ToSuffix = { "", "e", "ye", "e", "e", "e", "ya", "ye", "e", "a" };

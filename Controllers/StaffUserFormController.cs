@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
@@ -40,7 +39,7 @@ public class StaffUserFormController : Controller
         if (form.Error != null) return View("Form", await FillListsAsync(form));
 
         var password = TemporaryPassword.Create();
-        var user = new User { Role = form.Role, LoginNo = form.LoginNo!.Trim(), FullName = form.FullName!.Trim(), Email = CleanEmail(form.Email) };
+        var user = new User { Role = form.Role, LoginNo = form.LoginNo!.Trim(), FullName = form.FullName!.Trim(), Email = EmailRules.Clean(form.Email) };
         user.DepartmentId = form.Role == UserRole.Staff ? null : form.DepartmentId;   // Fakülte Yönetimi'nin bölümü yok
         user.PasswordHash = new PasswordHasher<User>().HashPassword(user, password);
         _db.Users.Add(user);
@@ -78,7 +77,7 @@ public class StaffUserFormController : Controller
 
         user.FullName = form.FullName!.Trim();
         user.LoginNo = form.LoginNo!.Trim();
-        user.Email = CleanEmail(form.Email);
+        user.Email = EmailRules.Clean(form.Email);
         user.Role = form.Role;
         user.DepartmentId = form.Role == UserRole.Staff ? null : form.DepartmentId;
         Log("Kullanıcı güncellendi", $"{TurkishText.Genitive(user.FullName)} bilgileri güncellendi ({UserFormRules.RoleName(user.Role)})");
@@ -95,7 +94,7 @@ public class StaffUserFormController : Controller
         if (error != null) return error;
 
         // Kendi rolünü değiştiren kişi yetkisini kaybedip kendini dışarıda bırakmasın
-        var myId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var myId = CurrentUser.Id(User);
         if (existing != null && existing.Id == myId && form.Role != existing.Role) return "Kendi rolünüzü değiştiremezsiniz.";
 
         var ownId = existing?.Id;
@@ -121,14 +120,9 @@ public class StaffUserFormController : Controller
         return form;
     }
 
-    private static string? CleanEmail(string? email)
-    {
-        return string.IsNullOrWhiteSpace(email) ? null : email.Trim();
-    }
-
     private void Log(string action, string detail)
     {
-        var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var userId = CurrentUser.Id(User);
         _db.AuditLogs.Add(new AuditLog { UserId = userId, Action = action, Detail = detail });
     }
 }

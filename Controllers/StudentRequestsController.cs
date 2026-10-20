@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
@@ -121,7 +120,7 @@ public class StudentRequestsController : Controller
 
     private async Task<Student?> GetStudentAsync()
     {
-        var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var userId = CurrentUser.Id(User);
         return await _db.Students.FirstOrDefaultAsync(s => s.UserId == userId);
     }
 }

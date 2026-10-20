@@ -1,4 +1,3 @@
-using System.Globalization;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
 using Microsoft.EntityFrameworkCore;
@@ -21,8 +20,7 @@ public class StudentListLoader
         var model = new StaffStudentsViewModel { Query = query, UnitId = unitId, DepartmentId = departmentId, Education = education };
 
         // Filtre seçenekleri: birimler Türkçe alfabe sırasıyla, bölümler kayıt sırasıyla
-        var turkish = StringComparer.Create(CultureInfo.GetCultureInfo("tr-TR"), ignoreCase: false);
-        model.Units = (await _db.Units.ToListAsync()).OrderBy(u => u.Name, turkish).ToList();
+        model.Units = (await _db.Units.ToListAsync()).OrderBy(u => u.Name, TurkishText.Comparer).ToList();
         model.Departments = await _db.Departments.OrderBy(d => d.Id).ToListAsync();
 
         // Arama ve filtreler sunucuda, adım adım uygulanır

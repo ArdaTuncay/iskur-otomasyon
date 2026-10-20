@@ -48,10 +48,10 @@ Aşağıdakiler ilk sürümün aşamaları (0–6). Yeni gereksinimlere göre a�
 | `Rules/PasswordResetToken.cs` | "Şifremi unuttum" bağlantısının şifreli, 30 dakika geçerli, tek kullanımlık değeri. |
 | `Rules/PasswordRules.cs` | Yeni şifre kuralı (en az 4 karakter, iki kez aynı): Yeni şifre ve Şifre değiştir sayfaları kullanır. |
 | `Rules/StudentFormRules.cs`, `Rules/TemporaryPassword.cs` | Öğrenci ekle/düzenle formunun kuralları ve yeni öğrencinin (ve yeni personelin) rastgele geçici şifresi. |
-| `Rules/UserFormRules.cs`, `Rules/EmailRules.cs` | Personel hesabı formunun kuralları ve rol adları; iki formun ortak e-posta kuralı. |
-| `Data/StudentScope.cs`, `Data/UserLookup.cs` | Personelin görebileceği öğrenciler (veri kapsamı); giriş ekranında numaradan kullanıcıyı bulma (bkz. "Roller ve veri kapsamı"). |
+| `Rules/UserFormRules.cs`, `Rules/EmailRules.cs` | Personel hesabı formunun kuralları ve rol adları; iki formun ortak e-posta kuralı ve adresi kaydetmeye hazırlama (`EmailRules.Clean`). |
+| `Data/StudentScope.cs`, `Data/UserLookup.cs`, `Data/CurrentUser.cs` | Personelin görebileceği öğrenciler (veri kapsamı); giriş ekranında numaradan kullanıcıyı bulma (bkz. "Roller ve veri kapsamı"); giriş yapan kullanıcının numarasını cookie'den okuma (`CurrentUser.Id(User)`, bütün controller'lar bunu kullanır). |
 | `Rules/SettingsRules.cs` | Ayarlar kaydedilmeden önceki kontroller: gün sayısı 1–5 ve en az ≤ en fazla, başlangıç saati < bitiş, izin verilen QR (15/30/60) ve tolerans (5/15/30) değerleri, dönem ve tatil tarihleri. |
-| `Rules/TurkishText.cs` | Sayılara doğru Türkçe eki getirir: "8'den 10'a", "10'dan 1'e" (işlem kayıtlarındaki cümle için). |
+| `Rules/TurkishText.cs` | Sayılara doğru Türkçe eki getirir: "8'den 10'a", "10'dan 1'e" (işlem kayıtlarındaki cümle için); listeleri Türkçe alfabe sırasıyla sıralayan `TurkishText.Comparer`. |
 | `Rules/DateText.cs` | Tarihleri ekranda yazılacak Türkçe metne çevirir: "19 – 23 Ekim", "19 – 23 Ekim haftası". |
 | `Data/AppDbContext.cs` | Uygulamanın veritabanıyla konuştuğu sınıf; tabloları ve kuralları (benzersizlik, silme davranışı) tanımlar. |
 | `Data/SetupSeeder.cs` | İlk kurulum verisi; uygulama her açılışta çağırır, sadece eksik olanı ekler (veri çiftlenmez): `Settings` boşsa ayarların varsayılanları (QR yenileme 60 sn: telefonla okutup onaylamak için geniş süre), 5 bölüm, 22 birim (kontenjanlarıyla) ve aktif dönem; hiç personel yoksa ilk personel hesabı. Personelin numarası, adı ve şifresi (en az 4 karakter) yapılandırmadan gelir: `appsettings.{Ortam}.json` > `Setup`. Şifre yoksa hesap oluşturulmaz, log'a uyarı yazılır. Testi: `SetupSeederTests` (LocalDB'de geçici veritabanı). |
@@ -84,7 +84,7 @@ Aşağıdakiler ilk sürümün aşamaları (0–6). Yeni gereksinimlere göre a�
 | `wwwroot/js/reports.js` | Raporlar: "PDF olarak indir" düğmesi tarayıcının yazdır penceresini açar (`window.print()`). |
 | `wwwroot/js/qr.js` | Personel QR Ekranı: geri sayım, kodu süre dolmadan yenileme, birim seçimi, tam ekran. |
 | `design/` | Tasarım dosyaları ve kuralları (kod değil, referans). |
-| `docs/` | Plan ve komut listesi. `GEREKSINIMLER.md`: 20 Ekim'de gelen yeni gereksinim dokümanı (4 rol, aylık plan, izin hakkı, görevler); `GEREKSINIM-FARK-RAPORU.md`: mevcut projeyle farkları, karar soruları ve aşama önerisi. `VERITABANI.md`: yeni sürümün veritabanı şeması (21 tablo, diyagram, migration sırası). |
+| `docs/` | `PLAN.md`: aşamalar ve kararlar. `GEREKSINIMLER.md`: 20 Ekim'de gelen yeni gereksinim dokümanı (4 rol, aylık plan, izin hakkı, görevler); `GEREKSINIM-FARK-RAPORU.md`: mevcut projeyle farkları, karar soruları ve aşama önerisi. `VERITABANI.md`: yeni sürümün veritabanı şeması (21 tablo, diyagram, migration sırası). |
 | `CLAUDE.md` | Claude Code'un okuduğu proje kuralları. |
 | `kurulum.ps1` | Sıfırdan kurulum (sunum günü sabahı): `appsettings.Production.json` var ve doldurulmuş mu bakar, 5166'daki IskurOtomasyon sürecini durdurur, veritabanını Production ayarlarıyla silip migration'larla kurar, `App_Data`'yı siler, "Sunum bilgileri" yazar (Wi-Fi IP'si, telefon adresi, QR Ekranı adresi `http://<IP>:5166/Staff/Qr`, şifrelerin bulunduğu ayar anahtarları; şifrelerin kendisi yazılmaz) ve uygulamayı Production'da `http://0.0.0.0:5166` ile başlatır. Kurulum verisi açılışta eklenir. Çalıştırma: `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1`. 19 Ekim'de boş veritabanında uçtan uca denendi. |
 

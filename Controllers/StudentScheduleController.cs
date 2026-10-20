@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
@@ -120,7 +119,7 @@ public class StudentScheduleController : Controller
     // Öğrenci giriş yapan kullanıcıdan bulunur: sadece kendi programını görür ve yükler
     private async Task<Student?> GetStudentAsync()
     {
-        var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var userId = CurrentUser.Id(User);
         return await _db.Students.Include(s => s.Department).FirstOrDefaultAsync(s => s.UserId == userId);
     }
 }

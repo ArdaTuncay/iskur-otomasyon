@@ -163,7 +163,7 @@ Modülün tamamı **yok**: görev atama, açıklama, atanma ve hedef tarih, dan�
 
 | Çıktı | Mevcut | Durum |
 |---|---|---|
-| 1. Gereksinim analizi dokümanı | `design/README.md`, `docs/DURUM-RAPORU.md` (eski kapsam) | Kısmen |
+| 1. Gereksinim analizi dokümanı | `design/README.md` ve ilk sürümün durum raporu (eski kapsam; rapor 20 Ekim temizliğinde kaldırıldı) | Kısmen |
 | 2. Veritabanı şeması (PK/FK) | `PROJE-REHBERI.md` tablo listesi; şema diyagramı yok | Kısmen |
 | 3. Dört rolün arayüzü | Öğrenci + Personel | Kısmen |
 | 4. Aylık plan modülü | Haftalık | Kısmen |

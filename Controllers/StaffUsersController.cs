@@ -1,4 +1,3 @@
-using System.Globalization;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
@@ -27,8 +26,7 @@ public class StaffUsersController : Controller
         var users = await _db.Users.Include(u => u.Department).Where(u => u.Role != UserRole.Student).ToListAsync();
 
         // Önce role göre (Fakülte Yönetimi, bölüm başkanı, danışman), sonra Türkçe alfabe sırasıyla ada göre
-        var turkish = StringComparer.Create(CultureInfo.GetCultureInfo("tr-TR"), ignoreCase: false);
-        var ordered = users.OrderBy(u => u.Role).ThenBy(u => u.FullName, turkish);
+        var ordered = users.OrderBy(u => u.Role).ThenBy(u => u.FullName, TurkishText.Comparer);
 
         var model = new StaffUsersViewModel { SavedMessage = TempData["UserSaved"] as string };
         foreach (var user in ordered)

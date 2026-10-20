@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
@@ -86,7 +85,7 @@ public class StaffApprovalsController : Controller
     // Karar kaydedildiyse öğrenciye "Onay sonucu bildirimi" yazılır (DecisionMailer).
     private async Task<string?> ChangeStatusAsync(string kind, List<int> ids, string decision)
     {
-        var staffId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var staffId = CurrentUser.Id(User);
         var error = await new ApprovalDecision(_db).ApplyAsync(kind, ids, decision, staffId);
         if (error == null) await new DecisionMailer(_db, _mail).SendAsync(kind, ids, decision);
         return error;

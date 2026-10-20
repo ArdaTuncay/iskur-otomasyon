@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
@@ -36,7 +35,7 @@ public class PasswordChangeController : Controller
     public async Task<IActionResult> Index(ChangePasswordViewModel model)
     {
         // Kullanıcı formdan değil, giriş yapan kişinin cookie'sinden bulunur
-        var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var userId = CurrentUser.Id(User);
         var user = await _db.Users.FirstAsync(u => u.Id == userId);
         var hasher = new PasswordHasher<User>();
 

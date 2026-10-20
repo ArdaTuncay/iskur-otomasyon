@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
@@ -25,7 +24,7 @@ public class StudentController : Controller
     {
         // Girişte cookie'ye yazdığımız kullanıcı numarasından (claim) öğrenciyi buluruz.
         // Include: bağlı tabloları (kullanıcı, bölüm, birim) aynı sorguda getirir.
-        var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        var userId = CurrentUser.Id(User);
         var student = await _db.Students
             .Include(s => s.User)
             .Include(s => s.Department)
