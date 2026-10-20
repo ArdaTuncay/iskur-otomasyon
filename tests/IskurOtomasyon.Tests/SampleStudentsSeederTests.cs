@@ -36,6 +36,7 @@ public class SampleStudentsSeederTests : IDisposable
 
         Assert.Empty(warnings);
         Assert.Equal(3, _db.Students.Count());
+        Assert.Equal(3, _db.ProgramPeriods.Count(p => p.EndDate == null));   // üçü de aktif: açık katılım dönemi var
         // Elif: bugün onaylı (QR), önceki iki iş günü (Pazartesi ve geçen Cuma) giriş-çıkışlı
         Assert.True(_db.WorkDaySelections.Any(s => s.WorkDate == Tuesday && s.Status == ApprovalStatus.Approved));
         Assert.Equal(new[] { new DateOnly(2026, 10, 16), new DateOnly(2026, 10, 19) },

@@ -2,13 +2,13 @@
 
 Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 
-**20 Ekim 2026:** yeni gereksinim dokümanı geldi (`docs/GEREKSINIMLER.md`). Proje dört rol, aylık plan, izin hakkı ve danışman/görev modülüyle yeniden planlandı (`docs/PLAN.md`). Bu rehber şimdilik ilk sürümün (`v1-haftalik` etiketi) kodunu anlatır; kod değiştikçe güncellenir.
+**20 Ekim 2026:** yeni gereksinim dokümanı geldi (`docs/GEREKSINIMLER.md`). Proje dört rol, aylık plan, izin hakkı ve danışman/görev modülüyle yeniden planlandı (`docs/PLAN.md`). Bu rehber şimdilik ilk sürümün (`v1-haftalik` etiketi) kodunu anlatır; kod değiştikçe güncellenir. **B1 (şema) bitti:** dört rol, öğrencinin kayıt formu alanları, katılım dönemleri ve danışman atamaları veritabanında hazır; ekranlar henüz değişmedi (bkz. "Tablolar").
 
-**Şu anki durum:** İskelet, veritabanı (12 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, İzin / Mazeret, Profil, Ders Programı, Personel Genel Bakış, Öğrenciler, Birimler ve Kontenjan, Personel Onaylar, Raporlar, Ayarlar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor. Tasarımdaki bütün uygulama sayfaları yapıldı.
+**Şu anki durum:** İskelet, veritabanı (14 tablo + örnek veri), ortak CSS, iki düzen, giriş sayfası ve cookie ile kimlik doğrulama hazır. Rol kontrolü çalışıyor (öğrenci sadece öğrenci sayfalarına, personel sadece personel sayfalarına girer). Öğrenci Ana Sayfa, Gün Seçimi, İzin / Mazeret, Profil, Ders Programı, Personel Genel Bakış, Öğrenciler, Birimler ve Kontenjan, Personel Onaylar, Raporlar, Ayarlar ve QR ile giriş/çıkış (Personel QR Ekranı + Öğrenci QR) gerçek veriyle çalışıyor. Tasarımdaki bütün uygulama sayfaları yapıldı.
 
 ## Aşama durumu
 
-Aşağıdakiler ilk sürümün aşamaları (0–6). Yeni gereksinimlere göre aşamalar (A–G) `docs/PLAN.md`'de; şu an **A · Analiz**: kararlar ve kurallar bitti, veritabanı şeması `docs/VERITABANI.md`'de onay bekliyor.
+Aşağıdakiler ilk sürümün aşamaları (0–6). Yeni gereksinimlere göre aşamalar (A–G) `docs/PLAN.md`'de; A · Analiz bitti (kararlar, kurallar, şema: `docs/VERITABANI.md`). Şu an **B · Roller ve profil**: B1 (şema) bitti, sırada B2 (personel rolleri).
 
 | Aşama | Kapsam | Durum |
 |---|---|---|
@@ -25,7 +25,7 @@ Aşağıdakiler ilk sürümün aşamaları (0–6). Yeni gereksinimlere göre a�
 - **Hata mesajları ve temizlik:** genel gözden geçirme.
 - **Plan dışı:** uygulama internete yayınlanmadı. Yeni dönem oluşturma ekranı yok (tasarımda yok; dönemler seed'den gelir).
 
-**Testler:** `tests/IskurOtomasyon.Tests` (xUnit, 55 test). Sadece `Rules/` altındaki kuralları dener, veritabanı gerekmez: ders çakışması, geç giriş, gün durumu sırası (dönem dışı dahil), kontenjan, seçim doğrulaması, devamsızlık, izin/mazeret tarihleri, ayarlar ve tatil tarihleri, Türkçe ekler, CSV okuma, şifre kuralları ve yenileme bağlantısı, öğrenci formu, geçici şifre. Çalıştırma: `dotnet test tests/IskurOtomasyon.Tests`. Ana proje `tests/` klasörünü derlemez (`IskurOtomasyon.csproj` içinde `Compile Remove`). Sayfaların uçtan uca denemeleri her özellikten sonra elle yazılan betiklerle yapıldı.
+**Testler:** `tests/IskurOtomasyon.Tests` (xUnit, 63 test). Kurulum verisi testleri (`SetupSeederTests`, `SampleStudentsSeederTests`) LocalDB'de geçici bir veritabanını gerçek migration'larla kurar; geri kalanı `Rules/` altındaki kuralları dener, veritabanı gerekmez: ders çakışması, geç giriş, gün durumu sırası (dönem dışı dahil), kontenjan, seçim doğrulaması, devamsızlık, izin/mazeret tarihleri, ayarlar ve tatil tarihleri, Türkçe ekler, CSV okuma, şifre kuralları ve yenileme bağlantısı, öğrenci formu, geçici şifre. Çalıştırma: `dotnet test tests/IskurOtomasyon.Tests`. Ana proje `tests/` klasörünü derlemez (`IskurOtomasyon.csproj` içinde `Compile Remove`). Sayfaların uçtan uca denemeleri her özellikten sonra elle yazılan betiklerle yapıldı.
 
 ## Klasörler ve önemli dosyalar
 
@@ -53,7 +53,7 @@ Aşağıdakiler ilk sürümün aşamaları (0–6). Yeni gereksinimlere göre a�
 | `Rules/DateText.cs` | Tarihleri ekranda yazılacak Türkçe metne çevirir: "19 – 23 Ekim", "19 – 23 Ekim haftası". |
 | `Data/AppDbContext.cs` | Uygulamanın veritabanıyla konuştuğu sınıf; tabloları ve kuralları (benzersizlik, silme davranışı) tanımlar. |
 | `Data/SetupSeeder.cs` | İlk kurulum verisi; uygulama her açılışta çağırır, sadece eksik olanı ekler (veri çiftlenmez): `Settings` boşsa ayarların varsayılanları (QR yenileme 60 sn: telefonla okutup onaylamak için geniş süre), 5 bölüm, 22 birim (kontenjanlarıyla) ve aktif dönem; hiç personel yoksa ilk personel hesabı. Personelin numarası, adı ve şifresi (en az 4 karakter) yapılandırmadan gelir: `appsettings.{Ortam}.json` > `Setup`. Şifre yoksa hesap oluşturulmaz, log'a uyarı yazılır. Testi: `SetupSeederTests` (LocalDB'de geçici veritabanı). |
-| `Data/SampleStudentsSeeder.cs` | Demo için 3 örnek öğrenci; sadece `Setup:SampleStudents` açıksa ve hiç öğrenci yokken. Tarihler kurulum gününe göre: 101 Elif Kaya'nın **bugün** onaylı günü (QR demosu) ve önceki iki iş günü giriş-çıkışlı; 102 Mert Yıldız'ın gelecek hafta Salı ve Perşembe'si onay bekliyor; 103 Zeynep Aydın gelecek Pazartesi–Salı için izin istemiş. Kurulum günü hafta sonu, tatil ya da dönem dışıysa log'a uyarı yazar. Şifre `Setup:SamplePassword` (en az 4). Testi: `SampleStudentsSeederTests`. |
+| `Data/SampleStudentsSeeder.cs` | Demo için 3 örnek öğrenci; sadece `Setup:SampleStudents` açıksa ve hiç öğrenci yokken. Tarihler kurulum gününe göre: 101 Elif Kaya'nın **bugün** onaylı günü (QR demosu) ve önceki iki iş günü giriş-çıkışlı; 102 Mert Yıldız'ın gelecek hafta Salı ve Perşembe'si onay bekliyor; 103 Zeynep Aydın gelecek Pazartesi–Salı için izin istemiş. Kurulum günü hafta sonu, tatil ya da dönem dışıysa log'a uyarı yazar. Her örnek öğrenciye aktif dönemin başından açık bir katılım dönemi açılır (aktif). Şifre `Setup:SamplePassword` (en az 4). Testi: `SampleStudentsSeederTests`. |
 | `Data/StudentListLoader.cs` | Öğrenciler sayfası: arama/filtre sonucu, tablo satırları, durum çipi ve seçili öğrencinin detayı (saat, aktif dönemdeki devamsızlık, haftalık yoğunluk). |
 | `Data/ApprovalDecision.cs` | Onaylar'daki Onayla / Reddet / Geri al kararını yazar, Geri al kurallarını (giriş, kontenjan) kontrol eder ve her karar için işlem kaydı ekler. |
 | `Data/AttachmentStore.cs` | İzin / mazeret belgelerini `App_Data/uploads/` klasörüne kaydeder ve okur; dosya türü ve boyut kuralları burada. |
@@ -65,7 +65,7 @@ Aşağıdakiler ilk sürümün aşamaları (0–6). Yeni gereksinimlere göre a�
 | `Data/ReportLoader.cs` | Raporlar sayfasının bütün hesapları (bu ayın başından bugüne): dört sayı, puantaj, haftalık doluluk, en kalabalık 5 birim. Saat, devamsızlık ve kontenjan için mevcut kuralları çağırır. |
 | `Data/SettingsPageLoader.cs` | Ayarlar sayfasını doldurur: dönemler, mevcut ayarlar (`WorkDayRules` ile okunur, okuma kodu tek yerde), tatiller, son 10 işlem kaydı. |
 | `Data/AttendanceHistory.cs` | Öğrencinin "Son hareketler" listesi (Ana Sayfa, QR) ve "Bu ay çalışılan" saati (Ana Sayfa, Öğrenciler); hepsi tek koddan. |
-| `Migrations/` | Şemayı veritabanına kuran kod; `dotnet ef` üretir, elle düzenlenmez. |
+| `Migrations/` | Şemayı veritabanına kuran kod; `dotnet ef` üretir, elle düzenlenmez. Tek istisna, veri kopyalaması gereken migration'a eklenen kısa SQL: `RolesAndProfile` mevcut öğrencilere aktif dönemin başından açık katılım dönemi açar (şema değil, veri). |
 | `Views/Account/Login.cshtml` | Giriş sayfası; menüsüz, sadece `_Layout` kullanır. |
 | `Views/Shared/_LogoutForm.cshtml` | "Çıkış Yap" formu (POST + antiforgery). Personel yan menüsü ve öğrenci Profil sayfası aynı formu kullanır. |
 | `Views/Student/`, `Views/StudentSelection/`, `Views/StudentQr/`, `Views/StudentProfile/`, `Views/Staff/`, `Views/StaffApprovals/`, `Views/StaffQr/`, `Views/StaffSettings/`, `Views/StaffReports/` | Sayfaların HTML şablonları (Razor); klasör adı controller adıyla aynı. |
@@ -202,7 +202,7 @@ Kurallar: Bugün kartı yalnızca bugün **onaylı** bir seçim varsa görünür
 - **Tablo:** öğrenci, bölüm, birim, çalışma günleri (bu haftanın onaylı günleri, yoksa "—"), durum çipi. İlk 25 sonuç; fazlası varsa "n sonuç, ilk 25 gösteriliyor". Sonuç yoksa "Sonuç bulunamadı" ve sağ panel gizlenir.
 - **Durum çipi kuralı:** bitmemiş (bitiş tarihi bugün ya da sonrası) bekleyen veya onaylı bir **izin** talebi varsa "İzin talebi"; yoksa aynı koşulda bir **mazeret** varsa "Mazeret var"; ikisi de yoksa "Aktif". İkisi birden varsa izin önce gelir.
 - **Detay paneli:** ada tıklayınca sayfa `?id=` ile yenilenir (filtreler korunur). Seçili yoksa ya da id sonuçlarda değilse listedeki ilk öğrenci. Panel: baş harfler, ad, numara, bölüm, öğrenim türü, birim, çalışma günleri, bu ay çalışılan (Ana Sayfa ile aynı kod), devamsızlık (`AbsenceRules`), haftalık ders yoğunluğu (Pzt–Cum: dersi çakışıyorsa Yoğun, bu hafta onaylıysa Çalışma, değilse Müsait).
-- **Öğrenci ekle / düzenle** (tasarımda yok, kullanıcı onayıyla; `StaffStudentFormController`): başlıktaki "Yeni öğrenci" (`/Staff/Students/New`) ve detay panelindeki "Bilgileri düzenle" (`/Staff/Students/{id}/Edit`) aynı formu açar: ad soyad, öğrenci numarası, e-posta (isteğe bağlı), bölüm, öğrenim türü, birim.
+- **Öğrenci ekle / düzenle** (tasarımda yok, kullanıcı onayıyla; `StaffStudentFormController`): başlıktaki "Yeni öğrenci" (`/Staff/Students/New`) ve detay panelindeki "Bilgileri düzenle" (`/Staff/Students/{id}/Edit`) aynı formu açar: ad soyad, öğrenci numarası, e-posta (isteğe bağlı), bölüm, öğrenim türü, birim. Yeni öğrenciye bugünden başlayan açık bir katılım dönemi de açılır (öğrenci aktif).
   - Kurallar (`Rules/StudentFormRules.cs`): ad zorunlu (en fazla 100), numara sadece rakam (en fazla 20) ve başka öğrencide olamaz, e-posta yazıldıysa geçerli olmalı, bölüm ve birim seçilmeli. Hata varsa form yazılan değerlerle yeniden gösterilir.
   - **Geçici şifre:** yeni öğrenci için `Rules/TemporaryPassword.cs` 10 karakterlik rastgele bir şifre üretir (karışan 0/O, 1/l/I yok). Şifre sadece kayıttan hemen sonraki "Öğrenci eklendi" sayfasında **bir kez** gösterilir: yönlendirme yapılmaz, TempData'ya ya da veritabanına düz yazılmaz (veritabanında sadece hash'i var), cevap `no-store` ile önbelleğe alınmaz. Öğrenci girişten sonra Profil > Şifre değiştir ile kendi şifresini belirler.
   - Birim değişirse yeni seçimler yeni birime yazılır; mevcut seçimler ve girişler eski biriminde kalır. Öğrenci silme yok (seçimler, girişler, talepler öğrenciye bağlı).
@@ -317,18 +317,20 @@ Hangi sayfanın hangi düzeni kullandığını `Views/Student/_ViewStart.cshtml`
 
 | Tablo | Tek satırlık özet |
 |---|---|
-| `Users` | Giriş yapan herkes (öğrenci veya personel): numara, hash'li şifre, ad. |
-| `Departments` | 5 bölüm. |
-| `Units` | 22 çalışma birimi ve günlük kontenjanı. |
+| `Users` | Giriş yapan herkes: numara, hash'li şifre, ad, rol (öğrenci, Fakülte Yönetimi, bölüm başkanı, danışman); bölüm başkanı ve danışmanın bölümü. Öğrenci numarası öğrenciler arasında, sicil numarası personel arasında benzersiz; bir bölümün tek başkanı olur. |
+| `Departments` | 5 bölüm (ad benzersiz). |
+| `Units` | 22 çalışma birimi ve günlük kontenjanı (ad benzersiz). |
 | `Terms` | Dönemler (örn. 2026–2027 Güz); aynı anda tek aktif dönem. |
-| `Students` | Öğrenci profili: bölüm, öğretim türü, birim; bir `User`'a bağlı. |
+| `Students` | Öğrenci profili: bölüm, öğretim türü, birim; ilk girişteki kayıt formunun alanları (T.C. benzersiz, IBAN, kayıt yılı, formun tamamlandığı an); bir `User`'a bağlı. |
+| `ProgramPeriods` | Öğrencinin programa katılım dönemleri (başlangıç, bitiş, bitişin türü ve gerekçesi). Bitişi boş dönem açıktır, öğrenci aktiftir; öğrencinin en fazla bir açık dönemi olur. |
+| `AdvisorAssignments` | Öğrencinin danışmanı ve danışman geçmişi (başlangıç–bitiş); bitişi boş satır güncel danışmandır. Ekranı B3'te. |
 | `Lessons` | Öğrencinin haftalık dersleri (kilitli günler buradan hesaplanır). |
 | `WorkDaySelections` | Öğrencinin seçtiği gerçek tarihler ve onay durumu (Pending/Approved/Rejected). |
 | `Attendances` | Günlük QR giriş/çıkış kaydı; geç mi, ders çakışması var mı. |
 | `AbsenceRequests` | İzin veya mazeret talebi ve onay durumu. |
 | `Holidays` | Tatil ve muafiyet günleri (seçim yapılamaz, devamsızlık yazılmaz). |
 | `Settings` | Anahtar-değer ayarlar (gün sınırları, çalışma saati, QR süresi, tolerans). |
-| `AuditLogs` | "Kim neyi ne zaman değiştirdi" kaydı (Birimler ve Ayarlar yazar, Ayarlar listeler). |
+| `AuditLogs` | "Kim neyi ne zaman değiştirdi" kaydı (Birimler ve Ayarlar yazar, Ayarlar listeler). Kayıt bir öğrenciye bağlanabilir (`StudentId`): öğrencinin işlem geçmişi ve kişisel verisine erişim listesi için. |
 
 Ek olarak EF'in kendi tuttuğu `__EFMigrationsHistory` tablosu var: hangi migration'ların uygulandığını söyler.
 

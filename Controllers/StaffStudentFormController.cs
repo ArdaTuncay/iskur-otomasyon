@@ -43,6 +43,7 @@ public class StaffStudentFormController : Controller
         user.PasswordHash = new PasswordHasher<User>().HashPassword(user, password);
         var student = new Student { User = user, DepartmentId = form.DepartmentId, EducationType = form.EducationType, UnitId = form.UnitId };
         _db.Students.Add(student);
+        _db.ProgramPeriods.Add(new ProgramPeriod { Student = student, StartDate = DateOnly.FromDateTime(DateTime.Now) });   // bugün başlar: aktif
         Log("Öğrenci eklendi", $"{user.FullName} öğrenci olarak eklendi ({user.LoginNo})");
         await _db.SaveChangesAsync();   // öğrenci, kullanıcı ve işlem kaydı birlikte kaydedilir
 

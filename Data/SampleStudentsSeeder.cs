@@ -64,9 +64,9 @@ public static class SampleStudentsSeeder
 
     private static void AddStudents(AppDbContext db, string password, Term term, User staff, DateOnly today)
     {
-        var elif = NewStudent(db, password, "101", "Elif Kaya", "Bilgisayar Mühendisliği", EducationType.First, "Öğrenci İşleri");
-        var mert = NewStudent(db, password, "102", "Mert Yıldız", "Metalurji ve Malzeme Mühendisliği", EducationType.First, "Dekanlık");
-        var zeynep = NewStudent(db, password, "103", "Zeynep Aydın", "Bilgisayar Mühendisliği", EducationType.Second, "Bilgi İşlem");
+        var elif = NewStudent(db, password, term, "101", "Elif Kaya", "Bilgisayar Mühendisliği", EducationType.First, "Öğrenci İşleri");
+        var mert = NewStudent(db, password, term, "102", "Mert Yıldız", "Metalurji ve Malzeme Mühendisliği", EducationType.First, "Dekanlık");
+        var zeynep = NewStudent(db, password, term, "103", "Zeynep Aydın", "Bilgisayar Mühendisliği", EducationType.Second, "Bilgi İşlem");
 
         // Dersler: Elif ve Zeynep'in dersleri çalışma saatinin dışında, Mert'in Pazartesi'si "Yoğun gün"
         AddLesson(db, elif, term, DayOfWeek.Tuesday, "16:00", "18:00", "Mesleki İngilizce");
@@ -104,7 +104,7 @@ public static class SampleStudentsSeeder
         });
     }
 
-    private static Student NewStudent(AppDbContext db, string password, string loginNo, string name,
+    private static Student NewStudent(AppDbContext db, string password, Term term, string loginNo, string name,
         string department, EducationType type, string unit)
     {
         var user = new User { Role = UserRole.Student, LoginNo = loginNo, FullName = name, Email = $"ogrenci{loginNo}@example.com" };
@@ -113,6 +113,7 @@ public static class SampleStudentsSeeder
         student.Department = db.Departments.First(d => d.Name == department);
         student.Unit = db.Units.First(u => u.Name == unit);
         db.Students.Add(student);
+        db.ProgramPeriods.Add(new ProgramPeriod { Student = student, StartDate = term.StartDate });   // dönem başından beri programda (aktif)
         return student;
     }
 

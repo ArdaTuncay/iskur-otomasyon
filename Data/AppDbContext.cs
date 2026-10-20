@@ -22,6 +22,8 @@ public class AppDbContext : DbContext
     public DbSet<Holiday> Holidays => Set<Holiday>();
     public DbSet<Setting> Settings => Set<Setting>();
     public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
+    public DbSet<ProgramPeriod> ProgramPeriods => Set<ProgramPeriod>();
+    public DbSet<AdvisorAssignment> AdvisorAssignments => Set<AdvisorAssignment>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -40,5 +42,32 @@ public class AppDbContext : DbContext
             .HasIndex(t => t.IsActive)
             .IsUnique()
             .HasFilter("[IsActive] = 1");
+
+        // Giriş numarası: öğrenci numarası öğrenciler arasında (Role 0), sicil numarası personel arasında (Staff,
+        // DepartmentHead, Advisor) benzersiz. Giriş ekranındaki "Personel" sekmesi üç rolü kapsadığı için iki ayrı indeks.
+        modelBuilder.Entity<User>()
+            .HasIndex(u => u.LoginNo, "IX_Users_LoginNo_Student")
+            .IsUnique()
+            .HasFilter("[Role] = 0");
+        modelBuilder.Entity<User>()
+            .HasIndex(u => u.LoginNo, "IX_Users_LoginNo_Personnel")
+            .IsUnique()
+            .HasFilter("[Role] <> 0");
+
+        // Bir bölümün tek başkanı olur (Role 2 = DepartmentHead)
+        modelBuilder.Entity<User>()
+            .HasIndex(u => u.DepartmentId, "IX_Users_DepartmentHead")
+            .IsUnique()
+            .HasFilter("[Role] = 2 AND [DepartmentId] IS NOT NULL");
+
+        // Öğrencinin en fazla bir açık katılım dönemi ve bir güncel danışmanı olur (bitişi boş satır)
+        modelBuilder.Entity<ProgramPeriod>()
+            .HasIndex(p => p.StudentId, "IX_ProgramPeriods_Open")
+            .IsUnique()
+            .HasFilter("[EndDate] IS NULL");
+        modelBuilder.Entity<AdvisorAssignment>()
+            .HasIndex(a => a.StudentId, "IX_AdvisorAssignments_Current")
+            .IsUnique()
+            .HasFilter("[EndDate] IS NULL");
     }
 }

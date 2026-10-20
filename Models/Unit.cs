@@ -1,8 +1,11 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Models;
 
 // Öğrencilerin çalıştığı birim (Bilgi İşlem, Dekanlık gibi) ve o birimin günlük kontenjanı.
+// Aynı adla iki birim olamaz (Birimler sayfası da kontrol eder, veritabanı ayrıca engeller).
+[Index(nameof(Name), IsUnique = true)]
 public class Unit
 {
     public int Id { get; set; }

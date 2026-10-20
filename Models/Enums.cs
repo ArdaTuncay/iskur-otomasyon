@@ -1,10 +1,12 @@
 namespace IskurOtomasyon.Models;
 
-// Kullanıcının rolü: öğrenci ya da personel
+// Kullanıcının rolü (kişi başına tek rol). Sayılar veritabanında saklanır; mevcut 0 ve 1 değişmesin diye yeni roller sona eklendi.
 public enum UserRole
 {
-    Student,
-    Staff
+    Student = 0,          // Öğrenci
+    Staff = 1,            // Fakülte Yönetimi: Dekanlık ve Fakülte Sekreterliği
+    DepartmentHead = 2,   // Bölüm Başkanı
+    Advisor = 3           // Danışman öğretim elemanı
 }
 
 // 1. Öğretim = 1, 2. Öğretim = 2 (tasarımdaki etiketlerle aynı sayılar)
@@ -34,4 +36,12 @@ public enum HolidayKind
 {
     OfficialHoliday,   // Resmi tatil
     Exemption          // Muafiyet
+}
+
+// Öğrencinin programa katılımının nasıl bittiği
+public enum ProgramEndKind
+{
+    Completed,   // Tamamladı
+    Left,        // Ayrıldı
+    Dismissed    // İlişik kesildi
 }

@@ -1,6 +1,6 @@
 # Veritabanı Tasarımı
 
-Yeni gereksinimlere (`docs/GEREKSINIMLER.md` §9) göre hedef şema. SQL Server, EF Core Code First. Şemanın tamamı burada; migration'lar aşama aşama eklenir (Bölüm 6). Durum: 20 Ekim 2026, onay bekliyor.
+Yeni gereksinimlere (`docs/GEREKSINIMLER.md` §9) göre hedef şema. SQL Server, EF Core Code First. Şemanın tamamı burada; migration'lar aşama aşama eklenir (Bölüm 6). Durum: 20 Ekim 2026'da onaylandı; ilk migration (`RolesAndProfile`, B1) uygulandı.
 
 **Özet:** 21 tablo. İlk sürümün 12 tablosundan 3'ü aynen kalır, 2'sine küçük kural eklenir, 6'sı değişir, 1'i (`WorkDaySelections`) kalkar; 10 tablo yeni.
 
@@ -238,7 +238,7 @@ Bölümler (5 tane).
 
 Kurallar:
 - `UserId` benzersiz. `NationalId` benzersiz (boş olmayan satırlarda): aynı kişi iki kez kaydedilemez.
-- **Kalkar (C):** `UnitId`. Güncel birim ve geçmişi `UnitAssignments`'ta durur, iki kaynak birbiriyle çelişmesin. B'de bu alan boş bırakılabilir hâle gelir (birim kayıttan sonra atanır).
+- **Kalkar (C):** `UnitId`. Güncel birim ve geçmişi `UnitAssignments`'ta durur, iki kaynak birbiriyle çelişmesin. B4'te bu alan boş bırakılabilir hâle gelir (birim kayıttan sonra atanır; 12 dosyayı etkilediği için ayrı adım).
 - Aktif/pasif için sütun yoktur: öğrencinin açık bir katılım dönemi varsa (`ProgramPeriods.EndDate` boş) aktiftir.
 
 #### ProgramPeriods — Yeni (B)
@@ -584,7 +584,8 @@ Yerine `MonthlyPlans` + `PlanDays` geliyor. Neden: onay artık ay bazında ve g�
 
 | Aşama | Migration (geçici ad) | İçerik |
 |---|---|---|
-| B | `RolesAndProfile` | Users: yeni rol değerleri, DepartmentId, giriş indeksleri; Departments ve Units ad benzersizliği; Students: NationalId, Iban, EnrollmentYear, RegisteredAt, UnitId boş bırakılabilir; ProgramPeriods; AdvisorAssignments; AuditLogs.StudentId |
+| B1 | `RolesAndProfile` (uygulandı) | Users: yeni rol değerleri, DepartmentId, giriş indeksleri; Departments ve Units ad benzersizliği; Students: NationalId, Iban, EnrollmentYear, RegisteredAt; ProgramPeriods; AdvisorAssignments; AuditLogs.StudentId |
+| B4 | `StudentUnitOptional` | Students.UnitId boş bırakılabilir |
 | C | `MonthlyPlans` | MonthlyPlans, PlanDays, UnitAssignments (Students.UnitId kalkar), Attendances yeni yapı, Terms vize/final tarihleri, WorkDaySelections kalkar |
 | D | `LeaveAllowance` | AbsenceRequests: Reason, DurationDays, Description isteğe bağlı; AttendanceCorrections |
 | E | `AdvisorTasks` | StudentTasks, TaskUpdates, StudentNotes, AbsenceReports |
@@ -592,7 +593,7 @@ Yerine `MonthlyPlans` + `PlanDays` geliyor. Neden: onay artık ay bazında ve g�
 F ve G aşamalarında şema değişikliği beklenmiyor.
 
 **Geçiş notları** (her biri ilgili aşamada onayına sunulacak):
-- **B:** mevcut öğrencilere birer açık katılım dönemi açılır, böylece aktif kalırlar. `RegisteredAt` boş olduğu için ilk girişte kayıt formunu doldururlar.
+- **B1 (yapıldı):** mevcut öğrencilere aktif dönemin başından birer açık katılım dönemi açıldı, böylece aktif kaldılar. `RegisteredAt` boş olduğu için B5'ten sonra ilk girişte kayıt formunu dolduracaklar.
 - **C:** öğrencilerin mevcut birimi (`Students.UnitId`) migration içinde `UnitAssignments`'a kopyalanır, sonra sütun kaldırılır. Bu, şema değil veri kopyalama işidir.
 - **C:** ilk sürümün gün seçimleri ve devam kayıtları yeni yapıya taşınmaz (sadece örnek veri). Migration bu iki tabloyu boşaltır, örnek veri seeder'dan yeniden gelir. `kurulum.ps1` zaten veritabanını sıfırdan kurar.
 

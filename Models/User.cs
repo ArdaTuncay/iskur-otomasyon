@@ -3,9 +3,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Models;
 
-// Sisteme giriş yapan kişi (öğrenci ya da personel): numara, hash'li şifre ve ad bilgisi.
-// Öğrenci numarası ile personel sicil numarası çakışabileceği için benzersizlik (Role, LoginNo) ikilisinde
-[Index(nameof(Role), nameof(LoginNo), IsUnique = true)]
+// Sisteme giriş yapan kişi (öğrenci, Fakülte Yönetimi, bölüm başkanı ya da danışman): numara, hash'li şifre ve ad bilgisi.
+// Numaranın benzersizlik kuralları AppDbContext'te (öğrenci ve personel numaraları ayrı ayrı benzersiz).
 public class User
 {
     public int Id { get; set; }
@@ -25,6 +24,10 @@ public class User
 
     [MaxLength(20)]
     public string? Phone { get; set; }
+
+    // Bölüm başkanının ve danışmanın bölümü. Öğrencinin bölümü Students'tadır; Fakülte Yönetimi'nde boştur.
+    public int? DepartmentId { get; set; }
+    public Department? Department { get; set; }
 
     // Ekranda kullanılan ad parçaları (veritabanına yazılmaz, FullName'den hesaplanır)
     public string FirstName => FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries)[0];
