@@ -132,6 +132,6 @@ public class ApprovalDecision
 
     private void AddLog(int staffId, string detail)
     {
-        _db.AuditLogs.Add(new AuditLog { UserId = staffId, Action = "Onay kararı", Detail = detail });
+        Audit.Add(_db, staffId, "Onay kararı", detail);
     }
 }

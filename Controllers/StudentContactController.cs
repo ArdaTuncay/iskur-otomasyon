@@ -49,11 +49,7 @@ public class StudentContactController : Controller
         student.Iban = RegistrationRules.NormalizeIban(form.Iban);
         student.User.Phone = RegistrationRules.NormalizePhone(form.Phone);
         student.User.Email = EmailRules.Clean(form.Email);
-        _db.AuditLogs.Add(new AuditLog
-        {
-            UserId = student.UserId, StudentId = student.Id, Action = "Profil güncellendi",
-            Detail = $"{student.User.FullName} IBAN, telefon ve e-posta bilgilerini güncelledi"
-        });
+        Audit.Add(_db, student.UserId, "Profil güncellendi", $"{student.User.FullName} IBAN, telefon ve e-posta bilgilerini güncelledi", student);
         await _db.SaveChangesAsync();
 
         TempData["ProfileSaved"] = true;

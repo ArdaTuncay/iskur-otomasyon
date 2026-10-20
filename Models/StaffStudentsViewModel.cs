@@ -10,6 +10,7 @@ public class StaffStudentsViewModel
     public int? UnitId { get; set; }
     public int? DepartmentId { get; set; }
     public int? Education { get; set; }      // 1 = 1. Öğretim, 2 = 2. Öğretim
+    public int? Status { get; set; }         // 1 = aktif, 2 = pasif, boş = hepsi
     public List<Unit> Units { get; set; } = new();
     public List<Department> Departments { get; set; } = new();
 
@@ -47,6 +48,10 @@ public class StudentDetail
     public int Absences { get; set; }
     public List<DensityDay> Week { get; set; } = new();
     public string Advisor { get; set; } = "";                  // güncel danışman ya da "Atanmadı"
+    public string Status { get; set; } = "";                   // "Aktif · 21 Eyl 2026 başladı" ya da "Pasif · Tamamladı (...)"
+    public bool IsActive { get; set; }
+    public string NationalId { get; set; } = "";               // maskeli: "*******0146" (yalnız Fakülte Yönetimi'ne gösterilir)
+    public string Iban { get; set; } = "";                     // maskeli
     public List<AdvisorRow> Advisors { get; set; } = new();    // danışman geçmişi, en yeni önce
 }
 

@@ -26,7 +26,12 @@ public class StudentSelectionController : Controller
     {
         var student = await GetStudentAsync();
         if (student == null) return Forbid();
-        if (student.Unit == null) return View("NoUnit");   // birimi atanmadan gün seçilemez (kontenjan birime göre)
+        var closedMessage = await ClosedMessageAsync(student);
+        if (closedMessage != null)
+        {
+            ViewData["Message"] = closedMessage;
+            return View("Closed");
+        }
 
         var week = await new SelectionWeekLoader(_db).LoadAsync(student);
         var model = new StudentSelectionViewModel
@@ -50,7 +55,7 @@ public class StudentSelectionController : Controller
     {
         var student = await GetStudentAsync();
         if (student == null) return Forbid();
-        if (student.Unit == null) return RedirectToAction("Index");   // sunucu da reddeder: birimi olmayan seçim gönderemez
+        if (await ClosedMessageAsync(student) != null) return RedirectToAction("Index");   // sunucu da reddeder
         var requested = (selectedDates ?? new List<DateOnly>()).Distinct().ToList();
 
         // Transaction: işlemin hepsi birlikte kaydedilir ya da hiçbiri. Hata olursa (return) otomatik geri alınır.
@@ -74,6 +79,14 @@ public class StudentSelectionController : Controller
 
         TempData["Saved"] = true;
         return RedirectToAction("Index");
+    }
+
+    // Gün seçimi kapalıysa nedeni: birim atanmamış (kontenjan birime göre) ya da programa katılım sona ermiş (pasif)
+    private async Task<string?> ClosedMessageAsync(Student student)
+    {
+        if (!await ProgramStatus.IsActiveAsync(_db, student.Id)) return "Programa katılımınız sona erdi; çalışma günü seçemezsiniz.";
+        if (student.Unit == null) return "Biriminiz henüz atanmadı. Fakülte Yönetimi biriminizi atadığında çalışma günlerinizi seçebilirsiniz.";
+        return null;
     }
 
     private async Task<Student?> GetStudentAsync()

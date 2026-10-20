@@ -1,0 +1,80 @@
+@model ProgramFormViewModel
+@using IskurOtomasyon.Rules
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Katılım durumu";
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Katılım durumu</h1>
+        <p>@Model.StudentName · programa katılım dönemleri. Kayıtlar silinmez; öğrenci pasife alınır.</p>
+    </div>
+</header>
+
+@* Tasarımda yok (kullanıcı onayıyla): öğrenci formunun bileşenleriyle yapıldı *@
+<section class="card student-form">
+    <div class="student-detail__rows">
+        <span class="student-detail__week-title">Dönemler</span>
+        @foreach (var period in Model.Periods)
+        {
+            <div class="student-detail__row"><span>@period.Period</span><strong>@period.Name</strong></div>
+        }
+    </div>
+
+    @if (Model.IsActive)
+    {
+        <form asp-controller="StaffProgram" asp-action="End" asp-route-id="@Model.StudentId" method="post" class="student-form__fields">
+            <div class="settings-pair">
+                <div class="settings-field">
+                    <label for="endDate">Bitiş tarihi</label>
+                    <input id="endDate" type="date" name="EndDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" required />
+                </div>
+                <div class="settings-field">
+                    <label for="endKind">Bitiş türü</label>
+                    <select id="endKind" name="EndKind">
+                        <option value="">Seçin</option>
+                        @foreach (var kind in ProgramPeriodRules.SelectableEndKinds)
+                        {
+                            <option value="@kind" selected="@(kind == Model.EndKind)">@ProgramPeriodRules.EndKindName(kind)</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="settings-pair">
+                <div class="settings-field student-form__wide">
+                    <label for="endReason">Açıklama (isteğe bağlı)</label>
+                    <input id="endReason" type="text" name="EndReason" maxlength="500" value="@Model.EndReason" />
+                </div>
+            </div>
+            <p class="settings-muted">Pasif öğrenci giriş yapıp geçmişini görebilir; gün seçemez, QR okutamaz, yeni talep gönderemez.</p>
+            @if (Model.Error != null)
+            {
+                <div class="form-message form-message--error" role="alert">@Model.Error</div>
+            }
+            <div class="student-form__actions">
+                <a class="btn btn--outline" asp-controller="StaffStudents" asp-action="Index" asp-route-id="@Model.StudentId">Vazgeç</a>
+                <button type="submit" class="btn btn--danger">Programdan çıkar</button>
+            </div>
+        </form>
+    }
+    else
+    {
+        <form asp-controller="StaffProgram" asp-action="Restart" asp-route-id="@Model.StudentId" method="post" class="student-form__fields">
+            <div class="settings-pair">
+                <div class="settings-field">
+                    <label for="startDate">Yeni dönemin başlangıcı</label>
+                    <input id="startDate" type="date" name="StartDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" required />
+                </div>
+            </div>
+            @if (Model.Error != null)
+            {
+                <div class="form-message form-message--error" role="alert">@Model.Error</div>
+            }
+            <div class="student-form__actions">
+                <a class="btn btn--outline" asp-controller="StaffStudents" asp-action="Index" asp-route-id="@Model.StudentId">Vazgeç</a>
+                <button type="submit" class="btn">Programa yeniden başlat</button>
+            </div>
+        </form>
+    }
+</section>

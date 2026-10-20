@@ -44,11 +44,7 @@ public class StaffStudentUnitController : Controller
 
         var previous = student.Unit == null ? "" : $" (önceki: {student.Unit.Name})";
         student.UnitId = unit!.Id;
-        _db.AuditLogs.Add(new AuditLog
-        {
-            UserId = CurrentUser.Id(User), StudentId = id, Action = "Birim atandı",
-            Detail = $"{TurkishText.Genitive(student.User.FullName)} birimi {unit.Name} oldu{previous}"
-        });
+        Audit.Add(_db, CurrentUser.Id(User), "Birim atandı", $"{TurkishText.Genitive(student.User.FullName)} birimi {unit.Name} oldu{previous}", student);
         await _db.SaveChangesAsync();
 
         TempData["StudentSaved"] = "Birim kaydedildi.";

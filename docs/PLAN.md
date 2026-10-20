@@ -11,15 +11,15 @@ Sistem küçük adımlarla ilerler. Bir aşamaya başlamadan önce kısa plan ya
 2. `CLAUDE.md` ve bu dosyanın yeni kapsama göre güncellenmesi: bitti.
 3. Veritabanı şeması: `docs/VERITABANI.md` (21 tablo, ilişki diyagramı, aşamalara göre migration'lar): bitti, onaylandı.
 
-**B · Roller ve profil** (şu an)
+**B · Roller ve profil** (bitti)
 1. B1 · Şema: yeni alanlar, `ProgramPeriods`, `AdvisorAssignments`, migration `RolesAndProfile`: bitti.
 2. B2 · Personel rolleri: Fakülte Yönetimi'ne Kullanıcılar sayfası (bölüm başkanı ve danışman hesabı), girişte üç personel rolü, role göre yan menü, veri kapsamı sınıfı (`StudentScope`) ile süzülmüş Öğrenciler listesi (bölüm başkanı kendi bölümü, danışman kendi öğrencileri): bitti.
 3. B3 · Danışman atama: bölüm başkanı danışman atar ve değiştirir, geçmiş görünür: bitti. Kurulumda örnek bölüm başkanı ve danışman da açılır.
 4. B4 · Öğrenci ekleme ve birim: yeni öğrenci birimsiz eklenir (numara, ad, e-posta, bölüm, öğrenim türü, geçici şifre), birim ayrıca atanır. `Students.UnitId` boş bırakılabilir olur (ayrı küçük migration; 12 dosyayı etkiliyor). Birim geçmişi C'de tutulmaya başlar, çünkü birimi kullanan kodun çoğu orada yeniden yazılıyor: bitti.
 5. B5 · İlk giriş kayıt formu ve profil: T.C., IBAN, telefon, kayıt yılı (doğrulamalı); profil düzenleme: bitti.
-6. B6 · Aktif/pasif ve kişisel veri: katılım dönemini bitirme ve yeniden başlatma, T.C./IBAN maskeleme, görüntüleme ve dışa aktarma kaydı. Bu adımda işlem kaydı yazan, dört controller'da tekrarlanan `Log` metotları da tek yerde toplanır.
+6. B6 · Aktif/pasif ve kişisel veri: katılım dönemini bitirme ve yeniden başlatma, T.C./IBAN maskeleme, görüntüleme ve dışa aktarma kaydı. Bu adımda işlem kaydı yazan, dört controller'da tekrarlanan `Log` metotları da tek yerde toplanır: bitti.
 
-**C · Aylık plan**
+**C · Aylık plan** (şu an)
 Gün Seçimi yerine aylık takvim (yeşil/kırmızı/sarı/gri + metin), tam ve yarım gün, dersli günde zorunlu not, sınav dönemi (dönemin vize/final tarihleri), birim geçmişi, plan girme/düzeltme tarihleri, plan bazında gönder–onayla–reddet (gerekçeli), değişiklik geçmişi, kontenjan. QR ve devam hesabının yarım güne uyarlanması; QR varsayılanı 30 sn ve yalnızca çalışma günü ve saatinde. Ana Sayfa, Onaylar ve Genel Bakış'ın yeni plana bağlanması.
 
 **D · İzin hakkı ve devam**

@@ -43,7 +43,7 @@ public class StaffStudentFormController : Controller
         var student = new Student { User = user, DepartmentId = form.DepartmentId, EducationType = form.EducationType };   // birim sonradan atanır
         _db.Students.Add(student);
         _db.ProgramPeriods.Add(new ProgramPeriod { Student = student, StartDate = DateOnly.FromDateTime(DateTime.Now) });   // bugün başlar: aktif
-        Log("Öğrenci eklendi", $"{user.FullName} öğrenci olarak eklendi ({user.LoginNo})");
+        Audit.Add(_db, CurrentUser.Id(User), "Öğrenci eklendi", $"{user.FullName} öğrenci olarak eklendi ({user.LoginNo})", student);
         await _db.SaveChangesAsync();   // öğrenci, kullanıcı ve işlem kaydı birlikte kaydedilir
 
         // Yönlendirme yapılmaz: şifre sadece bu cevapta görünür, TempData'ya ya da veritabanına düz yazılmaz
@@ -75,6 +75,12 @@ public class StaffStudentFormController : Controller
             Phone = student.User.Phone,
             EnrollmentYear = student.EnrollmentYear
         };
+        // Form T.C. ve IBAN'ın tam hâlini gösterir: görüntüleme işlem kaydına yazılır
+        if (student.NationalId != null || student.Iban != null)
+        {
+            Audit.Add(_db, CurrentUser.Id(User), "Kişisel veri görüntülendi", $"{TurkishText.Genitive(student.User.FullName)} bilgileri düzenleme formunda görüntülendi", student);
+            await _db.SaveChangesAsync();
+        }
         return View("Form", await FillListsAsync(form));
     }
 
@@ -105,7 +111,7 @@ public class StaffStudentFormController : Controller
         student.User.Email = EmailRules.Clean(form.Email);
         student.DepartmentId = form.DepartmentId;
         student.EducationType = form.EducationType;
-        Log("Öğrenci güncellendi", $"{TurkishText.Genitive(student.User.FullName)} bilgileri güncellendi");
+        Audit.Add(_db, CurrentUser.Id(User), "Öğrenci güncellendi", $"{TurkishText.Genitive(student.User.FullName)} bilgileri güncellendi", student);
         await _db.SaveChangesAsync();
 
         TempData["StudentSaved"] = "Öğrenci bilgileri kaydedildi.";   // yönlendirmeden sonra bir kez okunan mesaj
@@ -134,9 +140,4 @@ public class StaffStudentFormController : Controller
         return form;
     }
 
-    private void Log(string action, string detail)
-    {
-        var userId = CurrentUser.Id(User);
-        _db.AuditLogs.Add(new AuditLog { UserId = userId, Action = action, Detail = detail });
-    }
 }

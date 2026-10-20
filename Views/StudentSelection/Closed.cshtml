@@ -1,0 +1,11 @@
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Çalışma Günü Seçimi";
+}
+
+@* Tasarımda yok (kullanıcı onayıyla): gün seçimi kapalıysa nedenini söyler. Birimi atanmamış öğrenci (kontenjan birime
+   göre sayılır) ve programa katılımı sona ermiş (pasif) öğrenci gün seçemez; mesajı controller verir (ViewData["Message"]). *@
+<div class="selection-header">
+    <h1 class="page-title">Çalışma Günü Seçimi</h1>
+</div>
+<div class="notice notice--warning" role="status">@ViewData["Message"]</div>

@@ -719,6 +719,7 @@ a.profile-link:not([href]) { cursor: default; }
 .student-form { display: flex; flex-direction: column; gap: 16px; max-width: 720px; padding: 20px; }
 .student-form__wide { flex: 2 1 260px; }
 .student-form__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.student-form__fields { display: flex; flex-direction: column; gap: 16px; }   /* kart içindeki ikinci form (Katılım durumu) */
 .student-form__actions .btn { padding: 0 18px; }
 .student-password { font-family: Consolas, "Courier New", monospace; font-size: 18px; letter-spacing: 1px; }
 

@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Data;
 
-// Personel Öğrenciler sayfası: arama/filtre sonucunu, tablo satırlarını ve seçili öğrencinin detayını hazırlar.
+// Personel Öğrenciler sayfası: arama/filtre sonucunu ve tablo satırlarını hazırlar. Seçili öğrencinin detayı StudentDetailLoader'da.
 public class StudentListLoader
 {
     private readonly AppDbContext _db;
@@ -15,9 +15,9 @@ public class StudentListLoader
     }
 
     // visible: giriş yapan personelin görebileceği öğrenciler (StudentScope); arama ve filtreler bunun içinde yapılır
-    public async Task<StaffStudentsViewModel> LoadAsync(IQueryable<Student> visible, string? query, int? unitId, int? departmentId, int? education, int? id)
+    public async Task<StaffStudentsViewModel> LoadAsync(IQueryable<Student> visible, string? query, int? unitId, int? departmentId, int? education, int? status, int? id)
     {
-        var model = new StaffStudentsViewModel { Query = query, UnitId = unitId, DepartmentId = departmentId, Education = education };
+        var model = new StaffStudentsViewModel { Query = query, UnitId = unitId, DepartmentId = departmentId, Education = education, Status = status };
 
         // Filtre seçenekleri: birimler Türkçe alfabe sırasıyla, bölümler kayıt sırasıyla
         model.Units = (await _db.Units.ToListAsync()).OrderBy(u => u.Name, TurkishText.Comparer).ToList();
@@ -37,6 +37,9 @@ public class StudentListLoader
             var type = (EducationType)education.Value;
             students = students.Where(s => s.EducationType == type);
         }
+        // Durum: 1 = aktif (açık katılım dönemi var), 2 = pasif
+        if (status == 1) students = students.Where(s => _db.ProgramPeriods.Any(p => p.StudentId == s.Id && p.EndDate == null));
+        if (status == 2) students = students.Where(s => !_db.ProgramPeriods.Any(p => p.StudentId == s.Id && p.EndDate == null));
         var results = await students.OrderBy(s => s.Id).ToListAsync();
         model.TotalCount = results.Count;
 
@@ -50,6 +53,7 @@ public class StudentListLoader
         var openRequests = await _db.AbsenceRequests
             .Where(r => (r.Status == ApprovalStatus.Pending || r.Status == ApprovalStatus.Approved) && r.EndDate >= today)
             .ToListAsync();
+        var activeIds = await _db.ProgramPeriods.Where(p => p.EndDate == null).Select(p => p.StudentId).ToListAsync();
 
         // Seçili öğrenci: adresteki id sonuçlar içindeyse o, değilse listedeki ilk öğrenci
         var selected = results.FirstOrDefault(s => s.Id == id) ?? results.FirstOrDefault();
@@ -62,12 +66,17 @@ public class StudentListLoader
                 Name = student.User.FullName,
                 Department = student.Department.Name,
                 Unit = student.Unit?.Name ?? "Atanmadı",
-                WorkDays = WorkDaysText(weekApproved, student.Id),
+                WorkDays = StudentDetailLoader.WorkDaysText(weekApproved, student.Id),
                 Status = "Aktif",
                 ChipClass = "chip--success",
                 IsSelected = student == selected
             };
-            if (openRequests.Any(r => r.StudentId == student.Id && r.Type == RequestType.Leave))
+            if (!activeIds.Contains(student.Id))
+            {
+                row.Status = "Pasif";
+                row.ChipClass = "chip--muted";
+            }
+            else if (openRequests.Any(r => r.StudentId == student.Id && r.Type == RequestType.Leave))
             {
                 row.Status = "İzin talebi";
                 row.ChipClass = "chip--warning";
@@ -82,63 +91,8 @@ public class StudentListLoader
 
         if (selected != null)
         {
-            model.Selected = await GetDetailAsync(selected, weekApproved, monday, today);
+            model.Selected = await new StudentDetailLoader(_db).LoadAsync(selected, weekApproved, monday, today);
         }
         return model;
-    }
-
-    // Sağ paneldeki detay: bilgiler, bu ay çalışılan saat, devamsızlık ve haftalık ders yoğunluğu
-    private async Task<StudentDetail> GetDetailAsync(Student student, List<WorkDaySelection> weekApproved, DateOnly monday, DateOnly today)
-    {
-        var rules = new WorkDayRules(await _db.Settings.ToListAsync());
-        var lessons = await _db.Lessons.Where(l => l.StudentId == student.Id && l.Term.IsActive).ToListAsync();
-        var approved = await _db.WorkDaySelections
-            .Where(s => s.StudentId == student.Id && s.Status == ApprovalStatus.Approved && s.Term.IsActive).ToListAsync();   // sadece aktif dönem
-        var attendances = await _db.Attendances.Where(a => a.StudentId == student.Id).ToListAsync();
-        var holidays = await _db.Holidays.ToListAsync();
-        var approvedRequests = await _db.AbsenceRequests
-            .Where(r => r.StudentId == student.Id && r.Status == ApprovalStatus.Approved).ToListAsync();
-
-        var detail = new StudentDetail
-        {
-            Id = student.Id,
-            Initials = student.User.Initials,
-            Name = student.User.FullName,
-            StudentNo = student.User.LoginNo,
-            Department = student.Department.Name,
-            Education = student.EducationType == EducationType.First ? "1. Öğretim" : "2. Öğretim",
-            Unit = student.Unit?.Name ?? "Atanmadı",
-            WorkDays = WorkDaysText(weekApproved, student.Id),
-            WorkedHours = await AttendanceHistory.GetWorkedHoursThisMonthAsync(_db, student.Id, rules.HoursPerDay),
-            Absences = AbsenceRules.CountAbsences(approved, attendances, holidays, approvedRequests, today),
-            Advisors = await AdvisorHistory.LoadAsync(_db, student.Id)
-        };
-        detail.Advisor = detail.Advisors.FirstOrDefault(a => a.IsCurrent)?.Name ?? "Atanmadı";
-
-        // Pazartesi–Cuma: dersi çalışma saatiyle çakışıyorsa Yoğun, bu hafta onaylıysa Çalışma, değilse Müsait
-        for (var i = 0; i < 5; i++)
-        {
-            var date = monday.AddDays(i);
-            var day = new DensityDay { DayName = date.ToString("ddd"), Label = "Müsait", CssClass = "density--free" };
-            if (rules.HasLessonConflict(lessons.Where(l => l.DayOfWeek == date.DayOfWeek)))
-            {
-                day.Label = "Yoğun";
-                day.CssClass = "density--busy";
-            }
-            else if (weekApproved.Any(s => s.StudentId == student.Id && s.WorkDate == date))
-            {
-                day.Label = "Çalışma";
-                day.CssClass = "density--work";
-            }
-            detail.Week.Add(day);
-        }
-        return detail;
-    }
-
-    // Bu haftanın onaylı günleri: "Salı · Perşembe", yoksa "—"
-    private static string WorkDaysText(List<WorkDaySelection> weekApproved, int studentId)
-    {
-        var names = weekApproved.Where(s => s.StudentId == studentId).Select(s => s.WorkDate.ToString("dddd")).ToList();
-        return names.Count > 0 ? string.Join(" · ", names) : "—";
     }
 }

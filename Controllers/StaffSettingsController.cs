@@ -54,7 +54,7 @@ public class StaffSettingsController : Controller
             term.IsActive = false;
             await _db.SaveChangesAsync();
             selected.IsActive = true;
-            Log("Dönem değişikliği", $"Aktif dönem {term.Name} yerine {selected.Name} yapıldı");
+            Audit.Add(_db, CurrentUser.Id(User), "Dönem değişikliği", $"Aktif dönem {term.Name} yerine {selected.Name} yapıldı");
             term = selected;
         }
 
@@ -79,7 +79,7 @@ public class StaffSettingsController : Controller
         {
             term.StartDate = form.TermStart!.Value;
             term.EndDate = form.TermEnd!.Value;
-            Log("Dönem değişikliği", $"{term.Name} tarihleri {DateText.Range(term.StartDate, term.EndDate)} {term.EndDate.Year} olarak değiştirildi");
+            Audit.Add(_db, CurrentUser.Id(User), "Dönem değişikliği", $"{term.Name} tarihleri {DateText.Range(term.StartDate, term.EndDate)} {term.EndDate.Year} olarak değiştirildi");
         }
 
         await _db.SaveChangesAsync();   // ayarlar ve işlem kayıtları birlikte kaydedilir
@@ -94,12 +94,7 @@ public class StaffSettingsController : Controller
         var setting = settings.Single(s => s.Key == key);
         if (setting.Value == newValue) return;
         setting.Value = newValue;
-        Log("Ayar değişikliği", sentence);
+        Audit.Add(_db, CurrentUser.Id(User), "Ayar değişikliği", sentence);
     }
 
-    private void Log(string action, string detail)
-    {
-        var userId = CurrentUser.Id(User);
-        _db.AuditLogs.Add(new AuditLog { UserId = userId, Action = action, Detail = detail });
-    }
 }

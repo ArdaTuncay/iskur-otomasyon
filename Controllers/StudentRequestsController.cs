@@ -51,6 +51,7 @@ public class StudentRequestsController : Controller
         var existing = await _db.AbsenceRequests.Where(r => r.StudentId == student.Id).ToListAsync();
         var error = RequestRules.Validate(form.Type, form.StartDate, form.EndDate, form.Description, existing, today);
         if (error == null && attachment != null) error = AttachmentStore.Validate(attachment);
+        if (error == null && !await ProgramStatus.IsActiveAsync(_db, student.Id)) error = "Programa katılımınız sona erdi; yeni talep gönderemezsiniz.";
         if (error != null)
         {
             // Hata: sayfa yazılan değerlerle yeniden gösterilir. Tarayıcı seçilen dosyayı geri dolduramaz.

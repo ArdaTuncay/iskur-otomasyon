@@ -1,0 +1,33 @@
+@model StudentProfileViewModel
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Kişisel bilgiler";
+    var rows = new[]
+    {
+        (Label: "Öğrenci no", Value: Model.StudentNo),
+        (Label: "T.C. kimlik no", Value: Model.NationalId),
+        (Label: "IBAN", Value: Model.Iban),
+        (Label: "Cep telefonu", Value: Model.Phone),
+        (Label: "E-posta", Value: Model.Email),
+        (Label: "Üniversiteye kayıt yılı", Value: Model.EnrollmentYear)
+    };
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Kişisel bilgiler</h1>
+        <p>@Model.FullName</p>
+    </div>
+</header>
+
+@* Tasarımda yok (kullanıcı onayıyla): öğrenci eklendi sayfasının satırlarıyla yapıldı *@
+<section class="card student-form">
+    @foreach (var row in rows)
+    {
+        <div class="dashboard-line"><span>@row.Label</span><strong>@row.Value</strong></div>
+    }
+    <div class="notice notice--warning">Bu görüntüleme işlem kaydına yazıldı. Kişisel verileri yalnız görev gereği görüntüleyin.</div>
+    <div class="student-form__actions">
+        <a class="btn" asp-controller="StaffStudents" asp-action="Index" asp-route-id="@ViewData["StudentId"]">Öğrenciye dön</a>
+    </div>
+</section>

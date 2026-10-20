@@ -53,7 +53,7 @@ public class PasswordChangeController : Controller
 
         // Hash değişince daha önce gönderilmiş "Şifremi unuttum" bağlantıları da geçersiz olur
         user.PasswordHash = hasher.HashPassword(user, model.NewPassword!);
-        _db.AuditLogs.Add(new AuditLog { UserId = user.Id, Action = "Şifre değiştirme", Detail = $"{user.FullName} şifresini değiştirdi" });
+        Audit.Add(_db, user.Id, "Şifre değiştirme", $"{user.FullName} şifresini değiştirdi");
         await _db.SaveChangesAsync();
 
         TempData["PasswordChanged"] = true;

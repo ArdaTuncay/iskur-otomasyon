@@ -57,11 +57,7 @@ public class StaffAdvisorController : Controller
             StudentId = id, AdvisorUserId = advisor!.Id, StartDate = today, AssignedByUserId = CurrentUser.Id(User)
         });
         var previous = current == null ? "" : $" (önceki: {current.AdvisorUser.FullName})";
-        _db.AuditLogs.Add(new AuditLog
-        {
-            UserId = CurrentUser.Id(User), StudentId = id, Action = "Danışman atandı",
-            Detail = $"{TurkishText.Genitive(student.User.FullName)} danışmanı {advisor.FullName} oldu{previous}"
-        });
+        Audit.Add(_db, CurrentUser.Id(User), "Danışman atandı", $"{TurkishText.Genitive(student.User.FullName)} danışmanı {advisor.FullName} oldu{previous}", student);
         await _db.SaveChangesAsync();
         await transaction.CommitAsync();
 

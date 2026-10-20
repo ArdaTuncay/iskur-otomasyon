@@ -49,12 +49,7 @@ public class StaffUnitsController : Controller
 
         var staffId = CurrentUser.Id(User);
         _db.Units.Add(new Unit { Name = name, DailyQuota = newUnitQuota!.Value });
-        _db.AuditLogs.Add(new AuditLog
-        {
-            UserId = staffId,
-            Action = "Birim eklendi",
-            Detail = $"{name} birimi eklendi (günlük kontenjan {newUnitQuota})"
-        });
+        Audit.Add(_db, staffId, "Birim eklendi", $"{name} birimi eklendi (günlük kontenjan {newUnitQuota})");
         await _db.SaveChangesAsync();   // birim ve işlem kaydı birlikte kaydedilir
 
         TempData["UnitsSaved"] = $"{name} birimi eklendi";
@@ -130,12 +125,7 @@ public class StaffUnitsController : Controller
         {
             if (!quotas.TryGetValue(unit.Id, out var newQuota) || newQuota == unit.DailyQuota) continue;
 
-            _db.AuditLogs.Add(new AuditLog
-            {
-                UserId = staffId,
-                Action = "Kontenjan değişikliği",
-                Detail = $"{unit.Name} kontenjanı {TurkishText.FromTo(unit.DailyQuota, newQuota)} değiştirildi"
-            });
+            Audit.Add(_db, staffId, "Kontenjan değişikliği", $"{unit.Name} kontenjanı {TurkishText.FromTo(unit.DailyQuota, newQuota)} değiştirildi");
             unit.DailyQuota = newQuota;
         }
         await _db.SaveChangesAsync();   // birim ve işlem kayıtları birlikte kaydedilir

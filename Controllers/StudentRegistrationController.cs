@@ -54,11 +54,7 @@ public class StudentRegistrationController : Controller
         student.User.Email = EmailRules.Clean(form.Email);
         student.EnrollmentYear = form.EnrollmentYear;
         student.RegisteredAt = DateTime.UtcNow;
-        _db.AuditLogs.Add(new AuditLog
-        {
-            UserId = student.UserId, StudentId = student.Id, Action = "Kayıt formu tamamlandı",
-            Detail = $"{student.User.FullName} kayıt formunu tamamladı"
-        });
+        Audit.Add(_db, student.UserId, "Kayıt formu tamamlandı", $"{student.User.FullName} kayıt formunu tamamladı", student);
         await _db.SaveChangesAsync();
 
         // Girişten önce açmak istediği sayfaya (örn. QR bağlantısı) döner; sadece bu sitenin adresleri

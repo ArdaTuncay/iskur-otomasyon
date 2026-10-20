@@ -20,15 +20,15 @@ public class StaffStudentsController : Controller
         _db = db;
     }
 
-    // q: ad veya numara; unitId, departmentId, education: filtreler; id: sağ panelde gösterilecek öğrenci.
+    // q: ad veya numara; unitId, departmentId, education, status (1 aktif, 2 pasif): filtreler; id: sağ panelde gösterilecek öğrenci.
     // Sayı beklenen alanlara sayı olmayan bir değer gelirse (örn. ?id=<script>) değer boş sayılır.
     [HttpGet("")]
-    public async Task<IActionResult> Index(string? q, int? unitId, int? departmentId, int? education, int? id)
+    public async Task<IActionResult> Index(string? q, int? unitId, int? departmentId, int? education, int? status, int? id)
     {
         var visible = await StudentScope.ForAsync(_db, User);
         if (id != null && !await visible.AnyAsync(s => s.Id == id)) return NotFound();   // kapsam dışı öğrenci adresle açılamaz
 
-        var model = await new StudentListLoader(_db).LoadAsync(visible, q, unitId, departmentId, education, id);
+        var model = await new StudentListLoader(_db).LoadAsync(visible, q, unitId, departmentId, education, status, id);
         model.CanEdit = User.IsInRole("Staff");
         model.CanAssignAdvisor = User.IsInRole("DepartmentHead");   // listesi zaten yalnız kendi bölümü
         model.SavedMessage = TempData["StudentSaved"] as string;   // düzenlemeden sonra bir kez gösterilen mesaj

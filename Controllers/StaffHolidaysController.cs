@@ -48,7 +48,7 @@ public class StaffHolidaysController : Controller
             Kind = newHoliday.Kind
         });
         var kind = newHoliday.Kind == HolidayKind.Exemption ? "muafiyet" : "tatil";
-        Log("Tatil eklendi", $"{dates} {kind} günü olarak eklendi ({name})");
+        Audit.Add(_db, CurrentUser.Id(User), "Tatil eklendi", $"{dates} {kind} günü olarak eklendi ({name})");
         await _db.SaveChangesAsync();
         return RedirectToAction("Index", "StaffSettings");
     }
@@ -62,15 +62,10 @@ public class StaffHolidaysController : Controller
         if (holiday != null)
         {
             _db.Holidays.Remove(holiday);
-            Log("Tatil silindi", $"{DateText.Range(holiday.StartDate, holiday.EndDate)} {holiday.Name} silindi");
+            Audit.Add(_db, CurrentUser.Id(User), "Tatil silindi", $"{DateText.Range(holiday.StartDate, holiday.EndDate)} {holiday.Name} silindi");
             await _db.SaveChangesAsync();
         }
         return RedirectToAction("Index", "StaffSettings");
     }
 
-    private void Log(string action, string detail)
-    {
-        var userId = CurrentUser.Id(User);
-        _db.AuditLogs.Add(new AuditLog { UserId = userId, Action = action, Detail = detail });
-    }
 }

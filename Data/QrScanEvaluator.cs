@@ -28,6 +28,9 @@ public class QrScanEvaluator
         if (tokenResult == QrTokenResult.Expired) return Fail("Kod süresi doldu, kodu yeniden okutun.");
         if (tokenResult == QrTokenResult.Invalid) return Fail("Geçersiz kod. Birimdeki ekranda görünen kodu okutun.");
 
+        // Programa katılımı sona eren (pasif) öğrenci giriş/çıkış yapamaz
+        if (!await ProgramStatus.IsActiveAsync(_db, student.Id)) return Fail("Programa katılımın sona erdi; giriş/çıkış yapılamaz.");
+
         // 2) Bugün için onaylı seçim
         var today = DateOnly.FromDateTime(DateTime.Now);
         var selection = await _db.WorkDaySelections.Include(s => s.Unit).FirstOrDefaultAsync(s =>

@@ -72,7 +72,7 @@ public class PasswordResetController : Controller
 
         // Hash değişince aynı bağlantı bir daha kullanılamaz
         user.PasswordHash = new PasswordHasher<User>().HashPassword(user, model.Password!);
-        _db.AuditLogs.Add(new AuditLog { UserId = user.Id, Action = "Şifre yenileme", Detail = $"{user.FullName} şifresini e-posta bağlantısıyla yeniledi" });
+        Audit.Add(_db, user.Id, "Şifre yenileme", $"{user.FullName} şifresini e-posta bağlantısıyla yeniledi");
         await _db.SaveChangesAsync();
 
         TempData["LoginNotice"] = "Şifreniz değiştirildi. Yeni şifrenizle giriş yapabilirsiniz.";

@@ -44,6 +44,12 @@
             <option value="1" selected="@(Model.Education == 1)">1. Öğretim</option>
             <option value="2" selected="@(Model.Education == 2)">2. Öğretim</option>
         </select>
+        @* Tasarımda yok (kullanıcı onayıyla): dokümandaki "aktif/pasif durumu" filtresi *@
+        <select name="status" aria-label="Durum" class="filter-bar__education">
+            <option value="">Tüm durumlar</option>
+            <option value="1" selected="@(Model.Status == 1)">Aktif</option>
+            <option value="2" selected="@(Model.Status == 2)">Pasif</option>
+        </select>
         <button type="submit" class="btn">Ara</button>
     </form>
 
@@ -63,7 +69,7 @@
                                 @* Ada tıklayınca sayfa ?id= ile yenilenir; arama ve filtreler adreste korunur *@
                                 <a asp-controller="StaffStudents" asp-action="Index" asp-route-q="@Model.Query"
                                    asp-route-unitId="@Model.UnitId" asp-route-departmentId="@Model.DepartmentId"
-                                   asp-route-education="@Model.Education" asp-route-id="@row.Id"
+                                   asp-route-education="@Model.Education" asp-route-status="@Model.Status" asp-route-id="@row.Id"
                                    class="students-table__name" aria-current="@(row.IsSelected ? "true" : null)">@row.Name</a>
                             </td>
                             <td>@row.Department</td>
@@ -83,8 +89,9 @@
         @if (Model.Selected != null)
         {
             var s = Model.Selected;
-            var detailRows = new[]
+            var detailRows = new List<(string Label, string Value)>
             {
+                (Label: "Durum", Value: s.Status),
                 (Label: "Bölüm", Value: s.Department),
                 (Label: "Öğrenim türü", Value: s.Education),
                 (Label: "Birim", Value: s.Unit),
@@ -93,6 +100,12 @@
                 (Label: "Bu ay çalışılan", Value: s.WorkedHours + " saat"),
                 (Label: "Devamsızlık", Value: s.Absences.ToString())
             };
+            // T.C. ve IBAN yalnız Fakülte Yönetimi'ne, maskeli; tam hâli "Kişisel bilgileri göster" ile açılır ve işlem kaydına yazılır
+            if (Model.CanEdit)
+            {
+                detailRows.Add((Label: "T.C. kimlik no", Value: s.NationalId));
+                detailRows.Add((Label: "IBAN", Value: s.Iban));
+            }
             <section class="card student-detail">
                 <div class="student-detail__head">
                     <div class="student-detail__avatar">@s.Initials</div>
@@ -136,6 +149,8 @@
                 {
                     <a class="text-link" asp-controller="StaffStudentUnit" asp-action="Index" asp-route-id="@s.Id">@(s.Unit == "Atanmadı" ? "Birim ata" : "Birimi değiştir")</a>
                     <a class="text-link" asp-controller="StaffStudentForm" asp-action="Edit" asp-route-id="@s.Id">Bilgileri düzenle</a>
+                    <a class="text-link" asp-controller="StaffPersonalData" asp-action="Index" asp-route-id="@s.Id">Kişisel bilgileri göster</a>
+                    <a class="text-link" asp-controller="StaffProgram" asp-action="Index" asp-route-id="@s.Id">@(s.IsActive ? "Programdan çıkar" : "Programa yeniden başlat")</a>
                 }
             </section>
         }

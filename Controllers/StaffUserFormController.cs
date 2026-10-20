@@ -43,7 +43,7 @@ public class StaffUserFormController : Controller
         user.DepartmentId = form.Role == UserRole.Staff ? null : form.DepartmentId;   // Fakülte Yönetimi'nin bölümü yok
         user.PasswordHash = new PasswordHasher<User>().HashPassword(user, password);
         _db.Users.Add(user);
-        Log("Kullanıcı eklendi", $"{user.FullName} {UserFormRules.RoleName(user.Role)} olarak eklendi ({user.LoginNo})");
+        Audit.Add(_db, CurrentUser.Id(User), "Kullanıcı eklendi", $"{user.FullName} {UserFormRules.RoleName(user.Role)} olarak eklendi ({user.LoginNo})");
         await _db.SaveChangesAsync();
 
         // Yönlendirme yapılmaz: şifre sadece bu cevapta görünür, TempData'ya ya da veritabanına düz yazılmaz
@@ -80,7 +80,7 @@ public class StaffUserFormController : Controller
         user.Email = EmailRules.Clean(form.Email);
         user.Role = form.Role;
         user.DepartmentId = form.Role == UserRole.Staff ? null : form.DepartmentId;
-        Log("Kullanıcı güncellendi", $"{TurkishText.Genitive(user.FullName)} bilgileri güncellendi ({UserFormRules.RoleName(user.Role)})");
+        Audit.Add(_db, CurrentUser.Id(User), "Kullanıcı güncellendi", $"{TurkishText.Genitive(user.FullName)} bilgileri güncellendi ({UserFormRules.RoleName(user.Role)})");
         await _db.SaveChangesAsync();
 
         TempData["UserSaved"] = "Kullanıcı bilgileri kaydedildi.";
@@ -126,9 +126,4 @@ public class StaffUserFormController : Controller
         return form;
     }
 
-    private void Log(string action, string detail)
-    {
-        var userId = CurrentUser.Id(User);
-        _db.AuditLogs.Add(new AuditLog { UserId = userId, Action = action, Detail = detail });
-    }
 }
