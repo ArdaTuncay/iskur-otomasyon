@@ -59,6 +59,10 @@
     }
     @* Tasarımda yok (gereksinim §8): görevler ve danışman notları; üç personel rolü de açar (yazma yalnız danışmanda) *@
     <a class="text-link" asp-controller="StaffTasks" asp-action="Index" asp-route-id="@s.Id">Görevler ve notlar</a>
+    @if (Model.IsAdvisorOfSelected)
+    {
+        <a class="text-link" asp-controller="StaffAbsenceReport" asp-action="Index" asp-route-id="@s.Id">Devamsızlık bildir</a>
+    }
     @if (Model.CanAssignAdvisor)
     {
         <a class="text-link" asp-controller="StaffAdvisor" asp-action="Index" asp-route-id="@s.Id">@(s.Advisor == "Atanmadı" ? "Danışman ata" : "Danışmanı değiştir")</a>

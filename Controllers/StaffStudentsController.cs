@@ -31,6 +31,7 @@ public class StaffStudentsController : Controller
         var model = await new StudentListLoader(_db).LoadAsync(visible, q, unitId, departmentId, education, status, id);
         model.CanEdit = User.IsInRole("Staff");
         model.CanAssignAdvisor = User.IsInRole("DepartmentHead");   // listesi zaten yalnız kendi bölümü
+        if (model.Selected != null) model.IsAdvisorOfSelected = await TaskLoader.IsCurrentAdvisorAsync(_db, CurrentUser.Id(User), model.Selected.Id);
         model.SavedMessage = TempData["StudentSaved"] as string;   // düzenlemeden sonra bir kez gösterilen mesaj
         return View(model);
     }

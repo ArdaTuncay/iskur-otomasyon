@@ -1,0 +1,29 @@
+@model AbsenceReportRow
+@using IskurOtomasyon.Rules
+@* Bir devamsızlık bildirimi: öğrenci, tarihler, açıklama, izlediği yol ve role göre İlet / Kapat formları *@
+<div class="task-row">
+    <div class="task-row__head">
+        <a class="text-link" asp-controller="StaffStudents" asp-action="Index" asp-route-id="@Model.StudentId">@Model.StudentName</a>
+        <span class="chip chip--compact @Model.ChipClass">@Model.Status</span>
+    </div>
+    <span class="settings-muted">@Model.Department · @Model.Dates</span>
+    <p>@Model.Description</p>
+    @foreach (var step in Model.Trail)
+    {
+        <span class="settings-muted">@step</span>
+    }
+    @if (Model.CanForward)
+    {
+        <form asp-controller="StaffNotifications" asp-action="Forward" asp-route-reportId="@Model.Id" method="post" class="task-update-form">
+            <input type="text" name="note" maxlength="@AbsenceReportRules.MaxNoteLength" placeholder="Dekanlığa not (isteğe bağlı)" aria-label="Dekanlığa not" />
+            <button type="submit" class="btn">Dekanlığa ilet</button>
+        </form>
+    }
+    @if (Model.CanClose)
+    {
+        <form asp-controller="StaffNotifications" asp-action="Close" asp-route-reportId="@Model.Id" method="post" class="task-update-form">
+            <input type="text" name="note" maxlength="@AbsenceReportRules.MaxNoteLength" placeholder="Sonuç (örn. öğrenciyle görüşüldü)" aria-label="Kapatma notu" required />
+            <button type="submit" class="btn btn--outline">Kapat</button>
+        </form>
+    }
+</div>

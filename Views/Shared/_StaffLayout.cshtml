@@ -10,14 +10,15 @@
         (Text: "Kullanıcılar", Controller: "StaffUsers", Action: "Index", Icon: "user"),   // tasarımda yok (kullanıcı onayıyla)
         (Text: "Birimler", Controller: "StaffUnits", Action: "Index", Icon: "building"),
         (Text: "Onaylar", Controller: "StaffApprovals", Action: "Index", Icon: "check"),
+        (Text: "Bildirimler", Controller: "StaffNotifications", Action: "Index", Icon: "bell"),   // tasarımda yok (gereksinim: devamsızlık bildirimi)
         (Text: "QR Ekranı", Controller: "StaffQr", Action: "Index", Icon: "qr"),
         (Text: "Raporlar", Controller: "StaffReports", Action: "Index", Icon: "chart"),
         (Text: "Ayarlar", Controller: "StaffSettings", Action: "Index", Icon: "sliders")
     };
 
-    // Fakülte Yönetimi bütün menüyü görür; bölüm başkanı ve danışman şimdilik yalnız Öğrenciler'i (kendi kapsamları)
+    // Fakülte Yönetimi bütün menüyü görür; bölüm başkanı ve danışman yalnız Öğrenciler'i (kendi kapsamları) ve Bildirimler'i
     var isStaff = User.IsInRole("Staff");
-    var items = isStaff ? allItems : allItems.Where(item => item.Controller == "StaffStudents").ToArray();
+    var items = isStaff ? allItems : allItems.Where(item => item.Controller == "StaffStudents" || item.Controller == "StaffNotifications").ToArray();
 
     // Menünün altındaki rol yazısı: "Fakülte Yönetimi", "Bölüm Başkanı · Bölüm", "Danışman · Bölüm"
     var role = isStaff ? UserRole.Staff : User.IsInRole("DepartmentHead") ? UserRole.DepartmentHead : UserRole.Advisor;

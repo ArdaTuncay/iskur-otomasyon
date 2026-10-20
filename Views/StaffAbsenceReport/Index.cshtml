@@ -1,0 +1,42 @@
+@model AbsenceReportFormViewModel
+@using IskurOtomasyon.Rules
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Devamsızlık bildir";
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Devamsızlık bildir</h1>
+        <p>@Model.StudentName · bildirim bölüm başkanına düşer ve e-posta ile haber verilir.</p>
+    </div>
+</header>
+
+@* Tasarımda yok (gereksinim §8): öğrenci formunun bileşenleriyle yapıldı *@
+<form asp-controller="StaffAbsenceReport" asp-action="Index" asp-route-id="@Model.StudentId" method="post" class="card student-form">
+    <div class="dashboard-line"><span>Bu katılım dönemindeki devamsızlık</span><strong>@Model.Absences</strong></div>
+    <div class="settings-pair">
+        <div class="settings-field">
+            <label for="startDate">Başlangıç</label>
+            <input id="startDate" type="date" name="StartDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" required />
+        </div>
+        <div class="settings-field">
+            <label for="endDate">Bitiş</label>
+            <input id="endDate" type="date" name="EndDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" required />
+        </div>
+    </div>
+    <div class="settings-pair">
+        <div class="settings-field student-form__wide">
+            <label for="description">Açıklama</label>
+            <input id="description" type="text" name="Description" maxlength="@AbsenceReportRules.MaxDescriptionLength" value="@Model.Description" placeholder="Örn. iki haftadır habersiz gelmiyor, telefonla ulaşılamadı" required />
+        </div>
+    </div>
+    @if (Model.Error != null)
+    {
+        <div class="form-message form-message--error" role="alert">@Model.Error</div>
+    }
+    <div class="student-form__actions">
+        <a class="btn btn--outline" asp-controller="StaffStudents" asp-action="Index" asp-route-id="@Model.StudentId">Vazgeç</a>
+        <button type="submit" class="btn">Bölüm başkanına bildir</button>
+    </div>
+</form>

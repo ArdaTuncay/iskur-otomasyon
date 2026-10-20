@@ -1,0 +1,46 @@
+@model NotificationsViewModel
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Bildirimler";
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Bildirimler</h1>
+        <p>@Model.Intro</p>
+    </div>
+    @if (Model.Saved != null)
+    {
+        <span class="chip units-saved">@Model.Saved</span>
+    }
+</header>
+
+@if (Model.Error != null)
+{
+    <div class="notice notice--error" role="alert">@Model.Error</div>
+}
+
+@* Tasarımda yok (gereksinim §8): Görevler sayfasının satır bileşenleriyle yapıldı *@
+<section class="card dashboard-card">
+    <h2 class="dashboard-title">Açık bildirimler</h2>
+    @if (Model.Open.Count == 0)
+    {
+        <p class="dashboard-empty">Açık devamsızlık bildirimi yok</p>
+    }
+    @foreach (var report in Model.Open)
+    {
+        <partial name="_ReportRow" model="report" />
+    }
+</section>
+
+<section class="card dashboard-card">
+    <h2 class="dashboard-title">Kapatılanlar</h2>
+    @if (Model.History.Count == 0)
+    {
+        <p class="dashboard-empty">Kapatılmış bildirim yok</p>
+    }
+    @foreach (var report in Model.History)
+    {
+        <partial name="_ReportRow" model="report" />
+    }
+</section>

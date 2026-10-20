@@ -19,6 +19,7 @@ public class StaffStudentsViewModel
     public StudentDetail? Selected { get; set; }   // sağ panel; sonuç yoksa boş
     public string? SavedMessage { get; set; }      // düzenleme kaydedildikten sonra bir kez gösterilir
     public bool CanEdit { get; set; }              // "Yeni öğrenci" ve "Bilgileri düzenle" yalnız Fakülte Yönetimi'nde
+    public bool IsAdvisorOfSelected { get; set; }   // seçili öğrencinin güncel danışmanı: devamsızlık bildirebilir
     public bool CanAssignAdvisor { get; set; }     // "Danışman ata" yalnız bölüm başkanında (kendi bölümünün öğrencileri)
 }
 
