@@ -80,7 +80,7 @@ Aşamalar `docs/PLAN.md`'deki plana göre.
 | `wwwroot/js/reports.js` | Raporlar: "PDF olarak indir" düğmesi tarayıcının yazdır penceresini açar (`window.print()`). |
 | `wwwroot/js/qr.js` | Personel QR Ekranı: geri sayım, kodu süre dolmadan yenileme, birim seçimi, tam ekran. |
 | `design/` | Tasarım dosyaları ve kuralları (kod değil, referans). |
-| `docs/` | Plan ve komut listesi. |
+| `docs/` | Plan ve komut listesi. `GEREKSINIMLER.md`: 20 Ekim'de gelen yeni gereksinim dokümanı (4 rol, aylık plan, izin hakkı, görevler); `GEREKSINIM-FARK-RAPORU.md`: mevcut projeyle farkları, karar soruları ve aşama önerisi. |
 | `CLAUDE.md` | Claude Code'un okuduğu proje kuralları. |
 | `kurulum.ps1` | Sıfırdan kurulum (sunum günü sabahı): `appsettings.Production.json` var ve doldurulmuş mu bakar, 5166'daki IskurOtomasyon sürecini durdurur, veritabanını Production ayarlarıyla silip migration'larla kurar, `App_Data`'yı siler, "Sunum bilgileri" yazar (Wi-Fi IP'si, telefon adresi, QR Ekranı adresi `http://<IP>:5166/Staff/Qr`, şifrelerin bulunduğu ayar anahtarları; şifrelerin kendisi yazılmaz) ve uygulamayı Production'da `http://0.0.0.0:5166` ile başlatır. Kurulum verisi açılışta eklenir. Çalıştırma: `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1`. 19 Ekim'de boş veritabanında uçtan uca denendi. |
 
