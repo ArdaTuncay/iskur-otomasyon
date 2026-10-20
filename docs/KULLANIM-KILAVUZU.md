@@ -1,0 +1,173 @@
+# Kullanım Kılavuzu
+
+Teknoloji Fakültesi İŞKUR Öğrenci Çalışma Takip Otomasyonu. Kılavuzun bölümleri:
+
+1. Kurulum
+2. Giriş
+3–6. Rol rol kullanım
+7. Yedekleme
+8. Sık karşılaşılan durumlar
+
+Kuralların nedenleri `docs/GEREKSINIM-ANALIZI.md`'de, tablolar `docs/VERITABANI.md`'dedir.
+
+## 1. Kurulum
+
+**Gerekenler:** .NET 10 SDK, SQL Server LocalDB (ya da SQL Server Express). Ek paket kurulumu gerekmez; NuGet paketleri ilk derlemede iner.
+
+### Geliştirme ortamı
+
+Bütün komutlar proje kökünde (`IskurOtomasyon` klasörü) çalıştırılır.
+
+1. `appsettings.Development.example.json` dosyasını `appsettings.Development.json` adıyla kopyalayın. Bağlantı dizesi LocalDB için hazırdır; şifre alanlarını doldurun (en az 4 karakter).
+2. Veritabanını kurun: `dotnet ef database update`.
+3. Uygulamayı başlatın: `dotnet run --launch-profile http`. Adres: http://localhost:5166.
+
+İlk açılışta şunlar kendiliğinden eklenir:
+
+- ayarlar, bölümler, birimler ve aktif dönem,
+- ilk personel hesabı,
+- örnek veri (açıksa): 101–103 numaralı öğrenciler, 2001 bölüm başkanı ve 2002 danışman.
+
+### Sunum / demo (ağdan, telefonla)
+
+1. `appsettings.Production.example.json` dosyasını `appsettings.Production.json` adıyla kopyalayın.
+2. `BURAYA-...` yer tutucularını doldurun: QR anahtarı, personel ve örnek öğrenci şifreleri. İlk personelin e-posta adresi `Setup:StaffEmail`'dir.
+3. Sunum günü sabahı kurulumu çalıştırın:
+
+   ```
+   powershell -ExecutionPolicy Bypass -File .\kurulum.ps1
+   ```
+
+   Betik şunları yapar:
+   - çalışan uygulamayı durdurur,
+   - veritabanını silip yeniden kurar,
+   - `App_Data`'yı temizler,
+   - telefonların açacağı adresleri yazar,
+   - uygulamayı `http://0.0.0.0:5166` ile başlatır.
+
+   Örnek öğrencinin "bugün" onaylı günü kurulum gününe göre hesaplanır.
+
+Şifreler ve QR anahtarı yalnız bu iki ayar dosyasındadır. İki dosya da `.gitignore`'dadır, repoya girmez.
+
+**Testler:** `dotnet test tests/IskurOtomasyon.Tests`. Veritabanı testleri LocalDB'de geçici veritabanı açıp siler.
+
+## 2. Giriş
+
+- Giriş sayfasında **Öğrenci** ya da **Personel** seçilir. Fakülte Yönetimi, bölüm başkanı ve danışman "Personel" ile girer; rol hesaptan anlaşılır.
+- Öğrenci, öğrenci numarası ve geçici şifresiyle ilk kez girdiğinde **kayıt formunu** doldurmadan başka sayfaya geçemez.
+- **Şifremi unuttum:** e-postaya 30 dakika geçerli, tek kullanımlık bir bağlantı gider. SMTP ayarlı değilse mail `App_Data/mails` klasörüne `.eml` olarak yazılır.
+- Şifre değiştirme: öğrenci Profil'den, personel yan menünün altından değiştirir.
+
+## 3. Öğrenci
+
+Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, Talepler (İzin / Mazeret), Profil.
+
+1. **Kayıt formu (ilk giriş):** T.C. kimlik no, IBAN, cep telefonu, e-posta, üniversiteye kayıt yılı. T.C. ve IBAN'ın kontrol haneleri denetlenir.
+2. **Ders programı** (Profil > Ders programım): ders programını CSV ile yükleyin. Çalışma saatiyle çakışan günler takvimde sarı görünür.
+3. **Çalışma planı** (Günlerim):
+   - "Bu ay" ve "Gelecek ay" arasında geçilir. Gelecek ayın planı her ayın 15'i–25'i arasında girilir ve düzeltilir.
+   - Her gün için Tam gün, Öğleden önce ya da Öğleden sonra seçilir. Haftada en az 1, en fazla 3 gün; yarım gün 0,5 sayılır.
+   - Kırmızı günler (tatil, kontenjanı dolu) seçilemez. Sarı (dersli) bir gün seçtiyseniz nedenini açıklama alanına yazın.
+   - "Gönder" ile plan onaya gider. Reddedilirse gerekçe sayfada görünür; düzeltip yeniden gönderin.
+4. **QR ile giriş/çıkış:** birimdeki ekranda gösterilen kodu telefon kamerasıyla okutun. İlk okutma giriş, sonraki çıkıştır; kod 30 saniyede bir yenilenir. Yalnız onaylı plan gününüzde ve çalışma saatlerinde çalışır.
+5. **İzin / mazeret / sağlık raporu** (Talepler):
+   - Üstte izin hakkı özeti var: hak, kullanılan, bekleyen, kalan, sağlık raporu.
+   - Tür seçilir, tarihler girilir. Gerekçe zorunlu; açıklama ve belge isteğe bağlı.
+   - Mazeret ve rapor en fazla 7 gün geriye bildirilir.
+   - "Taleplerim" listesinde durum görünür: Bekliyor / Onaylandı / Reddedildi.
+6. **Profil:** bilgileriniz, birim ve danışmanınız. "Bilgilerimi düzenle" ile telefon, e-posta ve IBAN'ı değiştirebilirsiniz. Ayrıca:
+   - **Görevlerim:** danışmanınızın verdiği görevler ve durumu.
+   - **Devam kayıtlarım:** planlanan ve gerçekleşen gün/saat, devamsızlık ve uyarı, gün gün giriş/çıkış.
+
+## 4. Fakülte Yönetimi (Dekanlık, Fakülte Sekreterliği)
+
+Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Onaylar, Bildirimler, QR Ekranı, Raporlar, Filtreli raporlar, Ayarlar.
+
+1. **Genel Bakış:**
+   - bugün çalışacaklar, gelenler, henüz gelmeyenler,
+   - bekleyen onaylar,
+   - **Uyarılar:** devamsızlık sınırına ya da izin hakkına yaklaşan/aşan öğrenciler.
+2. **Öğrenciler:**
+   - "Yeni öğrenci" ile numara, ad, e-posta, bölüm ve öğrenim türü girilir. Geçici şifre **bir kez** gösterilir; öğrenciye iletin.
+   - Arama ve filtrelerle öğrenci bulunur. Ada tıklayınca detay paneli açılır.
+   - Detay panelindeki bağlantılar:
+     - **Birim ata / değiştir:** geçmiş saklanır.
+     - **Bilgileri düzenle.**
+     - **Kişisel bilgileri göster:** T.C./IBAN'ın tam hâli; açılması işlem kaydına yazılır.
+     - **Devam kayıtları:** gün gün giriş/çıkış; "Düzelt" ile saat ve neden girilir.
+     - **Görevler ve notlar:** salt okunur.
+     - **Programdan çıkar / yeniden başlat:** bitiş türü Tamamladı, Ayrıldı ya da İlişik kesildi. İlişik kesmede karar gerekçesi zorunludur.
+3. **Kullanıcılar:** bölüm başkanı ve danışman hesabı açılır. Her bölümün tek bölüm başkanı olur.
+4. **Birimler:** birim ekleme ve günlük kontenjan. Kontenjan dolan gün planda seçilemez.
+5. **Onaylar:**
+   - "Aylık planlar" sekmesinde plan onaylanır ya da reddedilir; **ret gerekçesi zorunlu**.
+   - "İzin / Mazeret" sekmesinde talepler karara bağlanır. Hakkı aşan talepte sarı uyarı çıkar, onay yine sizdedir.
+   - Bugün verilen kararlar "Geri al" ile geri alınabilir.
+6. **Bildirimler:** bölüm başkanlarının dekanlığa ilettiği devamsızlık bildirimleri. Sonuç notuyla "Kapat".
+7. **QR Ekranı:** birimi seçip ekranı birimde gösterin; "Tam ekran göster" ile ekranı kaplar. Çalışma saati dışında "Kod kapalı" yazar.
+8. **Raporlar:** bu ayın özeti, puantaj ve doluluk. "Excel olarak indir" CSV verir, "PDF olarak indir" yazdırma penceresini açar.
+9. **Filtreli raporlar:** rapor ve filtreleri seçip "Göster" ya da "CSV indir".
+   - Ay sonu dökümü burada alınır: ekranda T.C./IBAN maskeli, CSV'de tam.
+   - İndirme işlem kaydına yazılır.
+10. **Ayarlar:**
+    - aktif dönem ve tarihleri, vize/final tarihleri,
+    - haftalık gün sınırları, çalışma saatleri, yarım gün ayrımı, plan girme günleri,
+    - QR yenileme süresi, geç giriş toleransı,
+    - izin hakkı ve devamsızlık sınırı (uyarı eşikleriyle),
+    - tatil ve muafiyet günleri, bildirim anahtarları.
+
+    Altta son işlem kayıtları listelenir.
+
+## 5. Bölüm Başkanı
+
+Yan menü: Öğrenciler, Bildirimler, Filtreli raporlar. Yalnız kendi bölümünüzün öğrencilerini görürsünüz.
+
+1. **Öğrenciler:** detay panelinde çalışma günleri, saat, devamsızlık ve izin hakkı görünür. "Danışman ata" ya da "Danışmanı değiştir" ile danışman atanır; danışman geçmişi saklanır. "Devam kayıtları" ve "Görevler ve notlar" salt okunurdur.
+2. **Bildirimler:** danışmanlardan gelen devamsızlık bildirimleri. "Dekanlığa ilet" (not isteğe bağlı; Fakülte Yönetimi'ne e-posta gider) ya da sonuç notuyla "Kapat".
+3. **Filtreli raporlar:** örneğin "Öğrenci bazında yıllık çalışma" ile bölümünüzün yıllık saatlerini karşılaştırın.
+4. Kendinize bir öğrencinin danışmanı olarak atadıysanız o öğrenci için danışman işlemleri de açılır.
+
+## 6. Danışman
+
+Yan menü: Öğrenciler, Bildirimler, Filtreli raporlar. Yalnız güncel olarak size atanmış öğrencileri görürsünüz.
+
+1. **Görevler ve notlar** (detay paneli):
+   - "Yeni görev": başlık, isteğe bağlı açıklama ve hedef tarih.
+   - Her görevin altında durum (Tamamlandı / Tamamlanmadı) ve değerlendirme notu yazılır. Her değerlendirme tarihiyle saklanır, silinmez.
+   - "Değerlendirme notları": öğrenci hakkında tarihli not. Öğrenci notları görmez.
+2. **Devamsızlık bildir** (detay paneli): tarih aralığı ve açıklama. Bildirim bölüm başkanına düşer; durumunu Bildirimler'den izlersiniz.
+3. **Devam kayıtları:** öğrencinin gün gün giriş/çıkışı (salt okunur).
+4. **Filtreli raporlar:** "Danışman bazında öğrenci ve görev" raporunda Görev durumu = Tamamlanmayan seçerek açık görevleri listeleyin.
+
+## 7. Yedekleme ve geri yükleme
+
+- **Yedek almak:**
+
+  ```
+  powershell -ExecutionPolicy Bypass -File .\yedekle.ps1 [-Ortam Development]
+  ```
+
+  Yedek `yedekler\<veritabanı>-<yıl-ay-gün-saat>.bak` olarak yazılır.
+
+- **Geri yüklemek:**
+
+  ```
+  powershell -ExecutionPolicy Bypass -File .\geri-yukle.ps1 -Yedek .\yedekler\<dosya>.bak [-Ortam Development]
+  ```
+
+  Bu komut asıl veritabanının **üzerine yazar**: "EVET" onayı ister ve uygulamayı durdurur. Önce denemek için `-Hedef IskurOtomasyon_Kopya` ekleyin; yedek ayrı bir veritabanı olarak açılır.
+
+- Yedekler gerçek kişi verisi içerir. `yedekler\` klasörü repoya girmez; güvenli bir yerde saklayın. `kurulum.ps1` App_Data'yı temizler ama yedeklere dokunmaz.
+
+## 8. Sık karşılaşılan durumlar
+
+| Durum | Neden / Çözüm |
+|---|---|
+| Öğrenci plan sayfasında "Birim atanmadı" görüyor | Fakülte Yönetimi önce birim atamalı (Öğrenciler > Birim ata). |
+| Gelecek ayın planı düzenlenemiyor | Plan girme dönemi dışında (varsayılan 15–25). Ayarlar'dan değişir. |
+| QR "Kod süresi doldu" diyor | Ekrandaki güncel kodu okutun; kod 30 sn'de yenilenir, bir önceki kod kısa süre daha geçerlidir. |
+| QR "Bugün için onaylı bir çalışma günün yok" diyor | Öğrencinin o gün o birimde onaylı plan günü yok; plan onayını kontrol edin. |
+| Öğrenci geldi ama okutamadı | Fakülte Yönetimi: Öğrenciler > Devam kayıtları > Düzelt (neden zorunlu). |
+| QR Ekranı "Kod kapalı" | Hafta sonu, tatil ya da çalışma saati dışı (08:30–16:30). |
+| E-posta gitmiyor | Ayarlar > Bildirimler'de e-posta açık mı, kullanıcının adresi var mı bakın. SMTP yoksa mailler `App_Data/mails`'tedir. |
+| Pasif öğrenci plan giremiyor | Beklenen davranış; Katılım durumu > Programa yeniden başlat. |

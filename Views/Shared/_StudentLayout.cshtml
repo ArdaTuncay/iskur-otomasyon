@@ -18,7 +18,7 @@
     <main class="student-main">
         @RenderBody()
     </main>
-    @* İsteğe bağlı alt çubuk: sayfa kaydırılsa da menünün hemen üstünde sabit durur (Gün Seçimi'ndeki gönder düğmesi) *@
+    @* İsteğe bağlı alt çubuk: sayfa kaydırılsa da menünün hemen üstünde sabit durur (Çalışma Planı'ndaki gönder düğmesi) *@
     @await RenderSectionAsync("BottomBar", required: false)
     @* Kayıt formu alt menüyü gizler (ViewData["HideNav"]): form bitmeden diğer sekmeler zaten açılmaz *@
     @if (ViewData["HideNav"] is not true)

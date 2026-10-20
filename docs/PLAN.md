@@ -49,11 +49,11 @@ Kararlar (20 Ekim): öğrenci görev durumunu görür, notları görmez; Fakült
 **F · Raporlar ve filtreler** (bitti: `/Staff/Reports/Lists`, 11 rapor + ay sonu dökümü, filtreler ekranda ve CSV'de aynı)
 Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtreleri ekranda ve CSV'de, ay sonu dökümü, geçmiş ay ve yıllar, yıllık görünüm.
 
-**G · Güvenlik ve teslim** (şu an)
+**G · Güvenlik ve teslim** (bitti)
 
 1. G1 · Kişisel veri erişim kaydı kontrolü, yedekleme ve geri yükleme betikleri (`yedekle.ps1`, `geri-yukle.ps1`): bitti.
 2. G2 · Testler: hatalı veri, yetkisiz erişim, gün sınırları, izin hesabı, QR geçerliliği, rapor doğruluğu: bitti (144 test).
-3. G3 · Belgeler: gereksinim analizi, veritabanı şemasının son hâli, kullanım kılavuzu.
+3. G3 · Belgeler: gereksinim analizi (`docs/GEREKSINIM-ANALIZI.md`), veritabanı şemasının son hâli (`docs/VERITABANI.md`), kullanım kılavuzu (`docs/KULLANIM-KILAVUZU.md`); gereksinim karşılaştırmasında bulunan iki eksik kapatıldı (bölüm başkanı ve danışman devam kayıtlarını okur, öğrenci planlanan/gerçekleşen saatini görür): bitti.
 
 Kişisel veri erişim kaydının tamamlanması, yedekleme ve geri yükleme betiği, testler (hatalı veri, yetkisiz erişim, gün sınırları, izin hesabı, QR geçerliliği, rapor doğruluğu), gereksinim analizi dokümanı, veritabanı şemasının son hâli, kullanım kılavuzu.
 
