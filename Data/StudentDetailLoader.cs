@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace IskurOtomasyon.Data;
 
 // Öğrenciler sayfasının sağ panelindeki detay: bilgiler, programdaki durum, maskeli T.C./IBAN, bu ay çalışılan saat,
-// devamsızlık, danışman ve haftalık ders yoğunluğu. Liste StudentListLoader'da hazırlanır.
+// devamsızlık ve izin hakkı (katılım dönemine göre, uyarısıyla), danışman ve haftalık ders yoğunluğu. Liste StudentListLoader'da hazırlanır.
 public class StudentDetailLoader
 {
     private readonly AppDbContext _db;
@@ -20,15 +20,7 @@ public class StudentDetailLoader
     {
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
         var lessons = await _db.Lessons.Where(l => l.StudentId == student.Id && l.Term.IsActive).ToListAsync();
-        var term = await _db.Terms.FirstOrDefaultAsync(t => t.IsActive);
-        var termStart = term?.StartDate ?? today;
-        var termEnd = term?.EndDate ?? today;
-        var approved = await PlanDayQueries.Approved(_db).Include(d => d.MonthlyPlan).Include(d => d.Attendance)
-            .Where(d => d.MonthlyPlan.StudentId == student.Id && d.WorkDate >= termStart && d.WorkDate <= termEnd)   // sadece aktif dönem
-            .ToListAsync();
-        var holidays = await _db.Holidays.ToListAsync();
-        var approvedRequests = await _db.AbsenceRequests
-            .Where(r => r.StudentId == student.Id && r.Status == ApprovalStatus.Approved).ToListAsync();
+        var standing = (await StudentStandings.LoadAsync(_db, new List<int> { student.Id }, rules))[student.Id];
         var lastPeriod = await _db.ProgramPeriods.Where(p => p.StudentId == student.Id)
             .OrderByDescending(p => p.StartDate).FirstOrDefaultAsync();
 
@@ -43,7 +35,9 @@ public class StudentDetailLoader
             Unit = unitName,
             WorkDays = WorkDaysText(weekApproved, student.Id),
             WorkedHours = await AttendanceHistory.GetWorkedHoursThisMonthAsync(_db, student.Id),
-            Absences = AbsenceRules.CountAbsences(approved, holidays, approvedRequests, today),
+            Absences = $"{standing.Absences:0.#} / {standing.AbsenceLimit} gün",
+            Leave = $"kalan {standing.Leave.Remaining:0.#} / {standing.Leave.Allowance} gün",
+            Warning = standing.Warning,
             Advisors = await AdvisorHistory.LoadAsync(_db, student.Id),
             IsActive = lastPeriod != null && lastPeriod.EndDate == null,
             NationalId = PersonalDataRules.MaskNationalId(student.NationalId),

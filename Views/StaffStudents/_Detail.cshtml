@@ -11,8 +11,11 @@
         (Label: "Danışman", Value: s.Advisor),
         (Label: "Çalışma günleri", Value: s.WorkDays),
         (Label: "Bu ay çalışılan", Value: s.WorkedHours.ToString("0.#") + " saat"),
-        (Label: "Devamsızlık", Value: s.Absences.ToString())
+        (Label: "Devamsızlık", Value: s.Absences),
+        (Label: "İzin hakkı", Value: s.Leave)
     };
+    // Tasarımda yok (gereksinim): devamsızlık sınırı / izin hakkı uyarısı; sistem yalnızca uyarır
+    if (s.Warning != null) detailRows.Insert(1, (Label: "Uyarı", Value: s.Warning));
     // T.C. ve IBAN yalnız Fakülte Yönetimi'ne, maskeli; tam hâli "Kişisel bilgileri göster" ile açılır ve işlem kaydına yazılır
     if (Model.CanEdit)
     {

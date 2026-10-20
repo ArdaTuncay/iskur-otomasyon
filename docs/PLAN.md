@@ -32,7 +32,7 @@ Gün Seçimi yerine aylık takvim (yeşil/kırmızı/sarı/gri + metin), tam ve 
 Kararlar (20 Ekim): izin hakkı ve devamsızlık sınırı katılım dönemi başına (10 gün, 2 gün kala uyarı; 5 gün, 4. günde uyarı); sağlık raporunda belge zorunlu değil.
 
 1. D1 · İzin türleri ve hakkı: sağlık raporu türü, gerekçe + isteğe bağlı açıklama, süre (planlı gün), izin hakkı özeti formda, Onaylar'da hak uyarısı, Ayarlar'da hak ve sınırlar (migration `LeaveAllowance`, `AttendanceCorrections` tablosu dahil): bitti.
-2. D2 · Devamsızlık sınırı ve uyarılar: yarım gün 0,5 sayılır, katılım dönemi başına; Genel Bakış ve Öğrenciler'de belirgin uyarı.
+2. D2 · Devamsızlık sınırı ve uyarılar: yarım gün 0,5 sayılır, katılım dönemi başına; Genel Bakış ve Öğrenciler'de belirgin uyarı: bitti.
 3. D3 · Devam kaydı düzeltme: Fakülte Yönetimi, neden + kullanıcı, geçmiş saklanır.
 4. D4 · Öğrencinin kendi devam listesi.
 

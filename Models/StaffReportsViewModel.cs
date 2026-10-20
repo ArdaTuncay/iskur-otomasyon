@@ -9,7 +9,7 @@ public class StaffReportsViewModel
     public decimal TotalHours { get; set; }
     public int WorkingStudents { get; set; }
     public int LateCount { get; set; }
-    public int AbsenceCount { get; set; }
+    public decimal AbsenceCount { get; set; }
 
     public List<ReportRow> Rows { get; set; } = new();     // ada göre sıralı, tamamı (CSV hepsini yazar)
     public int QuotaTotal { get; set; }                    // tüm birimlerin günlük kontenjan toplamı
@@ -24,7 +24,7 @@ public class ReportRow
     public int WorkedDays { get; set; }
     public decimal Hours { get; set; }
     public int LateCount { get; set; }
-    public int Absences { get; set; }
+    public decimal Absences { get; set; }
 }
 
 // "Gün bazlı doluluk" çubuğu

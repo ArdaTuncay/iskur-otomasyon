@@ -4,11 +4,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Data;
 
-// Personel Genel Bakış'ın sayılarını ve bugünün çalışma listesini hazırlar.
+// Personel Genel Bakış'ın sayılarını, bugünün çalışma listesini ve devamsızlık / izin hakkı uyarılarını hazırlar.
 // Bekleyen onay sayıları Onaylar sayfasıyla aynı olsun diye ApprovalRowLoader'dan alınır.
 public class DashboardLoader
 {
     private const int MaxRows = 20;
+    private const int MaxWarnings = 8;
     private readonly AppDbContext _db;
 
     public DashboardLoader(AppDbContext db)
@@ -91,6 +92,32 @@ public class DashboardLoader
         model.PendingLeaveCount = requestRows.Count(r => r.Status == ApprovalStatus.Pending && r.RequestType == RequestType.Leave);
         model.PendingExcuseCount = requestRows.Count(r => r.Status == ApprovalStatus.Pending && r.RequestType == RequestType.Excuse);
         model.PendingHealthCount = requestRows.Count(r => r.Status == ApprovalStatus.Pending && r.RequestType == RequestType.HealthReport);
+        model.Warnings = await LoadWarningsAsync(rules);
         return model;
+    }
+
+    // Devamsızlık sınırına ya da izin hakkına yaklaşan/aşan aktif öğrenciler, önce kırmızılar, en fazla 8 satır
+    private async Task<List<DashboardWarning>> LoadWarningsAsync(WorkDayRules rules)
+    {
+        var active = await _db.Students.Include(s => s.User)
+            .Where(s => _db.ProgramPeriods.Any(p => p.StudentId == s.Id && p.EndDate == null)).ToListAsync();
+        var standings = await StudentStandings.LoadAsync(_db, active.Select(s => s.Id).ToList(), rules);
+
+        var warnings = new List<DashboardWarning>();
+        foreach (var student in active)
+        {
+            var standing = standings[student.Id];
+            if (standing.Warning == null) continue;
+            warnings.Add(new DashboardWarning
+            {
+                StudentId = student.Id,
+                StudentName = student.User.FullName,
+                Text = standing.Warning,
+                Detail = $"Devamsızlık {standing.Absences:0.#} / {standing.AbsenceLimit} · izin kalan {standing.Leave.Remaining:0.#} gün",
+                ChipClass = standing.ChipClass,
+                IsSevere = standing.IsSevere
+            });
+        }
+        return warnings.OrderByDescending(w => w.IsSevere).ThenBy(w => w.StudentName).Take(MaxWarnings).ToList();
     }
 }

@@ -76,6 +76,21 @@
             <div class="dashboard-line"><span>Sağlık raporu</span><strong>@Model.PendingHealthCount</strong></div>
             <a asp-controller="StaffApprovals" asp-action="Index" class="btn">Onaylara git</a>
         </section>
+        @* Tasarımda yok (gereksinim): sınıra yaklaşan/aşan öğrenciler belirgin gösterilir; karar Fakülte Yönetimi'nindir *@
+        <section class="card dashboard-card">
+            <h2 class="dashboard-title">Uyarılar</h2>
+            @if (Model.Warnings.Count == 0)
+            {
+                <p class="dashboard-empty">Devamsızlık ya da izin hakkı uyarısı yok</p>
+            }
+            @foreach (var warning in Model.Warnings)
+            {
+                <a class="dashboard-warning" asp-controller="StaffStudents" asp-action="Index" asp-route-id="@warning.StudentId">
+                    <span class="dashboard-warning__who"><strong>@warning.StudentName</strong><span>@warning.Detail</span></span>
+                    <span class="chip chip--compact @warning.ChipClass">@warning.Text</span>
+                </a>
+            }
+        </section>
         <section class="card dashboard-card dashboard-card--shortcuts">
             <h2 class="dashboard-title">Kısayollar</h2>
             <a asp-controller="StaffQr" asp-action="Index" class="shortcut">QR ekranını aç</a>

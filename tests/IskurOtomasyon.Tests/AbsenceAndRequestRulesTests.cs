@@ -31,7 +31,7 @@ public class AbsenceAndRequestRulesTests
             new List<AbsenceRequest> { new() { StartDate = onLeave, EndDate = onLeave } },
             Today);
 
-        Assert.Equal(1, count);   // sadece -5. gün; bugün henüz devamsızlık sayılmaz
+        Assert.Equal(1m, count);   // sadece -5. gün; bugün henüz devamsızlık sayılmaz
     }
 
     [Fact]
@@ -40,7 +40,28 @@ public class AbsenceAndRequestRulesTests
         // Plan 10 Ekim'de onaylandı: 8 Ekim sayılmaz, 12 Ekim sayılır
         var decided = new DateTime(2026, 10, 10, 9, 0, 0, DateTimeKind.Utc);
         var days = new List<PlanDay> { Approved(new DateOnly(2026, 10, 8), decided), Approved(new DateOnly(2026, 10, 12), decided) };
-        Assert.Equal(1, AbsenceRules.CountAbsences(days, new(), new(), Today));
+        Assert.Equal(1m, AbsenceRules.CountAbsences(days, new(), new(), Today));
+    }
+
+    [Fact]
+    public void Half_day_absence_counts_as_half()
+    {
+        var day = Approved(Today.AddDays(-1));
+        day.Shift = WorkShift.Afternoon;
+        Assert.Equal(0.5m, AbsenceRules.CountAbsences(new() { day }, new(), new(), Today));
+    }
+
+    [Theory]
+    [InlineData(3, 5, null)]
+    [InlineData(4, 5, "Devamsızlığa yaklaştı")]
+    [InlineData(5, 5, "Devamsızlık sınırında")]
+    [InlineData(6, 5, "Devamsızlık sınırı aşıldı")]
+    [InlineData(0, -1, "İzin hakkı aşıldı")]
+    [InlineData(0, 2, "İzin hakkı azaldı")]
+    public void Standing_warns_by_priority(int absences, int remainingLeave, string? expected)
+    {
+        var leave = new LeaveSummary { Remaining = remainingLeave, IsExceeded = remainingLeave < 0, IsNear = remainingLeave >= 0 && remainingLeave <= 2 };
+        Assert.Equal(expected, AbsenceRules.Standing(absences, leave, WorkDayRulesTests.DefaultRules()).Warning);
     }
 
     [Fact]

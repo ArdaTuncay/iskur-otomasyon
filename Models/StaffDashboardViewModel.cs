@@ -23,6 +23,19 @@ public class StaffDashboardViewModel
     // Bugünün çalışma listesi (en fazla 20 satır gösterilir)
     public List<DashboardRow> Rows { get; set; } = new();
     public int TotalRowCount { get; set; }
+
+    // Uyarılar kartı: devamsızlık sınırına ya da izin hakkına yaklaşan/aşan öğrenciler
+    public List<DashboardWarning> Warnings { get; set; } = new();
+}
+
+public class DashboardWarning
+{
+    public int StudentId { get; set; }
+    public string StudentName { get; set; } = "";
+    public string Text { get; set; } = "";       // "Devamsızlık sınırı aşıldı"
+    public string Detail { get; set; } = "";     // "Devamsızlık 6 / 5 · izin kalan 8 gün"
+    public string ChipClass { get; set; } = "";
+    public bool IsSevere { get; set; }
 }
 
 public class DashboardRow

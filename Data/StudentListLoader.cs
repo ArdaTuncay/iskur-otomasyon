@@ -52,11 +52,14 @@ public class StudentListLoader
             .Where(r => (r.Status == ApprovalStatus.Pending || r.Status == ApprovalStatus.Approved) && r.EndDate >= today)
             .ToListAsync();
         var activeIds = await _db.ProgramPeriods.Where(p => p.EndDate == null).Select(p => p.StudentId).ToListAsync();
+        var shown = results.Take(StaffStudentsViewModel.MaxRows).ToList();
+        var rules = new WorkDayRules(await _db.Settings.ToListAsync());
+        var standings = await StudentStandings.LoadAsync(_db, shown.Select(s => s.Id).ToList(), rules);
 
         // Seçili öğrenci: adresteki id sonuçlar içindeyse o, değilse listedeki ilk öğrenci
         var selected = results.FirstOrDefault(s => s.Id == id) ?? results.FirstOrDefault();
 
-        foreach (var student in results.Take(StaffStudentsViewModel.MaxRows))
+        foreach (var student in shown)
         {
             var row = new StudentListRow
             {
@@ -73,6 +76,11 @@ public class StudentListLoader
             {
                 row.Status = "Pasif";
                 row.ChipClass = "chip--muted";
+            }
+            else if (standings[student.Id].Warning != null)
+            {
+                row.Status = standings[student.Id].Warning!;
+                row.ChipClass = standings[student.Id].ChipClass;
             }
             else if (openRequests.Any(r => r.StudentId == student.Id && r.Type == RequestType.Leave))
             {
