@@ -11,7 +11,10 @@
             <h1 class="page-title">Öğrenciler</h1>
             <p>Birim, bölüm ve çalışma günü bilgileri</p>
         </div>
-        <a class="btn btn--outline units-header__add" asp-controller="StaffStudentForm" asp-action="New">Yeni öğrenci</a>
+        @if (Model.CanEdit)
+        {
+            <a class="btn btn--outline units-header__add" asp-controller="StaffStudentForm" asp-action="New">Yeni öğrenci</a>
+        }
     </header>
 
     @if (Model.SavedMessage != null)
@@ -112,8 +115,11 @@
                         }
                     </div>
                 </div>
-                @* Tasarımda yok: öğrencinin bilgilerini düzenleme formu *@
-                <a class="text-link" asp-controller="StaffStudentForm" asp-action="Edit" asp-route-id="@s.Id">Bilgileri düzenle</a>
+                @* Tasarımda yok: öğrencinin bilgilerini düzenleme formu (yalnız Fakülte Yönetimi) *@
+                @if (Model.CanEdit)
+                {
+                    <a class="text-link" asp-controller="StaffStudentForm" asp-action="Edit" asp-route-id="@s.Id">Bilgileri düzenle</a>
+                }
             </section>
         }
     </div>

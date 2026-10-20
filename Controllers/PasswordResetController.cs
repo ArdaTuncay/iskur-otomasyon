@@ -40,7 +40,7 @@ public class PasswordResetController : Controller
     public async Task<IActionResult> Forgot(ForgotPasswordViewModel model)
     {
         var loginNo = model.LoginNo?.Trim() ?? "";
-        var user = await _db.Users.FirstOrDefaultAsync(u => u.Role == model.Role && u.LoginNo == loginNo);
+        var user = await UserLookup.FindAsync(_db, model.Role, loginNo);   // giriş ekranıyla aynı arama
         if (user != null)
         {
             var link = Url.Action("Reset", "PasswordReset", new { token = _tokens.Create(user) }, Request.Scheme);

@@ -15,7 +15,8 @@ public class StudentListLoader
         _db = db;
     }
 
-    public async Task<StaffStudentsViewModel> LoadAsync(string? query, int? unitId, int? departmentId, int? education, int? id)
+    // visible: giriş yapan personelin görebileceği öğrenciler (StudentScope); arama ve filtreler bunun içinde yapılır
+    public async Task<StaffStudentsViewModel> LoadAsync(IQueryable<Student> visible, string? query, int? unitId, int? departmentId, int? education, int? id)
     {
         var model = new StaffStudentsViewModel { Query = query, UnitId = unitId, DepartmentId = departmentId, Education = education };
 
@@ -25,7 +26,7 @@ public class StudentListLoader
         model.Departments = await _db.Departments.OrderBy(d => d.Id).ToListAsync();
 
         // Arama ve filtreler sunucuda, adım adım uygulanır
-        var students = _db.Students.Include(s => s.User).Include(s => s.Department).Include(s => s.Unit).AsQueryable();
+        var students = visible.Include(s => s.User).Include(s => s.Department).Include(s => s.Unit).AsQueryable();
         if (!string.IsNullOrWhiteSpace(query))
         {
             var text = query.Trim();

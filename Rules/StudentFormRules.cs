@@ -1,4 +1,3 @@
-using System.Net.Mail;
 using IskurOtomasyon.Models;
 
 namespace IskurOtomasyon.Rules;
@@ -25,8 +24,7 @@ public static class StudentFormRules
         // E-posta isteğe bağlı; yazıldıysa geçerli bir adres olmalı (bildirimler ve şifre yenileme buraya gider)
         if (!string.IsNullOrWhiteSpace(email))
         {
-            var address = email.Trim();
-            if (address.Length > 100 || !MailAddress.TryCreate(address, out _)) return "E-posta adresi geçersiz.";
+            if (!EmailRules.IsValid(email.Trim())) return "E-posta adresi geçersiz.";
         }
 
         if (!Enum.IsDefined(educationType)) return "Öğrenim türünü seçin.";

@@ -1,13 +1,15 @@
 using IskurOtomasyon.Data;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Controllers;
 
 // Personel Öğrenciler sayfası (/Staff/Students): arama, filtreler ve seçili öğrencinin detayı.
 // Arama tek bir GET formuyla sunucuda yapılır; JavaScript yok. Veriler StudentListLoader'da hazırlanır.
-// Öğrenci ekleme ve düzenleme StaffStudentFormController'dadır.
-[Authorize(Roles = "Staff")]
+// Fakülte Yönetimi, bölüm başkanı ve danışman açar; her biri yalnız kendi kapsamını görür (StudentScope).
+// Öğrenci ekleme ve düzenleme yalnız Fakülte Yönetimi'nde (StaffStudentFormController).
+[Authorize(Roles = "Staff,DepartmentHead,Advisor")]
 [Route("Staff/Students")]
 public class StaffStudentsController : Controller
 {
@@ -23,7 +25,11 @@ public class StaffStudentsController : Controller
     [HttpGet("")]
     public async Task<IActionResult> Index(string? q, int? unitId, int? departmentId, int? education, int? id)
     {
-        var model = await new StudentListLoader(_db).LoadAsync(q, unitId, departmentId, education, id);
+        var visible = await StudentScope.ForAsync(_db, User);
+        if (id != null && !await visible.AnyAsync(s => s.Id == id)) return NotFound();   // kapsam dışı öğrenci adresle açılamaz
+
+        var model = await new StudentListLoader(_db).LoadAsync(visible, q, unitId, departmentId, education, id);
+        model.CanEdit = User.IsInRole("Staff");
         model.SavedMessage = TempData["StudentSaved"] as string;   // düzenlemeden sonra bir kez gösterilen mesaj
         return View(model);
     }

@@ -3,16 +3,27 @@
     Layout = "_Layout";
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
-    var items = new[]
+    var allItems = new[]
     {
         (Text: "Genel Bakış", Controller: "Staff", Action: "Index", Icon: "dashboard"),
         (Text: "Öğrenciler", Controller: "StaffStudents", Action: "Index", Icon: "people"),
+        (Text: "Kullanıcılar", Controller: "StaffUsers", Action: "Index", Icon: "user"),   // tasarımda yok (kullanıcı onayıyla)
         (Text: "Birimler", Controller: "StaffUnits", Action: "Index", Icon: "building"),
         (Text: "Onaylar", Controller: "StaffApprovals", Action: "Index", Icon: "check"),
         (Text: "QR Ekranı", Controller: "StaffQr", Action: "Index", Icon: "qr"),
         (Text: "Raporlar", Controller: "StaffReports", Action: "Index", Icon: "chart"),
         (Text: "Ayarlar", Controller: "StaffSettings", Action: "Index", Icon: "sliders")
     };
+
+    // Fakülte Yönetimi bütün menüyü görür; bölüm başkanı ve danışman şimdilik yalnız Öğrenciler'i (kendi kapsamları)
+    var isStaff = User.IsInRole("Staff");
+    var items = isStaff ? allItems : allItems.Where(item => item.Controller == "StaffStudents").ToArray();
+
+    // Menünün altındaki rol yazısı: "Fakülte Yönetimi", "Bölüm Başkanı · Bölüm", "Danışman · Bölüm"
+    var role = isStaff ? UserRole.Staff : User.IsInRole("DepartmentHead") ? UserRole.DepartmentHead : UserRole.Advisor;
+    var roleText = IskurOtomasyon.Rules.UserFormRules.RoleName(role);
+    var department = User.FindFirst("Department")?.Value;
+    if (!isStaff && department != null) roleText += " · " + department;
 }
 <div class="staff-shell">
     <aside class="staff-side">
@@ -37,7 +48,8 @@
             }
         </nav>
         <div class="staff-side__footer">
-            <span>Personel Girişi</span>
+            @* Tasarımda "Personel Girişi" yazıyordu; dört rol gelince yerine giriş yapanın rolü yazıldı (kullanıcı onayıyla) *@
+            <span>@roleText</span>
             @* "Şifre değiştir" tasarımda yok (kullanıcı onayıyla); Çıkış Yap ile aynı görünüm *@
             <a class="staff-logout" asp-controller="PasswordChange" asp-action="Index">Şifre değiştir</a>
             <partial name="_LogoutForm" model='"staff-logout"' />

@@ -96,7 +96,7 @@ Proje kökünde çalıştır (proje adı `IskurOtomasyon`, .NET 10).
 - Migration ekle: `dotnet ef migrations add <Ad>` (dotnet-ef aracı migration adımında projeye yerel araç olarak eklenecek)
 - Veritabanını güncelle: `dotnet ef database update`
 - Sıfırdan kurulum (sunum günü sabahı; örnek öğrencinin "bugün" onaylı günü kurulum gününe göre hesaplanır): `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1` (uygulamayı durdurur, veritabanını Production ayarlarıyla silip kurar, App_Data'yı temizler, telefon adreslerini yazar, uygulamayı Production'da `http://0.0.0.0:5166` ile başlatır). Kurulum verisi açılışta `SetupSeeder` / `SampleStudentsSeeder` ile eklenir.
-- Test: `dotnet test tests/IskurOtomasyon.Tests` (xUnit, kuralların birim testleri; veritabanı gerekmez)
+- Test: `dotnet test tests/IskurOtomasyon.Tests` (xUnit; kural testleri veritabanı istemez, kurulum ve veri kapsamı testleri LocalDB'de geçici veritabanı açıp siler)
 
 ## Planlar
 - Gereksinimler: `docs/GEREKSINIMLER.md`; ilk sürümle farkları: `docs/GEREKSINIM-FARK-RAPORU.md`

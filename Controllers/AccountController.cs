@@ -42,7 +42,7 @@ public class AccountController : Controller
         var loginNo = model.LoginNo?.Trim() ?? "";
         var password = model.Password ?? "";
 
-        var user = await _db.Users.FirstOrDefaultAsync(u => u.Role == model.Role && u.LoginNo == loginNo);
+        var user = await UserLookup.FindAsync(_db, model.Role, loginNo);   // "Personel" sekmesi üç personel rolünü arar
 
         // Kullanıcı bulunamasa bile bir şifre doğrulaması yapılır: yanıt süresinden numaranın kayıtlı olup olmadığı anlaşılmasın
         var passwordHash = user?.PasswordHash ?? DummyHash;
@@ -84,6 +84,8 @@ public class AccountController : Controller
             new(ClaimTypes.Name, user.FullName),
             new(ClaimTypes.Role, user.Role.ToString())
         };
+        // Yan menünün altındaki rol yazısı için (ör. "Bölüm Başkanı · Bilgisayar Mühendisliği"); sadece gösterilir
+        if (user.Department != null) claims.Add(new("Department", user.Department.Name));
         var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
     }

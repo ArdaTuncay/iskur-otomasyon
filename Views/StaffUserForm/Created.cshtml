@@ -1,0 +1,23 @@
+@model UserCreatedViewModel
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Kullanıcı eklendi";
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Kullanıcı eklendi</h1>
+        <p>@Model.FullName sisteme eklendi. Giriş bilgilerini kendisine iletin.</p>
+    </div>
+</header>
+
+@* Geçici şifre sadece bu sayfada, bir kez görünür; hiçbir yere düz olarak kaydedilmez (öğrenci ekleme ile aynı) *@
+<section class="card student-form">
+    <div class="dashboard-line"><span>Sicil numarası</span><strong>@Model.LoginNo</strong></div>
+    <div class="dashboard-line"><span>Geçici şifre</span><strong class="student-password">@Model.TemporaryPassword</strong></div>
+    <div class="notice notice--warning">Bu şifre bir daha gösterilmez. Kullanıcı giriş yaptıktan sonra menüdeki Şifre değiştir ile kendi şifresini belirlemeli.</div>
+    <div class="student-form__actions">
+        <a class="btn btn--outline" asp-controller="StaffUserForm" asp-action="New">Yeni kullanıcı ekle</a>
+        <a class="btn" asp-controller="StaffUsers" asp-action="Index">Kullanıcılara dön</a>
+    </div>
+</section>
