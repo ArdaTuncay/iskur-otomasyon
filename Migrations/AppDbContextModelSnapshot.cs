@@ -22,6 +22,70 @@ namespace IskurOtomasyon.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("IskurOtomasyon.Models.AbsenceReport", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CloseNote")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime?>("ClosedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("ClosedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateOnly>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("ForwardNote")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime?>("ForwardedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("ForwardedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ReportedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClosedByUserId");
+
+                    b.HasIndex("ForwardedByUserId");
+
+                    b.HasIndex("ReportedByUserId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("AbsenceReports");
+                });
+
             modelBuilder.Entity("IskurOtomasyon.Models.AbsenceRequest", b =>
                 {
                     b.Property<int>("Id")
@@ -516,6 +580,114 @@ namespace IskurOtomasyon.Migrations
                     b.ToTable("Students");
                 });
 
+            modelBuilder.Entity("IskurOtomasyon.Models.StudentNote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AuthorUserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorUserId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("StudentNotes");
+                });
+
+            modelBuilder.Entity("IskurOtomasyon.Models.StudentTask", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AdvisorUserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("AssignedAt")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("CompletedAt")
+                        .HasColumnType("date");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateOnly?>("DueDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AdvisorUserId");
+
+                    b.HasIndex("StudentId");
+
+                    b.ToTable("StudentTasks");
+                });
+
+            modelBuilder.Entity("IskurOtomasyon.Models.TaskUpdate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int>("StudentTaskId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StudentTaskId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("TaskUpdates");
+                });
+
             modelBuilder.Entity("IskurOtomasyon.Models.Term", b =>
                 {
                     b.Property<int>("Id")
@@ -673,6 +845,39 @@ namespace IskurOtomasyon.Migrations
                         .HasFilter("[Role] = 0");
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("IskurOtomasyon.Models.AbsenceReport", b =>
+                {
+                    b.HasOne("IskurOtomasyon.Models.User", "ClosedByUser")
+                        .WithMany()
+                        .HasForeignKey("ClosedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("IskurOtomasyon.Models.User", "ForwardedByUser")
+                        .WithMany()
+                        .HasForeignKey("ForwardedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("IskurOtomasyon.Models.User", "ReportedByUser")
+                        .WithMany()
+                        .HasForeignKey("ReportedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("IskurOtomasyon.Models.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ClosedByUser");
+
+                    b.Navigation("ForwardedByUser");
+
+                    b.Navigation("ReportedByUser");
+
+                    b.Navigation("Student");
                 });
 
             modelBuilder.Entity("IskurOtomasyon.Models.AbsenceRequest", b =>
@@ -870,6 +1075,63 @@ namespace IskurOtomasyon.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("IskurOtomasyon.Models.StudentNote", b =>
+                {
+                    b.HasOne("IskurOtomasyon.Models.User", "AuthorUser")
+                        .WithMany()
+                        .HasForeignKey("AuthorUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("IskurOtomasyon.Models.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AuthorUser");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("IskurOtomasyon.Models.StudentTask", b =>
+                {
+                    b.HasOne("IskurOtomasyon.Models.User", "AdvisorUser")
+                        .WithMany()
+                        .HasForeignKey("AdvisorUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("IskurOtomasyon.Models.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AdvisorUser");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("IskurOtomasyon.Models.TaskUpdate", b =>
+                {
+                    b.HasOne("IskurOtomasyon.Models.StudentTask", "StudentTask")
+                        .WithMany("Updates")
+                        .HasForeignKey("StudentTaskId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("IskurOtomasyon.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("StudentTask");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("IskurOtomasyon.Models.UnitAssignment", b =>
                 {
                     b.HasOne("IskurOtomasyon.Models.User", "AssignedByUser")
@@ -919,6 +1181,11 @@ namespace IskurOtomasyon.Migrations
             modelBuilder.Entity("IskurOtomasyon.Models.Student", b =>
                 {
                     b.Navigation("UnitAssignments");
+                });
+
+            modelBuilder.Entity("IskurOtomasyon.Models.StudentTask", b =>
+                {
+                    b.Navigation("Updates");
                 });
 #pragma warning restore 612, 618
         }

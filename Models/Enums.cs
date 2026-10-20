@@ -54,3 +54,11 @@ public enum ProgramEndKind
     Left,        // Ayrıldı
     Dismissed    // İlişik kesildi
 }
+
+// Devamsızlık bildiriminin bulunduğu yer
+public enum ReportStatus
+{
+    AtDepartmentHead,   // Bölüm başkanında
+    AtDean,             // Dekanlıkta (Fakülte Yönetimi)
+    Closed              // Kapatıldı
+}

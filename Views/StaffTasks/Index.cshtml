@@ -1,0 +1,81 @@
+@model StudentTasksViewModel
+@using IskurOtomasyon.Rules
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Görevler ve notlar";
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Görevler ve notlar</h1>
+        <p>@Model.StudentName · @(Model.CanWrite ? "danışman olarak görev atayıp değerlendirebilirsiniz." : "salt okunur; görev ve notları öğrencinin danışmanı yazar.")</p>
+    </div>
+    @if (Model.Saved != null)
+    {
+        <span class="chip units-saved">@Model.Saved</span>
+    }
+</header>
+
+@if (Model.Error != null)
+{
+    <div class="notice notice--error" role="alert">@Model.Error</div>
+}
+
+@* Tasarımda yok (gereksinim §8): öğrenci formu ve Genel Bakış kartlarının bileşenleriyle yapıldı *@
+@if (Model.CanWrite)
+{
+    <form asp-controller="StaffTasks" asp-action="AddTask" asp-route-id="@Model.StudentId" method="post" class="card student-form">
+        <h2 class="dashboard-title">Yeni görev</h2>
+        <div class="settings-pair">
+            <div class="settings-field">
+                <label for="title">Görev</label>
+                <input id="title" type="text" name="Title" maxlength="@TaskRules.MaxTitleLength" value="@Model.Title" required />
+            </div>
+            <div class="settings-field">
+                <label for="dueDate">Hedef tarih (isteğe bağlı)</label>
+                <input id="dueDate" type="date" name="DueDate" value="@Model.DueDate?.ToString("yyyy-MM-dd")" />
+            </div>
+        </div>
+        <div class="settings-pair">
+            <div class="settings-field student-form__wide">
+                <label for="description">Açıklama (isteğe bağlı)</label>
+                <input id="description" type="text" name="Description" maxlength="@TaskRules.MaxTextLength" value="@Model.Description" />
+            </div>
+        </div>
+        <div class="student-form__actions"><button type="submit" class="btn">Görevi ekle</button></div>
+    </form>
+}
+
+<section class="card dashboard-card">
+    <h2 class="dashboard-title">Görevler</h2>
+    @if (Model.Tasks.Count == 0)
+    {
+        <p class="dashboard-empty">Henüz görev yok</p>
+    }
+    @foreach (var task in Model.Tasks)
+    {
+        <partial name="_TaskRow" model="(task, Model.CanWrite, Model.StudentId)" />
+    }
+</section>
+
+<section class="card dashboard-card">
+    <h2 class="dashboard-title">Değerlendirme notları</h2>
+    @if (Model.CanWrite)
+    {
+        <form asp-controller="StaffTasks" asp-action="AddNote" asp-route-id="@Model.StudentId" method="post" class="task-update-form">
+            <input type="text" name="NoteText" maxlength="@TaskRules.MaxTextLength" value="@Model.NoteText" placeholder="Öğrenci hakkında tarihli not" aria-label="Not" required />
+            <button type="submit" class="btn">Not ekle</button>
+        </form>
+    }
+    @if (Model.Notes.Count == 0)
+    {
+        <p class="dashboard-empty">Henüz not yok</p>
+    }
+    @foreach (var note in Model.Notes)
+    {
+        <div class="dashboard-warning"><span class="dashboard-warning__who"><strong>@note.Text</strong><span>@note.Meta</span></span></div>
+    }
+    <p class="settings-muted">Notlar ve değerlendirmeler silinmez; öğrenci yalnızca görevlerini ve durumunu görür.</p>
+</section>
+
+<a class="text-link" asp-controller="StaffStudents" asp-action="Index" asp-route-id="@Model.StudentId">Öğrenciler sayfasına dön</a>

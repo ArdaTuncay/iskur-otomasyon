@@ -27,6 +27,10 @@ public class AppDbContext : DbContext
     public DbSet<MonthlyPlan> MonthlyPlans => Set<MonthlyPlan>();
     public DbSet<PlanDay> PlanDays => Set<PlanDay>();
     public DbSet<AttendanceCorrection> AttendanceCorrections => Set<AttendanceCorrection>();
+    public DbSet<StudentTask> StudentTasks => Set<StudentTask>();
+    public DbSet<TaskUpdate> TaskUpdates => Set<TaskUpdate>();
+    public DbSet<StudentNote> StudentNotes => Set<StudentNote>();
+    public DbSet<AbsenceReport> AbsenceReports => Set<AbsenceReport>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

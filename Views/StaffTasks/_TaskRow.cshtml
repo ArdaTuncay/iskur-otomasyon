@@ -1,0 +1,31 @@
+@model (TaskRow Task, bool CanWrite, int StudentId)
+@* Görevler listesinde bir görev: başlık, durum çipi, tarihler, açıklama, değerlendirme geçmişi ve (danışmana) değerlendirme formu *@
+@{
+    var task = Model.Task;
+}
+<div class="task-row">
+    <div class="task-row__head">
+        <strong>@task.Title</strong>
+        <span class="chip chip--compact @task.ChipClass">@task.Status</span>
+    </div>
+    <span class="settings-muted">@task.Dates</span>
+    @if (task.Description != null)
+    {
+        <p>@task.Description</p>
+    }
+    @foreach (var update in task.Updates)
+    {
+        <div class="dashboard-warning"><span class="dashboard-warning__who"><strong>@update.Text</strong><span>@update.Meta</span></span></div>
+    }
+    @if (Model.CanWrite)
+    {
+        <form asp-controller="StaffTasks" asp-action="UpdateTask" asp-route-id="@Model.StudentId" asp-route-taskId="@task.Id" method="post" class="task-update-form">
+            <select name="completed" aria-label="Durum">
+                <option value="true" selected="@task.IsCompleted">Tamamlandı</option>
+                <option value="false" selected="@(!task.IsCompleted)">Tamamlanmadı</option>
+            </select>
+            <input type="text" name="note" maxlength="1000" placeholder="Değerlendirme notu (isteğe bağlı)" aria-label="Değerlendirme notu" />
+            <button type="submit" class="btn btn--outline">Kaydet</button>
+        </form>
+    }
+</div>
