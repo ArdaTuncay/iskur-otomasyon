@@ -36,6 +36,8 @@ public class StaffQrViewModel
 {
     public List<Unit> Units { get; set; } = new();
     public int SelectedUnitId { get; set; }
+    public bool IsOpen { get; set; }            // çalışma günü ve saati mi; değilse kod üretilmez
+    public string ClosedText { get; set; } = "";
     public string QrSvg { get; set; } = "";
     public int SecondsLeft { get; set; }
     public int WindowSeconds { get; set; }

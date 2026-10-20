@@ -1,6 +1,6 @@
 // Ayarlar: en az / en fazla gün − / + düğmeleri sayıyı anında günceller (1 ≤ en az ≤ en fazla ≤ 5),
 // sınırdaki düğme soluklaşır. "Tatil / muafiyet günü ekle" satır içi formu açar. Aktif dönem değişince
-// Başlangıç/Bitiş o dönemin tarihlerini gösterir. Kurallar sunucuda da kontrol edilir.
+// Başlangıç/Bitiş ve sınav tarihleri o dönemin tarihlerini gösterir. Kurallar sunucuda da kontrol edilir.
 (function () {
     var LIMIT_MIN = 1;
     var LIMIT_MAX = 5;
@@ -53,6 +53,10 @@
         var option = this.options[this.selectedIndex];
         document.getElementById("termStart").value = option.dataset.start;
         document.getElementById("termEnd").value = option.dataset.end;
+        document.getElementById("midtermStart").value = option.dataset.midtermStart;
+        document.getElementById("midtermEnd").value = option.dataset.midtermEnd;
+        document.getElementById("finalStart").value = option.dataset.finalStart;
+        document.getElementById("finalEnd").value = option.dataset.finalEnd;
     });
 
     document.getElementById("holidayToggle").addEventListener("click", function () {

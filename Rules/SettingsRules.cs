@@ -9,6 +9,7 @@ public static class SettingsRules
     public const int MaxDaysLimit = 5;
     public static readonly int[] QrSecondOptions = { 15, 30, 60 };
     public static readonly int[] ToleranceOptions = { 5, 15, 30 };
+    public const int LastPlanDay = 28;   // her ayda olan son gün (Şubat), plan girme günleri 1–28 arası
 
     // Aktif dönem seçicide görünen dönemler: şu anki aktif dönem ve bitmemiş dönemler.
     // Bitmiş (aktif olmayan) dönemler "Geçmiş dönemler (arşiv)" listesindedir.
@@ -32,6 +33,24 @@ public static class SettingsRules
         if (!ToleranceOptions.Contains(form.LateTolerance)) return "Geç giriş toleransı 5, 15 ya da 30 dakika olabilir.";
         if (form.TermStart == null || form.TermEnd == null) return "Dönem başlangıç ve bitiş tarihini girin.";
         if (form.TermStart >= form.TermEnd) return "Dönem başlangıcı bitişten önce olmalı.";
+        if (form.HalfDaySplit == null || form.HalfDaySplit <= form.WorkStart || form.HalfDaySplit >= form.WorkEnd)
+        {
+            return "Yarım gün ayrımı çalışma başlangıç ve bitiş saatinin arasında olmalı.";
+        }
+        if (form.PlanOpenDay < 1 || form.PlanCloseDay > LastPlanDay || form.PlanOpenDay > form.PlanCloseDay)
+        {
+            return $"Plan girme günleri 1 ile {LastPlanDay} arasında olmalı, başlangıç bitişten sonra olamaz.";
+        }
+        return ValidateExam("Vize", form.MidtermStart, form.MidtermEnd, form) ?? ValidateExam("Final", form.FinalStart, form.FinalEnd, form);
+    }
+
+    // Sınav tarihleri ya ikisi birden boş ya ikisi birden dolu olur ve dönemin içinde kalır
+    private static string? ValidateExam(string name, DateOnly? start, DateOnly? end, SettingsForm form)
+    {
+        if (start == null && end == null) return null;
+        if (start == null || end == null) return $"{name} başlangıç ve bitiş tarihini birlikte girin.";
+        if (end < start) return $"{name} bitişi başlangıçtan önce olamaz.";
+        if (start < form.TermStart || end > form.TermEnd) return $"{name} tarihleri dönemin içinde olmalı.";
         return null;
     }
 

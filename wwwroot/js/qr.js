@@ -1,12 +1,14 @@
 // Personel QR Ekranı: geri sayım, kodun süre dolmadan yenilenmesi, birim seçimi ve tam ekran.
 // Yenileme: aynı sayfa yeniden istenir, gelen sayfadaki yeni kod ve son okutmalar bölümü mevcut sayfaya konur.
-// (Sayfanın tamamı yeniden yüklenmediği için tam ekran açıkken kapanmaz.)
+// (Sayfanın tamamı yeniden yüklenmediği için tam ekran açıkken kapanmaz.) Çalışma saati dışında kod yoktur;
+// sayfa dakikada bir yeniden bakar, saat gelince kod kendiliğinden görünür.
 (function () {
     var refreshing = false;
 
     function live() { return document.getElementById("qr-live"); }
 
     function showCountdown(left) {
+        if (!document.getElementById("secondsLeft")) return;   // çalışma saati dışında sayaç yok
         var total = parseInt(live().dataset.windowSeconds, 10);
         document.getElementById("secondsLeft").textContent = left;
         live().querySelector(".qr-timer__fill").style.width = Math.max(0, (left * 100) / total) + "%";
@@ -20,6 +22,7 @@
             .then(function (html) {
                 var page = new DOMParser().parseFromString(html, "text/html");
                 live().replaceWith(page.getElementById("qr-live"));
+                document.getElementById("qr-state").replaceWith(page.getElementById("qr-state"));
                 document.getElementById("qr-recent").replaceWith(page.getElementById("qr-recent"));
                 secondsLeft = parseInt(live().dataset.secondsLeft, 10);
             })

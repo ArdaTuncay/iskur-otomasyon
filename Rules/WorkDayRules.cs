@@ -56,6 +56,24 @@ public class WorkDayRules
         return false;
     }
 
+    // QR yalnızca çalışma günü (hafta içi, tatil değil) ve çalışma saatinde üretilir. Erken gelen ve bitişte çıkış
+    // yapan öğrenci okutabilsin diye başta ve sonda 30 dakika pay bırakılır (08:30–16:30).
+    public const int QrMarginMinutes = 30;
+
+    public bool IsQrOpen(DateTime localNow, List<Holiday> holidays)
+    {
+        var date = DateOnly.FromDateTime(localNow);
+        if (date.DayOfWeek == DayOfWeek.Saturday || date.DayOfWeek == DayOfWeek.Sunday) return false;
+        if (FindHoliday(date, holidays) != null) return false;
+        var time = TimeOnly.FromDateTime(localNow);
+        return time >= WorkStart.AddMinutes(-QrMarginMinutes) && time <= WorkEnd.AddMinutes(QrMarginMinutes);
+    }
+
+    public string QrHoursText()
+    {
+        return $"{WorkStart.AddMinutes(-QrMarginMinutes):HH:mm}–{WorkEnd.AddMinutes(QrMarginMinutes):HH:mm}";
+    }
+
     // O tarihi kapsayan tatil/muafiyet kaydı varsa onu verir, yoksa null
     public static Holiday? FindHoliday(DateOnly date, List<Holiday> holidays)
     {

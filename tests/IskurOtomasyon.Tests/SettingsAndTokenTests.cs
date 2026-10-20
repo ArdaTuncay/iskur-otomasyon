@@ -13,7 +13,8 @@ public class SettingsAndTokenTests
     private static SettingsForm ValidForm() => new()
     {
         TermId = 1, TermStart = ActiveTerm.StartDate, TermEnd = ActiveTerm.EndDate, MinDays = 1, MaxDays = 3,
-        WorkStart = new TimeOnly(9, 0), WorkEnd = new TimeOnly(16, 0), QrSeconds = 30, LateTolerance = 15
+        WorkStart = new TimeOnly(9, 0), WorkEnd = new TimeOnly(16, 0), QrSeconds = 30, LateTolerance = 15,
+        HalfDaySplit = new TimeOnly(12, 30), PlanOpenDay = 15, PlanCloseDay = 25
     };
 
     [Fact]
@@ -36,6 +37,38 @@ public class SettingsAndTokenTests
         var form = ValidForm();
         form.QrSeconds = 20;
         Assert.NotNull(SettingsRules.Validate(form, ActiveTerm, Today));
+    }
+
+    [Fact]
+    public void Half_day_split_must_be_inside_work_hours()
+    {
+        var form = ValidForm();
+        form.HalfDaySplit = new TimeOnly(16, 30);
+        Assert.Equal("Yarım gün ayrımı çalışma başlangıç ve bitiş saatinin arasında olmalı.", SettingsRules.Validate(form, ActiveTerm, Today));
+    }
+
+    [Fact]
+    public void Plan_window_days_must_be_ordered_and_at_most_28()
+    {
+        var form = ValidForm();
+        form.PlanOpenDay = 26;
+        Assert.NotNull(SettingsRules.Validate(form, ActiveTerm, Today));
+        form.PlanOpenDay = 15;
+        form.PlanCloseDay = 30;
+        Assert.NotNull(SettingsRules.Validate(form, ActiveTerm, Today));
+    }
+
+    [Fact]
+    public void Exam_dates_come_in_pairs_inside_the_term()
+    {
+        var form = ValidForm();
+        form.MidtermStart = new(2026, 11, 9);
+        Assert.Equal("Vize başlangıç ve bitiş tarihini birlikte girin.", SettingsRules.Validate(form, ActiveTerm, Today));
+        form.MidtermEnd = new(2026, 11, 13);
+        Assert.Null(SettingsRules.Validate(form, ActiveTerm, Today));
+        form.FinalStart = new(2027, 1, 25);
+        form.FinalEnd = new(2027, 2, 5);
+        Assert.Equal("Final tarihleri dönemin içinde olmalı.", SettingsRules.Validate(form, ActiveTerm, Today));
     }
 
     [Fact]

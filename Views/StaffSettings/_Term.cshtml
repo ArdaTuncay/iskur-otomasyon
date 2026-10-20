@@ -1,0 +1,65 @@
+@model StaffSettingsViewModel
+@* Ayarlar > Dönem kartı: aktif dönem, dönem ve sınav tarihleri, arşiv. "Ayarları kaydet" formunun içindedir. *@
+@{
+    var form = Model.Form;
+}
+<section class="card settings-card">
+    <h2 class="dashboard-title">Dönem</h2>
+    <div class="settings-field">
+        <label for="term">Aktif dönem</label>
+        @* Dönem değişince tarih alanları o dönemin tarihlerini gösterir (settings.js); kayıt "Ayarları kaydet" ile *@
+        <select id="term" name="Form.TermId">
+            @foreach (var term in Model.Terms)
+            {
+                <option value="@term.Id" selected="@(term.Id == form.TermId)"
+                        data-start="@term.StartDate.ToString("yyyy-MM-dd")" data-end="@term.EndDate.ToString("yyyy-MM-dd")"
+                        data-midterm-start="@term.MidtermStart?.ToString("yyyy-MM-dd")" data-midterm-end="@term.MidtermEnd?.ToString("yyyy-MM-dd")"
+                        data-final-start="@term.FinalStart?.ToString("yyyy-MM-dd")" data-final-end="@term.FinalEnd?.ToString("yyyy-MM-dd")">@term.Name</option>
+            }
+        </select>
+    </div>
+    <div class="settings-pair">
+        <div class="settings-field">
+            <label for="termStart">Başlangıç</label>
+            <input id="termStart" type="date" name="Form.TermStart" value="@form.TermStart?.ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="settings-field">
+            <label for="termEnd">Bitiş</label>
+            <input id="termEnd" type="date" name="Form.TermEnd" value="@form.TermEnd?.ToString("yyyy-MM-dd")" />
+        </div>
+    </div>
+    @* Tasarımda yok (gereksinim): sınav tarihleri. Bu tarihlerde haftalık en az gün kuralı aranmaz. *@
+    <div class="settings-pair">
+        <div class="settings-field">
+            <label for="midtermStart">Vize başlangıç</label>
+            <input id="midtermStart" type="date" name="Form.MidtermStart" value="@form.MidtermStart?.ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="settings-field">
+            <label for="midtermEnd">Vize bitiş</label>
+            <input id="midtermEnd" type="date" name="Form.MidtermEnd" value="@form.MidtermEnd?.ToString("yyyy-MM-dd")" />
+        </div>
+    </div>
+    <div class="settings-pair">
+        <div class="settings-field">
+            <label for="finalStart">Final başlangıç</label>
+            <input id="finalStart" type="date" name="Form.FinalStart" value="@form.FinalStart?.ToString("yyyy-MM-dd")" />
+        </div>
+        <div class="settings-field">
+            <label for="finalEnd">Final bitiş</label>
+            <input id="finalEnd" type="date" name="Form.FinalEnd" value="@form.FinalEnd?.ToString("yyyy-MM-dd")" />
+        </div>
+    </div>
+    <p class="settings-muted">Sınav haftalarında haftalık en az gün kuralı aranmaz. Boş bırakılabilir.</p>
+    <div class="settings-archive">
+        <span class="settings-archive__title">Geçmiş dönemler (arşiv)</span>
+        @if (Model.ArchivedTerms.Count == 0)
+        {
+            <div class="settings-archive__row"><span class="settings-muted">Arşivlenmiş dönem yok.</span></div>
+        }
+        @foreach (var term in Model.ArchivedTerms)
+        {
+            @* Raporlar sayfası o dönemin tarih aralığıyla açılır *@
+            <div class="settings-archive__row"><span>@term.Name</span><a class="settings-archive__button" asp-controller="StaffReports" asp-action="Index" asp-route-termId="@term.Id">Kayıtları görüntüle</a></div>
+        }
+    </div>
+</section>

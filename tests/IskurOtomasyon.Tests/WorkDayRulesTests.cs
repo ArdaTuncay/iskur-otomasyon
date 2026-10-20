@@ -47,4 +47,18 @@ public class WorkDayRulesTests
     {
         Assert.Equal(DateOnly.Parse(monday), WorkDayRules.StartOfWeek(DateOnly.Parse(date)));
     }
+
+    // QR penceresi 08:30–16:30, hafta içi ve tatil olmayan günlerde
+    [Theory]
+    [InlineData("2026-10-20 08:29", false)]
+    [InlineData("2026-10-20 08:30", true)]
+    [InlineData("2026-10-20 16:30", true)]
+    [InlineData("2026-10-20 16:31", false)]
+    [InlineData("2026-10-24 10:00", false)]   // Cumartesi
+    [InlineData("2026-10-29 10:00", false)]   // Cumhuriyet Bayramı
+    public void Qr_is_open_only_in_work_hours_of_work_days(string now, bool expected)
+    {
+        var holidays = new List<Holiday> { new() { StartDate = new(2026, 10, 29), EndDate = new(2026, 10, 29) } };
+        Assert.Equal(expected, DefaultRules().IsQrOpen(DateTime.Parse(now), holidays));
+    }
 }

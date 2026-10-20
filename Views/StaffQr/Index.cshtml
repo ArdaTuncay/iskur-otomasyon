@@ -21,21 +21,36 @@
                     }
                 </select>
             </form>
-            <span class="chip chip--success">Kod etkin</span>
+            @if (Model.IsOpen)
+            {
+                <span class="chip chip--success" id="qr-state">Kod etkin</span>
+            }
+            else
+            {
+                <span class="chip" id="qr-state">Kod kapalı</span>
+            }
         </div>
 
         @* Bu bölüm süre dolmadan kendini yeniler (qr.js yeni sayfayı çekip bu bölümü değiştirir) *@
         <div id="qr-live" class="qr-live" data-seconds-left="@Model.SecondsLeft" data-window-seconds="@Model.WindowSeconds">
-            <div class="qr-frame">@Html.Raw(Model.QrSvg)</div>
-            @if (Model.ScanLink != null)
+            @if (!Model.IsOpen)
             {
-                @* Sadece geliştirme ortamında: telefon olmadan denemek için okutma bağlantısı yazı olarak görünür *@
-                <p class="qr-dev-link">Geliştirme ortamı · okutma bağlantısı:<br /><a href="@Model.ScanLink">@Model.ScanLink</a></p>
+                @* Tasarımda yok (gereksinim): çalışma saati dışında kod yerine uyarı *@
+                <div class="qr-frame qr-frame--closed"><p>@Model.ClosedText</p></div>
             }
-            <div class="qr-timer">
-                <div class="qr-timer__bar"><div class="qr-timer__fill" style="width:@((Model.SecondsLeft * 100) / Model.WindowSeconds)%"></div></div>
-                <span class="qr-timer__text">Kod <span id="secondsLeft">@Model.SecondsLeft</span> saniye içinde yenilenecek</span>
-            </div>
+            else
+            {
+                <div class="qr-frame">@Html.Raw(Model.QrSvg)</div>
+                @if (Model.ScanLink != null)
+                {
+                    @* Sadece geliştirme ortamında: telefon olmadan denemek için okutma bağlantısı yazı olarak görünür *@
+                    <p class="qr-dev-link">Geliştirme ortamı · okutma bağlantısı:<br /><a href="@Model.ScanLink">@Model.ScanLink</a></p>
+                }
+                <div class="qr-timer">
+                    <div class="qr-timer__bar"><div class="qr-timer__fill" style="width:@((Model.SecondsLeft * 100) / Model.WindowSeconds)%"></div></div>
+                    <span class="qr-timer__text">Kod <span id="secondsLeft">@Model.SecondsLeft</span> saniye içinde yenilenecek</span>
+                </div>
+            }
         </div>
 
         <button type="button" id="fullscreenButton" class="btn btn--outline qr-card__fullscreen">Tam ekran göster</button>

@@ -29,6 +29,15 @@ public class SettingsForm
     public TimeOnly? WorkEnd { get; set; }
     public int QrSeconds { get; set; }
     public int LateTolerance { get; set; }
+    public TimeOnly? HalfDaySplit { get; set; }     // öğleden önce / öğleden sonra ayrımı (12:30)
+    public int PlanOpenDay { get; set; }            // sonraki ayın planı ayın bu gününden...
+    public int PlanCloseDay { get; set; }           // ...bu gününe kadar girilir
+
+    // Seçili dönemin sınav tarihleri (boş bırakılabilir; ikisi birlikte girilir)
+    public DateOnly? MidtermStart { get; set; }
+    public DateOnly? MidtermEnd { get; set; }
+    public DateOnly? FinalStart { get; set; }
+    public DateOnly? FinalEnd { get; set; }
 
     // Bildirimler kartındaki anahtarlar (işaretsiz kutu forma hiç gönderilmez, o zaman false kalır)
     public bool EmailNotifications { get; set; }

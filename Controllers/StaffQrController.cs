@@ -9,7 +9,8 @@ using QRCoder;
 namespace IskurOtomasyon.Controllers;
 
 // Personelin birimde gösterdiği QR Ekranı (/Staff/Qr). Birim seçilir, o birim için imzalı ve süreli bir kod üretilir
-// ve QR olarak çizilir. Sayfa kodu süre dolmadan JavaScript ile yeniler (wwwroot/js/qr.js).
+// ve QR olarak çizilir. Sayfa kodu süre dolmadan JavaScript ile yeniler (wwwroot/js/qr.js). Kod yalnızca çalışma günü
+// ve saatinde üretilir (WorkDayRules.IsQrOpen); dışında sayfa bir uyarı gösterir.
 [Authorize(Roles = "Staff")]
 [Route("Staff/Qr")]
 public class StaffQrController : Controller
@@ -35,20 +36,30 @@ public class StaffQrController : Controller
         var units = await _db.Units.OrderBy(u => u.Id).ToListAsync();
         var unit = units.FirstOrDefault(u => u.Id == unitId) ?? units[0];
 
-        // QR'ın içeriği öğrenci sayfasının adresidir: https://sunucu/Student/Qr?t=imzalı-kod
-        var now = DateTime.UtcNow;
-        var link = Url.Action("Index", "StudentQr", new { t = qr.Create(unit.Id, now) }, Request.Scheme)!;
-
         var model = new StaffQrViewModel
         {
             Units = units,
             SelectedUnitId = unit.Id,
-            QrSvg = DrawQr(link),
-            SecondsLeft = qr.SecondsLeft(now),
             WindowSeconds = rules.QrRefreshSeconds,
-            ScanLink = _env.IsDevelopment() ? link : null,   // canlıda gösterilmez
             RecentScans = await GetRecentScansAsync(rules, unit.Id)
         };
+
+        // Çalışma günü ve saati dışında kod üretilmez; sayfa dakikada bir yeniden bakar
+        var holidays = await _db.Holidays.Where(h => h.Term.IsActive).ToListAsync();
+        model.IsOpen = rules.IsQrOpen(DateTime.Now, holidays);
+        if (!model.IsOpen)
+        {
+            model.ClosedText = $"QR kodu yalnızca çalışma günlerinde {rules.QrHoursText()} arasında üretilir.";
+            model.SecondsLeft = 60;
+            return View(model);
+        }
+
+        // QR'ın içeriği öğrenci sayfasının adresidir: https://sunucu/Student/Qr?t=imzalı-kod
+        var now = DateTime.UtcNow;
+        var link = Url.Action("Index", "StudentQr", new { t = qr.Create(unit.Id, now) }, Request.Scheme)!;
+        model.QrSvg = DrawQr(link);
+        model.SecondsLeft = qr.SecondsLeft(now);
+        model.ScanLink = _env.IsDevelopment() ? link : null;   // canlıda gösterilmez
         return View(model);
     }
 

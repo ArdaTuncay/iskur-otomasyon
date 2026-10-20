@@ -39,6 +39,13 @@ public class SettingsPageLoader
                 WorkEnd = rules.WorkEnd,
                 QrSeconds = rules.QrRefreshSeconds,
                 LateTolerance = rules.LateToleranceMinutes,
+                HalfDaySplit = rules.HalfDaySplit,
+                PlanOpenDay = rules.PlanOpenDay,
+                PlanCloseDay = rules.PlanCloseDay,
+                MidtermStart = activeTerm?.MidtermStart,
+                MidtermEnd = activeTerm?.MidtermEnd,
+                FinalStart = activeTerm?.FinalStart,
+                FinalEnd = activeTerm?.FinalEnd,
                 EmailNotifications = rules.EmailNotifications,
                 WorkDayReminders = rules.WorkDayReminders
             };

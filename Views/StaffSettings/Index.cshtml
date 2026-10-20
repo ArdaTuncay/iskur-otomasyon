@@ -4,7 +4,6 @@
     Layout = "_StaffLayout";
     ViewData["Title"] = "Ayarlar";
     var form = Model.Form;
-    var activeTerm = Model.Terms.FirstOrDefault(t => t.IsActive);
 }
 
 <header class="units-header">
@@ -29,42 +28,7 @@
 
 <div class="settings-layout">
     <form asp-controller="StaffSettings" asp-action="Save" method="post" id="settingsForm" class="settings-column">
-        <section class="card settings-card">
-            <h2 class="dashboard-title">Dönem</h2>
-            <div class="settings-field">
-                <label for="term">Aktif dönem</label>
-                @* Dönem değişince tarih alanları o dönemin tarihlerini gösterir (settings.js); kayıt "Ayarları kaydet" ile *@
-                <select id="term" name="Form.TermId">
-                    @foreach (var term in Model.Terms)
-                    {
-                        <option value="@term.Id" selected="@(term.Id == form.TermId)"
-                                data-start="@term.StartDate.ToString("yyyy-MM-dd")" data-end="@term.EndDate.ToString("yyyy-MM-dd")">@term.Name</option>
-                    }
-                </select>
-            </div>
-            <div class="settings-pair">
-                <div class="settings-field">
-                    <label for="termStart">Başlangıç</label>
-                    <input id="termStart" type="date" name="Form.TermStart" value="@form.TermStart?.ToString("yyyy-MM-dd")" />
-                </div>
-                <div class="settings-field">
-                    <label for="termEnd">Bitiş</label>
-                    <input id="termEnd" type="date" name="Form.TermEnd" value="@form.TermEnd?.ToString("yyyy-MM-dd")" />
-                </div>
-            </div>
-            <div class="settings-archive">
-                <span class="settings-archive__title">Geçmiş dönemler (arşiv)</span>
-                @if (Model.ArchivedTerms.Count == 0)
-                {
-                    <div class="settings-archive__row"><span class="settings-muted">Arşivlenmiş dönem yok.</span></div>
-                }
-                @foreach (var term in Model.ArchivedTerms)
-                {
-                    @* Raporlar sayfası o dönemin tarih aralığıyla açılır *@
-                    <div class="settings-archive__row"><span>@term.Name</span><a class="settings-archive__button" asp-controller="StaffReports" asp-action="Index" asp-route-termId="@term.Id">Kayıtları görüntüle</a></div>
-                }
-            </div>
-        </section>
+        <partial name="~/Views/StaffSettings/_Term.cshtml" model="Model" />
 
         <section class="card settings-card" id="workRules">
             <h2 class="dashboard-title">Çalışma kuralları</h2>
@@ -116,6 +80,25 @@
                     </select>
                 </div>
             </div>
+            @* Tasarımda yok (gereksinim): yarım gün saatleri ve sonraki ayın planının girildiği günler *@
+            <div class="settings-pair settings-line">
+                <div class="settings-field">
+                    <label for="halfDaySplit">Yarım gün ayrımı</label>
+                    <input id="halfDaySplit" type="time" name="Form.HalfDaySplit" value="@form.HalfDaySplit?.ToString("HH:mm")" />
+                </div>
+                <div class="settings-field"></div>
+            </div>
+            <div class="settings-pair settings-line">
+                <div class="settings-field">
+                    <label for="planOpenDay">Plan girme başlangıcı</label>
+                    <input id="planOpenDay" type="number" min="1" max="@SettingsRules.LastPlanDay" name="Form.PlanOpenDay" value="@form.PlanOpenDay" />
+                </div>
+                <div class="settings-field">
+                    <label for="planCloseDay">Plan girme bitişi</label>
+                    <input id="planCloseDay" type="number" min="1" max="@SettingsRules.LastPlanDay" name="Form.PlanCloseDay" value="@form.PlanCloseDay" />
+                </div>
+            </div>
+            <p class="settings-muted">Sonraki ayın planı her ayın bu günleri arasında girilir ve düzeltilir (ayın günü).</p>
         </section>
     </form>
 

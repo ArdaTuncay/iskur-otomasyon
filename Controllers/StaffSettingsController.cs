@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Controllers;
 
-// Personel Ayarlar sayfası (/Staff/Settings): aktif dönem ve tarihleri, çalışma kuralları, bildirim anahtarları.
+// Personel Ayarlar sayfası (/Staff/Settings): aktif dönem, dönem ve sınav tarihleri, çalışma ve plan kuralları, bildirim anahtarları.
 // Tatil ekle/sil StaffHolidaysController'dadır. Her değişiklik AuditLogs'a, aynı SaveChanges içinde yazılır.
 [Authorize(Roles = "Staff")]
 [Route("Staff/Settings")]
@@ -70,18 +70,18 @@ public class StaffSettingsController : Controller
             $"QR yenileme süresi {form.QrSeconds} saniye olarak değiştirildi");
         Change(settings, SettingKeys.LateToleranceMinutes, form.LateTolerance.ToString(),
             $"Geç giriş toleransı {form.LateTolerance} dakika olarak değiştirildi");
+        Change(settings, SettingKeys.HalfDaySplit, form.HalfDaySplit!.Value.ToString("HH:mm"),
+            $"Yarım gün ayrımı {form.HalfDaySplit:HH:mm} olarak değiştirildi");
+        Change(settings, SettingKeys.PlanOpenDay, form.PlanOpenDay.ToString(),
+            $"Plan girme başlangıcı ayın {form.PlanOpenDay}. günü olarak değiştirildi");
+        Change(settings, SettingKeys.PlanCloseDay, form.PlanCloseDay.ToString(),
+            $"Plan girme bitişi ayın {form.PlanCloseDay}. günü olarak değiştirildi");
         Change(settings, SettingKeys.EmailNotifications, form.EmailNotifications.ToString().ToLower(),
             "E-posta ile bildirim " + (form.EmailNotifications ? "açıldı" : "kapatıldı"));
         Change(settings, SettingKeys.WorkDayReminders, form.WorkDayReminders.ToString().ToLower(),
             "Çalışma günü hatırlatması " + (form.WorkDayReminders ? "açıldı" : "kapatıldı"));
 
-        if (term.StartDate != form.TermStart || term.EndDate != form.TermEnd)
-        {
-            term.StartDate = form.TermStart!.Value;
-            term.EndDate = form.TermEnd!.Value;
-            Audit.Add(_db, CurrentUser.Id(User), "Dönem değişikliği", $"{term.Name} tarihleri {DateText.Range(term.StartDate, term.EndDate)} {term.EndDate.Year} olarak değiştirildi");
-        }
-
+        ChangeTermDates(term, form);
         await _db.SaveChangesAsync();   // ayarlar ve işlem kayıtları birlikte kaydedilir
         await transaction.CommitAsync();
         TempData["SettingsSaved"] = true;
@@ -95,6 +95,35 @@ public class StaffSettingsController : Controller
         if (setting.Value == newValue) return;
         setting.Value = newValue;
         Audit.Add(_db, CurrentUser.Id(User), "Ayar değişikliği", sentence);
+    }
+
+    // Dönem başlangıç/bitiş ve sınav tarihleri değiştiyse yazar; her değişiklik ayrı işlem kaydıdır
+    private void ChangeTermDates(Term term, SettingsForm form)
+    {
+        if (term.StartDate != form.TermStart || term.EndDate != form.TermEnd)
+        {
+            term.StartDate = form.TermStart!.Value;
+            term.EndDate = form.TermEnd!.Value;
+            Audit.Add(_db, CurrentUser.Id(User), "Dönem değişikliği", $"{term.Name} tarihleri {DateText.Range(term.StartDate, term.EndDate)} {term.EndDate.Year} olarak değiştirildi");
+        }
+        if (term.MidtermStart != form.MidtermStart || term.MidtermEnd != form.MidtermEnd)
+        {
+            term.MidtermStart = form.MidtermStart;
+            term.MidtermEnd = form.MidtermEnd;
+            Audit.Add(_db, CurrentUser.Id(User), "Dönem değişikliği", $"{term.Name} vize tarihleri {ExamText(form.MidtermStart, form.MidtermEnd)}");
+        }
+        if (term.FinalStart != form.FinalStart || term.FinalEnd != form.FinalEnd)
+        {
+            term.FinalStart = form.FinalStart;
+            term.FinalEnd = form.FinalEnd;
+            Audit.Add(_db, CurrentUser.Id(User), "Dönem değişikliği", $"{term.Name} final tarihleri {ExamText(form.FinalStart, form.FinalEnd)}");
+        }
+    }
+
+    private static string ExamText(DateOnly? start, DateOnly? end)
+    {
+        if (start == null) return "kaldırıldı";
+        return $"{DateText.Range(start.Value, end!.Value)} {end.Value.Year} olarak değiştirildi";
     }
 
 }
