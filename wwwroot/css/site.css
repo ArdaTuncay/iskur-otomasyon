@@ -485,6 +485,10 @@ button:disabled { cursor: not-allowed; }
 .approval-row__dept { font-size: 13px; color: var(--color-text-muted); }
 .approval-row__title { font-size: 15px; font-weight: 500; }
 .approval-row__note { font-size: 13px; color: var(--color-text-muted); }
+/* Onaylar > plan satırında açılan gün listesi (kullanıcı isteği) */
+.approval-days { font-size: 13px; }
+.approval-days summary { cursor: pointer; font-weight: 600; color: var(--color-primary); }
+.approval-days ul { margin: 6px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; color: var(--color-text); }
 .approval-row__expired { font-size: 13px; font-weight: 600; color: var(--color-warning-text); }
 .approval-actions { display: flex; align-items: center; gap: 8px; }
 .approval-result { padding: 6px 12px; font-size: 13px; }

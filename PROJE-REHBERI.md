@@ -304,6 +304,7 @@ Tasarımda yok (gereksinim §7). Tasarımdaki Raporlar sayfası (aylık özet) o
 
 - **İki sekme:** "Aylık planlar (n)" ve "İzin / Mazeret (n)"; n = bekleyen satır sayısı. Sekme bir bağlantıdır (`?tab=plan` / `?tab=request`).
 - **Plan satırı (her plan bir satır):** "Kasım 2026 planı · 5 gün (2 yarım) · 31,5 saat". Not: dersli günler ("Dersli gün: 9 Kasım (öğleden önce)") ve öğrencinin açıklaması, birim ve günlük kontenjanı, kontenjanı aşan günler, reddedildiyse gerekçe.
+- **Çalışma günlerini göster (kullanıcı isteği):** plan satırındaki bağlantı tıklanınca planın günleri hafta hafta açılır ("2 – 6 Kasım haftası: Salı (tam gün), Perşembe (öğleden sonra, dersli)"). HTML'in `<details>` öğesiyle, JavaScript yok.
 - **Karar (`Data/ApprovalDecision.cs`):** onay ay bazındadır; Onayla / Reddet planın tamamını günceller. **Ret gerekçesi zorunludur** (satırdaki kutu; öğrenci plan sayfasında görür, e-postayla da gider). Geri al planı bekliyora döndürür; girişi olan planın kararı geri alınamaz, reddedilen plan bekliyora dönerken günlerinin kontenjanında yer olmalı (birim satırı `UPDLOCK`). Ayı tamamen geçmiş bekleyen plan onaylanamaz ("Ayı geçti" notu, sadece reddedilir). Ay ortasında onaylanan planda onaydan önceki günler devamsızlık sayılmaz (`AbsenceRules`).
 - **İşlem kaydı:** her karar öğrenciye bağlı yazılır: "Mert Yıldız'ın 11/2026 planı reddedildi (gerekçe: ...)".
 - **Listede ne görünür:** bekleyen kayıtlar + **bugün karar verilenler** (çip + "Geri al"). Önceki günlerin kararları listeden çıkar.
