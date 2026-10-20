@@ -21,3 +21,6 @@ App_Data/
 
 # Claude Code yerel ayarları
 .claude/settings.local.json
+
+# Veritabanı yedekleri (gerçek kişi verisi içerir)
+yedekler/
