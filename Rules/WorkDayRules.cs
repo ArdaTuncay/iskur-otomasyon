@@ -15,6 +15,10 @@ public class WorkDayRules
     public int PlanCloseDay { get; }           // ...bu gününe kadar (ikisi de dahil) girilir ve düzeltilir
     public int QrRefreshSeconds { get; }
     public int LateToleranceMinutes { get; }
+    public int LeaveAllowanceDays { get; }
+    public int LeaveWarningDays { get; }
+    public int AbsenceLimitDays { get; }
+    public int AbsenceWarningDays { get; }
 
     // Ayarlar > Bildirimler'deki genel anahtarlar (Settings'i okuyan tek yer burası olsun diye burada)
     public bool EmailNotifications { get; }
@@ -32,6 +36,10 @@ public class WorkDayRules
         PlanCloseDay = int.Parse(GetValue(settings, SettingKeys.PlanCloseDay));
         QrRefreshSeconds = int.Parse(GetValue(settings, SettingKeys.QrRefreshSeconds));
         LateToleranceMinutes = int.Parse(GetValue(settings, SettingKeys.LateToleranceMinutes));
+        LeaveAllowanceDays = int.Parse(GetValue(settings, SettingKeys.LeaveAllowanceDays));
+        LeaveWarningDays = int.Parse(GetValue(settings, SettingKeys.LeaveWarningDays));
+        AbsenceLimitDays = int.Parse(GetValue(settings, SettingKeys.AbsenceLimitDays));
+        AbsenceWarningDays = int.Parse(GetValue(settings, SettingKeys.AbsenceWarningDays));
         EmailNotifications = bool.Parse(GetValue(settings, SettingKeys.EmailNotifications));
         WorkDayReminders = bool.Parse(GetValue(settings, SettingKeys.WorkDayReminders));
     }

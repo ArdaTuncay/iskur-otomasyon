@@ -37,7 +37,8 @@ public static class SetupSeeder
 
     // Ayarların varsayılanları; veritabanında olmayan anahtar varsayılanıyla eklenir, var olana dokunulmaz.
     // QR yenileme 30 sn (gereksinim dokümanı §6; Ayarlar'dan 15/30/60). Plan girme günleri: sonraki ayın planı
-    // her ayın 15'i ile 25'i arasında girilir ve düzeltilir (Ayarlar'dan değişir).
+    // her ayın 15'i ile 25'i arasında girilir ve düzeltilir (Ayarlar'dan değişir). İzin hakkı 10 gün (2 gün kala uyarı),
+    // devamsızlık sınırı 5 gün (4. günde uyarı); ikisi de katılım dönemi başına (kullanıcı kararı, 20 Ekim).
     private static void AddMissingSettings(AppDbContext db)
     {
         var settings = new (string Key, string Value)[]
@@ -46,6 +47,8 @@ public static class SetupSeeder
             (SettingKeys.WorkStart, "09:00"), (SettingKeys.WorkEnd, "16:00"), (SettingKeys.HalfDaySplit, "12:30"),
             (SettingKeys.PlanOpenDay, "15"), (SettingKeys.PlanCloseDay, "25"),
             (SettingKeys.QrRefreshSeconds, "30"), (SettingKeys.LateToleranceMinutes, "15"),
+            (SettingKeys.LeaveAllowanceDays, "10"), (SettingKeys.LeaveWarningDays, "2"),
+            (SettingKeys.AbsenceLimitDays, "5"), (SettingKeys.AbsenceWarningDays, "4"),
             (SettingKeys.EmailNotifications, "true"), (SettingKeys.WorkDayReminders, "true"),
             (SettingKeys.LastReminderDate, "")
         };

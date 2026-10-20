@@ -1,0 +1,31 @@
+@model StaffSettingsViewModel
+@using IskurOtomasyon.Rules
+@* Ayarlar > İzin ve devamsızlık kartı (tasarımda yok, gereksinim). "Ayarları kaydet" formunun içindedir.
+   İkisi de katılım dönemi başınadır; sistem yalnızca uyarır, ilişik kesme kararını Fakülte Yönetimi verir. *@
+@{
+    var form = Model.Form;
+}
+<section class="card settings-card">
+    <h2 class="dashboard-title">İzin ve devamsızlık</h2>
+    <div class="settings-pair">
+        <div class="settings-field">
+            <label for="leaveAllowance">İzin hakkı (gün)</label>
+            <input id="leaveAllowance" type="number" min="1" max="@SettingsRules.MaxLimitDays" name="Form.LeaveAllowance" value="@form.LeaveAllowance" />
+        </div>
+        <div class="settings-field">
+            <label for="leaveWarning">Uyarı: kalan hak (gün)</label>
+            <input id="leaveWarning" type="number" min="0" max="@SettingsRules.MaxLimitDays" name="Form.LeaveWarning" value="@form.LeaveWarning" />
+        </div>
+    </div>
+    <div class="settings-pair settings-line">
+        <div class="settings-field">
+            <label for="absenceLimit">Devamsızlık sınırı (gün)</label>
+            <input id="absenceLimit" type="number" min="1" max="@SettingsRules.MaxLimitDays" name="Form.AbsenceLimit" value="@form.AbsenceLimit" />
+        </div>
+        <div class="settings-field">
+            <label for="absenceWarning">Uyarı: devamsızlık (gün)</label>
+            <input id="absenceWarning" type="number" min="1" max="@SettingsRules.MaxLimitDays" name="Form.AbsenceWarning" value="@form.AbsenceWarning" />
+        </div>
+    </div>
+    <p class="settings-muted">İkisi de katılım dönemi başınadır. Sağlık raporu izin hakkından düşmez. Sistem yalnızca uyarır; kararı Fakülte Yönetimi verir.</p>
+</section>

@@ -84,6 +84,11 @@ public class StudentListLoader
                 row.Status = "Mazeret var";
                 row.ChipClass = "chip--warning";
             }
+            else if (openRequests.Any(r => r.StudentId == student.Id && r.Type == RequestType.HealthReport))
+            {
+                row.Status = "Raporlu";
+                row.ChipClass = "chip--warning";
+            }
             model.Rows.Add(row);
         }
 

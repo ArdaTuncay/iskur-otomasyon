@@ -1,8 +1,9 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Models;
 
-// İzin ve mazeret talebi. "Request" adı controller içindeki HttpRequest ile karıştığı için AbsenceRequest.
+// İzin, mazeret ve sağlık raporu talebi. "Request" adı controller içindeki HttpRequest ile karıştığı için AbsenceRequest.
 public class AbsenceRequest
 {
     public int Id { get; set; }
@@ -16,8 +17,17 @@ public class AbsenceRequest
     public DateOnly StartDate { get; set; }
     public DateOnly EndDate { get; set; }
 
+    // Gerekçe zorunlu, açıklama isteğe bağlı
+    [MaxLength(200)]
+    public string Reason { get; set; } = string.Empty;
+
     [MaxLength(500)]
-    public string Description { get; set; } = string.Empty;
+    public string? Description { get; set; }
+
+    // Aralıktaki planlı çalışma günleri (yarım gün 0,5; tatil ve plansız gün sayılmaz). Gönderimde hesaplanır,
+    // onayda yeniden hesaplanıp sabitlenir. İzin hakkı bu sayılardan hesaplanır (LeaveRules).
+    [Precision(4, 1)]
+    public decimal DurationDays { get; set; }
 
     // Dosya wwwroot dışında saklanır; burada sadece göreli yol durur
     [MaxLength(260)]

@@ -16,7 +16,8 @@ public class StaffDashboardViewModel
     public int PendingPlanCount { get; set; }   // bekleyen aylık plan
     public int PendingLeaveCount { get; set; }
     public int PendingExcuseCount { get; set; }
-    public int PendingRequestCount => PendingLeaveCount + PendingExcuseCount;
+    public int PendingHealthCount { get; set; }
+    public int PendingRequestCount => PendingLeaveCount + PendingExcuseCount + PendingHealthCount;
     public int PendingTotal => PendingPlanCount + PendingRequestCount;
 
     // Bugünün çalışma listesi (en fazla 20 satır gösterilir)

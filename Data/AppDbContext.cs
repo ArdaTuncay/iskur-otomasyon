@@ -26,6 +26,7 @@ public class AppDbContext : DbContext
     public DbSet<UnitAssignment> UnitAssignments => Set<UnitAssignment>();
     public DbSet<MonthlyPlan> MonthlyPlans => Set<MonthlyPlan>();
     public DbSet<PlanDay> PlanDays => Set<PlanDay>();
+    public DbSet<AttendanceCorrection> AttendanceCorrections => Set<AttendanceCorrection>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

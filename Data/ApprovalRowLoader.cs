@@ -82,26 +82,41 @@ public class ApprovalRowLoader
             .ToListAsync();
 
         var today = DateOnly.FromDateTime(DateTime.Now);
+        var rules = new WorkDayRules(await _db.Settings.ToListAsync());
         var rows = new List<ApprovalRow>();
         foreach (var request in requests)
         {
-            var title = DateText.Range(request.StartDate, request.EndDate);
+            var title = $"{DateText.Range(request.StartDate, request.EndDate)} · {request.DurationDays:0.#} gün";
             if (request.StartDate == today && request.EndDate == today) title += " (bugün)";
+            var note = "Gerekçe: " + request.Reason;
+            if (request.Description != null) note += " · Açıklama: " + request.Description;
 
             rows.Add(new ApprovalRow
             {
                 Ids = new List<int> { request.Id },
                 StudentName = request.Student.User.FullName,
                 Department = request.Student.Department.Name,
-                TypeLabel = request.Type == RequestType.Leave ? "İzin" : "Mazeret",
+                TypeLabel = LeaveRules.TypeName(request.Type),
                 RequestType = request.Type,
                 Title = title,
-                Note = "Açıklama: " + request.Description,
+                Note = note,
+                LeaveWarning = await LeaveWarningAsync(request, rules),
                 HasAttachment = request.AttachmentPath != null,
                 Status = request.Status,
                 CanUndo = true
             });
         }
         return rows;
+    }
+
+    // Bekleyen izin/mazeret onaylanırsa kalan hak ne olur: aşıyorsa ya da uyarı eşiğine iniyorsa yazılır (sadece uyarı)
+    private async Task<string?> LeaveWarningAsync(AbsenceRequest request, WorkDayRules rules)
+    {
+        if (request.Status != ApprovalStatus.Pending || request.Type == RequestType.HealthReport) return null;
+        var summary = await LeaveData.SummaryAsync(_db, request.StudentId, rules);
+        var after = summary.Remaining - request.DurationDays;
+        if (after < 0) return $"İzin hakkını aşıyor: kalan {summary.Remaining:0.#} gün, bu talep {request.DurationDays:0.#} gün.";
+        if (after <= rules.LeaveWarningDays) return $"Onaylanırsa kalan izin hakkı {after:0.#} gün olur.";
+        return null;
     }
 }

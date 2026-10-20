@@ -97,8 +97,9 @@ public class ApprovalDecision
 
             foreach (var r in requests)
             {
-                var typeText = r.Type == RequestType.Leave ? "izin" : "mazeret";
-                Audit.Add(_db, staffId, "Onay kararı", $"{TurkishText.Genitive(r.Student.User.FullName)} {typeText} talebi {resultText}", r.Student);
+                // Onayda süre plan günlerinden yeniden hesaplanıp sabitlenir (plan talepten sonra girilmiş olabilir)
+                if (newStatus == ApprovalStatus.Approved) r.DurationDays = await LeaveData.DurationAsync(_db, r.StudentId, r.StartDate, r.EndDate);
+                Audit.Add(_db, staffId, "Onay kararı", $"{TurkishText.Genitive(r.Student.User.FullName)} {LeaveRules.TypeNameLower(r.Type)} talebi {resultText}", r.Student);
             }
         }
 
@@ -106,7 +107,7 @@ public class ApprovalDecision
         {
             return "Bazı kayıtlar başka bir personel tarafından değiştirilmişti, hiçbir işlem yapılmadı. Liste yenilendi.";
         }
-        await _db.SaveChangesAsync();   // sadece işlem kayıtlarını ekler; durumlar yukarıda güncellendi
+        await _db.SaveChangesAsync();   // işlem kayıtlarını ve onaylanan talebin süresini yazar; durumlar yukarıda güncellendi
         await transaction.CommitAsync();
         return null;
     }

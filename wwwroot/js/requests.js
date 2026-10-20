@@ -1,4 +1,4 @@
-// İzin / Mazeret sayfası: tür değişince Bitiş alanını gösterir/gizler, etiket ve açıklama metnini değiştirir.
+// İzin / Mazeret sayfası: tür değişince Bitiş alanını gösterir/gizler (mazeret tek gündür), etiket ve açıklama metnini değiştirir.
 // Belge seçilince düğmede dosya adı görünür. Tarih ve belge kuralları sunucuda kontrol edilir;
 // bu kod sadece formun görünümünü ayarlar.
 (function () {
@@ -7,10 +7,12 @@
 
     form.querySelectorAll('input[name="Form.Type"]').forEach(function (radio) {
         radio.addEventListener("change", function () {
-            var isLeave = radio.value === "Leave";
-            document.getElementById("endField").hidden = !isLeave;
-            document.getElementById("startLabel").textContent = isLeave ? "Başlangıç" : "Tarih";
-            helper.textContent = isLeave ? helper.dataset.leave : helper.dataset.excuse;
+            var isExcuse = radio.value === "Excuse";
+            document.getElementById("endField").hidden = isExcuse;
+            document.getElementById("startLabel").textContent = isExcuse ? "Tarih" : "Başlangıç";
+            if (radio.value === "Leave") helper.textContent = helper.dataset.leave;
+            else if (isExcuse) helper.textContent = helper.dataset.excuse;
+            else helper.textContent = helper.dataset.health;
         });
     });
 

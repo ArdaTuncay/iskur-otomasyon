@@ -30,7 +30,7 @@ public class DashboardLoader
             .Where(d => d.WorkDate == today)
             .ToListAsync();
         var excuses = await _db.AbsenceRequests
-            .Where(r => r.Type == RequestType.Excuse && r.StartDate <= today && today <= r.EndDate)
+            .Where(r => r.Type != RequestType.Leave && r.StartDate <= today && today <= r.EndDate)
             .Where(r => r.Status == ApprovalStatus.Pending || r.Status == ApprovalStatus.Approved)
             .ToListAsync();
 
@@ -90,6 +90,7 @@ public class DashboardLoader
         model.PendingPlanCount = planRows.Count(r => r.Status == ApprovalStatus.Pending);
         model.PendingLeaveCount = requestRows.Count(r => r.Status == ApprovalStatus.Pending && r.RequestType == RequestType.Leave);
         model.PendingExcuseCount = requestRows.Count(r => r.Status == ApprovalStatus.Pending && r.RequestType == RequestType.Excuse);
+        model.PendingHealthCount = requestRows.Count(r => r.Status == ApprovalStatus.Pending && r.RequestType == RequestType.HealthReport);
         return model;
     }
 }

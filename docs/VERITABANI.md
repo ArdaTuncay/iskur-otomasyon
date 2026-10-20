@@ -1,6 +1,6 @@
 # Veritabanı Tasarımı
 
-Yeni gereksinimlere (`docs/GEREKSINIMLER.md` §9) göre hedef şema. SQL Server, EF Core Code First. Şemanın tamamı burada; migration'lar aşama aşama eklenir (Bölüm 6). Durum: 20 Ekim 2026'da onaylandı; `RolesAndProfile` (B1), `StudentUnitOptional` (B4), `MonthlyPlans` ve `PlanSwitch` (C) uygulandı.
+Yeni gereksinimlere (`docs/GEREKSINIMLER.md` §9) göre hedef şema. SQL Server, EF Core Code First. Şemanın tamamı burada; migration'lar aşama aşama eklenir (Bölüm 6). Durum: 20 Ekim 2026'da onaylandı; `RolesAndProfile` (B1), `StudentUnitOptional` (B4), `MonthlyPlans` ve `PlanSwitch` (C), `LeaveAllowance` (D1) uygulandı.
 
 **Özet:** 21 tablo. İlk sürümün 12 tablosundan 3'ü aynen kalır, 2'sine küçük kural eklenir, 6'sı değişir, 1'i (`WorkDaySelections`) kalkar; 10 tablo yeni.
 
@@ -339,12 +339,12 @@ Anahtar–değer ayarları (Ayarlar sayfası). Yapı değişmez: `Key` nvarchar(
 | MinDaysPerWeek, MaxDaysPerWeek | 1, 3 | Yarım gün 0,5 sayılır |
 | WorkStart, WorkEnd | 09:00, 16:00 | |
 | HalfDaySplit | 12:30 | **Yeni (C).** Öğleden önce / öğleden sonra ayrımı |
-| PlanOpenDay, PlanCloseDay | C'de belirlenecek | **Yeni (C).** Sonraki ayın planı her ayın bu günleri arasında girilir ve düzeltilir |
+| PlanOpenDay, PlanCloseDay | 15, 25 | **Yeni (C).** Sonraki ayın planı her ayın bu günleri arasında girilir ve düzeltilir |
 | QrRefreshSeconds | 30 | **Değişir (C):** ilk sürümde 60 |
 | LateToleranceMinutes | 15 | |
 | LeaveAllowanceDays | 10 | **Yeni (D).** İzin hakkı |
-| LeaveWarningDays | D'de belirlenecek | **Yeni (D).** Kalan hak bu sayıya inince uyarı |
-| AbsenceLimitDays, AbsenceWarningDays | D'de belirlenecek | **Yeni (D).** Devamsızlık sınırı ve uyarı eşiği |
+| LeaveWarningDays | 2 | **Yeni (D).** Kalan hak bu sayıya inince uyarı |
+| AbsenceLimitDays, AbsenceWarningDays | 5, 4 (katılım dönemi başına) | **Yeni (D).** Devamsızlık sınırı ve uyarı eşiği |
 | EmailNotifications, WorkDayReminders | true, true | |
 | LastReminderDate | (boş) | Sistem yazar |
 
@@ -588,7 +588,7 @@ Yerine `MonthlyPlans` + `PlanDays` geliyor. Neden: onay artık ay bazında ve g�
 | B4 | `StudentUnitOptional` (uygulandı) | Students.UnitId boş bırakılabilir |
 | C1 | `MonthlyPlans` (uygulandı) | MonthlyPlans, PlanDays, UnitAssignments (Students.UnitId'den kopyalanır), Attendances.PlanDayId, Terms vize/final tarihleri |
 | C2 | `PlanSwitch` (uygulandı) | WorkDaySelections, Students.UnitId ve Attendances'ın eski sütunları (StudentId, UnitId, WorkDate) kalkar; PlanDayId zorunlu ve tekil. Plan gününe bağlanamayan eski girişler silinir |
-| D | `LeaveAllowance` | AbsenceRequests: Reason, DurationDays, Description isteğe bağlı; AttendanceCorrections |
+| D | `LeaveAllowance` (uygulandı; eski açıklama gerekçeye taşınır, süre plan günlerinden hesaplanır) | AbsenceRequests: Reason, DurationDays, Description isteğe bağlı; AttendanceCorrections |
 | E | `AdvisorTasks` | StudentTasks, TaskUpdates, StudentNotes, AbsenceReports |
 
 F ve G aşamalarında şema değişikliği beklenmiyor.

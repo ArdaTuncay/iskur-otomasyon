@@ -10,6 +10,7 @@ public static class SettingsRules
     public static readonly int[] QrSecondOptions = { 15, 30, 60 };
     public static readonly int[] ToleranceOptions = { 5, 15, 30 };
     public const int LastPlanDay = 28;   // her ayda olan son gün (Şubat), plan girme günleri 1–28 arası
+    public const int MaxLimitDays = 60;  // izin hakkı ve devamsızlık sınırı için üst sınır (yazım hatasını yakalamak için)
 
     // Aktif dönem seçicide görünen dönemler: şu anki aktif dönem ve bitmemiş dönemler.
     // Bitmiş (aktif olmayan) dönemler "Geçmiş dönemler (arşiv)" listesindedir.
@@ -41,6 +42,12 @@ public static class SettingsRules
         {
             return $"Plan girme günleri 1 ile {LastPlanDay} arasında olmalı, başlangıç bitişten sonra olamaz.";
         }
+        if (form.LeaveAllowance < 1 || form.LeaveAllowance > MaxLimitDays || form.AbsenceLimit < 1 || form.AbsenceLimit > MaxLimitDays)
+        {
+            return $"İzin hakkı ve devamsızlık sınırı 1 ile {MaxLimitDays} gün arasında olmalı.";
+        }
+        if (form.LeaveWarning < 0 || form.LeaveWarning >= form.LeaveAllowance) return "İzin uyarısı (kalan gün) izin hakkından küçük olmalı.";
+        if (form.AbsenceWarning < 1 || form.AbsenceWarning > form.AbsenceLimit) return "Devamsızlık uyarısı 1 ile devamsızlık sınırı arasında olmalı.";
         return ValidateExam("Vize", form.MidtermStart, form.MidtermEnd, form) ?? ValidateExam("Final", form.FinalStart, form.FinalEnd, form);
     }
 

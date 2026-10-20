@@ -33,6 +33,12 @@ public class SettingsForm
     public int PlanOpenDay { get; set; }            // sonraki ayın planı ayın bu gününden...
     public int PlanCloseDay { get; set; }           // ...bu gününe kadar girilir
 
+    // İzin hakkı ve devamsızlık sınırı (katılım dönemi başına) ile uyarı eşikleri
+    public int LeaveAllowance { get; set; }
+    public int LeaveWarning { get; set; }           // kalan hak bu sayıya inince uyarı
+    public int AbsenceLimit { get; set; }
+    public int AbsenceWarning { get; set; }         // devamsızlık bu sayıya ulaşınca uyarı
+
     // Seçili dönemin sınav tarihleri (boş bırakılabilir; ikisi birlikte girilir)
     public DateOnly? MidtermStart { get; set; }
     public DateOnly? MidtermEnd { get; set; }

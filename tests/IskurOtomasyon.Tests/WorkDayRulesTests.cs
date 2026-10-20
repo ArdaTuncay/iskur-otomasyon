@@ -20,6 +20,10 @@ public class WorkDayRulesTests
             [SettingKeys.PlanCloseDay] = "25",
             [SettingKeys.QrRefreshSeconds] = "30",
             [SettingKeys.LateToleranceMinutes] = "15",
+            [SettingKeys.LeaveAllowanceDays] = "10",
+            [SettingKeys.LeaveWarningDays] = "2",
+            [SettingKeys.AbsenceLimitDays] = "5",
+            [SettingKeys.AbsenceWarningDays] = "4",
             [SettingKeys.EmailNotifications] = "true",
             [SettingKeys.WorkDayReminders] = "true"
         };

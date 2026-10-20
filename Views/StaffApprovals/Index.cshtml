@@ -70,6 +70,11 @@
                     </div>
                     <span class="approval-row__title">@row.Title</span>
                     <span class="approval-row__note">@row.Note</span>
+                    @* Tasarımda yok (gereksinim): izin hakkı uyarısı; sistem yalnızca uyarır, kararı personel verir *@
+                    @if (row.LeaveWarning != null)
+                    {
+                        <span class="approval-row__expired">@row.LeaveWarning</span>
+                    }
                     @* Tasarımda yok: ayı geçmiş bekleyen plan onaylanamaz *@
                     @if (row.IsExpired)
                     {

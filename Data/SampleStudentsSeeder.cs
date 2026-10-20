@@ -86,7 +86,7 @@ public static class SampleStudentsSeeder
         // Zeynep: gelecek haftanın Pazartesi–Salı'sı için bekleyen izin talebi
         db.AbsenceRequests.Add(new AbsenceRequest
         {
-            Student = zeynep, Type = RequestType.Leave, StartDate = nextMonday, EndDate = nextMonday.AddDays(1), Description = "Ailevi nedenler"
+            Student = zeynep, Type = RequestType.Leave, StartDate = nextMonday, EndDate = nextMonday.AddDays(1), Reason = "Ailevi nedenler"
         });
     }
 

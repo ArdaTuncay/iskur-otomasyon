@@ -1,0 +1,68 @@
+using IskurOtomasyon.Models;
+
+namespace IskurOtomasyon.Rules;
+
+// İzin hakkı kuralları. Hak katılım dönemi başınadır (Ayarlar'da, varsayılan 10 gün). Talebin süresi aralıktaki planlı
+// çalışma günleridir (yarım gün 0,5); tatil ve plansız gün düşmez. Sağlık raporu haktan düşmez, ayrı gösterilir.
+public static class LeaveRules
+{
+    public static string TypeName(RequestType type)
+    {
+        if (type == RequestType.Excuse) return "Mazeret";
+        if (type == RequestType.HealthReport) return "Sağlık raporu";
+        return "İzin";
+    }
+
+    // Cümle içinde: "izin talebi", "sağlık raporu talebi"
+    public static string TypeNameLower(RequestType type)
+    {
+        if (type == RequestType.Excuse) return "mazeret";
+        if (type == RequestType.HealthReport) return "sağlık raporu";
+        return "izin";
+    }
+
+    // planDays: öğrencinin gönderilmiş ya da onaylı planlarındaki günler
+    public static decimal Duration(DateOnly start, DateOnly end, List<PlanDay> planDays, List<Holiday> holidays)
+    {
+        decimal total = 0;
+        foreach (var day in planDays)
+        {
+            if (day.WorkDate < start || day.WorkDate > end) continue;
+            if (WorkDayRules.FindHoliday(day.WorkDate, holidays) != null) continue;
+            total += PlanRules.Weight(day.Shift);
+        }
+        return total;
+    }
+
+    // requests: öğrencinin bu katılım dönemindeki talepleri
+    public static LeaveSummary Summarize(List<AbsenceRequest> requests, WorkDayRules rules)
+    {
+        var summary = new LeaveSummary { Allowance = rules.LeaveAllowanceDays };
+        foreach (var request in requests)
+        {
+            if (request.Type == RequestType.HealthReport)
+            {
+                if (request.Status == ApprovalStatus.Approved) summary.HealthReport += request.DurationDays;
+                continue;
+            }
+            if (request.Status == ApprovalStatus.Approved) summary.Used += request.DurationDays;
+            if (request.Status == ApprovalStatus.Pending) summary.Pending += request.DurationDays;
+        }
+        summary.Remaining = summary.Allowance - summary.Used;
+        summary.IsExceeded = summary.Remaining < 0;
+        summary.IsNear = !summary.IsExceeded && summary.Remaining <= rules.LeaveWarningDays;
+        return summary;
+    }
+}
+
+// İzin hakkının özeti (öğrencinin formu, Onaylar ve uyarılar)
+public class LeaveSummary
+{
+    public int Allowance { get; set; }
+    public decimal Used { get; set; }          // onaylı izin + mazeret
+    public decimal Pending { get; set; }       // bekleyen izin + mazeret
+    public decimal Remaining { get; set; }
+    public decimal HealthReport { get; set; }  // onaylı sağlık raporu, haktan düşmez
+    public bool IsNear { get; set; }           // kalan hak uyarı eşiğinde ya da altında
+    public bool IsExceeded { get; set; }       // hak aşıldı
+}

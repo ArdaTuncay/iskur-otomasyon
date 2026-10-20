@@ -28,7 +28,8 @@ public enum ApprovalStatus
 public enum RequestType
 {
     Leave,   // İzin: önceden planlanan
-    Excuse   // Mazeret: beklenmedik, tek gün
+    Excuse,       // Mazeret: beklenmedik, tek gün
+    HealthReport  // Sağlık raporu: tarih aralığı, izin hakkından düşmez
 }
 
 // Özel günün türü: resmi tatil ya da muafiyet

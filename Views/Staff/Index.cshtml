@@ -22,7 +22,7 @@
     <div class="card stat-box">
         <span class="stat-box__label">Henüz gelmedi</span>
         <span class="stat-box__value stat-box__value--warning">@Model.NotArrivedCount</span>
-        <span class="stat-box__hint">@Model.ExcuseCount mazeret bildirimi var</span>
+        <span class="stat-box__hint">@Model.ExcuseCount mazeret / rapor bildirimi var</span>
     </div>
     <div class="card stat-box">
         <span class="stat-box__label">Bekleyen onay</span>
@@ -72,6 +72,8 @@
             <div class="dashboard-line"><span>Aylık plan</span><strong>@Model.PendingPlanCount</strong></div>
             <div class="dashboard-line"><span>İzin talebi</span><strong>@Model.PendingLeaveCount</strong></div>
             <div class="dashboard-line"><span>Mazeret bildirimi</span><strong>@Model.PendingExcuseCount</strong></div>
+            @* Tasarımda yok (gereksinim): sağlık raporu yeni talep türü *@
+            <div class="dashboard-line"><span>Sağlık raporu</span><strong>@Model.PendingHealthCount</strong></div>
             <a asp-controller="StaffApprovals" asp-action="Index" class="btn">Onaylara git</a>
         </section>
         <section class="card dashboard-card dashboard-card--shortcuts">

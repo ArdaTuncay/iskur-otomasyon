@@ -2,9 +2,15 @@
 @{
     Layout = "_StudentLayout";
     ViewData["Title"] = "İzin / Mazeret Talebi";
-    var isLeave = Model.Form.Type == RequestType.Leave;
+    var type = Model.Form.Type;
+    var isExcuse = type == RequestType.Excuse;
     var leaveHelper = "İzin: önceden planlanan ve onay beklenen ara. Başlangıç ve bitiş tarihini seçin.";
     var excuseHelper = "Mazeret: beklenmedik durumlar için, o gün veya sonradan bildirilir.";
+    var healthHelper = "Sağlık raporu: raporun başlangıç ve bitiş tarihi. İzin hakkınızdan düşmez.";
+    var helperText = type == RequestType.Leave ? leaveHelper : isExcuse ? excuseHelper : healthHelper;
+    var leave = Model.Leave;
+    var remainingChip = leave.IsExceeded ? "chip--error" : leave.IsNear ? "chip--warning" : "chip--success";
+    var remainingText = leave.Remaining.ToString("0.#") + " gün" + (leave.IsExceeded ? " · hak aşıldı" : leave.IsNear ? " · hakkınız azaldı" : "");
 }
 
 <div class="qr-header">
@@ -12,28 +18,42 @@
     <p>Talebiniz personel tarafından onaylanır.</p>
 </div>
 
+@* Tasarımda yok (gereksinim): izin hakkı özeti. Hak katılım dönemi başınadır; süre planlı çalışma günleridir. *@
+<section class="card profile-list">
+    <div class="profile-row"><span class="profile-row__label">İzin hakkı</span><span class="profile-row__value">@leave.Allowance gün</span></div>
+    <div class="profile-row"><span class="profile-row__label">Kullanılan</span><span class="profile-row__value">@leave.Used.ToString("0.#") gün</span></div>
+    <div class="profile-row"><span class="profile-row__label">Onay bekleyen</span><span class="profile-row__value">@leave.Pending.ToString("0.#") gün</span></div>
+    <div class="profile-row"><span class="profile-row__label">Kalan</span><span class="chip chip--compact @remainingChip">@remainingText</span></div>
+    <div class="profile-row"><span class="profile-row__label">Sağlık raporu (haktan düşmez)</span><span class="profile-row__value">@leave.HealthReport.ToString("0.#") gün</span></div>
+</section>
+
 <form asp-controller="StudentRequests" asp-action="Submit" method="post" enctype="multipart/form-data" id="requestForm" class="request-page">
     @* İzin / Mazeret seçimi: gizli radyo düğmeleri (giriş sayfasındaki segment ile aynı bileşen) *@
     <div class="segment" role="radiogroup" aria-label="Talep türü">
-        <label class="segment__option"><input type="radio" name="Form.Type" value="Leave" checked="@isLeave" />İzin</label>
-        <label class="segment__option"><input type="radio" name="Form.Type" value="Excuse" checked="@(!isLeave)" />Mazeret</label>
+        <label class="segment__option"><input type="radio" name="Form.Type" value="Leave" checked="@(type == RequestType.Leave)" />İzin</label>
+        <label class="segment__option"><input type="radio" name="Form.Type" value="Excuse" checked="@isExcuse" />Mazeret</label>
+        <label class="segment__option"><input type="radio" name="Form.Type" value="HealthReport" checked="@(type == RequestType.HealthReport)" />Sağlık raporu</label>
     </div>
-    <p class="request-helper" id="requestHelper" data-leave="@leaveHelper" data-excuse="@excuseHelper">@(isLeave ? leaveHelper : excuseHelper)</p>
+    <p class="request-helper" id="requestHelper" data-leave="@leaveHelper" data-excuse="@excuseHelper" data-health="@healthHelper">@helperText</p>
 
     <section class="card request-card">
         <div class="request-dates">
             <div class="field">
-                <label for="startDate" id="startLabel">@(isLeave ? "Başlangıç" : "Tarih")</label>
+                <label for="startDate" id="startLabel">@(isExcuse ? "Tarih" : "Başlangıç")</label>
                 <input id="startDate" type="date" name="Form.StartDate" value="@Model.Form.StartDate?.ToString("yyyy-MM-dd")" />
             </div>
-            <div class="field" id="endField" hidden="@(!isLeave)">
+            <div class="field" id="endField" hidden="@isExcuse">
                 <label for="endDate">Bitiş</label>
                 <input id="endDate" type="date" name="Form.EndDate" value="@Model.Form.EndDate?.ToString("yyyy-MM-dd")" />
             </div>
         </div>
         <div class="field">
-            <label for="description">Açıklama</label>
-            <textarea id="description" name="Form.Description" rows="3" maxlength="500" placeholder="Kısaca nedenini yazın">@Model.Form.Description</textarea>
+            <label for="reason">Gerekçe</label>
+            <input id="reason" type="text" name="Form.Reason" maxlength="200" placeholder="Kısaca nedenini yazın" value="@Model.Form.Reason" />
+        </div>
+        <div class="field">
+            <label for="description">Açıklama (isteğe bağlı)</label>
+            <textarea id="description" name="Form.Description" rows="3" maxlength="500" placeholder="Eklemek istedikleriniz">@Model.Form.Description</textarea>
         </div>
         @* Tasarımdaki düğme: gizli dosya alanını açan bir etiket. Seçilince dosya adı yazılır (requests.js). *@
         <label class="request-attach">

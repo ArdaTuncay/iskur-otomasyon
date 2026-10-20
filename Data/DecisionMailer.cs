@@ -45,10 +45,9 @@ public class DecisionMailer
             foreach (var request in requests)
             {
                 if (!request.Student.NotifyDecision) continue;
-                var type = request.Type == RequestType.Leave ? "İzin" : "Mazeret";
                 var dates = DateText.Range(request.StartDate, request.EndDate);
-                await _mail.SendAsync(request.Student.User.Email, $"{type} talebin {result}",
-                    $"Merhaba {request.Student.User.FirstName},\n\n{dates} tarihli {type.ToLower()} talebin {result}.{Signature}");
+                await _mail.SendAsync(request.Student.User.Email, $"{LeaveRules.TypeName(request.Type)} talebin {result}",
+                    $"Merhaba {request.Student.User.FirstName},\n\n{dates} tarihli {LeaveRules.TypeNameLower(request.Type)} talebin {result}.{Signature}");
             }
         }
     }

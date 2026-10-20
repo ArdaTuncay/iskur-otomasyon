@@ -21,7 +21,7 @@ public class ApprovalRow
     public List<int> Ids { get; set; } = new();
     public string StudentName { get; set; } = "";
     public string Department { get; set; } = "";
-    public string? TypeLabel { get; set; }            // sadece talepler için: "İzin" ya da "Mazeret"
+    public string? TypeLabel { get; set; }            // sadece talepler için: "İzin", "Mazeret" ya da "Sağlık raporu"
     public RequestType? RequestType { get; set; }     // sadece talepler için (Genel Bakış izin ve mazereti ayrı sayar)
     public string Title { get; set; } = "";
     public string Note { get; set; } = "";
@@ -30,4 +30,5 @@ public class ApprovalRow
     public bool HasAttachment { get; set; }           // sadece talepler için: öğrenci belge eklediyse
     public bool IsExpired { get; set; }               // bekleyen ama ayı geçmiş plan: onaylanamaz, sadece reddedilir
     public bool NeedsReason { get; set; }             // plan reddedilirken gerekçe zorunlu (gerekçe kutusu gösterilir)
+    public string? LeaveWarning { get; set; }         // bekleyen izin/mazeret hakkı aşıyor ya da hakka yaklaştırıyorsa
 }

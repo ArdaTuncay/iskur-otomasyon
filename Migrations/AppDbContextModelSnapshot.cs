@@ -44,12 +44,20 @@ namespace IskurOtomasyon.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("Description")
-                        .IsRequired()
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<decimal>("DurationDays")
+                        .HasPrecision(4, 1)
+                        .HasColumnType("decimal(4,1)");
+
                     b.Property<DateOnly>("EndDate")
                         .HasColumnType("date");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<DateOnly>("StartDate")
                         .HasColumnType("date");
@@ -144,6 +152,49 @@ namespace IskurOtomasyon.Migrations
                         .IsUnique();
 
                     b.ToTable("Attendances");
+                });
+
+            modelBuilder.Entity("IskurOtomasyon.Models.AttendanceCorrection", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AttendanceId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CorrectedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("NewCheckInAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("NewCheckOutAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("OldCheckInAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("OldCheckOutAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttendanceId");
+
+                    b.HasIndex("CorrectedByUserId");
+
+                    b.ToTable("AttendanceCorrections");
                 });
 
             modelBuilder.Entity("IskurOtomasyon.Models.AuditLog", b =>
@@ -677,6 +728,25 @@ namespace IskurOtomasyon.Migrations
                         .IsRequired();
 
                     b.Navigation("PlanDay");
+                });
+
+            modelBuilder.Entity("IskurOtomasyon.Models.AttendanceCorrection", b =>
+                {
+                    b.HasOne("IskurOtomasyon.Models.Attendance", "Attendance")
+                        .WithMany()
+                        .HasForeignKey("AttendanceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("IskurOtomasyon.Models.User", "CorrectedByUser")
+                        .WithMany()
+                        .HasForeignKey("CorrectedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Attendance");
+
+                    b.Navigation("CorrectedByUser");
                 });
 
             modelBuilder.Entity("IskurOtomasyon.Models.AuditLog", b =>
