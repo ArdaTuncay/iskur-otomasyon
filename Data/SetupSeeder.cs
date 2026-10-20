@@ -5,13 +5,17 @@ using Microsoft.AspNetCore.Identity;
 namespace IskurOtomasyon.Data;
 
 // İlk kurulum verisi: ayarlar, bölümler, birimler, aktif dönem ve ilk personel hesabı. Uygulama her açılışta çağırır,
-// ama sadece eksik olanı ekler (Settings boşsa temel veri, personel yoksa ilk personel), yani veri çiftlenmez.
+// ama sadece eksik olanı ekler (eksik ayar anahtarları, bölüm yoksa temel veri, personel yoksa ilk personel), yani veri
+// çiftlenmez. Yeni sürümde gelen ayar anahtarları da (örn. yarım gün saati) mevcut veritabanlarına böylece eklenir.
 // Personelin numarası, adı ve şifresi koddan değil yapılandırmadan gelir (appsettings.{Ortam}.json > "Setup").
 public static class SetupSeeder
 {
     public static void Run(AppDbContext db, IConfiguration config, ILogger logger)
     {
-        if (!db.Settings.Any())
+        AddMissingSettings(db);
+        db.SaveChanges();
+
+        if (!db.Departments.Any())
         {
             AddBasics(db, config);
             db.SaveChanges();
@@ -31,22 +35,30 @@ public static class SetupSeeder
         }
     }
 
-    // Ayarların varsayılanları, tasarımdaki bölüm ve birimler (kontenjanlarıyla) ve aktif dönem.
-    // QR yenileme 60 sn: telefonla okutup "Onayla"ya basmak için daha geniş süre (Ayarlar'dan 15/30/60 seçilebilir).
-    private static void AddBasics(AppDbContext db, IConfiguration config)
+    // Ayarların varsayılanları; veritabanında olmayan anahtar varsayılanıyla eklenir, var olana dokunulmaz.
+    // QR yenileme 30 sn (gereksinim dokümanı §6; Ayarlar'dan 15/30/60). Plan girme günleri: sonraki ayın planı
+    // her ayın 15'i ile 25'i arasında girilir ve düzeltilir (Ayarlar'dan değişir).
+    private static void AddMissingSettings(AppDbContext db)
     {
         var settings = new (string Key, string Value)[]
         {
             (SettingKeys.MinDaysPerWeek, "1"), (SettingKeys.MaxDaysPerWeek, "3"),
-            (SettingKeys.WorkStart, "09:00"), (SettingKeys.WorkEnd, "16:00"),
-            (SettingKeys.QrRefreshSeconds, "60"), (SettingKeys.LateToleranceMinutes, "15"),
+            (SettingKeys.WorkStart, "09:00"), (SettingKeys.WorkEnd, "16:00"), (SettingKeys.HalfDaySplit, "12:30"),
+            (SettingKeys.PlanOpenDay, "15"), (SettingKeys.PlanCloseDay, "25"),
+            (SettingKeys.QrRefreshSeconds, "30"), (SettingKeys.LateToleranceMinutes, "15"),
             (SettingKeys.EmailNotifications, "true"), (SettingKeys.WorkDayReminders, "true"),
             (SettingKeys.LastReminderDate, "")
         };
+        var existing = db.Settings.Select(s => s.Key).ToList();
         foreach (var setting in settings)
         {
-            db.Settings.Add(new Setting { Key = setting.Key, Value = setting.Value });
+            if (!existing.Contains(setting.Key)) db.Settings.Add(new Setting { Key = setting.Key, Value = setting.Value });
         }
+    }
+
+    // Tasarımdaki bölüm ve birimler (kontenjanlarıyla) ve aktif dönem
+    private static void AddBasics(AppDbContext db, IConfiguration config)
+    {
 
         var departments = new[]
         {

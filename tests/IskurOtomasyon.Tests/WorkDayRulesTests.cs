@@ -7,7 +7,7 @@ namespace IskurOtomasyon.Tests;
 public class WorkDayRulesTests
 {
     // Varsayılan ayarlar: haftada 1–3 gün, 09:00–16:00, 15 dk tolerans
-    private static WorkDayRules DefaultRules()
+    internal static WorkDayRules DefaultRules()
     {
         var values = new Dictionary<string, string>
         {
@@ -15,6 +15,9 @@ public class WorkDayRulesTests
             [SettingKeys.MaxDaysPerWeek] = "3",
             [SettingKeys.WorkStart] = "09:00",
             [SettingKeys.WorkEnd] = "16:00",
+            [SettingKeys.HalfDaySplit] = "12:30",
+            [SettingKeys.PlanOpenDay] = "15",
+            [SettingKeys.PlanCloseDay] = "25",
             [SettingKeys.QrRefreshSeconds] = "30",
             [SettingKeys.LateToleranceMinutes] = "15",
             [SettingKeys.EmailNotifications] = "true",

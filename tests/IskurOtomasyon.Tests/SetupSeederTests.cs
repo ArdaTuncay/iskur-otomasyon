@@ -25,17 +25,18 @@ public class SetupSeederTests : IDisposable
         var first = Counts();
         SetupSeeder.Run(_db, config, NullLogger.Instance);
 
-        Assert.Equal((9, 5, 22, 1, 1), first);   // ayar, bölüm, birim, dönem, personel
+        Assert.Equal((12, 5, 22, 1, 1), first);   // ayar, bölüm, birim, dönem, personel
         Assert.Equal(first, Counts());
     }
 
     [Fact]
-    public void Default_qr_refresh_is_60_seconds_and_rules_can_read_all_settings()
+    public void Default_qr_refresh_is_30_seconds_and_rules_can_read_all_settings()
     {
         SetupSeeder.Run(_db, Config("Deneme12345"), NullLogger.Instance);
 
         var rules = new IskurOtomasyon.Rules.WorkDayRules(_db.Settings.ToList());   // eksik ayar olsaydı hata verirdi
-        Assert.Equal(60, rules.QrRefreshSeconds);
+        Assert.Equal(30, rules.QrRefreshSeconds);   // gereksinim dokümanı §6
+        Assert.Equal(new TimeOnly(12, 30), rules.HalfDaySplit);
         Assert.Equal(7, rules.HoursPerDay);
     }
 
@@ -44,10 +45,10 @@ public class SetupSeederTests : IDisposable
     {
         SetupSeeder.Run(_db, Config(null), NullLogger.Instance);       // şifre yok
         SetupSeeder.Run(_db, Config("abc"), NullLogger.Instance);      // 4 karakterden kısa
-        Assert.Equal((9, 5, 22, 1, 0), Counts());
+        Assert.Equal((12, 5, 22, 1, 0), Counts());
 
         SetupSeeder.Run(_db, Config("Deneme12345"), NullLogger.Instance);
-        Assert.Equal((9, 5, 22, 1, 1), Counts());
+        Assert.Equal((12, 5, 22, 1, 1), Counts());
     }
 
     private static IConfiguration Config(string? staffPassword)

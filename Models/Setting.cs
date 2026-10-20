@@ -19,6 +19,9 @@ public static class SettingKeys
     public const string MaxDaysPerWeek = "MaxDaysPerWeek";
     public const string WorkStart = "WorkStart";
     public const string WorkEnd = "WorkEnd";
+    public const string HalfDaySplit = "HalfDaySplit";               // öğleden önce / öğleden sonra ayrımı (12:30)
+    public const string PlanOpenDay = "PlanOpenDay";                 // sonraki ayın planı her ayın bu gününden...
+    public const string PlanCloseDay = "PlanCloseDay";               // ...bu gününe kadar girilir ve düzeltilir
     public const string QrRefreshSeconds = "QrRefreshSeconds";
     public const string LateToleranceMinutes = "LateToleranceMinutes";
     public const string EmailNotifications = "EmailNotifications";   // "true" / "false": e-posta ile bildirim gönder

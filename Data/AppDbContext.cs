@@ -24,10 +24,20 @@ public class AppDbContext : DbContext
     public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
     public DbSet<ProgramPeriod> ProgramPeriods => Set<ProgramPeriod>();
     public DbSet<AdvisorAssignment> AdvisorAssignments => Set<AdvisorAssignment>();
+    public DbSet<UnitAssignment> UnitAssignments => Set<UnitAssignment>();
+    public DbSet<MonthlyPlan> MonthlyPlans => Set<MonthlyPlan>();
+    public DbSet<PlanDay> PlanDays => Set<PlanDay>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
+        // Her plan gününe en fazla bir devam kaydı: aynı öğrenci aynı aralıkta (gün ya da yarım gün) ikinci kez giriş
+        // yapamaz. İlişki aşağıdaki "zincirleme silme kapalı" döngüsünden önce tanımlanır ki o kural buna da uygulansın.
+        modelBuilder.Entity<Attendance>()
+            .HasOne(a => a.PlanDay)
+            .WithOne(d => d.Attendance)
+            .HasForeignKey<Attendance>(a => a.PlanDayId);
 
         // Modeldeki bütün yabancı anahtarları dolaşıp zincirleme silmeyi kapatır: bir birim ya da öğrenci silinirse
         // geçmiş kayıtları da silinmesin, SQL Server'ın "birden fazla silme yolu" hatası da çıkmasın.
@@ -67,6 +77,10 @@ public class AppDbContext : DbContext
             .HasFilter("[EndDate] IS NULL");
         modelBuilder.Entity<AdvisorAssignment>()
             .HasIndex(a => a.StudentId, "IX_AdvisorAssignments_Current")
+            .IsUnique()
+            .HasFilter("[EndDate] IS NULL");
+        modelBuilder.Entity<UnitAssignment>()
+            .HasIndex(a => a.StudentId, "IX_UnitAssignments_Current")
             .IsUnique()
             .HasFilter("[EndDate] IS NULL");
     }

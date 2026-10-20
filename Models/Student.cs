@@ -38,4 +38,7 @@ public class Student
     // Profil > Bildirimler: öğrencinin kendi e-posta tercihleri (Ayarlar'daki genel anahtarlar da açık olmalı)
     public bool NotifyReminder { get; set; } = true;   // çalışma günü hatırlatması (bir gün önce)
     public bool NotifyDecision { get; set; } = true;   // onay sonucu bildirimi
+
+    // Birim geçmişi (güncel birim: bitişi boş satır)
+    public List<UnitAssignment> UnitAssignments { get; set; } = new();
 }

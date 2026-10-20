@@ -128,8 +128,15 @@ namespace IskurOtomasyon.Migrations
                     b.Property<bool>("HasLessonConflict")
                         .HasColumnType("bit");
 
+                    b.Property<decimal?>("Hours")
+                        .HasPrecision(3, 1)
+                        .HasColumnType("decimal(3,1)");
+
                     b.Property<bool>("IsLate")
                         .HasColumnType("bit");
+
+                    b.Property<int?>("PlanDayId")
+                        .HasColumnType("int");
 
                     b.Property<int>("StudentId")
                         .HasColumnType("int");
@@ -141,6 +148,10 @@ namespace IskurOtomasyon.Migrations
                         .HasColumnType("date");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("PlanDayId")
+                        .IsUnique()
+                        .HasFilter("[PlanDayId] IS NOT NULL");
 
                     b.HasIndex("UnitId");
 
@@ -275,6 +286,89 @@ namespace IskurOtomasyon.Migrations
                     b.ToTable("Lessons");
                 });
 
+            modelBuilder.Entity("IskurOtomasyon.Models.MonthlyPlan", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DecidedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("DecidedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Month")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RejectReason")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StudentNote")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DecidedByUserId");
+
+                    b.HasIndex("StudentId", "Year", "Month")
+                        .IsUnique();
+
+                    b.ToTable("MonthlyPlans");
+                });
+
+            modelBuilder.Entity("IskurOtomasyon.Models.PlanDay", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("HasLessonConflict")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("MonthlyPlanId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Shift")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UnitId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("WorkDate")
+                        .HasColumnType("date");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MonthlyPlanId", "WorkDate")
+                        .IsUnique();
+
+                    b.HasIndex("UnitId", "WorkDate");
+
+                    b.ToTable("PlanDays");
+                });
+
             modelBuilder.Entity("IskurOtomasyon.Models.ProgramPeriod", b =>
                 {
                     b.Property<int>("Id")
@@ -402,8 +496,20 @@ namespace IskurOtomasyon.Migrations
                     b.Property<DateOnly>("EndDate")
                         .HasColumnType("date");
 
+                    b.Property<DateOnly?>("FinalEnd")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("FinalStart")
+                        .HasColumnType("date");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
+
+                    b.Property<DateOnly?>("MidtermEnd")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("MidtermStart")
+                        .HasColumnType("date");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -444,6 +550,45 @@ namespace IskurOtomasyon.Migrations
                         .IsUnique();
 
                     b.ToTable("Units");
+                });
+
+            modelBuilder.Entity("IskurOtomasyon.Models.UnitAssignment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("AssignedByUserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateOnly?>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("StudentId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UnitId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AssignedByUserId");
+
+                    b.HasIndex("UnitId");
+
+                    b.HasIndex(new[] { "StudentId" }, "IX_UnitAssignments_Current")
+                        .IsUnique()
+                        .HasFilter("[EndDate] IS NULL");
+
+                    b.ToTable("UnitAssignments");
                 });
 
             modelBuilder.Entity("IskurOtomasyon.Models.User", b =>
@@ -591,6 +736,11 @@ namespace IskurOtomasyon.Migrations
 
             modelBuilder.Entity("IskurOtomasyon.Models.Attendance", b =>
                 {
+                    b.HasOne("IskurOtomasyon.Models.PlanDay", "PlanDay")
+                        .WithOne("Attendance")
+                        .HasForeignKey("IskurOtomasyon.Models.Attendance", "PlanDayId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("IskurOtomasyon.Models.Student", "Student")
                         .WithMany()
                         .HasForeignKey("StudentId")
@@ -602,6 +752,8 @@ namespace IskurOtomasyon.Migrations
                         .HasForeignKey("UnitId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("PlanDay");
 
                     b.Navigation("Student");
 
@@ -655,6 +807,43 @@ namespace IskurOtomasyon.Migrations
                     b.Navigation("Term");
                 });
 
+            modelBuilder.Entity("IskurOtomasyon.Models.MonthlyPlan", b =>
+                {
+                    b.HasOne("IskurOtomasyon.Models.User", "DecidedByUser")
+                        .WithMany()
+                        .HasForeignKey("DecidedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("IskurOtomasyon.Models.Student", "Student")
+                        .WithMany()
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("DecidedByUser");
+
+                    b.Navigation("Student");
+                });
+
+            modelBuilder.Entity("IskurOtomasyon.Models.PlanDay", b =>
+                {
+                    b.HasOne("IskurOtomasyon.Models.MonthlyPlan", "MonthlyPlan")
+                        .WithMany("Days")
+                        .HasForeignKey("MonthlyPlanId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("IskurOtomasyon.Models.Unit", "Unit")
+                        .WithMany()
+                        .HasForeignKey("UnitId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("MonthlyPlan");
+
+                    b.Navigation("Unit");
+                });
+
             modelBuilder.Entity("IskurOtomasyon.Models.ProgramPeriod", b =>
                 {
                     b.HasOne("IskurOtomasyon.Models.User", "EndedByUser")
@@ -699,6 +888,32 @@ namespace IskurOtomasyon.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("IskurOtomasyon.Models.UnitAssignment", b =>
+                {
+                    b.HasOne("IskurOtomasyon.Models.User", "AssignedByUser")
+                        .WithMany()
+                        .HasForeignKey("AssignedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("IskurOtomasyon.Models.Student", "Student")
+                        .WithMany("UnitAssignments")
+                        .HasForeignKey("StudentId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("IskurOtomasyon.Models.Unit", "Unit")
+                        .WithMany()
+                        .HasForeignKey("UnitId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AssignedByUser");
+
+                    b.Navigation("Student");
+
+                    b.Navigation("Unit");
+                });
+
             modelBuilder.Entity("IskurOtomasyon.Models.User", b =>
                 {
                     b.HasOne("IskurOtomasyon.Models.Department", "Department")
@@ -741,6 +956,21 @@ namespace IskurOtomasyon.Migrations
                     b.Navigation("Term");
 
                     b.Navigation("Unit");
+                });
+
+            modelBuilder.Entity("IskurOtomasyon.Models.MonthlyPlan", b =>
+                {
+                    b.Navigation("Days");
+                });
+
+            modelBuilder.Entity("IskurOtomasyon.Models.PlanDay", b =>
+                {
+                    b.Navigation("Attendance");
+                });
+
+            modelBuilder.Entity("IskurOtomasyon.Models.Student", b =>
+                {
+                    b.Navigation("UnitAssignments");
                 });
 #pragma warning restore 612, 618
         }

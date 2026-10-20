@@ -9,6 +9,9 @@ public class WorkDayRules
     public int MaxDaysPerWeek { get; }
     public TimeOnly WorkStart { get; }
     public TimeOnly WorkEnd { get; }
+    public TimeOnly HalfDaySplit { get; }      // öğleden önce / öğleden sonra ayrımı
+    public int PlanOpenDay { get; }            // sonraki ayın planı her ayın bu gününden...
+    public int PlanCloseDay { get; }           // ...bu gününe kadar (ikisi de dahil) girilir ve düzeltilir
     public int QrRefreshSeconds { get; }
     public int LateToleranceMinutes { get; }
 
@@ -23,6 +26,9 @@ public class WorkDayRules
         MaxDaysPerWeek = int.Parse(GetValue(settings, SettingKeys.MaxDaysPerWeek));
         WorkStart = TimeOnly.Parse(GetValue(settings, SettingKeys.WorkStart));
         WorkEnd = TimeOnly.Parse(GetValue(settings, SettingKeys.WorkEnd));
+        HalfDaySplit = TimeOnly.Parse(GetValue(settings, SettingKeys.HalfDaySplit));
+        PlanOpenDay = int.Parse(GetValue(settings, SettingKeys.PlanOpenDay));
+        PlanCloseDay = int.Parse(GetValue(settings, SettingKeys.PlanCloseDay));
         QrRefreshSeconds = int.Parse(GetValue(settings, SettingKeys.QrRefreshSeconds));
         LateToleranceMinutes = int.Parse(GetValue(settings, SettingKeys.LateToleranceMinutes));
         EmailNotifications = bool.Parse(GetValue(settings, SettingKeys.EmailNotifications));
