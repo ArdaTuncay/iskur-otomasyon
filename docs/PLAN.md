@@ -52,7 +52,7 @@ Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtrele
 **G · Güvenlik ve teslim** (şu an)
 
 1. G1 · Kişisel veri erişim kaydı kontrolü, yedekleme ve geri yükleme betikleri (`yedekle.ps1`, `geri-yukle.ps1`): bitti.
-2. G2 · Testler: hatalı veri, yetkisiz erişim, gün sınırları, izin hesabı, QR geçerliliği, rapor doğruluğu.
+2. G2 · Testler: hatalı veri, yetkisiz erişim, gün sınırları, izin hesabı, QR geçerliliği, rapor doğruluğu: bitti (144 test).
 3. G3 · Belgeler: gereksinim analizi, veritabanı şemasının son hâli, kullanım kılavuzu.
 
 Kişisel veri erişim kaydının tamamlanması, yedekleme ve geri yükleme betiği, testler (hatalı veri, yetkisiz erişim, gün sınırları, izin hesabı, QR geçerliliği, rapor doğruluğu), gereksinim analizi dokümanı, veritabanı şemasının son hâli, kullanım kılavuzu.
