@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace IskurOtomasyon.Data;
 
-// İlk kurulum verisi: ayarlar, bölümler, birimler, aktif dönem ve ilk personel hesabı. Uygulama her açılışta çağırır,
+// İlk kurulum verisi: ayarlar, bölümler, birimler, aktif dönem ve resmî tatilleri, ilk personel hesabı. Uygulama her açılışta çağırır,
 // ama sadece eksik olanı ekler (eksik ayar anahtarları, bölüm yoksa temel veri, personel yoksa ilk personel), yani veri
 // çiftlenmez. Yeni sürümde gelen ayar anahtarları da (örn. yarım gün saati) mevcut veritabanlarına böylece eklenir.
 // Personelin numarası, adı ve şifresi koddan değil yapılandırmadan gelir (appsettings.{Ortam}.json > "Setup").
@@ -89,13 +89,20 @@ public static class SetupSeeder
         }
 
         // Aktif dönem: yapılandırmada yoksa 2026–2027 Güz. Tarihler sonra Ayarlar ekranından değişebilir.
-        db.Terms.Add(new Term
+        var term = new Term
         {
             Name = config["Setup:TermName"] ?? "2026–2027 Güz",
             StartDate = DateOnly.Parse(config["Setup:TermStart"] ?? "2026-09-21"),
             EndDate = DateOnly.Parse(config["Setup:TermEnd"] ?? "2027-01-31"),
             IsActive = true
-        });
+        };
+        db.Terms.Add(term);
+
+        // Dönemin içine düşen sabit tarihli resmî tatiller (29 Ekim, 1 Ocak...); dini bayramlar Ayarlar'dan eklenir
+        foreach (var holiday in OfficialHolidays.Between(term.StartDate, term.EndDate))
+        {
+            db.Holidays.Add(new Holiday { Term = term, Name = holiday.Name, StartDate = holiday.Date, EndDate = holiday.Date, Kind = HolidayKind.OfficialHoliday });
+        }
     }
 
     // İlk personel: şifre zorunlu ve en az 4 karakter (Şifre değiştir ile aynı kural). Hata varsa mesajı döner.

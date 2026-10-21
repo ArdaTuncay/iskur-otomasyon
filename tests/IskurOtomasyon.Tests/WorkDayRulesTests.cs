@@ -65,4 +65,13 @@ public class WorkDayRulesTests
         var holidays = new List<Holiday> { new() { StartDate = new(2026, 10, 29), EndDate = new(2026, 10, 29) } };
         Assert.Equal(expected, DefaultRules().IsQrOpen(DateTime.Parse(now), holidays));
     }
+
+    // Kurulumda eklenen sabit resmî tatiller: güz döneminde 29 Ekim ve 1 Ocak, baharda 23 Nisan, 1 Mayıs, 19 Mayıs
+    [Fact]
+    public void Fixed_official_holidays_inside_the_term()
+    {
+        var fall = OfficialHolidays.Between(new DateOnly(2026, 9, 21), new DateOnly(2027, 1, 31));
+        Assert.Equal(new[] { new DateOnly(2026, 10, 29), new DateOnly(2027, 1, 1) }, fall.Select(h => h.Date).ToArray());
+        Assert.Equal(3, OfficialHolidays.Between(new DateOnly(2027, 2, 15), new DateOnly(2027, 6, 30)).Count);
+    }
 }

@@ -27,6 +27,8 @@ public class SetupSeederTests : IDisposable
 
         Assert.Equal((16, 5, 22, 1, 1), first);   // ayar, bölüm, birim, dönem, personel
         Assert.Equal(first, Counts());
+        // 2026–2027 Güz dönemine düşen sabit resmî tatiller bir kez eklenir
+        Assert.Equal(new[] { "Cumhuriyet Bayramı", "Yılbaşı" }, _db.Holidays.OrderBy(h => h.StartDate).Select(h => h.Name).ToArray());
     }
 
     [Fact]

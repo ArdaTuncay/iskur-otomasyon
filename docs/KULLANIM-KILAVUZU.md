@@ -25,6 +25,7 @@ Bütün komutlar proje kökünde (`IskurOtomasyon` klasörü) çalıştırılır
 İlk açılışta şunlar kendiliğinden eklenir:
 
 - ayarlar, bölümler, birimler ve aktif dönem,
+- dönemin içine düşen sabit tarihli resmî tatiller (29 Ekim, 1 Ocak, 23 Nisan, 1 Mayıs, 19 Mayıs, 15 Temmuz, 30 Ağustos); Ramazan ve Kurban bayramının tarihi her yıl değiştiği için onları Ayarlar > Tatil / muafiyet günü ekle ile siz eklersiniz,
 - ilk personel hesabı,
 - örnek veri (açıksa): 101–103 numaralı öğrenciler, 2001 bölüm başkanı ve 2002 danışman.
 
