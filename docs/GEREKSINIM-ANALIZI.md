@@ -167,7 +167,7 @@ Uygulama:
 
 ## 11. Testler (§12, madde 9)
 
-145 otomatik test vardır (`tests/IskurOtomasyon.Tests`, xUnit):
+150 otomatik test vardır (`tests/IskurOtomasyon.Tests`, xUnit):
 
 - hatalı veri (kayıt, öğrenci, personel, talep, ayar, görev ve bildirim formları),
 - yetkisiz erişim (rol, antiforgery, veri kapsamı),

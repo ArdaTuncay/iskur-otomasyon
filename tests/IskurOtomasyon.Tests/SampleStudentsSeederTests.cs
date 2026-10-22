@@ -56,6 +56,23 @@ public class SampleStudentsSeederTests : IDisposable
         Assert.Equal(new DateOnly(2026, 10, 26), _db.AbsenceRequests.Single().StartDate);
     }
 
+    // Kurulum haftanın hangi günü yapılırsa yapılsın Elif'in planında bugün vardır ve hiçbir haftada 3 günden fazla yoktur
+    [Theory]
+    [InlineData(19)]   // Pazartesi
+    [InlineData(20)]
+    [InlineData(21)]
+    [InlineData(22)]
+    [InlineData(23)]   // Cuma
+    public void Sample_plan_keeps_today_and_weekly_limit(int day)
+    {
+        var today = new DateOnly(2026, 10, day);
+        SampleStudentsSeeder.Run(_db, _config, NullLogger.Instance, today);
+
+        var elifDays = _db.PlanDays.Where(d => d.MonthlyPlan.Status == ApprovalStatus.Approved).Select(d => d.WorkDate).ToList();
+        Assert.Contains(today, elifDays);
+        Assert.All(elifDays.GroupBy(WorkDayRules.StartOfWeek), week => Assert.True(week.Count() <= 3));
+    }
+
     [Fact]
     public void Weekend_setup_day_gives_a_warning()
     {

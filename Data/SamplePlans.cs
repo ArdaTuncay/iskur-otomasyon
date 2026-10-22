@@ -4,7 +4,8 @@ using IskurOtomasyon.Rules;
 namespace IskurOtomasyon.Data;
 
 // Örnek öğrencilerin aylık planları ve girişleri (SampleStudentsSeeder çağırır; tarihler kurulum gününe göre):
-// Elif: onaylı planında bugün tam gün (QR demosu), önceki iki iş günü giriş-çıkışlı, sonraki iki iş günü planlı.
+// Elif: onaylı planında bugün tam gün (QR demosu), önceki iki iş günü giriş-çıkışlı, sonraki iki iş günü planlı;
+// bir haftada en fazla 3 gün (Ayarlar'daki sınır), sığmayan gün eklenmez.
 // Mert: gelecek ayın planı onay bekliyor: her hafta Salı tam gün + Perşembe öğleden sonra; ilk Pazartesi sabahı dersli
 // (sarı gün), açıklamasıyla. Onaylı plan bir hafta önce onaylanmış sayılır; "bugün" olsaydı Onaylar'da bugünün kararı görünürdü.
 public static class SamplePlans
@@ -15,13 +16,19 @@ public static class SamplePlans
         var elifUnit = db.UnitAssignments.Local.First(a => a.Student == elif).Unit;
         var mertUnit = db.UnitAssignments.Local.First(a => a.Student == mert).Unit;
 
-        // Elif: önceki iki, bugün ve sonraki iki iş günü (dönem başından önceki günler hariç); ay değişirse iki plan olur
+        // Elif: bugün, önceki iki ve sonraki iki iş günü (dönem başından önceki günler hariç); ay değişirse iki plan olur.
+        // Bir haftaya en fazla MaxDaysPerWeek (3) gün girer. Bugün ilk eklenir ki QR demosunun günü hep planda olsun.
         var plans = new Dictionary<(int, int), MonthlyPlan>();
-        foreach (var offset in new[] { -2, -1, 0, 1, 2 })
+        var daysPerWeek = new Dictionary<DateOnly, int>();   // haftanın Pazartesi'si → o haftaya eklenen gün
+        foreach (var offset in new[] { 0, -1, -2, 1, 2 })
         {
             var date = WorkDayFrom(today, offset);
             var term = db.Terms.Local.FirstOrDefault(t => t.IsActive);
             if (term != null && date < term.StartDate) continue;
+            var monday = WorkDayRules.StartOfWeek(date);
+            var used = daysPerWeek.GetValueOrDefault(monday);
+            if (used >= rules.MaxDaysPerWeek) continue;
+            daysPerWeek[monday] = used + 1;
 
             var plan = GetPlan(db, plans, elif, date, staff);
             var day = new PlanDay { WorkDate = date, Shift = WorkShift.Full, Unit = elifUnit };
