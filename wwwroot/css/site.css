@@ -1173,3 +1173,10 @@ a.profile-link:not([href]) { cursor: default; }
 .plan-cell--gray { background: var(--color-muted-bg); color: var(--color-text-muted); }
 .plan-cell.is-chosen { border: 2px solid var(--color-primary); }
 .approval-reason { height: 40px; min-width: 160px; padding: 0 10px; border: 1px solid var(--color-control-border); border-radius: var(--radius-control); font: inherit; font-size: 13px; }   /* Onaylar: plan ret gerekçesi */
+
+/* ==========================================================================
+   Personel Aylık planlar (tasarımda yok, kullanıcı onayıyla: Filtreli raporlar'ın tablosu ve mevcut çipler)
+   ========================================================================== */
+.plan-list__no { display: block; font-size: 12px; color: var(--color-text-muted); }
+.plan-list__days { display: flex; flex-wrap: wrap; gap: 4px; }
+.plan-list__days .chip { white-space: nowrap; }

@@ -10,6 +10,7 @@
         (Text: "Kullanıcılar", Controller: "StaffUsers", Action: "Index", Icon: "user"),   // tasarımda yok (kullanıcı onayıyla)
         (Text: "Birimler", Controller: "StaffUnits", Action: "Index", Icon: "building"),
         (Text: "Onaylar", Controller: "StaffApprovals", Action: "Index", Icon: "check"),
+        (Text: "Aylık planlar", Controller: "StaffPlans", Action: "Index", Icon: "calendar"),   // tasarımda yok (kullanıcı isteği)
         (Text: "Bildirimler", Controller: "StaffNotifications", Action: "Index", Icon: "bell"),   // tasarımda yok (gereksinim: devamsızlık bildirimi)
         (Text: "QR Ekranı", Controller: "StaffQr", Action: "Index", Icon: "qr"),
         (Text: "Raporlar", Controller: "StaffReports", Action: "Index", Icon: "chart"),
@@ -17,9 +18,10 @@
         (Text: "Ayarlar", Controller: "StaffSettings", Action: "Index", Icon: "sliders")
     };
 
-    // Fakülte Yönetimi bütün menüyü görür; bölüm başkanı ve danışman Öğrenciler'i, Bildirimler'i ve Filtreli raporlar'ı (kendi kapsamları)
+    // Fakülte Yönetimi bütün menüyü görür; bölüm başkanı ve danışman Öğrenciler'i, Aylık planlar'ı, Bildirimler'i ve
+    // Filtreli raporlar'ı (kendi kapsamları)
     var isStaff = User.IsInRole("Staff");
-    var personnelPages = new[] { "StaffStudents", "StaffNotifications", "StaffReportLists" };
+    var personnelPages = new[] { "StaffStudents", "StaffPlans", "StaffNotifications", "StaffReportLists" };
     var items = isStaff ? allItems : allItems.Where(item => personnelPages.Contains(item.Controller)).ToArray();
 
     // Menünün altındaki rol yazısı: "Fakülte Yönetimi", "Bölüm Başkanı · Bölüm", "Danışman · Bölüm"

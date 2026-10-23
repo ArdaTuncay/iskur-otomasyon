@@ -66,6 +66,7 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 - Takvim renkleri: yeşil uygun/seçili, kırmızı tatil/uygun değil, sarı dersli/not gerekli, gri belirlenmemiş. Rengin yanında metin ya da simge de olur.
 - Onay ay bazındadır: Fakülte Yönetimi planın tamamını onaylar ya da gerekçeyle reddeder, öğrenci düzeltip yeniden gönderir. Planın durumu ve değişiklik tarihleri saklanır.
 - Tarihler hafta/gün olarak değil, **gerçek tarih** olarak saklanır.
+- Personel, öğrencilerin aylık planlarını Aylık planlar listesinde görür (kendi kapsamında, salt okunur).
 
 **Devam (QR)**
 - Birimdeki ekranda 30 sn'de yenilenen QR (Ayarlar'dan 15/30/60); kod yalnızca çalışma günü ve saatinde üretilir.

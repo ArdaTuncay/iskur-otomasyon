@@ -82,7 +82,7 @@ Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, Talepler (İz
 
 ## 4. Fakülte Yönetimi (Dekanlık, Fakülte Sekreterliği)
 
-Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Onaylar, Bildirimler, QR Ekranı, Raporlar, Filtreli raporlar, Ayarlar.
+Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Onaylar, Aylık planlar, Bildirimler, QR Ekranı, Raporlar, Filtreli raporlar, Ayarlar.
 
 1. **Genel Bakış:**
    - bugün çalışacaklar, gelenler, henüz gelmeyenler,
@@ -104,14 +104,17 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Onaylar, Bildi
    - "Aylık planlar" sekmesinde plan onaylanır ya da reddedilir; **ret gerekçesi zorunlu**.
    - "İzin / Mazeret" sekmesinde talepler karara bağlanır. Hakkı aşan talepte sarı uyarı çıkar, onay yine sizdedir.
    - Bugün verilen kararlar "Geri al" ile geri alınabilir.
-6. **Bildirimler:** bölüm başkanlarının dekanlığa ilettiği devamsızlık bildirimleri. Sonuç notuyla "Kapat".
-7. **QR Ekranı:** birimi seçip ekranı birimde gösterin; "Tam ekran göster" ile ekranı kaplar. Çalışma saati dışında "Kod kapalı" yazar.
-8. **Raporlar:** bu ayın özeti, puantaj ve doluluk. "Excel olarak indir" CSV verir, "PDF olarak indir" yazdırma penceresini açar.
-9. **Filtreli raporlar:** rapor ve filtreleri seçip "Göster" ya da "CSV indir".
-   - Ay sonu dökümü burada alınır: ekranda T.C./IBAN maskeli, CSV'de tam.
-   - Ödeme listesi de buradadır: yalnız ad soyad, T.C., IBAN, çalışma saati ve ödenecek tutar. Tutar = çalışma saati × Ayarlar'daki saatlik ücret; çalışma saati olmayan öğrenci listede yer almaz.
-   - Bu iki raporun indirilmesi işlem kaydına yazılır.
-10. **Ayarlar:**
+6. **Aylık planlar:** seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır: durum, gün ve saat, çalışma günleri.
+   - Ay, yıl, bölüm, plan durumu ve öğrenci ile süzülür. "Plan yok" o ay plan girmemiş aktif öğrencileri gösterir.
+   - Yarım gün "öö" (öğleden önce) ya da "ös" (öğleden sonra), dersli gün sarı yazılır. Sayfa salt okunurdur; onay ve ret Onaylar'dadır.
+7. **Bildirimler:** bölüm başkanlarının dekanlığa ilettiği devamsızlık bildirimleri. Sonuç notuyla "Kapat".
+8. **QR Ekranı:** birimi seçip ekranı birimde gösterin; "Tam ekran göster" ile ekranı kaplar. Çalışma saati dışında "Kod kapalı" yazar.
+9. **Raporlar:** bu ayın özeti, puantaj ve doluluk. "Excel olarak indir" CSV verir, "PDF olarak indir" yazdırma penceresini açar.
+10. **Filtreli raporlar:** rapor ve filtreleri seçip "Göster" ya da "CSV indir".
+    - Ay sonu dökümü burada alınır: ekranda T.C./IBAN maskeli, CSV'de tam.
+    - Ödeme listesi de buradadır: yalnız ad soyad, T.C., IBAN, çalışma saati ve ödenecek tutar. Tutar = çalışma saati × Ayarlar'daki saatlik ücret; çalışma saati olmayan öğrenci listede yer almaz.
+    - Bu iki raporun indirilmesi işlem kaydına yazılır.
+11. **Ayarlar:**
     - aktif dönem ve tarihleri, vize/final tarihleri,
     - haftalık gün sınırları, çalışma saatleri, yarım gün ayrımı, plan girme günleri, saatlik ücret (ödeme listesi için, varsayılan 100 TL),
     - QR yenileme süresi, geç giriş toleransı,
@@ -122,16 +125,17 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Onaylar, Bildi
 
 ## 5. Bölüm Başkanı
 
-Yan menü: Öğrenciler, Bildirimler, Filtreli raporlar. Yalnız kendi bölümünüzün öğrencilerini görürsünüz.
+Yan menü: Öğrenciler, Aylık planlar, Bildirimler, Filtreli raporlar. Yalnız kendi bölümünüzün öğrencilerini görürsünüz.
 
 1. **Öğrenciler:** detay panelinde çalışma günleri, saat, devamsızlık ve izin hakkı görünür. "Danışman ata" ya da "Danışmanı değiştir" ile danışman atanır; danışman geçmişi saklanır. "Devam kayıtları" ve "Görevler ve notlar" salt okunurdur.
-2. **Bildirimler:** danışmanlardan gelen devamsızlık bildirimleri. "Dekanlığa ilet" (not isteğe bağlı; Fakülte Yönetimi'ne e-posta gider) ya da sonuç notuyla "Kapat".
-3. **Filtreli raporlar:** örneğin "Öğrenci bazında yıllık çalışma" ile bölümünüzün yıllık saatlerini karşılaştırın.
-4. Kendinize bir öğrencinin danışmanı olarak atadıysanız o öğrenci için danışman işlemleri de açılır.
+2. **Aylık planlar:** bölümünüzdeki öğrencilerin seçilen aydaki plan günleri ve durumları (salt okunur).
+3. **Bildirimler:** danışmanlardan gelen devamsızlık bildirimleri. "Dekanlığa ilet" (not isteğe bağlı; Fakülte Yönetimi'ne e-posta gider) ya da sonuç notuyla "Kapat".
+4. **Filtreli raporlar:** örneğin "Öğrenci bazında yıllık çalışma" ile bölümünüzün yıllık saatlerini karşılaştırın.
+5. Kendinize bir öğrencinin danışmanı olarak atadıysanız o öğrenci için danışman işlemleri de açılır.
 
 ## 6. Danışman
 
-Yan menü: Öğrenciler, Bildirimler, Filtreli raporlar. Yalnız güncel olarak size atanmış öğrencileri görürsünüz.
+Yan menü: Öğrenciler, Aylık planlar, Bildirimler, Filtreli raporlar. Yalnız güncel olarak size atanmış öğrencileri görürsünüz; Aylık planlar'da onların seçilen aydaki plan günleri durur.
 
 1. **Görevler ve notlar** (detay paneli):
    - "Yeni görev": başlık, isteğe bağlı açıklama ve hedef tarih.

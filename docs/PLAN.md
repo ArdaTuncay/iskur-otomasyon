@@ -60,6 +60,7 @@ Kişisel veri erişim kaydının tamamlanması, yedekleme ve geri yükleme beti�
 **H · Sunum sonrası istekler** (23 Ekim 2026)
 
 1. H1 · Ödeme listesi: Filtreli raporlar'da, yalnız Fakülte Yönetimi; ad soyad, T.C., IBAN, çalışma saati, ödenecek tutar (saat × Ayarlar'daki saatlik ücret). Ekranda maskeli, CSV'de tam, indirme işlem kaydına yazılır. Ay sonu dökümü olduğu gibi kalır: bitti.
+2. H2 · Aylık planlar sayfası (`/Staff/Plans`, yan menüde): seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır (durum, gün, saat, günler çip olarak); plan girmeyen aktif öğrenci "Plan yok". Üç personel rolünde kendi kapsamıyla, salt okunur: bitti.
 
 ## Kararlar
 
@@ -83,6 +84,7 @@ Kişisel veri erişim kaydının tamamlanması, yedekleme ve geri yükleme beti�
 | Devamsızlık sınırı | Ayarlar'da parametre; varsayılanı Aşama D'de belirlenecek | Doküman sınırları mevzuata göre yetkili birimin kesinleştireceğini söylüyor |
 | Ödeme listesi (23 Ekim) | Ayrı rapor, yalnız beş sütun (ad soyad, T.C., IBAN, çalışma saati, ödenecek tutar); ay sonu dökümü değişmez | Gereksinim §2.1 dökümde en az on alan istiyor; ödeme için yalnız beş sütun istendi |
 | Ödenecek tutar (23 Ekim) | Gerçekleşen saat × saatlik ücret; ücret Ayarlar'da, varsayılan 100 TL (temsili) | Kesin ödeme kuralı henüz yok; ücret Ayarlar'da durunca değişiklik kod gerektirmez |
+| Aylık planlar listesi (23 Ekim) | Ayrı sayfa, üç personel rolünde kendi kapsamıyla; salt okunur | Onaylar yalnız bekleyen ve bugün karar verilen planları gösteriyor; gereksinim §2.2 ve §2.3 bölüm başkanı ve danışmanın da çalışma günlerini görmesini istiyor |
 
 İlk sürümden değişmeden kalan kararlar: devamsızlık tabloda tutulmaz, hesaplanır; kontenjana bekleyen ve onaylı kayıtlar sayılır; QR değeri imzalı ve zamanlıdır (tablo yok); şifre en az 4 karakter.
 

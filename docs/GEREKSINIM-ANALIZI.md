@@ -64,6 +64,7 @@ Uygulama:
   5. Yarım gün seçeneği vardır (madde 7): tam gün 09:00–16:00 (7 saat), öğleden önce 09:00–12:30, öğleden sonra 12:30–16:00 (3,5 saat). Saatler Ayarlar'dan değişir.
   6. Ayın başında ve sonunda bölünen haftalarda en az gün aranmaz; en fazla günde komşu ayın planı da sayılır.
 - **Onay:** Fakülte Yönetimi planın tamamını onaylar ya da gerekçeyle reddeder. Öğrenci gerekçeyi görür, planı düzeltip yeniden gönderir. Durum, oluşturma/değişiklik tarihleri, karar veren ve karar tarihi saklanır. Kararlar işlem kaydına da yazılır ve öğrenciye e-posta gider.
+- **Aylık planlar listesi** (sunumdan sonra istendi): seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır (durum, gün, saat, günler). Fakülte Yönetimi hepsini, bölüm başkanı kendi bölümünü, danışman kendi öğrencilerini görür (§2.2, §2.3); liste salt okunurdur.
 
 ## 5. İzin ve devamsızlık (§5)
 

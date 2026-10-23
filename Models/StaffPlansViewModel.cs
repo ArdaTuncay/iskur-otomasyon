@@ -1,0 +1,41 @@
+namespace IskurOtomasyon.Models;
+
+// Personel Aylık planlar sayfası (/Staff/Plans): filtreler, ayın özeti ve öğrenci başına plan satırları. Tablo değildir.
+public class StaffPlansViewModel
+{
+    public int Year { get; set; }
+    public int Month { get; set; }
+    public int? DepartmentId { get; set; }
+    public string? Status { get; set; }            // "approved", "pending", "rejected", "none" (plan yok) ya da boş (hepsi)
+    public string? Query { get; set; }             // öğrenci adı ya da no
+    public bool CanFilterDepartment { get; set; }  // yalnız Fakülte Yönetimi bölüm seçer
+    public List<Department> Departments { get; set; } = new();
+
+    public string Summary { get; set; } = "";      // "3 öğrenci · 1 onaylı · 2 plan yok" (durum filtresinden önce sayılır)
+    public string Legend { get; set; } = "";       // tablonun altındaki kısaltma ve renk açıklaması
+    public List<PlanListRow> Rows { get; set; } = new();
+
+    public string MonthTitle => new DateOnly(Year, Month, 1).ToString("MMMM yyyy");
+}
+
+// Bir öğrencinin o ayki planı; planı yoksa Status boştur ("Plan yok")
+public class PlanListRow
+{
+    public string Name { get; set; } = "";
+    public string StudentNo { get; set; } = "";
+    public string Department { get; set; } = "";
+    public string Unit { get; set; } = "";          // planın birimi (plan anındaki); plan yoksa güncel birim
+    public ApprovalStatus? Status { get; set; }
+    public string StatusText { get; set; } = "";
+    public string ChipClass { get; set; } = "";
+    public decimal DayCount { get; set; }           // tam gün 1, yarım gün 0,5
+    public decimal Hours { get; set; }              // planlanan saat
+    public List<PlanDayChip> Days { get; set; } = new();
+}
+
+// Plan günü çipi: "3 Sal", yarım günde "5 Per · öö"; dersli gün sarı
+public class PlanDayChip
+{
+    public string Text { get; set; } = "";
+    public bool HasLesson { get; set; }
+}
