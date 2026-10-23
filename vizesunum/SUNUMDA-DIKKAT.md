@@ -92,4 +92,4 @@ Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Göst
 ## Sunumdan sonra
 
 - `kurulum.ps1` yeniden çalıştırılmadıkça sunumda girilen veriler (121, Zeynep'in planı, atamalar) sunum veritabanında kalır.
-- Geliştirme veritabanı (`IskurOtomasyon_Dev`) kurulumdan etkilenmez. Orada eski örnek veri durur; 20 öğrenciyi orada da görmek için o veritabanının sıfırdan kurulması gerekir (içindeki veri silinir).
+- Geliştirme veritabanı (`IskurOtomasyon_Dev`) kurulumdan etkilenmez. O da 23 Ekim'de 20 öğrenciyle sıfırdan kuruldu; eski hâlinin yedeği `yedekler\IskurOtomasyon_Dev-2026-10-23-2007.bak`'ta (repoda değil).
