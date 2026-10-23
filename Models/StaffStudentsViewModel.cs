@@ -9,10 +9,12 @@ public class StaffStudentsViewModel
     public string? Query { get; set; }
     public int? UnitId { get; set; }
     public int? DepartmentId { get; set; }
+    public int? AdvisorId { get; set; }      // güncel danışmanı bu kullanıcı olanlar
     public int? Education { get; set; }      // 1 = 1. Öğretim, 2 = 2. Öğretim
     public int? Status { get; set; }         // 1 = aktif, 2 = pasif, boş = hepsi
     public List<Unit> Units { get; set; } = new();
     public List<Department> Departments { get; set; } = new();
+    public List<User> Advisors { get; set; } = new();
 
     public List<StudentListRow> Rows { get; set; } = new();
     public int TotalCount { get; set; }

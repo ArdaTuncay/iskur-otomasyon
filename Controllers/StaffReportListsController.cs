@@ -31,7 +31,7 @@ public class StaffReportListsController : Controller
             Reports = ReportCatalog.For(User.IsInRole("Staff")),
             CanFilterDepartment = User.IsInRole("Staff"),
             Departments = await _db.Departments.OrderBy(d => d.Id).ToListAsync(),
-            Advisors = await AdvisorOptionsAsync()
+            Advisors = await AdvisorHistory.CurrentAdvisorsAsync(_db, await StudentScope.ForAsync(_db, User))
         };
         return View(model);
     }
@@ -85,14 +85,5 @@ public class StaffReportListsController : Controller
             _ => WorkReports.MonthEnd(data, fullPersonalData)
         };
         return (report.Title, table);
-    }
-
-    // Danışman filtresi: kapsamdaki öğrencilerin güncel danışmanları
-    private async Task<List<User>> AdvisorOptionsAsync()
-    {
-        var visibleIds = (await StudentScope.ForAsync(_db, User)).Select(s => s.Id);
-        var advisors = await _db.AdvisorAssignments.Where(a => a.EndDate == null && visibleIds.Contains(a.StudentId))
-            .Select(a => a.AdvisorUser).Distinct().ToListAsync();
-        return advisors.OrderBy(u => u.FullName, TurkishText.Comparer).ToList();
     }
 }

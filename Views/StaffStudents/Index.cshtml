@@ -39,6 +39,14 @@
                 <option value="@department.Id" selected="@(department.Id == Model.DepartmentId)">@department.Name</option>
             }
         </select>
+        @* Tasarımda yok (vize isteği): danışmana göre süzme; seçenekler kapsamdaki öğrencilerin güncel danışmanları *@
+        <select name="advisorId" aria-label="Danışman" class="filter-bar__department">
+            <option value="">Tüm danışmanlar</option>
+            @foreach (var advisor in Model.Advisors)
+            {
+                <option value="@advisor.Id" selected="@(advisor.Id == Model.AdvisorId)">@advisor.FullName</option>
+            }
+        </select>
         <select name="education" aria-label="Öğrenim türü" class="filter-bar__education">
             <option value="">Tüm öğretimler</option>
             <option value="1" selected="@(Model.Education == 1)">1. Öğretim</option>
@@ -68,7 +76,7 @@
                             <td>
                                 @* Ada tıklayınca sayfa ?id= ile yenilenir; arama ve filtreler adreste korunur *@
                                 <a asp-controller="StaffStudents" asp-action="Index" asp-route-q="@Model.Query"
-                                   asp-route-unitId="@Model.UnitId" asp-route-departmentId="@Model.DepartmentId"
+                                   asp-route-unitId="@Model.UnitId" asp-route-departmentId="@Model.DepartmentId" asp-route-advisorId="@Model.AdvisorId"
                                    asp-route-education="@Model.Education" asp-route-status="@Model.Status" asp-route-id="@row.Id"
                                    class="students-table__name" aria-current="@(row.IsSelected ? "true" : null)">@row.Name</a>
                             </td>

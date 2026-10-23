@@ -66,6 +66,18 @@ public class StudentScopeTests : IDisposable
         Assert.Empty(StudentScope.Visible(_db, null).ToList());
     }
 
+    // Öğrenciler sayfasının danışman filtresi: yalnız güncel ataması olanlar; seçenekler kapsamdaki öğrencilerin danışmanları
+    [Fact]
+    public async Task Students_page_filters_by_current_advisor()
+    {
+        var loader = new StudentListLoader(_db);
+        var model = await loader.LoadAsync(_db.Students, null, null, null, _advisor.Id, null, null, null);
+        var headView = await loader.LoadAsync(StudentScope.Visible(_db, _head), null, null, null, null, null, null, null);
+
+        Assert.Equal(new[] { _ali.Id }, model.Rows.Select(r => r.Id));   // Ayşe'nin bu danışmanla ataması bitti
+        Assert.Equal(new[] { _advisor.Id, _otherAdvisor.Id }, headView.Advisors.Select(a => a.Id).OrderBy(id => id));
+    }
+
     private int[] VisibleIds(User user)
     {
         return StudentScope.Visible(_db, user).OrderBy(s => s.Id).Select(s => s.Id).ToArray();

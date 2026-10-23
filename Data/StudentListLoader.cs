@@ -15,13 +15,14 @@ public class StudentListLoader
     }
 
     // visible: giriş yapan personelin görebileceği öğrenciler (StudentScope); arama ve filtreler bunun içinde yapılır
-    public async Task<StaffStudentsViewModel> LoadAsync(IQueryable<Student> visible, string? query, int? unitId, int? departmentId, int? education, int? status, int? id)
+    public async Task<StaffStudentsViewModel> LoadAsync(IQueryable<Student> visible, string? query, int? unitId, int? departmentId, int? advisorId, int? education, int? status, int? id)
     {
-        var model = new StaffStudentsViewModel { Query = query, UnitId = unitId, DepartmentId = departmentId, Education = education, Status = status };
+        var model = new StaffStudentsViewModel { Query = query, UnitId = unitId, DepartmentId = departmentId, AdvisorId = advisorId, Education = education, Status = status };
 
-        // Filtre seçenekleri: birimler Türkçe alfabe sırasıyla, bölümler kayıt sırasıyla
+        // Filtre seçenekleri: birimler Türkçe alfabe sırasıyla, bölümler kayıt sırasıyla, danışmanlar kapsamdaki öğrencilerinkiler
         model.Units = (await _db.Units.ToListAsync()).OrderBy(u => u.Name, TurkishText.Comparer).ToList();
         model.Departments = await _db.Departments.OrderBy(d => d.Id).ToListAsync();
+        model.Advisors = await AdvisorHistory.CurrentAdvisorsAsync(_db, visible);
 
         // Arama ve filtreler sunucuda, adım adım uygulanır
         var students = visible.Include(s => s.User).Include(s => s.Department).AsQueryable();
@@ -32,6 +33,10 @@ public class StudentListLoader
         }
         if (unitId != null) students = students.Where(s => s.UnitAssignments.Any(a => a.EndDate == null && a.UnitId == unitId));
         if (departmentId != null) students = students.Where(s => s.DepartmentId == departmentId);
+        if (advisorId != null)
+        {
+            students = students.Where(s => _db.AdvisorAssignments.Any(a => a.StudentId == s.Id && a.AdvisorUserId == advisorId && a.EndDate == null));
+        }
         if (education != null)
         {
             var type = (EducationType)education.Value;
