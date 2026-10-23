@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ER diyagramı · İŞKUR Öğrenci Çalışma Takip</title>
+<!-- Veritabanının ER diyagramı (mermaid; kaynak docs/VERITABANI.md). Tarayıcıda açılınca çizilir (internet gerekir); PNG'leri aynı klasörde. -->
+<style>
+  :root { --primary: #0B6E65; --bg: #F3F5F2; --surface: #FFFFFF; --border: #DDE2DD; --text: #15212B; --muted: #56626D; }
+  body { margin: 0; padding: 24px; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .lead { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+  section { display: inline-block; margin: 0 0 24px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  h2 { margin: 0 0 12px; font-size: 17px; }
+  .mermaid { margin: 0; }
+</style>
+</head>
+<body>
+<h1>ER diyagramı</h1>
+<p class="lead">21 tablo · PK birincil anahtar, FK yabancı anahtar, UK benzersiz · ||--o{ : bire çok, ||--o| : bire bir (isteğe bağlı)</p>
+
+<section id="er-iliskiler"><h2>Tablolar arası ilişkiler</h2>
+<pre class="mermaid">
+erDiagram
+    Departments ||--o{ Students : "bölümün öğrencisi"
+    Departments |o--o{ Users : "personelin bölümü"
+    Users ||--o| Students : "öğrenci hesabı"
+    Students ||--o{ ProgramPeriods : "katılım dönemi"
+    Students ||--o{ UnitAssignments : "birim ataması"
+    Units ||--o{ UnitAssignments : "atanan birim"
+    Students ||--o{ AdvisorAssignments : "danışman ataması"
+    Users ||--o{ AdvisorAssignments : "danışman"
+    Students ||--o{ Lessons : "ders programı"
+    Terms ||--o{ Lessons : "dönemin dersi"
+    Terms ||--o{ Holidays : "dönemin tatili"
+    Students ||--o{ MonthlyPlans : "aylık plan"
+    MonthlyPlans ||--|{ PlanDays : "plan günü"
+    Units ||--o{ PlanDays : "çalışılan birim"
+    PlanDays ||--o| Attendances : "devam kaydı"
+    Attendances ||--o{ AttendanceCorrections : "düzeltme"
+    Students ||--o{ AbsenceRequests : "izin talebi"
+    Students ||--o{ StudentTasks : "görev"
+    StudentTasks ||--o{ TaskUpdates : "değerlendirme"
+    Students ||--o{ StudentNotes : "danışman notu"
+    Students ||--o{ AbsenceReports : "devamsızlık bildirimi"
+    Students |o--o{ AuditLogs : "işlem geçmişi"
+    Users |o--o{ AuditLogs : "işlemi yapan"
+</pre></section>
+
+<section id="er-tablolar"><h2>Tablolar, anahtarlar ve önemli alanlar</h2>
+<pre class="mermaid">
+erDiagram
+    Departments ||--o{ Students : "bölümün öğrencisi"
+    Departments |o--o{ Users : "personelin bölümü"
+    Users ||--o| Students : "öğrenci hesabı"
+    Students ||--o{ ProgramPeriods : "katılım dönemi"
+    Students ||--o{ UnitAssignments : "birim ataması"
+    Units ||--o{ UnitAssignments : "atanan birim"
+    Students ||--o{ AdvisorAssignments : "danışman ataması"
+    Users ||--o{ AdvisorAssignments : "danışman"
+    Students ||--o{ Lessons : "ders programı"
+    Terms ||--o{ Lessons : "dönemin dersi"
+    Terms ||--o{ Holidays : "dönemin tatili"
+    Students ||--o{ MonthlyPlans : "aylık plan"
+    MonthlyPlans ||--|{ PlanDays : "plan günü"
+    Units ||--o{ PlanDays : "çalışılan birim"
+    PlanDays ||--o| Attendances : "devam kaydı"
+    Attendances ||--o{ AttendanceCorrections : "düzeltme"
+    Students ||--o{ AbsenceRequests : "izin talebi"
+    Students ||--o{ StudentTasks : "görev"
+    StudentTasks ||--o{ TaskUpdates : "değerlendirme"
+    Students ||--o{ StudentNotes : "danışman notu"
+    Students ||--o{ AbsenceReports : "devamsızlık bildirimi"
+    Students |o--o{ AuditLogs : "işlem geçmişi"
+    Users |o--o{ AuditLogs : "işlemi yapan"
+
+    Users {
+        int Id PK
+        int Role
+        string LoginNo
+        int DepartmentId FK
+    }
+    Departments {
+        int Id PK
+        string Name UK
+    }
+    Units {
+        int Id PK
+        string Name UK
+        int DailyQuota
+    }
+    Students {
+        int Id PK
+        int UserId FK, UK
+        int DepartmentId FK
+        string NationalId UK
+        string Iban
+    }
+    ProgramPeriods {
+        int Id PK
+        int StudentId FK
+        date StartDate
+        date EndDate
+        int EndKind
+    }
+    UnitAssignments {
+        int Id PK
+        int StudentId FK
+        int UnitId FK
+        date StartDate
+        date EndDate
+    }
+    AdvisorAssignments {
+        int Id PK
+        int StudentId FK
+        int AdvisorUserId FK
+        date StartDate
+        date EndDate
+    }
+    Terms {
+        int Id PK
+        string Name
+        date StartDate
+        date EndDate
+        bool IsActive
+    }
+    Lessons {
+        int Id PK
+        int StudentId FK
+        int TermId FK
+        int DayOfWeek
+    }
+    Holidays {
+        int Id PK
+        int TermId FK
+        date StartDate
+        date EndDate
+    }
+    MonthlyPlans {
+        int Id PK
+        int StudentId FK
+        int Year
+        int Month
+        int Status
+    }
+    PlanDays {
+        int Id PK
+        int MonthlyPlanId FK
+        int UnitId FK
+        date WorkDate
+        int Shift
+    }
+    Attendances {
+        int Id PK
+        int PlanDayId FK, UK
+        datetime CheckInAt
+        datetime CheckOutAt
+        decimal Hours
+    }
+    AttendanceCorrections {
+        int Id PK
+        int AttendanceId FK
+        int CorrectedByUserId FK
+        string Reason
+    }
+    AbsenceRequests {
+        int Id PK
+        int StudentId FK
+        int Type
+        date StartDate
+        date EndDate
+        int Status
+    }
+    StudentTasks {
+        int Id PK
+        int StudentId FK
+        int AdvisorUserId FK
+        date DueDate
+        date CompletedAt
+    }
+    TaskUpdates {
+        int Id PK
+        int StudentTaskId FK
+        int UserId FK
+        bool IsCompleted
+    }
+    StudentNotes {
+        int Id PK
+        int StudentId FK
+        int AuthorUserId FK
+    }
+    AbsenceReports {
+        int Id PK
+        int StudentId FK
+        int ReportedByUserId FK
+        int Status
+    }
+    AuditLogs {
+        int Id PK
+        int UserId FK
+        int StudentId FK
+        string Action
+    }
+    Settings {
+        string Key PK
+        string Value
+    }
+</pre></section>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    themeVariables: { primaryColor: "#DCEFEA", primaryBorderColor: "#0B6E65", primaryTextColor: "#15212B", lineColor: "#56626D", fontFamily: "Segoe UI, system-ui, sans-serif", fontSize: "14px" },
+    er: { useMaxWidth: false }
+  });
+</script>
+</body>
+</html>

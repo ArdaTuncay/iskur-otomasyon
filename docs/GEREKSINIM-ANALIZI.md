@@ -169,14 +169,15 @@ Uygulama:
 
 ## 11. Testler (§12, madde 9)
 
-150 otomatik test vardır (`tests/IskurOtomasyon.Tests`, xUnit):
+158 otomatik test vardır (`tests/IskurOtomasyon.Tests`, xUnit):
 
 - hatalı veri (kayıt, öğrenci, personel, talep, ayar, görev ve bildirim formları),
 - yetkisiz erişim (rol, antiforgery, veri kapsamı),
 - çalışma günü sınırları ve aylık plan kuralları,
 - izin hakkı ve devamsızlık hesabı,
 - QR geçerliliği (pencere, süre, bozuk ya da başka anahtarla üretilmiş kod, çalışma saati penceresi),
-- rapor doğruluğu (örnek veride planlanan/gerçekleşen gün ve saat, filtreler, ay sonu dökümünde maskeleme).
+- rapor doğruluğu (örnek veride planlanan/gerçekleşen gün ve saat, filtreler, ay sonu dökümünde maskeleme, ödeme listesi, Aylık planlar listesi),
+- örnek verinin (20 öğrenci) kurallara uyması: hafta içi, tatil değil, haftada en fazla 3 gün, kontenjan.
 
 Veritabanı testleri LocalDB'de geçici bir veritabanını gerçek migration'larla kurup siler. Her özellik ayrıca yerelde uçtan uca betiklerle denendi.
 

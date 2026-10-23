@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İş akışları · İŞKUR Öğrenci Çalışma Takip</title>
+<!-- Altı sürecin iş akışı (mermaid). Tarayıcıda açılınca çizilir (internet gerekir); PNG'leri aynı klasörde. -->
+<style>
+  :root { --primary: #0B6E65; --bg: #F3F5F2; --surface: #FFFFFF; --border: #DDE2DD; --text: #15212B; --muted: #56626D; }
+  body { margin: 0; padding: 24px; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .lead { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+  section { display: inline-block; min-width: 640px; margin: 0 0 24px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+  h2 { margin: 0 0 12px; font-size: 17px; }
+  .mermaid { margin: 0; }
+</style>
+</head>
+<body>
+<h1>İş akışları</h1>
+<p class="lead">Teknoloji Fakültesi İŞKUR Öğrenci Çalışma Takip Otomasyonu · silindir simgesi veritabanına yazılan kaydı gösterir</p>
+
+<section id="akis-1"><h2>1. Öğrenci kaydı ve birim ataması</h2>
+<pre class="mermaid">
+flowchart TD
+  A["Fakülte Yönetimi: Yeni öğrenci<br/>numara, ad, e-posta, bölüm, öğrenim türü"] --> B[("Users + Students<br/>geçici şifre hash'li, ekranda bir kez gösterilir")]
+  B --> C["Fakülte Yönetimi birim atar"]
+  C --> C2[("UnitAssignments<br/>başlangıç tarihli birim geçmişi")]
+  B --> D["Öğrenci ilk kez giriş yapar"]
+  D --> E{"Kayıt formu<br/>dolu mu?"}
+  E -->|Hayır| F["Kayıt formu: T.C., IBAN, telefon,<br/>e-posta, kayıt yılı<br/>başka sayfaya geçemez"]
+  F --> G{"Kurallara uygun mu?<br/>T.C. ve IBAN kontrol hanesi, tekil T.C."}
+  G -->|Hayır| F
+  G -->|Evet| H[("Students güncellenir<br/>işlem kaydı yazılır")]
+  E -->|Evet| I["Ana Sayfa"]
+  H --> I
+</pre></section>
+
+<section id="akis-2"><h2>2. Aylık çalışma planı</h2>
+<pre class="mermaid">
+flowchart TD
+  A["Öğrenci Çalışma Planı'nı açar"] --> B{"Plan girilebilir mi?<br/>gelecek ay: plan girme günleri, Ayarlar'dan<br/>bu ay: planı yoksa ya da reddedildiyse"}
+  B -->|Hayır| B2["Plan salt okunur görünür"]
+  B -->|Evet| C["Takvimden gün seçer<br/>tam gün, öğleden önce, öğleden sonra"]
+  C --> D["Renk + metin: yeşil uygun, kırmızı tatil ya da kontenjan dolu,<br/>sarı dersli gün: açıklama zorunlu"]
+  D --> E["Onaya gönder"]
+  E --> F{"Sunucu kontrolü<br/>haftada 1–3 gün, yarım gün 0,5<br/>tatil, kontenjan, dersli günde not"}
+  F -->|Hata| C
+  F -->|Uygun| G[("MonthlyPlans + PlanDays<br/>durum: Bekliyor, gerçek tarihlerle")]
+  G --> H{"Fakülte Yönetimi<br/>Onaylar"}
+  H -->|Onayla| I[("Durum: Onaylandı<br/>karar veren ve tarih")]
+  H -->|Reddet + gerekçe| J[("Durum: Reddedildi")]
+  J --> K["Öğrenci gerekçeyi görür,<br/>düzeltip yeniden gönderir"]
+  K --> E
+  I --> L["Onaylı günlerde QR ile devam alınır"]
+</pre></section>
+
+<section id="akis-3"><h2>3. Danışman ataması ve danışman işlemleri</h2>
+<pre class="mermaid">
+flowchart TD
+  A["Bölüm başkanı Öğrenciler'de öğrenciyi seçer<br/>yalnız kendi bölümünü görür"] --> B["Danışman ata ya da değiştir"]
+  B --> C{"Danışman öğrencinin bölümünden mi?<br/>rolü Danışman ya da Bölüm Başkanı"}
+  C -->|Hayır| B
+  C -->|Evet| D[("Eski atamaya bitiş tarihi,<br/>yeni AdvisorAssignments satırı")]
+  D --> E["Danışman öğrenciyi kendi listesinde görür"]
+  E --> F[("Görev: açıklama, atanma ve hedef tarih<br/>Tamamlandı / Tamamlanmadı, tarihli not")]
+  E --> G["Gelmediği günleri bildirir"]
+  G --> H{"Bölüm başkanı"}
+  H -->|Dekanlığa ilet| I["Fakülte Yönetimi inceler,<br/>gerekirse ilişik kesme kararını kaydeder"]
+  H -->|Kapat| J[("Sonuç notuyla kapanır")]
+</pre></section>
+
+<section id="akis-4"><h2>4. İzin talebi ve izin hakkı</h2>
+<pre class="mermaid">
+flowchart TD
+  A["Öğrenci İzin / Mazeret formu<br/>tür, tarih, gerekçe, isteğe bağlı açıklama"] --> B["Sistem süreyi hesaplar:<br/>aralıktaki planlı çalışma günleri, yarım gün 0,5"]
+  B --> C["Formda kullanılan, bekleyen ve kalan hak<br/>katılım dönemi başına 10 gün, Ayarlar'dan"]
+  C --> D[("AbsenceRequests<br/>durum: Bekliyor")]
+  D --> E{"Fakülte Yönetimi<br/>Onaylar<br/>hak aşılıyorsa sarı uyarı"}
+  E -->|Onayla| F[("Onaylandı: haktan düşer<br/>sağlık raporu düşmez")]
+  E -->|Reddet| G[("Reddedildi")]
+  F --> H["İzinli günler devamsızlık sayılmaz"]
+  F --> I["Öğrenciye e-posta"]
+  G --> I
+</pre></section>
+
+<section id="akis-5"><h2>5. Dinamik karekodla devam takibi</h2>
+<pre class="mermaid">
+flowchart TD
+  A["Birimdeki ekranda QR<br/>30 sn'de yenilenir, imzalı ve süreli<br/>yalnız çalışma günü ve saatinde"] --> B["Öğrenci kendi hesabıyla<br/>telefon kamerasıyla okutur"]
+  B --> C{"Sunucu kontrolü<br/>kodun imzası ve süresi, birim,<br/>bugünün onaylı plan günü, saat aralığı"}
+  C -->|Geçersiz ya da süresi dolmuş| D["Hata mesajı, kayıt açılmaz"]
+  C -->|İlk okutma| E[("Attendances: giriş saati<br/>geç giriş işareti")]
+  C -->|Aynı aralıkta ikinci okutma| F[("Çıkış saati ve vardiya saati<br/>tam gün 7, yarım gün 3,5")]
+  F --> G["Planlanan ve gerçekleşen karşılaştırılır"]
+  G --> H{"Onaylı gün, giriş yok,<br/>tatil ya da onaylı izin değil"}
+  H -->|Evet| I["Devamsızlık sayılır<br/>tabloda tutulmaz, hesaplanır"]
+  I --> J["Sınıra yaklaşınca uyarı<br/>karar yetkiliye aittir"]
+  K["Yetkili düzeltme: neden + düzelten kullanıcı"] --> L[("AttendanceCorrections")]
+</pre></section>
+
+<section id="akis-6"><h2>6. Raporlama ve dışa aktarma</h2>
+<pre class="mermaid">
+flowchart TD
+  A["Personel Filtreli raporlar'ı açar"] --> B["Rapor türü + yıl, ay, bölüm,<br/>danışman, öğrenci, program durumu"]
+  B --> C["Veri kapsamı: Fakülte Yönetimi hepsi,<br/>bölüm başkanı kendi bölümü, danışman kendi öğrencileri"]
+  C --> D[("Onaylı plan günleri, devam kayıtları,<br/>izinler bir kez okunur")]
+  D --> E["Ekranda tablo<br/>T.C. ve IBAN maskeli"]
+  D --> F["CSV indir: aynı filtre<br/>ay sonu dökümü ve ödeme listesinde T.C. ve IBAN tam"]
+  F --> G[("AuditLogs: kişisel veri dışa aktarıldı")]
+</pre></section>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    themeVariables: { primaryColor: "#DCEFEA", primaryBorderColor: "#0B6E65", primaryTextColor: "#15212B", lineColor: "#56626D", fontFamily: "Segoe UI, system-ui, sans-serif", fontSize: "14px" },
+    flowchart: { useMaxWidth: false, htmlLabels: true }
+  });
+</script>
+</body>
+</html>

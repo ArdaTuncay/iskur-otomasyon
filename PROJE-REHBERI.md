@@ -4,7 +4,7 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 
 **20 Ekim 2026:** yeni gereksinim dokümanı geldi (`docs/GEREKSINIMLER.md`); proje buna göre A–G aşamalarıyla değiştirildi (`docs/PLAN.md`). İlk sürüm (iki rol, haftalık gün seçimi) `v1-haftalik` etiketinde durur. **Bütün aşamalar bitti (21 Ekim 2026).**
 
-**23 Ekim 2026 (sunum sonrası istekler, `docs/PLAN.md` > H):** Filtreli raporlar'a ödeme listesi (ad soyad, T.C., IBAN, çalışma saati, ödenecek tutar; saatlik ücret Ayarlar'da); yan menüye Aylık planlar sayfası (seçilen ayda bütün öğrencilerin plan günleri, üç personel rolünde kendi kapsamıyla).
+**23 Ekim 2026 (sunum sonrası istekler, `docs/PLAN.md` > H):** Filtreli raporlar'a ödeme listesi (ad soyad, T.C., IBAN, çalışma saati, ödenecek tutar; saatlik ücret Ayarlar'da); yan menüye Aylık planlar sayfası (seçilen ayda bütün öğrencilerin plan günleri, üç personel rolünde kendi kapsamıyla); Öğrenciler'e danışman filtresi; örnek veri 20 kayıtlı öğrenci; vize teslim klasörü `vizesunum/` (belgeler, diyagramlar, ekran görüntüleri, şema betiği, sunum senaryosu, sunumda dikkat notları).
 
 **Şu anki durum:** veritabanı 21 tablo + örnek veri; dört rol (Öğrenci, Fakülte Yönetimi, Bölüm Başkanı, Danışman), her rol kendi veri kapsamını görür (`StudentScope`). Öğrenci: ilk giriş kayıt formu, aylık Çalışma Planı (tam/yarım gün, dersli günde not, sınav haftası), QR ile giriş/çıkış, izin/mazeret/sağlık raporu ve izin hakkı, Devam kayıtlarım, Görevlerim, Profil, Ders Programı. Fakülte Yönetimi: Genel Bakış (uyarılarla), Öğrenciler (birim, katılım durumu ve ilişik kesme, kişisel veri, devam düzeltme), Kullanıcılar, Birimler, Onaylar (plan ve talepler), Aylık planlar, Bildirimler, QR Ekranı, Raporlar, Filtreli raporlar (ay sonu dökümü, ödeme listesi), Ayarlar. Bölüm başkanı: danışman atama, bildirimleri iletme/kapatma, aylık planlar, raporlar. Danışman: görev ve not, devamsızlık bildirimi, aylık planlar, raporlar. Teslim belgeleri: `docs/GEREKSINIM-ANALIZI.md`, `docs/VERITABANI.md`, `docs/KULLANIM-KILAVUZU.md`; 158 otomatik test; yedekleme betikleri.
 
@@ -322,6 +322,14 @@ Tasarımda yok (kullanıcı isteği, onaylanan yerleşim): Filtreli raporlar'dak
 - **Filtreler (tek GET formu):** ay, yıl, bölüm (yalnız Fakülte Yönetimi), plan durumu (Onaylandı / Bekliyor / Reddedildi / Plan yok), öğrenci adı ya da no. İlk açılışta bu ay; geçersiz ay ya da yıl bu aya döner.
 - **Satır (öğrenci başına bir):** ad ve numara, bölüm, birim (planın birimi, yani plan anındaki; plan yoksa güncel birim), durum çipi (yeşil Onaylandı, sarı Bekliyor, kırmızı Reddedildi, gri Plan yok), gün (yarım 0,5) ve planlanan saat, günler çip olarak ("3 Sal", yarım günde "5 Per · öö" / "· ös", dersle çakışan gün sarı ve "· dersli"). Tablonun altında kısaltmaların ve sarının açıklaması (yarım gün saatleri Ayarlar'dan).
 - **Kimler listede:** o ay planı olan herkes (pasif öğrenci de) ve planı olmayan aktif öğrenciler ("Plan yok"). Başlıktaki özet ("3 öğrenci · 1 onaylı · 2 plan yok") durum filtresinden önce sayılır, filtre yalnız tabloyu daraltır.
+
+## Vize teslim klasörü (`vizesunum/`, H5)
+
+Vize teslim esaslarındaki her madde için bir belge; hangi maddenin nerede karşılandığı `vizesunum/README.md`'deki tabloda.
+- **Belgeler:** `1-gereksinim-analizi-ve-sistem-tasarimi.md`, `2-veritabani-tasarimi.md`, `3-durum-raporu.md`, `4-final-gelistirme-plani.md`, `5-sunum-senaryosu.md`. `SUNUMDA-DIKKAT.md` hocaya değil sunumu yapana yöneliktir: kurulum, şifrelerin yeri, tarih ve saat koşulları, hazır değerler, olası sorular.
+- **Diyagramlar:** iş akışları ve ER diyagramı mermaid ile `diyagramlar/is-akislari.html` ve `er-diyagrami.html`'de yazılı. ER, `docs/VERITABANI.md`'deki diyagramın aynısıdır. Tarayıcıda açılınca çizilir (mermaid internetten yüklenir). PNG'leri bu sayfalardan alındı.
+- **Ekran görüntüleri (`ekranlar/`, 36 adet):** geçici bir veritabanında kurulum verisiyle (kurulum günü 23 Ekim), çalışan uygulamadan, görünmez (headless) Chrome ile tam sayfa alındı. Öğrenci ekranları telefon boyutunda (390 px). QR ekranının açık hâli için geçici veritabanında çalışma bitiş saati kısa süre uzatılıp geri alındı (görüntü 19:30'da alındı; personel QR ekranı kod açıkken saat yazmaz).
+- **Veritabanı:** `veritabani/sema.sql` son şemadır (`dotnet ef dbcontext script`; migration geçmişini değil, son hâli verir: 21 tablo, 35 FK, 14 benzersiz indeks). `veritabani/ornek-sorgular.sql` sunumda SSMS'te çalıştırılacak sorgulardır; hepsi geçici veritabanında denendi.
 
 ## Devamsızlık bildirimi ve Bildirimler (`/Staff/Notifications`, E3)
 
