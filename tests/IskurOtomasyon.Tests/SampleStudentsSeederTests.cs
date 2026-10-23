@@ -31,24 +31,26 @@ public class SampleStudentsSeederTests : IDisposable
     }
 
     [Fact]
-    public void Adds_three_students_once_with_dates_relative_to_setup_day()
+    public void Adds_twenty_registered_students_once_with_dates_relative_to_setup_day()
     {
         var warnings = SampleStudentsSeeder.Run(_db, _config, NullLogger.Instance, Tuesday);
         SampleStudentsSeeder.Run(_db, _config, NullLogger.Instance, Tuesday);   // ikinci kez: değişiklik yok
 
         Assert.Empty(warnings);
-        Assert.Equal(3, _db.Students.Count());
-        Assert.Equal(3, _db.ProgramPeriods.Count(p => p.EndDate == null));   // üçü de aktif: açık katılım dönemi var
-        // Elif ve Mert kayıt formunu doldurmuş, Zeynep'inki eksik (ilk giriş demosu)
-        Assert.Equal(new[] { "101", "102" }, _db.Students.Where(s => s.RegisteredAt != null).Select(s => s.User.LoginNo).OrderBy(n => n).ToArray());
+        var students = _db.Students.Include(s => s.User).OrderBy(s => s.User.LoginNo).ToList();
+        Assert.Equal(Enumerable.Range(101, 20).Select(n => n.ToString()), students.Select(s => s.User.LoginNo));   // sırayla 101–120
+        Assert.Equal(20, _db.ProgramPeriods.Count(p => p.EndDate == null));   // hepsi aktif: açık katılım dönemi var
+        // Hepsinin kayıt formu dolu; T.C. ve IBAN kurallardan geçer ve her öğrencide farklı
+        Assert.All(students, s => Assert.Null(RegistrationRules.Validate(s.NationalId, s.Iban, s.User.Phone, s.User.Email, s.EnrollmentYear, 2026)));
+        Assert.Equal(20, students.Select(s => s.NationalId).Distinct().Count());
         // Elif: Ekim'in onaylı planında bugün (Salı), önceki iki iş günü (geçen Cuma ve Pazartesi) giriş-çıkışlı
-        var approvedDays = _db.PlanDays.Where(d => d.MonthlyPlan.Status == ApprovalStatus.Approved).Select(d => d.WorkDate).ToList();
-        Assert.Contains(Tuesday, approvedDays);
-        Assert.Equal(new[] { new DateOnly(2026, 10, 16), new DateOnly(2026, 10, 19) },
-            _db.Attendances.OrderBy(a => a.PlanDay.WorkDate).Select(a => a.PlanDay.WorkDate).ToArray());
-        Assert.All(_db.Attendances.ToList(), a => Assert.Equal(7m, a.Hours));
+        var elifDays = _db.PlanDays.Where(d => d.MonthlyPlan.Student.User.LoginNo == "101").ToList();
+        Assert.Contains(Tuesday, elifDays.Select(d => d.WorkDate));
+        var elifAttendances = _db.Attendances.Where(a => a.PlanDay.MonthlyPlan.Student.User.LoginNo == "101").OrderBy(a => a.PlanDay.WorkDate).ToList();
+        Assert.Equal(new[] { new DateOnly(2026, 10, 16), new DateOnly(2026, 10, 19) }, elifAttendances.Select(a => a.PlanDay.WorkDate));
+        Assert.All(elifAttendances, a => Assert.Equal(7m, a.Hours));
         // Mert: Kasım planı bekliyor (her hafta Salı tam gün + Perşembe öğleden sonra, ilk Pazartesi sabahı dersli)
-        var mertPlan = _db.MonthlyPlans.Include(p => p.Days).Single(p => p.Status == ApprovalStatus.Pending);
+        var mertPlan = _db.MonthlyPlans.Include(p => p.Days).Single(p => p.Student.User.LoginNo == "102");
         Assert.Equal((2026, 11), (mertPlan.Year, mertPlan.Month));
         Assert.Equal(new DateOnly(2026, 11, 2), mertPlan.Days.Single(d => d.HasLessonConflict).WorkDate);
         Assert.Null(PlanRules.Validate(November(mertPlan), mertPlan.StudentNote, new(), WorkDayRulesTests.DefaultRules()));   // kurallara uyar
@@ -68,9 +70,38 @@ public class SampleStudentsSeederTests : IDisposable
         var today = new DateOnly(2026, 10, day);
         SampleStudentsSeeder.Run(_db, _config, NullLogger.Instance, today);
 
-        var elifDays = _db.PlanDays.Where(d => d.MonthlyPlan.Status == ApprovalStatus.Approved).Select(d => d.WorkDate).ToList();
+        var elifDays = _db.PlanDays.Where(d => d.MonthlyPlan.Student.User.LoginNo == "101").Select(d => d.WorkDate).ToList();
         Assert.Contains(today, elifDays);
         Assert.All(elifDays.GroupBy(WorkDayRules.StartOfWeek), week => Assert.True(week.Count() <= 3));
+    }
+
+    // 104–120'nin planları da kurallara uyar: hafta içi, tatil değil, haftada en fazla 3 gün, birim kontenjanı aşılmaz.
+    // Demo durumları: 107 ve 114'ün Ekim planı yok, 110'un Kasım planı gerekçeyle reddedilmiş, 116 son günlerinde toplam
+    // 4 gün gelmemiş (yarım gün 0,5; devamsızlık uyarısının eşiği 4).
+    [Fact]
+    public void Generated_plans_follow_the_rules_and_cover_the_demo_cases()
+    {
+        SampleStudentsSeeder.Run(_db, _config, NullLogger.Instance, Tuesday);
+        var holidays = _db.Holidays.ToList();
+        var days = _db.PlanDays.Include(d => d.MonthlyPlan).ThenInclude(p => p.Student).ThenInclude(s => s.User)
+            .Include(d => d.Unit).Include(d => d.Attendance).ToList();
+
+        Assert.All(days, d => Assert.True(d.WorkDate.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday)));
+        Assert.All(days, d => Assert.Null(WorkDayRules.FindHoliday(d.WorkDate, holidays)));
+        Assert.All(days.GroupBy(d => (d.MonthlyPlan.StudentId, WorkDayRules.StartOfWeek(d.WorkDate))), week => Assert.True(week.Sum(d => PlanRules.Weight(d.Shift)) <= 3));
+        var holding = days.Where(d => d.MonthlyPlan.Status != ApprovalStatus.Rejected);
+        Assert.All(holding.GroupBy(d => (d.UnitId, d.WorkDate)), g => Assert.True(g.Count() <= g.First().Unit.DailyQuota));
+
+        var plans = days.Select(d => d.MonthlyPlan).Distinct().ToList();
+        Assert.DoesNotContain(plans, p => p.Month == 10 && (p.Student.User.LoginNo == "107" || p.Student.User.LoginNo == "114"));
+        Assert.NotNull(plans.Single(p => p.Status == ApprovalStatus.Rejected && p.Student.User.LoginNo == "110").RejectReason);
+        // Kurulum gününe göre devamsızlık (AbsenceRules): 116'da 4 gün (uyarı eşiği), 104–120'nin diğerlerinde hiç
+        foreach (var group in days.Where(d => d.MonthlyPlan.Status == ApprovalStatus.Approved).GroupBy(d => d.MonthlyPlan.Student.User.LoginNo))
+        {
+            if (string.Compare(group.Key, "104") < 0) continue;   // 101–103'ün planları SamplePlans'ta
+            var expected = group.Key == "116" ? 4m : 0m;
+            Assert.Equal(expected, AbsenceRules.CountAbsences(group.ToList(), holidays, new(), Tuesday));
+        }
     }
 
     [Fact]

@@ -39,9 +39,11 @@ public class SampleStaffSeederTests : IDisposable
         var advisor = _db.Users.Single(u => u.Role == UserRole.Advisor);
         Assert.Equal("2002", advisor.LoginNo);
 
-        // Danışman yalnız Elif'i görür (güncel ataması olan tek öğrenci)
-        var visible = StudentScope.Visible(_db, advisor).Select(s => s.User.LoginNo).ToList();
-        Assert.Equal(new[] { "101" }, visible);
+        // Danışman yalnız güncel olarak kendisine atanan dört öğrenciyi görür; 113'ün danışmanı bölüm başkanı, 118 danışmansız
+        var visible = StudentScope.Visible(_db, advisor).Select(s => s.User.LoginNo).OrderBy(n => n).ToList();
+        Assert.Equal(new[] { "101", "103", "104", "108" }, visible);
+        Assert.Equal("2001", _db.AdvisorAssignments.Single(a => a.Student.User.LoginNo == "113").AdvisorUser.LoginNo);
+        Assert.False(_db.AdvisorAssignments.Any(a => a.Student.User.LoginNo == "118"));
     }
 
     [Fact]

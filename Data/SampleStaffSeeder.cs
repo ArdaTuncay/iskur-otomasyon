@@ -5,8 +5,9 @@ using Microsoft.AspNetCore.Identity;
 namespace IskurOtomasyon.Data;
 
 // Demo için örnek bölüm başkanı (2001 Ahmet Demir) ve danışman (2002 Ayşe Şahin), ikisi de Bilgisayar Mühendisliği'nde
-// (uydurma isimler). Sadece Setup:SampleStudents açıksa ve hiç bölüm başkanı/danışman yokken eklenir; örnek öğrenci
-// 101 (Elif Kaya) varsa danışmanı Ayşe Şahin olur. Şifre Setup:SamplePassword (örnek öğrencilerle aynı).
+// (uydurma isimler). Sadece Setup:SampleStudents açıksa ve hiç bölüm başkanı/danışman yokken eklenir. Bölümün örnek
+// öğrencilerine danışman atanır (danışman filtresi ve danışman ekranı dolu olsun); 118 danışmansız kalır, sunumda bölüm
+// başkanı atar. Şifre Setup:SamplePassword (örnek öğrencilerle aynı).
 public static class SampleStaffSeeder
 {
     private const string DepartmentName = "Bilgisayar Mühendisliği";
@@ -30,17 +31,25 @@ public static class SampleStaffSeeder
         var advisor = NewUser(UserRole.Advisor, "2002", "Ayşe Şahin", department, password);
         db.Users.AddRange(head, advisor);
 
-        // Elif'in danışmanı Ayşe Şahin: danışman ekranında bir öğrenci görünsün
-        var elif = db.Students.FirstOrDefault(s => s.User.LoginNo == "101");
-        if (elif != null && AdvisorRules.CanAdvise(advisor, elif.DepartmentId))
+        // Ayşe Şahin dört öğrencinin danışmanı; 113'ün danışmanı bölüm başkanının kendisi (bölüm başkanı danışman da olabilir)
+        foreach (var studentNo in new[] { "101", "103", "104", "108" })
         {
-            db.AdvisorAssignments.Add(new AdvisorAssignment
-            {
-                Student = elif, AdvisorUser = advisor, AssignedByUser = head, StartDate = DateOnly.FromDateTime(DateTime.Now)
-            });
+            Assign(db, studentNo, advisor, head);
         }
+        Assign(db, "113", head, head);
         db.SaveChanges();
         logger.LogInformation("Kurulum: örnek bölüm başkanı (2001) ve danışman (2002) eklendi.");
+    }
+
+    // Öğrenci yoksa ya da danışman öğrencinin bölümünden değilse atama yapılmaz (AdvisorRules)
+    private static void Assign(AppDbContext db, string studentNo, User advisor, User head)
+    {
+        var student = db.Students.FirstOrDefault(s => s.User.LoginNo == studentNo);
+        if (student == null || !AdvisorRules.CanAdvise(advisor, student.DepartmentId)) return;
+        db.AdvisorAssignments.Add(new AdvisorAssignment
+        {
+            Student = student, AdvisorUser = advisor, AssignedByUser = head, StartDate = DateOnly.FromDateTime(DateTime.Now)
+        });
     }
 
     private static User NewUser(UserRole role, string loginNo, string name, Department department, string password)

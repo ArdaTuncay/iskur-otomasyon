@@ -62,6 +62,8 @@ Kişisel veri erişim kaydının tamamlanması, yedekleme ve geri yükleme beti�
 1. H1 · Ödeme listesi: Filtreli raporlar'da, yalnız Fakülte Yönetimi; ad soyad, T.C., IBAN, çalışma saati, ödenecek tutar (saat × Ayarlar'daki saatlik ücret). Ekranda maskeli, CSV'de tam, indirme işlem kaydına yazılır. Ay sonu dökümü olduğu gibi kalır: bitti.
 2. H2 · Aylık planlar sayfası (`/Staff/Plans`, yan menüde): seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır (durum, gün, saat, günler çip olarak); plan girmeyen aktif öğrenci "Plan yok". Üç personel rolünde kendi kapsamıyla, salt okunur: bitti.
 3. H3 · Vize hazırlığı: Öğrenciler'e danışman filtresi (vize metni "bölüm ve danışman gibi kriterlere göre öğrenci filtreleme" istiyor): bitti.
+4. H4 · Örnek veri 20 öğrenci (kullanıcı isteği): 101–120, hepsinin kayıt formu dolu, şifreleri aynı; geçen ay ve bu ay onaylı planlar, bekleyen/reddedilen plan, plan girmeyen, devamsız ve geç gelen öğrenci (`SampleRoster`, `SampleWorkPlans`): bitti.
+5. H5 · Vize teslim klasörü `vizesunum/`: gereksinim analizi ve sistem tasarımı (iş akışları), veritabanı tasarımı (ER, şema betiği, örnek sorgular), durum raporu, final planı, sunum senaryosu, ekran görüntüleri, sunumda dikkat notları: bitti.
 
 ## Kararlar
 
