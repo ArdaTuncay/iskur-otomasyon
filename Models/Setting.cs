@@ -28,6 +28,7 @@ public static class SettingKeys
     public const string LeaveWarningDays = "LeaveWarningDays";       // kalan hak bu sayıya inince uyarı (2)
     public const string AbsenceLimitDays = "AbsenceLimitDays";       // katılım dönemi başına devamsızlık sınırı (5)
     public const string AbsenceWarningDays = "AbsenceWarningDays";   // devamsızlık bu sayıya ulaşınca uyarı (4)
+    public const string HourlyWage = "HourlyWage";                   // saatlik ücret, TL (ödeme listesi: saat × ücret)
     public const string EmailNotifications = "EmailNotifications";   // "true" / "false": e-posta ile bildirim gönder
     public const string WorkDayReminders = "WorkDayReminders";       // "true" / "false": bir gün önce hatırlatma
     public const string LastReminderDate = "LastReminderDate";       // hatırlatmaların en son gönderildiği gün (yyyy-MM-dd)

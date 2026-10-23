@@ -124,6 +124,7 @@ Uygulama:
   - izin hakkı sınırına yaklaşanlar,
   - ilişik kesme değerlendirmesi gerekenler.
 - **Ay sonu dökümü** (yalnız Fakülte Yönetimi): T.C., ad soyad, IBAN, bölüm, birim, ay/yıl, planlanan gün, gerçekleşen gün, toplam saat, izinli gün. Ekranda T.C. ve IBAN maskelidir; CSV'de tam yazılır ve indirme işlem kaydına girer.
+- **Ödeme listesi** (yalnız Fakülte Yönetimi; sunumdan sonra istendi): yalnız ad soyad, T.C., IBAN, çalışma saati ve ödenecek tutar. Tutar = gerçekleşen çalışma saati × Ayarlar'daki saatlik ücret (varsayılan 100 TL, temsili). Maskeleme ve işlem kaydı ay sonu dökümündeki gibidir.
 - **Aylık özet:** tasarımdaki Raporlar sayfası (bu ayın sayıları, puantaj, doluluk) ayrıca durur.
 - **CSV biçimi:** noktalı virgül ayırıcı, UTF-8 BOM, formül enjeksiyonuna karşı kaçış. Excel doğrudan açar.
 - **§10 filtreleri:** çalışma günü/saati, devam durumu, izin durumu, izin hakkı ve devamsızlık sınırı için ayrı filtre alanı yoktur. Bunlar rapor türü ("izin hakkı sınırına yaklaşanlar", "ilişik kesme değerlendirmesi gerekenler") ve rapor sütunu olarak karşılanır.

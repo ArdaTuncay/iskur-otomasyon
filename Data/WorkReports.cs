@@ -4,7 +4,7 @@ using IskurOtomasyon.Rules;
 namespace IskurOtomasyon.Data;
 
 // Çalışma raporları (gereksinim §7): öğrenci/bölüm/fakülte bazında aylık, öğrenci bazında yıllık, planlanan–gerçekleşen,
-// toplam saat ve ay sonu dökümü. Hepsi ReportData'daki aynı sayılardan (StudentStats) üretilir.
+// toplam saat, ay sonu dökümü ve ödeme listesi. Hepsi ReportData'daki aynı sayılardan (StudentStats) üretilir.
 public static class WorkReports
 {
     public static ReportTable StudentMonthly(ReportData data)
@@ -89,13 +89,43 @@ public static class WorkReports
         foreach (var s in data.Students)
         {
             var st = data.Stats(s.Id);
-            var nationalId = fullPersonalData ? s.NationalId ?? "" : PersonalDataRules.MaskNationalId(s.NationalId);
-            var iban = fullPersonalData ? s.Iban ?? "" : PersonalDataRules.MaskIban(s.Iban);
+            var (nationalId, iban) = PersonalData(s, fullPersonalData);
             table.Rows.Add(new[] { nationalId, s.User.FullName, iban, s.Department.Name, data.Unit(s.Id), period, N(st.Planned), N(st.Actual), N(st.Hours), N(st.LeaveDays) });
         }
-        table.Note = "Ekranda T.C. ve IBAN maskelidir; tam hâli CSV'dedir ve dışa aktarma işlem kaydına yazılır.";
+        table.Note = MaskNote;
         return table;
     }
 
+    // Ödeme listesi (yalnız Fakülte Yönetimi; kullanıcı isteği, 23 Ekim): yalnız ad soyad, T.C., IBAN, çalışma saati ve tutar.
+    // Tutar = gerçekleşen çalışma saati × Ayarlar'daki saatlik ücret. Saati olmayan öğrenciye ödeme çıkmaz, listeye girmez.
+    public static ReportTable Payment(ReportData data, bool fullPersonalData)
+    {
+        var table = new ReportTable { Columns = new[] { "Ad soyad", "T.C. kimlik no", "IBAN", "Çalışma saati", "Ödenecek tutar (TL)" } };
+        var wage = data.Rules.HourlyWage;
+        var totalHours = 0m;
+        foreach (var s in data.Students)
+        {
+            var hours = data.Stats(s.Id).Hours;
+            if (hours == 0) continue;
+            var (nationalId, iban) = PersonalData(s, fullPersonalData);
+            table.Rows.Add(new[] { s.User.FullName, nationalId, iban, N(hours), Money(hours * wage) });
+            totalHours += hours;
+        }
+        table.Note = $"Tutar = çalışma saati × saatlik ücret ({wage} TL, Ayarlar'dan). Toplam {N(totalHours)} saat, {Money(totalHours * wage)} TL. {MaskNote}";
+        return table;
+    }
+
+    private const string MaskNote = "Ekranda T.C. ve IBAN maskelidir; tam hâli CSV'dedir ve dışa aktarma işlem kaydına yazılır.";
+
+    // Ekranda maskeli, CSV'de tam T.C. ve IBAN (kayıt formu doldurulmadıysa CSV'de boş)
+    private static (string NationalId, string Iban) PersonalData(Student s, bool full)
+    {
+        if (full) return (s.NationalId ?? "", s.Iban ?? "");
+        return (PersonalDataRules.MaskNationalId(s.NationalId), PersonalDataRules.MaskIban(s.Iban));
+    }
+
     public static string N(decimal value) => value.ToString("0.#");
+
+    // Para: iki ondalık ve binlik ayraç ("1.400,00"); Türkçe Excel sayı olarak okur
+    private static string Money(decimal value) => value.ToString("N2");
 }

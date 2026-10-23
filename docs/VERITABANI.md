@@ -345,6 +345,7 @@ Anahtar–değer ayarları (Ayarlar sayfası). Yapı değişmez: `Key` nvarchar(
 | LeaveAllowanceDays | 10 | **Yeni (D).** İzin hakkı |
 | LeaveWarningDays | 2 | **Yeni (D).** Kalan hak bu sayıya inince uyarı |
 | AbsenceLimitDays, AbsenceWarningDays | 5, 4 (katılım dönemi başına) | **Yeni (D).** Devamsızlık sınırı ve uyarı eşiği |
+| HourlyWage | 100 | **Yeni (H1).** Saatlik ücret, TL (temsili); ödeme listesindeki tutar = çalışma saati × ücret. Migration gerekmez: eksik anahtarı açılışta `SetupSeeder` ekler |
 | EmailNotifications, WorkDayReminders | true, true | |
 | LastReminderDate | (boş) | Sistem yazar |
 

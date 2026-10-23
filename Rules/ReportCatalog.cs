@@ -1,9 +1,10 @@
 namespace IskurOtomasyon.Rules;
 
-// Filtreli raporların listesi (gereksinim §7). Ay sonu dökümü T.C. ve IBAN içerdiği için yalnız Fakülte Yönetimi'nde.
+// Filtreli raporların listesi (gereksinim §7). Ay sonu dökümü ve ödeme listesi T.C. ve IBAN içerdiği için yalnız Fakülte Yönetimi'nde.
 public static class ReportCatalog
 {
     public const string MonthEnd = "month-end";
+    public const string Payment = "payment";   // kullanıcı isteği (23 Ekim): ad, T.C., IBAN, saat ve ödenecek tutar
 
     private static readonly (string Key, string Title)[] All =
     {
@@ -18,12 +19,19 @@ public static class ReportCatalog
         ("active-passive", "Aktif ve pasif öğrenciler"),
         ("leave-near", "İzin hakkı sınırına yaklaşanlar"),
         ("dismissal", "İlişik kesme değerlendirmesi gerekenler"),
-        (MonthEnd, "Ay sonu dökümü")
+        (MonthEnd, "Ay sonu dökümü"),
+        (Payment, "Ödeme listesi")
     };
+
+    // T.C. ve IBAN içeren raporlar: ekranda maskeli, CSV'de tam; indirme işlem kaydına yazılır
+    public static bool HasPersonalData(string key)
+    {
+        return key == MonthEnd || key == Payment;
+    }
 
     public static List<(string Key, string Title)> For(bool isStaff)
     {
-        return All.Where(r => isStaff || r.Key != MonthEnd).ToList();
+        return All.Where(r => isStaff || !HasPersonalData(r.Key)).ToList();
     }
 
     // Bilinmeyen ya da yetkisiz anahtar listedeki ilk rapora döner

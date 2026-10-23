@@ -46,6 +46,7 @@ public class SettingsPageLoader
                 LeaveWarning = rules.LeaveWarningDays,
                 AbsenceLimit = rules.AbsenceLimitDays,
                 AbsenceWarning = rules.AbsenceWarningDays,
+                HourlyWage = rules.HourlyWage,
                 MidtermStart = activeTerm?.MidtermStart,
                 MidtermEnd = activeTerm?.MidtermEnd,
                 FinalStart = activeTerm?.FinalStart,

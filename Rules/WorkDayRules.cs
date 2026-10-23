@@ -19,6 +19,7 @@ public class WorkDayRules
     public int LeaveWarningDays { get; }
     public int AbsenceLimitDays { get; }
     public int AbsenceWarningDays { get; }
+    public int HourlyWage { get; }             // TL; ödeme listesindeki tutar = çalışma saati × bu değer
 
     // Ayarlar > Bildirimler'deki genel anahtarlar (Settings'i okuyan tek yer burası olsun diye burada)
     public bool EmailNotifications { get; }
@@ -40,6 +41,7 @@ public class WorkDayRules
         LeaveWarningDays = int.Parse(GetValue(settings, SettingKeys.LeaveWarningDays));
         AbsenceLimitDays = int.Parse(GetValue(settings, SettingKeys.AbsenceLimitDays));
         AbsenceWarningDays = int.Parse(GetValue(settings, SettingKeys.AbsenceWarningDays));
+        HourlyWage = int.Parse(GetValue(settings, SettingKeys.HourlyWage));
         EmailNotifications = bool.Parse(GetValue(settings, SettingKeys.EmailNotifications));
         WorkDayReminders = bool.Parse(GetValue(settings, SettingKeys.WorkDayReminders));
     }

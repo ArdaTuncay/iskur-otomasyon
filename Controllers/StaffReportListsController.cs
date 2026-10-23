@@ -8,8 +8,8 @@ using Microsoft.EntityFrameworkCore;
 namespace IskurOtomasyon.Controllers;
 
 // Filtreli raporlar (/Staff/Reports/Lists). Tasarımda yok (gereksinim §7): rapor seçici, yıl/ay/bölüm/danışman/öğrenci/
-// program durumu filtreleri, tablo ve aynı filtrelerle CSV. Her rol kendi kapsamını görür (StudentScope); ay sonu dökümü
-// yalnız Fakülte Yönetimi'nde. Tasarımdaki Raporlar sayfası (aylık özet) StaffReportsController'da olduğu gibi kalır.
+// program durumu filtreleri, tablo ve aynı filtrelerle CSV. Her rol kendi kapsamını görür (StudentScope); ay sonu dökümü ve
+// ödeme listesi yalnız Fakülte Yönetimi'nde. Tasarımdaki Raporlar sayfası (aylık özet) StaffReportsController'da olduğu gibi kalır.
 [Authorize(Roles = "Staff,DepartmentHead,Advisor")]
 [Route("Staff/Reports/Lists")]
 public class StaffReportListsController : Controller
@@ -36,14 +36,14 @@ public class StaffReportListsController : Controller
         return View(model);
     }
 
-    // Ekrandakiyle aynı filtre ve rapor. Ay sonu dökümünde T.C./IBAN tam yazılır ve dışa aktarma işlem kaydına girer.
+    // Ekrandakiyle aynı filtre ve rapor. Ay sonu dökümünde ve ödeme listesinde T.C./IBAN tam yazılır ve dışa aktarma işlem kaydına girer.
     [HttpGet("Csv")]
     public async Task<IActionResult> Csv(ReportFilter filter)
     {
         var (title, table) = await BuildAsync(filter, fullPersonalData: true);
-        if (filter.Report == ReportCatalog.MonthEnd)
+        if (ReportCatalog.HasPersonalData(filter.Report))
         {
-            Audit.Add(_db, CurrentUser.Id(User), "Kişisel veri dışa aktarıldı", $"Ay sonu dökümü CSV olarak indirildi ({filter.Month:00}/{filter.Year}, {table.Rows.Count} öğrenci; T.C. ve IBAN tam)");
+            Audit.Add(_db, CurrentUser.Id(User), "Kişisel veri dışa aktarıldı", $"{title} CSV olarak indirildi ({filter.Month:00}/{filter.Year}, {table.Rows.Count} öğrenci; T.C. ve IBAN tam)");
             await _db.SaveChangesAsync();
         }
         var fileName = $"{filter.Report}-{filter.Year}{(filter.Month == null ? "" : "-" + filter.Month.Value.ToString("00"))}.csv";
@@ -65,7 +65,7 @@ public class StaffReportListsController : Controller
         if (filter.Month < 1 || filter.Month > 12) filter.Month = null;
         if (!isStaff) filter.DepartmentId = null;   // bölüm başkanı ve danışman zaten kendi kapsamında
         if (report.Key == "student-yearly") filter.Month = null;
-        if (report.Key == ReportCatalog.MonthEnd) filter.Month ??= now.Month;
+        if (ReportCatalog.HasPersonalData(report.Key)) filter.Month ??= now.Month;   // döküm ve ödeme listesi aylıktır
 
         var data = await ReportData.LoadAsync(_db, await StudentScope.ForAsync(_db, User), filter);
         var table = report.Key switch
@@ -81,6 +81,7 @@ public class StaffReportListsController : Controller
             "active-passive" => await StatusReports.ActivePassiveAsync(_db, data),
             "leave-near" => await StatusReports.LeaveNearAsync(_db, data),
             "dismissal" => await StatusReports.DismissalAsync(_db, data),
+            ReportCatalog.Payment => WorkReports.Payment(data, fullPersonalData),
             _ => WorkReports.MonthEnd(data, fullPersonalData)
         };
         return (report.Title, table);

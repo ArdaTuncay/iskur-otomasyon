@@ -109,10 +109,11 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Onaylar, Bildi
 8. **Raporlar:** bu ayın özeti, puantaj ve doluluk. "Excel olarak indir" CSV verir, "PDF olarak indir" yazdırma penceresini açar.
 9. **Filtreli raporlar:** rapor ve filtreleri seçip "Göster" ya da "CSV indir".
    - Ay sonu dökümü burada alınır: ekranda T.C./IBAN maskeli, CSV'de tam.
-   - İndirme işlem kaydına yazılır.
+   - Ödeme listesi de buradadır: yalnız ad soyad, T.C., IBAN, çalışma saati ve ödenecek tutar. Tutar = çalışma saati × Ayarlar'daki saatlik ücret; çalışma saati olmayan öğrenci listede yer almaz.
+   - Bu iki raporun indirilmesi işlem kaydına yazılır.
 10. **Ayarlar:**
     - aktif dönem ve tarihleri, vize/final tarihleri,
-    - haftalık gün sınırları, çalışma saatleri, yarım gün ayrımı, plan girme günleri,
+    - haftalık gün sınırları, çalışma saatleri, yarım gün ayrımı, plan girme günleri, saatlik ücret (ödeme listesi için, varsayılan 100 TL),
     - QR yenileme süresi, geç giriş toleransı,
     - izin hakkı ve devamsızlık sınırı (uyarı eşikleriyle),
     - tatil ve muafiyet günleri, bildirim anahtarları.

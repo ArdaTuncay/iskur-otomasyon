@@ -8,11 +8,13 @@ namespace IskurOtomasyon.Tests;
 public class ReportRulesTests
 {
     [Fact]
-    public void Month_end_report_is_only_for_staff()
+    public void Personal_data_reports_are_only_for_staff()
     {
         Assert.Contains(ReportCatalog.For(isStaff: true), r => r.Key == ReportCatalog.MonthEnd);
-        Assert.DoesNotContain(ReportCatalog.For(isStaff: false), r => r.Key == ReportCatalog.MonthEnd);
+        Assert.Contains(ReportCatalog.For(isStaff: true), r => r.Key == ReportCatalog.Payment);
+        Assert.DoesNotContain(ReportCatalog.For(isStaff: false), r => ReportCatalog.HasPersonalData(r.Key));
         Assert.Equal("student-monthly", ReportCatalog.Find(ReportCatalog.MonthEnd, isStaff: false).Key);   // yetkisiz → ilk rapor
+        Assert.Equal("student-monthly", ReportCatalog.Find(ReportCatalog.Payment, isStaff: false).Key);
         Assert.Equal("student-monthly", ReportCatalog.Find("olmayan", isStaff: true).Key);
     }
 

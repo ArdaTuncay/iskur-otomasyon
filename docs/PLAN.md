@@ -57,6 +57,10 @@ Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtrele
 
 Kişisel veri erişim kaydının tamamlanması, yedekleme ve geri yükleme betiği, testler (hatalı veri, yetkisiz erişim, gün sınırları, izin hesabı, QR geçerliliği, rapor doğruluğu), gereksinim analizi dokümanı, veritabanı şemasının son hâli, kullanım kılavuzu.
 
+**H · Sunum sonrası istekler** (23 Ekim 2026)
+
+1. H1 · Ödeme listesi: Filtreli raporlar'da, yalnız Fakülte Yönetimi; ad soyad, T.C., IBAN, çalışma saati, ödenecek tutar (saat × Ayarlar'daki saatlik ücret). Ekranda maskeli, CSV'de tam, indirme işlem kaydına yazılır. Ay sonu dökümü olduğu gibi kalır: bitti.
+
 ## Kararlar
 
 20 Ekim 2026'da verildi. Kuralların çalışan hâli `CLAUDE.md` > İş kuralları'nda; burada karar ve nedeni durur.
@@ -77,6 +81,8 @@ Kişisel veri erişim kaydının tamamlanması, yedekleme ve geri yükleme beti�
 | Kontenjan, öğrenim türü | Kalır | Dokümanla çelişmez, mevcut tasarımda var |
 | Bildirimler | Sistem içi liste + mevcut e-posta | Doküman bildirim ekranı istiyor; e-posta altyapısı hazır |
 | Devamsızlık sınırı | Ayarlar'da parametre; varsayılanı Aşama D'de belirlenecek | Doküman sınırları mevzuata göre yetkili birimin kesinleştireceğini söylüyor |
+| Ödeme listesi (23 Ekim) | Ayrı rapor, yalnız beş sütun (ad soyad, T.C., IBAN, çalışma saati, ödenecek tutar); ay sonu dökümü değişmez | Gereksinim §2.1 dökümde en az on alan istiyor; ödeme için yalnız beş sütun istendi |
+| Ödenecek tutar (23 Ekim) | Gerçekleşen saat × saatlik ücret; ücret Ayarlar'da, varsayılan 100 TL (temsili) | Kesin ödeme kuralı henüz yok; ücret Ayarlar'da durunca değişiklik kod gerektirmez |
 
 İlk sürümden değişmeden kalan kararlar: devamsızlık tabloda tutulmaz, hesaplanır; kontenjana bekleyen ve onaylı kayıtlar sayılır; QR değeri imzalı ve zamanlıdır (tablo yok); şifre en az 4 karakter.
 

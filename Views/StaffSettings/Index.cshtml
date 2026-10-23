@@ -80,13 +80,17 @@
                     </select>
                 </div>
             </div>
-            @* Tasarımda yok (gereksinim): yarım gün saatleri ve sonraki ayın planının girildiği günler *@
+            @* Tasarımda yok (gereksinim): yarım gün saatleri ve sonraki ayın planının girildiği günler.
+               Saatlik ücret de tasarımda yok (kullanıcı isteği): ödeme listesindeki tutar = çalışma saati × ücret *@
             <div class="settings-pair settings-line">
                 <div class="settings-field">
                     <label for="halfDaySplit">Yarım gün ayrımı</label>
                     <input id="halfDaySplit" type="time" name="Form.HalfDaySplit" value="@form.HalfDaySplit?.ToString("HH:mm")" />
                 </div>
-                <div class="settings-field"></div>
+                <div class="settings-field">
+                    <label for="hourlyWage">Saatlik ücret (TL)</label>
+                    <input id="hourlyWage" type="number" min="1" max="@SettingsRules.MaxHourlyWage" name="Form.HourlyWage" value="@form.HourlyWage" />
+                </div>
             </div>
             <div class="settings-pair settings-line">
                 <div class="settings-field">

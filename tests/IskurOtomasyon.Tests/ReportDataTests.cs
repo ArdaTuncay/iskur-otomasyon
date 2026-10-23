@@ -7,7 +7,8 @@ namespace IskurOtomasyon.Tests;
 
 // Rapor doğruluğu: örnek veride (kurulum günü Salı 20 Ekim 2026) Elif'in Ekim planı 4 gün (16, 19, 20, 21 Ekim; haftalık en fazla 3),
 // girişi olan 2 gün (7'şer saat).
-// Raporlar bu sayıları ve filtreleri doğru uygulamalı; ay sonu dökümü ekranda maskeli, CSV'de tam. LocalDB'de geçici veritabanı.
+// Raporlar bu sayıları ve filtreleri doğru uygulamalı; ay sonu dökümü ve ödeme listesi ekranda maskeli, CSV'de tam.
+// LocalDB'de geçici veritabanı.
 [Trait("Category", "Veritabani")]
 public class ReportDataTests : IDisposable
 {
@@ -55,5 +56,19 @@ public class ReportDataTests : IDisposable
         Assert.StartsWith("*******", screen[0]);
         Assert.Equal(data.Students.Single().NationalId, csv[0]);
         Assert.Equal(new[] { "10/2026", "4", "2", "14" }, csv[5..9]);
+    }
+
+    // Ödeme listesi: yalnız 5 sütun, tutar = saat × saatlik ücret (varsayılan 100 TL); saati olmayan öğrenci (Mert, Zeynep) yok
+    [Fact]
+    public async Task Payment_list_is_hours_times_wage_for_students_who_worked()
+    {
+        var data = await ReportData.LoadAsync(_db, _db.Students, new ReportFilter { Year = 2026, Month = 10 });
+        var screen = WorkReports.Payment(data, fullPersonalData: false);
+        var csv = WorkReports.Payment(data, fullPersonalData: true).Rows.Single();
+        var elif = data.Students.Single(s => s.User.LoginNo == "101");
+
+        Assert.Equal(new[] { "Ad soyad", "T.C. kimlik no", "IBAN", "Çalışma saati", "Ödenecek tutar (TL)" }, screen.Columns);
+        Assert.StartsWith("*******", screen.Rows.Single()[1]);
+        Assert.Equal(new[] { elif.User.FullName, elif.NationalId, elif.Iban, "14", 1400m.ToString("N2") }, csv);
     }
 }
