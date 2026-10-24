@@ -59,6 +59,7 @@ Uygulama 20 örnek öğrenci, bir bölüm başkanı ve bir danışmanla kurulur.
   - Yetkili düzeltmesi (neden ve düzelten kullanıcı); öğrencinin kendi devam listesi.
 - **İzin ve devamsızlık:**
   - Üç talep türü, katılım dönemi başına izin hakkı, sağlık raporu ayrı.
+  - Öğrencinin izin talepleri sayfası: izin hakkı ve bütün talepler, üç personel rolünde kendi kapsamıyla.
   - Devamsızlık hesabı; sınıra yaklaşan ve aşan öğrenci için uyarı.
 - **Danışman ve görev:**
   - Görevler, değerlendirmeler ve notlar (silinmez).

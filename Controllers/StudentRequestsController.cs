@@ -100,24 +100,14 @@ public class StudentRequestsController : Controller
         var rows = new List<MyRequestRow>();
         foreach (var request in requests)
         {
-            var row = new MyRequestRow
+            var status = LeaveRules.StatusChip(request.Status);
+            rows.Add(new MyRequestRow
             {
                 TypeLabel = LeaveRules.TypeName(request.Type),
                 DateText = $"{DateText.Range(request.StartDate, request.EndDate)} · {request.DurationDays:0.#} gün",
-                StatusLabel = "Bekliyor",
-                ChipClass = "chip--warning"
-            };
-            if (request.Status == ApprovalStatus.Approved)
-            {
-                row.StatusLabel = "Onaylandı";
-                row.ChipClass = "chip--success";
-            }
-            else if (request.Status == ApprovalStatus.Rejected)
-            {
-                row.StatusLabel = "Reddedildi";
-                row.ChipClass = "chip--error";
-            }
-            rows.Add(row);
+                StatusLabel = status.Label,
+                ChipClass = status.ChipClass
+            });
         }
         return rows;
     }

@@ -127,6 +127,14 @@ public class AbsenceAndRequestRulesTests
     }
 
     [Fact]
+    public void Request_status_has_label_and_chip_colour()
+    {
+        Assert.Equal(("Bekliyor", "chip--warning"), LeaveRules.StatusChip(ApprovalStatus.Pending));
+        Assert.Equal(("Onaylandı", "chip--success"), LeaveRules.StatusChip(ApprovalStatus.Approved));
+        Assert.Equal(("Reddedildi", "chip--error"), LeaveRules.StatusChip(ApprovalStatus.Rejected));
+    }
+
+    [Fact]
     public void Overlapping_active_request_is_rejected_but_rejected_one_is_ignored()
     {
         var existing = new AbsenceRequest { StartDate = Today.AddDays(1), EndDate = Today.AddDays(3), Status = ApprovalStatus.Pending };

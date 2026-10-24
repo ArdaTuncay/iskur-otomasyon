@@ -21,6 +21,14 @@ public static class LeaveRules
         return "izin";
     }
 
+    // Talep durumunun ekrandaki adı ve çip rengi (öğrencinin Taleplerim listesi ve personelin İzin talepleri sayfası)
+    public static (string Label, string ChipClass) StatusChip(ApprovalStatus status)
+    {
+        if (status == ApprovalStatus.Approved) return ("Onaylandı", "chip--success");
+        if (status == ApprovalStatus.Rejected) return ("Reddedildi", "chip--error");
+        return ("Bekliyor", "chip--warning");
+    }
+
     // planDays: öğrencinin gönderilmiş ya da onaylı planlarındaki günler
     public static decimal Duration(DateOnly start, DateOnly end, List<PlanDay> planDays, List<Holiday> holidays)
     {

@@ -96,6 +96,7 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
      - **Bilgileri düzenle.**
      - **Kişisel bilgileri göster:** T.C./IBAN'ın tam hâli; açılması işlem kaydına yazılır.
      - **Devam kayıtları:** gün gün giriş/çıkış; "Düzelt" ile saat ve neden girilir.
+     - **İzin talepleri:** izin hakkı özeti ve bütün talepler, kararlarıyla (salt okunur; karar Onaylar'da).
      - **Görevler ve notlar:** salt okunur.
      - **Programdan çıkar / yeniden başlat:** bitiş türü Tamamladı, Ayrıldı ya da İlişik kesildi. İlişik kesmede karar gerekçesi zorunludur.
 3. **Kullanıcılar:** bölüm başkanı ve danışman hesabı açılır. Her bölümün tek bölüm başkanı olur.
@@ -128,7 +129,7 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
 
 Yan menü: Öğrenciler, Aylık planlar, Bildirimler, Filtreli raporlar. Yalnız kendi bölümünüzün öğrencilerini görürsünüz.
 
-1. **Öğrenciler:** detay panelinde çalışma günleri, saat, devamsızlık ve izin hakkı görünür. "Danışman ata" ya da "Danışmanı değiştir" ile danışman atanır; danışman geçmişi saklanır. "Devam kayıtları" ve "Görevler ve notlar" salt okunurdur.
+1. **Öğrenciler:** detay panelinde çalışma günleri, saat, devamsızlık ve izin hakkı görünür. "Danışman ata" ya da "Danışmanı değiştir" ile danışman atanır; danışman geçmişi saklanır. "Devam kayıtları", "İzin talepleri" ve "Görevler ve notlar" salt okunurdur.
 2. **Aylık planlar:** bölümünüzdeki öğrencilerin seçilen aydaki plan günleri ve durumları (salt okunur).
 3. **Bildirimler:** danışmanlardan gelen devamsızlık bildirimleri. "Dekanlığa ilet" (not isteğe bağlı; Fakülte Yönetimi'ne e-posta gider) ya da sonuç notuyla "Kapat".
 4. **Filtreli raporlar:** örneğin "Öğrenci bazında yıllık çalışma" ile bölümünüzün yıllık saatlerini karşılaştırın.
@@ -143,7 +144,7 @@ Yan menü: Öğrenciler, Aylık planlar, Bildirimler, Filtreli raporlar. Yalnız
    - Her görevin altında durum (Tamamlandı / Tamamlanmadı) ve değerlendirme notu yazılır. Her değerlendirme tarihiyle saklanır, silinmez.
    - "Değerlendirme notları": öğrenci hakkında tarihli not. Öğrenci notları görmez.
 2. **Devamsızlık bildir** (detay paneli): tarih aralığı ve açıklama. Bildirim bölüm başkanına düşer; durumunu Bildirimler'den izlersiniz.
-3. **Devam kayıtları:** öğrencinin gün gün giriş/çıkışı (salt okunur).
+3. **Devam kayıtları ve İzin talepleri** (detay paneli): öğrencinin gün gün giriş/çıkışı, izin hakkı ve talepleri (salt okunur).
 4. **Filtreli raporlar:** "Danışman bazında öğrenci ve görev" raporunda Görev durumu = Tamamlanmayan seçerek açık görevleri listeleyin.
 
 ## 7. Yedekleme ve geri yükleme

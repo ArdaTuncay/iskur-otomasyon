@@ -59,6 +59,8 @@
     }
     @* Tasarımda yok (gereksinim §8): görevler ve danışman notları; üç personel rolü de açar (yazma yalnız danışmanda) *@
     <a class="text-link" asp-controller="StaffAttendance" asp-action="Index" asp-route-id="@s.Id">Devam kayıtları</a>
+    @* Tasarımda yok (gereksinim §2.1–2.3): izin hakkı ve bütün talepler, salt okunur *@
+    <a class="text-link" asp-controller="StaffStudentRequests" asp-action="Index" asp-route-id="@s.Id">İzin talepleri</a>
     <a class="text-link" asp-controller="StaffTasks" asp-action="Index" asp-route-id="@s.Id">Görevler ve notlar</a>
     @if (Model.IsAdvisorOfSelected)
     {

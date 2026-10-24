@@ -67,7 +67,7 @@ Teslim esaslarındaki beş kullanıcı türü sistemde dört rolle karşılanır
 - Devam kayıtlarını, planlanan ve gerçekleşen saatini, danışmanın verdiği görevleri görür.
 
 **Danışman öğretim elemanı**
-- Kendisine atanmış öğrencilerin çalışma günlerini, saatlerini, devam ve izin durumunu görür.
+- Kendisine atanmış öğrencilerin çalışma günlerini, saatlerini, devam durumunu, izin hakkını ve izin taleplerini görür.
 - Görev atar (başlık, açıklama, atanma ve hedef tarih). Görevi Tamamlandı ya da Tamamlanmadı olarak işaretler, tarihli değerlendirme notu yazar; eski değerlendirmeler silinmez.
 - Öğrencinin gelmediği günleri bölüm başkanına bildirir.
 - Öğrencilerinin aylık planlarını ve raporlarını görür.
@@ -76,7 +76,7 @@ Teslim esaslarındaki beş kullanıcı türü sistemde dört rolle karşılanır
 - Bölümündeki bütün öğrencileri görür.
 - Danışman atar ve değiştirir; önceki atamalar geçmişte kalır.
 - Danışmanlardan gelen devamsızlık bildirimini dekanlığa iletir ya da sonuç notuyla kapatır.
-- Görev, not ve devam kayıtlarını okur. Bölümünün aylık planlarını ve raporlarını alır.
+- Görev, not, devam kayıtlarını ve izin taleplerini okur. Bölümünün aylık planlarını ve raporlarını alır.
 
 **Fakülte Yönetimi (Dekanlık, Fakülte Sekreterliği)**
 - Öğrenciyi ekler; geçici şifre ekranda bir kez gösterilir. Öğrenci bilgilerini düzenler ve birim atar.
@@ -192,6 +192,7 @@ Aşağıdaki görüntüler çalışan uygulamadan örnek veriyle alındı ([ekra
 |---|---|---|
 | Öğrenciler (bölüm başkanı) | Yalnız kendi bölümü; menüde Öğrenciler, Aylık planlar, Bildirimler, Filtreli raporlar | [20](ekranlar/20-bolum-baskani-ogrenciler.png) |
 | Danışman ata | Bölümün danışmanlarından seçim; önceki atama geçmişte kalır | [21](ekranlar/21-bolum-baskani-danisman-ata.png) |
+| İzin talepleri | Öğrencinin izin hakkı özeti ve bütün talepleri; üç personel rolü, salt okunur | [27](ekranlar/27-izin-talepleri.png) |
 | Öğrenciler (danışman) | Yalnız güncel olarak atanmış öğrenciler | [22](ekranlar/22-danisman-ogrenciler.png) |
 | Görevler ve notlar | Görev ver, değerlendir, tarihli not | [23](ekranlar/23-danisman-gorevler-ve-notlar.png) |
 | Devamsızlık bildirimi | Tarih aralığı ve açıklamayla bölüm başkanına bildirim | [24](ekranlar/24-danisman-devamsizlik-bildirimi.png) |
