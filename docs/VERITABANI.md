@@ -1,8 +1,8 @@
 # Veritabanı Tasarımı
 
-Gereksinimlere (`docs/GEREKSINIMLER.md` §9) göre şemanın **son hâli** (G3). SQL Server, EF Core Code First. 20 Ekim 2026'da onaylandı; Bölüm 6'daki bütün migration'lar uygulandı ve şema bu belgeyle aynıdır (kaynak: `Models/`, `Data/AppDbContext.cs`, `Migrations/`).
+Gereksinimlere (`docs/GEREKSINIMLER.md` §9) göre şemanın son hâli. SQL Server, EF Core Code First. Şema bu belgeyle ve `vizesunum/veritabani/sema.sql` ile aynıdır (kaynak: `Models/`, `Data/AppDbContext.cs`, `Migrations/`).
 
-**Özet:** 21 tablo. İlk sürümün 12 tablosundan 3'ü aynen kalır, 2'sine küçük kural eklenir, 6'sı değişir, 1'i (`WorkDaySelections`) kalkar; 10 tablo yeni.
+**Özet:** 21 tablo, 35 yabancı anahtar, 14 benzersiz indeks, 8 migration.
 
 ## 1. Genel kurallar
 
@@ -181,46 +181,44 @@ erDiagram
 
 ## 3. Tablolar
 
-Etiketler: **Aynı** · **Küçük değişiklik** · **Değişir** · **Yeni** · **Kalkar**. Parantezdeki harf, migration'ın geleceği aşamadır (Bölüm 6).
-
 ### 3.1 Kullanıcılar ve öğrenciler
 
-#### Users — Değişir (B)
+#### Users
 Sisteme giriş yapan herkes: öğrenci, Fakülte Yönetimi, bölüm başkanı, danışman.
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|
 | Id | int | Hayır | PK |
-| Role | int (UserRole) | Hayır | Student, Staff, DepartmentHead, Advisor. **Yeni:** son iki değer |
+| Role | int (UserRole) | Hayır | Student, Staff (Fakülte Yönetimi), DepartmentHead, Advisor |
 | LoginNo | nvarchar(20) | Hayır | Öğrenci numarası ya da sicil numarası |
 | PasswordHash | nvarchar(max) | Hayır | `PasswordHasher` çıktısı, açık şifre saklanmaz |
 | FullName | nvarchar(100) | Hayır | Ad soyad |
 | Email | nvarchar(100) | Evet | |
 | Phone | nvarchar(20) | Evet | Öğrencide ilk kayıtta zorunlu |
-| DepartmentId | int | Evet | **Yeni.** FK → Departments. Bölüm başkanı ve danışmanın bölümü (öğrencinin bölümü `Students`'ta) |
+| DepartmentId | int | Evet | FK → Departments. Bölüm başkanı ve danışmanın bölümü (öğrencinin bölümü `Students`'ta) |
 
 Kurallar:
-- Öğrenci numarası öğrenciler arasında, sicil numarası personel (Staff, DepartmentHead, Advisor) arasında benzersizdir; iki filtreli benzersiz indeks. **Değişir:** ilk sürümde (Role, LoginNo) ikilisi benzersizdi. Neden: giriş ekranındaki "Personel" sekmesi artık üç rolü birden kapsıyor.
+- Öğrenci numarası öğrenciler arasında, sicil numarası personel (Staff, DepartmentHead, Advisor) arasında benzersizdir; iki filtreli benzersiz indeks. Neden: giriş ekranındaki "Personel" sekmesi üç rolü birden kapsar.
 - Bir bölümün tek başkanı olur: `DepartmentId` benzersizdir, yalnızca `Role = DepartmentHead` satırlarında.
 
-#### Departments — Küçük değişiklik (B)
+#### Departments
 Bölümler (5 tane).
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|
 | Id | int | Hayır | PK |
-| Name | nvarchar(100) | Hayır | **Yeni kural:** benzersiz |
+| Name | nvarchar(100) | Hayır | Benzersiz |
 
-#### Units — Küçük değişiklik (B)
+#### Units
 Çalışma birimleri (22 tane) ve günlük kontenjanları.
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|
 | Id | int | Hayır | PK |
-| Name | nvarchar(100) | Hayır | **Yeni kural:** benzersiz (kod bunu zaten kontrol ediyor, artık veritabanı da) |
+| Name | nvarchar(100) | Hayır | Benzersiz (kod da kontrol eder) |
 | DailyQuota | int | Hayır | 1–30 |
 
-#### Students — Değişir (B, C)
+#### Students
 Öğrenci profili. Giriş bilgileri bağlı olduğu `Users` satırındadır.
 
 | Alan | Tür | Boş? | Açıklama |
@@ -229,19 +227,19 @@ Bölümler (5 tane).
 | UserId | int | Hayır | FK → Users, benzersiz |
 | DepartmentId | int | Hayır | FK → Departments. Öğrenciyi ekleyen Fakülte Yönetimi seçer, çünkü bölüm başkanının hangi öğrencileri göreceğini bu alan belirler |
 | EducationType | int | Hayır | 1. / 2. Öğretim |
-| NationalId | nvarchar(11) | Evet | **Yeni.** T.C. kimlik no. İlk kayıtta zorunlu; 11 hane ve kontrol haneleri doğrulanır |
-| Iban | nvarchar(26) | Evet | **Yeni.** Boşluksuz "TR" + 24 hane; kontrol hanesi doğrulanır |
-| EnrollmentYear | int | Evet | **Yeni.** Kayıt yılı, ilk kayıtta zorunlu |
-| RegisteredAt | datetime2 | Evet | **Yeni.** Kayıt formunun tamamlandığı an. Boşsa giriş sonrası önce kayıt formu açılır |
+| NationalId | nvarchar(11) | Evet | T.C. kimlik no. İlk kayıtta zorunlu; 11 hane ve kontrol haneleri doğrulanır |
+| Iban | nvarchar(26) | Evet | Boşluksuz "TR" + 24 hane; kontrol hanesi doğrulanır |
+| EnrollmentYear | int | Evet | Kayıt yılı, ilk kayıtta zorunlu |
+| RegisteredAt | datetime2 | Evet | Kayıt formunun tamamlandığı an. Boşsa giriş sonrası önce kayıt formu açılır |
 | NotifyReminder | bit | Hayır | Profil > Bildirimler |
 | NotifyDecision | bit | Hayır | Profil > Bildirimler |
 
 Kurallar:
 - `UserId` benzersiz. `NationalId` benzersiz (boş olmayan satırlarda): aynı kişi iki kez kaydedilemez.
-- **Kalkar (C):** `UnitId`. Güncel birim ve geçmişi `UnitAssignments`'ta durur, iki kaynak birbiriyle çelişmesin. B4'te bu alan boş bırakılabilir hâle gelir (birim kayıttan sonra atanır; 12 dosyayı etkilediği için ayrı adım).
+- Birim sütunu yoktur: güncel birim ve geçmişi `UnitAssignments`'ta durur, iki kaynak birbiriyle çelişmesin.
 - Aktif/pasif için sütun yoktur: öğrencinin açık bir katılım dönemi varsa (`ProgramPeriods.EndDate` boş) aktiftir.
 
-#### ProgramPeriods — Yeni (B)
+#### ProgramPeriods
 Öğrencinin İŞKUR programına katılım dönemleri. Programa yeniden katılan öğrenciye yeni satır açılır, eski satırlar kalır.
 
 | Alan | Tür | Boş? | Açıklama |
@@ -260,7 +258,7 @@ Kurallar:
 - Öğrencinin en fazla bir açık dönemi olur: `StudentId` benzersizdir, yalnızca `EndDate` boş satırlarda.
 - İlişik kesme kararı ayrı bir tabloda tutulmaz. Kararın kaydı şudur: `EndKind` = İlişik kesildi, gerekçe, kaydeden kullanıcı ve an. Neden: karar, katılımı bitiren olaydır; aynı bilgiyi iki yerde tutmamak için.
 
-#### UnitAssignments — Yeni (C)
+#### UnitAssignments
 Öğrencinin çalıştığı birim ve birim geçmişi.
 
 | Alan | Tür | Boş? | Açıklama |
@@ -275,7 +273,7 @@ Kurallar:
 
 Kural: öğrencinin tek güncel birimi olur (`StudentId` benzersiz, `EndDate` boş satırlarda). Birim değişince eski satırın `EndDate`'i dolar, yeni satır açılır.
 
-#### AdvisorAssignments — Yeni (B)
+#### AdvisorAssignments
 Öğrencinin danışmanı ve danışman geçmişi (doküman §9, ilke 3).
 
 | Alan | Tür | Boş? | Açıklama |
@@ -294,7 +292,7 @@ Kurallar:
 
 ### 3.2 Dönem ve takvim
 
-#### Terms — Değişir (C)
+#### Terms
 Akademik dönem (örn. 2026–2027 Güz). Dersler ve tatiller döneme bağlıdır. Aylık plan döneme bağlı değildir: bir ay iki döneme yayılabilir, bir günün hangi ders programına bakılacağı tarihinden bulunur.
 
 | Alan | Tür | Boş? | Açıklama |
@@ -303,12 +301,12 @@ Akademik dönem (örn. 2026–2027 Güz). Dersler ve tatiller döneme bağlıdı
 | Name | nvarchar(50) | Hayır | |
 | StartDate, EndDate | date | Hayır | |
 | IsActive | bit | Hayır | Aynı anda tek aktif dönem (filtreli benzersiz indeks) |
-| MidtermStart, MidtermEnd | date | Evet | **Yeni.** Vize dönemi |
-| FinalStart, FinalEnd | date | Evet | **Yeni.** Final dönemi |
+| MidtermStart, MidtermEnd | date | Evet | Vize dönemi |
+| FinalStart, FinalEnd | date | Evet | Final dönemi |
 
-Sınav günlerinde öğrenci planı boş bırakabilir, yani o haftalarda haftalık en az gün kuralı aranmaz (doküman §4.1, madde 6). Neden `Holidays`'e konmadı: tatil günleri seçilemez ve devamsızlık yazılmaz, sınav günleri ise seçilebilir. Mevcut kod `Holidays`'teki her satırı tatil sayıyor (`WorkDayRules.FindHoliday` ve dört yer daha); sınav dönemini oraya koymak bu kontrolleri bozardı.
+Sınav günlerinde öğrenci planı boş bırakabilir, yani o haftalarda haftalık en az gün kuralı aranmaz (doküman §4.1, madde 6). Neden `Holidays`'e konmadı: tatil günleri seçilemez ve devamsızlık yazılmaz, sınav günleri ise seçilebilir.
 
-#### Lessons — Aynı
+#### Lessons
 Öğrencinin yüklediği haftalık ders programı. Sarı (dersli) günler buradan hesaplanır.
 
 | Alan | Tür | Boş? | Açıklama |
@@ -320,7 +318,7 @@ Sınav günlerinde öğrenci planı boş bırakabilir, yani o haftalarda haftal�
 | StartTime, EndTime | time | Hayır | |
 | Title | nvarchar(100) | Hayır | Ders adı |
 
-#### Holidays — Aynı
+#### Holidays
 Resmî tatil ve muafiyet günleri. Bu günlerde plan yapılamaz, devamsızlık yazılmaz, izin hakkından düşülmez.
 
 | Alan | Tür | Boş? | Açıklama |
@@ -331,27 +329,27 @@ Resmî tatil ve muafiyet günleri. Bu günlerde plan yapılamaz, devamsızlık y
 | StartDate, EndDate | date | Hayır | |
 | Kind | int (HolidayKind) | Hayır | Resmî tatil / Muafiyet |
 
-#### Settings — Aynı yapı, yeni anahtarlar
-Anahtar–değer ayarları (Ayarlar sayfası). Yapı değişmez: `Key` nvarchar(50) PK, `Value` nvarchar(200).
+#### Settings
+Anahtar–değer ayarları (Ayarlar sayfası): `Key` nvarchar(50) PK, `Value` nvarchar(200).
 
 | Anahtar | Varsayılan | Not |
 |---|---|---|
 | MinDaysPerWeek, MaxDaysPerWeek | 1, 3 | Yarım gün 0,5 sayılır |
 | WorkStart, WorkEnd | 09:00, 16:00 | |
-| HalfDaySplit | 12:30 | **Yeni (C).** Öğleden önce / öğleden sonra ayrımı |
-| PlanOpenDay, PlanCloseDay | 15, 25 | **Yeni (C).** Sonraki ayın planı her ayın bu günleri arasında girilir ve düzeltilir |
-| QrRefreshSeconds | 30 | **Değişir (C):** ilk sürümde 60 |
+| HalfDaySplit | 12:30 | Öğleden önce / öğleden sonra ayrımı |
+| PlanOpenDay, PlanCloseDay | 15, 25 | Sonraki ayın planı her ayın bu günleri arasında girilir ve düzeltilir |
+| QrRefreshSeconds | 30 | 15/30/60 seçilebilir |
 | LateToleranceMinutes | 15 | |
-| LeaveAllowanceDays | 10 | **Yeni (D).** İzin hakkı |
-| LeaveWarningDays | 2 | **Yeni (D).** Kalan hak bu sayıya inince uyarı |
-| AbsenceLimitDays, AbsenceWarningDays | 5, 4 (katılım dönemi başına) | **Yeni (D).** Devamsızlık sınırı ve uyarı eşiği |
-| HourlyWage | 100 | **Yeni (H1).** Saatlik ücret, TL (temsili); ödeme listesindeki tutar = çalışma saati × ücret. Migration gerekmez: eksik anahtarı açılışta `SetupSeeder` ekler |
+| LeaveAllowanceDays | 10 | İzin hakkı |
+| LeaveWarningDays | 2 | Kalan hak bu sayıya inince uyarı |
+| AbsenceLimitDays, AbsenceWarningDays | 5, 4 (katılım dönemi başına) | Devamsızlık sınırı ve uyarı eşiği |
+| HourlyWage | 100 | Saatlik ücret, TL (temsili); ödeme listesindeki tutar = çalışma saati × ücret. Migration gerekmez: eksik anahtarı açılışta `SetupSeeder` ekler |
 | EmailNotifications, WorkDayReminders | true, true | |
 | LastReminderDate | (boş) | Sistem yazar |
 
 ### 3.3 Plan ve devam
 
-#### MonthlyPlans — Yeni (C)
+#### MonthlyPlans
 Öğrencinin bir aylık çalışma planı. Onay ay bazındadır.
 
 | Alan | Tür | Boş? | Açıklama |
@@ -372,9 +370,9 @@ Kurallar:
 - (`StudentId`, `Year`, `Month`) benzersizdir: her öğrencinin her ay için tek planı olur, önceki ayların planları ayrı satırlarda kalır.
 - Gönderme, onay, ret ve her değişiklik `AuditLogs`'a yazılır. Önceki ret gerekçeleri de orada kalır.
 - Not plan başına tektir. Neden: doküman tek bir not alanı istiyor; Fakülte Yönetimi tek açıklama okur, hangi günlerin dersli olduğunu `PlanDays` gösterir.
-- Taslak durumu yoktur, plan "Onaya Gönder" ile kaydedilir (ilk sürümdeki gibi).
+- Taslak durumu yoktur, plan "Onaya Gönder" ile kaydedilir.
 
-#### PlanDays — Yeni (C), `WorkDaySelections` yerine
+#### PlanDays
 Plandaki her çalışma günü.
 
 | Alan | Tür | Boş? | Açıklama |
@@ -391,24 +389,24 @@ Kurallar:
 - Kontenjan sayımı için (`UnitId`, `WorkDate`) indeksi.
 - Devam kaydı olan gün plandan çıkarılamaz (`Attendances` FK'si `Restrict`).
 
-#### Attendances — Değişir (C)
+#### Attendances
 QR ile giriş ve çıkış kaydı. Her plan gününe en fazla bir kayıt.
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|
 | Id | int | Hayır | PK |
-| PlanDayId | int | Hayır | **Yeni.** FK → PlanDays, benzersiz |
+| PlanDayId | int | Hayır | FK → PlanDays, benzersiz |
 | CheckInAt | datetime2 | Hayır | Giriş anı |
 | CheckOutAt | datetime2 | Evet | Çıkış anı |
 | IsLate | bit | Hayır | Vardiya başlangıcı + tolerans sonrası giriş |
 | HasLessonConflict | bit | Hayır | Giriş anı bir dersin saatine denk geldi |
-| Hours | decimal(3,1) | Evet | **Yeni.** Çıkışta yazılır: 7 ya da 3,5 |
+| Hours | decimal(3,1) | Evet | Çıkışta yazılır: 7 ya da 3,5 |
 
 Kurallar:
-- **Kalkar:** `StudentId`, `WorkDate`, `UnitId`. Neden: üçü de plan gününde var. Devam kaydı plana doğrudan bağlanır, böylece planlanan ile gerçekleşen karşılaştırılabilir (doküman §6).
+- Öğrenci, tarih ve birim ayrıca tutulmaz, plan gününden okunur. Devam kaydı plana doğrudan bağlıdır, böylece planlanan ile gerçekleşen karşılaştırılabilir (doküman §6).
 - `PlanDayId` benzersiz olduğu için aynı öğrenci aynı aralıkta (gün ya da yarım gün) ikinci kayıt oluşturamaz.
 
-#### AttendanceCorrections — Yeni (D)
+#### AttendanceCorrections
 Yetkilinin devam kaydında yaptığı düzeltmeler (doküman §6: neden ve işlemi yapan kullanıcı).
 
 | Alan | Tür | Boş? | Açıklama |
@@ -426,19 +424,19 @@ Yetkilinin devam kaydında yaptığı düzeltmeler (doküman §6: neden ve işle
 
 ### 3.4 İzin
 
-#### AbsenceRequests — Değişir (D)
+#### AbsenceRequests
 İzin, mazeret ve sağlık raporu talepleri.
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|
 | Id | int | Hayır | PK |
 | StudentId | int | Hayır | FK → Students |
-| Type | int (RequestType) | Hayır | İzin / Mazeret / **Sağlık raporu (yeni)** |
+| Type | int (RequestType) | Hayır | İzin / Mazeret / Sağlık raporu |
 | StartDate, EndDate | date | Hayır | |
-| Reason | nvarchar(200) | Hayır | **Yeni.** İzin gerekçesi |
-| Description | nvarchar(500) | Evet | **Değişir:** artık isteğe bağlı açıklama |
+| Reason | nvarchar(200) | Hayır | İzin gerekçesi |
+| Description | nvarchar(500) | Evet | İsteğe bağlı açıklama |
 | AttachmentPath | nvarchar(260) | Evet | Belge (`App_Data` içinde, wwwroot dışında) |
-| DurationDays | decimal(4,1) | Hayır | **Yeni.** Aralıktaki planlı çalışma günleri (yarım gün 0,5). Gönderimde hesaplanır, onayda yeniden hesaplanıp sabitlenir |
+| DurationDays | decimal(4,1) | Hayır | Aralıktaki planlı çalışma günleri (yarım gün 0,5). Gönderimde hesaplanır, onayda yeniden hesaplanıp sabitlenir |
 | Status | int (ApprovalStatus) | Hayır | Bekliyor / Onaylandı / Reddedildi |
 | CreatedAt | datetime2 | Hayır | Başvuru tarihi |
 | DecidedByUserId | int | Evet | FK → Users: onaylayan |
@@ -452,7 +450,7 @@ Yetkilinin devam kaydında yaptığı düzeltmeler (doküman §6: neden ve işle
 
 ### 3.5 Danışman ve görev
 
-#### StudentTasks — Yeni (E)
+#### StudentTasks
 Danışmanın öğrenciye verdiği görevler.
 
 | Alan | Tür | Boş? | Açıklama |
@@ -469,7 +467,7 @@ Danışmanın öğrenciye verdiği görevler.
 
 Durum için ayrı sütun yoktur: `CompletedAt` hem durumu hem "ne zaman tamamlandı" bilgisini verir (doküman §2.3).
 
-#### TaskUpdates — Yeni (E)
+#### TaskUpdates
 Görevle ilgili her değerlendirme ve durum değişikliği.
 
 | Alan | Tür | Boş? | Açıklama |
@@ -483,7 +481,7 @@ Görevle ilgili her değerlendirme ve durum değişikliği.
 
 Her not ve durum değişikliği yeni bir satırdır; eski değerlendirmeler düzenlenmez, silinmez.
 
-#### StudentNotes — Yeni (E)
+#### StudentNotes
 Danışmanın öğrenci hakkındaki, göreve bağlı olmayan notları. Bölüm başkanı görür.
 
 | Alan | Tür | Boş? | Açıklama |
@@ -494,7 +492,7 @@ Danışmanın öğrenci hakkındaki, göreve bağlı olmayan notları. Bölüm b
 | Text | nvarchar(1000) | Hayır | |
 | CreatedAt | datetime2 | Hayır | |
 
-#### AbsenceReports — Yeni (E)
+#### AbsenceReports
 Danışmanın devamsızlık bildirimi ve izlediği yol: danışman → bölüm başkanı → dekanlık.
 
 | Alan | Tür | Boş? | Açıklama |
@@ -517,37 +515,32 @@ Bölüm başkanının ve dekanlığın "Bildirimler" listesi bu tablodur; ayrı 
 
 ### 3.6 İşlem geçmişi
 
-#### AuditLogs — Değişir (B)
+#### AuditLogs
 "Kim neyi ne zaman yaptı" kaydı.
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|
 | Id | int | Hayır | PK |
 | UserId | int | Evet | FK → Users: işlemi yapan (boşsa sistem) |
-| StudentId | int | Evet | **Yeni.** FK → Students: kaydın ilgili olduğu öğrenci |
+| StudentId | int | Evet | FK → Students: kaydın ilgili olduğu öğrenci |
 | Action | nvarchar(100) | Hayır | |
 | Detail | nvarchar(500) | Evet | |
 | CreatedAt | datetime2 | Hayır | |
 
 (`StudentId`, `CreatedAt`) indeksi. Öğrencinin işlem geçmişi ve "kişisel verisini kim görüntüledi, kim dışa aktardı" listesi buradan çıkar (doküman §11).
 
-### 3.7 Kalkan tablo
-
-#### WorkDaySelections — Kalkar (C)
-Yerine `MonthlyPlans` + `PlanDays` geliyor. Neden: onay artık ay bazında ve günler plana bağlı.
-
 ## 4. Enum değerleri
 
 | Enum | Değerler | Kullanan |
 |---|---|---|
-| UserRole | Student (0), Staff (1), DepartmentHead (2), Advisor (3) | Users.Role. 0 ve 1 değişmez, mevcut kullanıcılar etkilenmez |
+| UserRole | Student (0), Staff (1), DepartmentHead (2), Advisor (3) | Users.Role |
 | EducationType | First (1), Second (2) | Students |
 | ApprovalStatus | Pending, Approved, Rejected | MonthlyPlans, AbsenceRequests |
-| RequestType | Leave, Excuse, HealthReport (yeni) | AbsenceRequests |
+| RequestType | Leave, Excuse, HealthReport | AbsenceRequests |
 | HolidayKind | OfficialHoliday, Exemption | Holidays |
-| WorkShift (yeni) | Full, Morning, Afternoon | PlanDays |
-| ProgramEndKind (yeni) | Completed, Left, Dismissed | ProgramPeriods |
-| ReportStatus (yeni) | AtDepartmentHead, AtDean, Closed | AbsenceReports |
+| WorkShift | Full, Morning, Afternoon | PlanDays |
+| ProgramEndKind | Completed, Left, Dismissed | ProgramPeriods |
+| ReportStatus | AtDepartmentHead, AtDean, Closed | AbsenceReports |
 
 ## 5. Dokümanla eşleşme
 
@@ -581,30 +574,19 @@ Yerine `MonthlyPlans` + `PlanDays` geliyor. Neden: onay artık ay bazında ve g�
 | 7. Mükerrer kayıt engeli | Benzersiz indeksler: öğrenci no, sicil no, T.C., plan (öğrenci+ay), plan günü, devam (plan günü) |
 | 8. Yedekleme ve kurtarma | `yedekle.ps1` (BACKUP … WITH CHECKSUM) ve `geri-yukle.ps1` (asıl veritabanına ya da ayrı bir kopyaya geri yükleme) |
 
-## 6. Aşamalara göre migration'lar
+## 6. Migration'lar
 
-| Aşama | Migration | İçerik |
-|---|---|---|
-| B1 | `RolesAndProfile` (uygulandı) | Users: yeni rol değerleri, DepartmentId, giriş indeksleri; Departments ve Units ad benzersizliği; Students: NationalId, Iban, EnrollmentYear, RegisteredAt; ProgramPeriods; AdvisorAssignments; AuditLogs.StudentId |
-| B4 | `StudentUnitOptional` (uygulandı) | Students.UnitId boş bırakılabilir |
-| C1 | `MonthlyPlans` (uygulandı) | MonthlyPlans, PlanDays, UnitAssignments (Students.UnitId'den kopyalanır), Attendances.PlanDayId, Terms vize/final tarihleri |
-| C2 | `PlanSwitch` (uygulandı) | WorkDaySelections, Students.UnitId ve Attendances'ın eski sütunları (StudentId, UnitId, WorkDate) kalkar; PlanDayId zorunlu ve tekil. Plan gününe bağlanamayan eski girişler silinir |
-| D | `LeaveAllowance` (uygulandı; eski açıklama gerekçeye taşınır, süre plan günlerinden hesaplanır) | AbsenceRequests: Reason, DurationDays, Description isteğe bağlı; AttendanceCorrections |
-| E | `AdvisorTasks` (uygulandı) | StudentTasks, TaskUpdates, StudentNotes, AbsenceReports |
+Şema sekiz migration'la kurulur (`dotnet ef database update`, boş veritabanında sırayla uygulanır). Elle SQL ile şema değiştirilmez.
 
-F ve G aşamalarında şema değişmedi.
+| Migration | İçerik |
+|---|---|
+| `InitialCreate` | İlk sürümün şeması: kullanıcılar, öğrenciler, bölümler, birimler, dönemler, dersler, tatiller, haftalık gün seçimi, devam, talepler, ayarlar, işlem kaydı |
+| `NotificationPreferences` | Öğrencinin e-posta tercihleri (`NotifyReminder`, `NotifyDecision`) |
+| `RolesAndProfile` | Dört rol ve personelin bölümü; kayıt formu alanları (T.C., IBAN, kayıt yılı); `ProgramPeriods`, `AdvisorAssignments`; işlem kaydının öğrenciye bağlanması; ad ve giriş numarası benzersizlikleri |
+| `StudentUnitOptional` | Öğrenci birimsiz eklenebilir (birim sonradan atanır) |
+| `MonthlyPlans` | `MonthlyPlans`, `PlanDays`, `UnitAssignments`; dönemin vize ve final tarihleri |
+| `PlanSwitch` | Devam kaydı plan gününe bağlanır; haftalık gün seçimi tablosu kalkar |
+| `LeaveAllowance` | Talebin gerekçesi ve süresi; `AttendanceCorrections` |
+| `AdvisorTasks` | `StudentTasks`, `TaskUpdates`, `StudentNotes`, `AbsenceReports` |
 
-**Geçiş notları:**
-- **B1 (yapıldı):** mevcut öğrencilere aktif dönemin başından birer açık katılım dönemi açıldı, böylece aktif kaldılar. `RegisteredAt` boş olduğu için B5'ten sonra ilk girişte kayıt formunu dolduracaklar.
-- **C1 (yapıldı):** öğrencilerin mevcut birimi (`Students.UnitId`) migration içinde `UnitAssignments`'a kopyalandı, C2'de sütun kaldırıldı. Bu, şema değil veri kopyalama işidir.
-- **C2 (yapıldı):** ilk sürümün gün seçimleri ve plan gününe bağlanamayan devam kayıtları taşınmadı (sadece örnek veriydi); örnek veri seeder'dan yeniden gelir, `kurulum.ps1` veritabanını sıfırdan kurar.
-- **D1 (yapıldı):** eski taleplerin açıklaması gerekçeye taşındı, süreleri plan günlerinden hesaplandı.
-
-## 7. Verilen kararlar
-
-Aşamalarda sorulan sorular ve cevapları (ayrıntı ve nedenler `docs/PLAN.md` > Kararlar'da):
-
-- **B:** "Kayıt yılı" üniversiteye kayıt yılıdır. Öğrenci profilde telefon, e-posta ve IBAN'ı değiştirir; T.C., ad, numara, bölüm ve kayıt yılı yalnız Fakülte Yönetimi'nde. Pasif öğrenci giriş yapıp geçmişini görür; plan giremez, QR okutamaz, talep gönderemez.
-- **C:** Plan girme günleri ayın 15'i–25'i (Ayarlar). Sonraki ayın planı bu sürede onaylı olsa da düzeltilebilir ve yeniden onaya düşer (`Pending`). Ayın başındaki/sonundaki yarım haftalarda en az gün aranmaz, en fazla günde komşu ayın planı da sayılır; dönem dışındaki günler seçilemez. Birim değişince gönderilmiş planların günleri ve girişler plan anındaki birimde kalır, yeni planlar yeni birime yazılır.
-- **D:** Mazeret izin hakkından düşer, sağlık raporu düşmez. İzin hakkı katılım dönemi başına 10 gün (2 gün kala uyarı), devamsızlık sınırı katılım dönemi başına 5 gün (4. günde uyarı). Sağlık raporunda belge zorunlu değil.
-- **E:** Öğrenci görevlerini ve durumunu görür, danışman notlarını görmez. Fakülte Yönetimi görev ve notları salt okunur görür; yazan yalnız öğrencinin güncel danışmanıdır.
+Kararların nedenleri `docs/PLAN.md` > Kararlar'dadır.

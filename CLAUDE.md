@@ -3,7 +3,7 @@
 ## Proje
 Selçuk Üniversitesi Teknoloji Fakültesi'nde İŞKUR programındaki öğrencilerin kaydı, aylık çalışma planı, QR ile devam takibi, izin hakkı, danışman/görev takibi ve aylık raporları için web uygulaması. Ders projesi (2026–2027 Güz). Tek geliştirici: Arda Tuncay.
 
-- Gereksinimler `docs/GEREKSINIMLER.md`'de (20 Ekim 2026'da geldi, proje buna göre değiştiriliyor). İlk sürümle farkları: `docs/GEREKSINIM-FARK-RAPORU.md`.
+- Gereksinimler `docs/GEREKSINIMLER.md`'de (20 Ekim 2026'da geldi, proje buna göre değiştirildi). Vize teslim esasları: `docs/VIZE-ESASLARI.md`.
 - İlk sürüm (iki rol, haftalık gün seçimi) `v1-haftalik` git etiketinde durur.
 - Kaynaklar çelişirse öncelik: bu dosya ve `docs/PLAN.md` > Kararlar → `docs/GEREKSINIMLER.md` → `design/README.md`. `design/README.md`'deki bazı ekran kuralları (haftalık seçim, dersli günün kilitlenmesi) ilk sürüme aittir.
 
@@ -102,7 +102,7 @@ Proje kökünde çalıştır (proje adı `IskurOtomasyon`, .NET 10).
 - Test: `dotnet test tests/IskurOtomasyon.Tests` (xUnit; kural testleri veritabanı istemez, kurulum ve veri kapsamı testleri LocalDB'de geçici veritabanı açıp siler)
 
 ## Planlar
-- Gereksinimler: `docs/GEREKSINIMLER.md`; ilk sürümle farkları: `docs/GEREKSINIM-FARK-RAPORU.md`
+- Gereksinimler: `docs/GEREKSINIMLER.md`; vize teslim esasları: `docs/VIZE-ESASLARI.md`
 - Aşamalar, kararlar ve veritabanı: `docs/PLAN.md`, şema: `docs/VERITABANI.md`
 - Teslim belgeleri: gereksinim analizi `docs/GEREKSINIM-ANALIZI.md`, kullanım kılavuzu `docs/KULLANIM-KILAVUZU.md`
-- Vize teslim klasörü: `vizesunum/` (vize maddelerine göre belgeler, iş akışı ve ER diyagramları, ekran görüntüleri, şema betiği, sunum senaryosu, `SUNUMDA-DIKKAT.md`)
+- Vize teslim klasörü: `vizesunum/` (vize maddelerine göre belgeler, iş akışı ve ER diyagramları, ekran görüntüleri, şema betiği, sunum senaryosu); sunumu yapanın hazırlık notları `docs/SUNUMDA-DIKKAT.md`

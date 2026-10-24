@@ -3,7 +3,7 @@
 **Teknoloji Fakültesi İŞKUR Öğrenci Çalışma Takip Otomasyonu**
 Selçuk Üniversitesi Teknoloji Fakültesi · 2026–2027 Güz · Arda Tuncay
 
-Bu klasör, "Vizeye Kadar Tamamlanması Gereken Çalışmalar ve Teslim Esasları" belgesinde istenen belge ve dosyaları içerir. Uygulamanın kendisi projenin kök klasöründedir (ASP.NET Core MVC, SQL Server). Buradaki ekran görüntüleri çalışan uygulamadan, örnek test verisiyle alınmıştır.
+Bu klasör, "Vizeye Kadar Tamamlanması Gereken Çalışmalar ve Teslim Esasları" belgesinde ([docs/VIZE-ESASLARI.md](../docs/VIZE-ESASLARI.md)) istenen belge ve dosyaları içerir. Uygulamanın kendisi projenin kök klasöründedir (ASP.NET Core MVC, SQL Server). Buradaki ekran görüntüleri çalışan uygulamadan, örnek test verisiyle alınmıştır.
 
 ## Vize maddeleri ve karşılayan dosyalar
 
@@ -32,7 +32,6 @@ Bu klasör, "Vizeye Kadar Tamamlanması Gereken Çalışmalar ve Teslim Esaslar�
 | `3-durum-raporu.md` | Vize tablosuna göre durum, asgari başarı ölçütü, tamamlanan ve geliştirilmeyen özellikler |
 | `4-final-gelistirme-plani.md` | Vize sonrasında geliştirilecek özellikler ve final dönemi takvimi |
 | `5-sunum-senaryosu.md` | Sunumda adım adım gösterilecekler |
-| `SUNUMDA-DIKKAT.md` | Sunumu yapan için hazırlık notları (sunum sabahı kurulum, şifrelerin yeri, saat ve tarih koşulları) |
 | `diyagramlar/` | İş akışları ve ER diyagramı: PNG görüntüleri ve mermaid kaynakları (`is-akislari.html`, `er-diyagrami.html`, tarayıcıda açılır) |
 | `ekranlar/` | Çalışan uygulamanın ekran görüntüleri; öğrenci ekranları telefon boyutunda |
 | `veritabani/sema.sql` | Veritabanının son şeması (CREATE TABLE, PK, FK, indeksler); `dotnet ef dbcontext script` ile üretildi |

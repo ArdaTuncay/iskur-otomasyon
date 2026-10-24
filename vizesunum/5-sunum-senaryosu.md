@@ -2,7 +2,7 @@
 
 Teknoloji Fakültesi İŞKUR Öğrenci Çalışma Takip Otomasyonu · 2026–2027 Güz · Arda Tuncay
 
-Yaklaşık 15–20 dakikalık gösterim. Her adımda hangi vize maddesinin karşılandığı yazılıdır. Uygulama sunum sabahı `kurulum.ps1` ile örnek veriyle kurulmuş olur. Hazırlık notları: [SUNUMDA-DIKKAT.md](SUNUMDA-DIKKAT.md).
+Yaklaşık 15–20 dakikalık gösterim. Her adımda hangi vize maddesinin karşılandığı yazılıdır. Uygulama sunum sabahı `kurulum.ps1` ile örnek veriyle kurulmuş olur. Hazırlık notları: [docs/SUNUMDA-DIKKAT.md](../docs/SUNUMDA-DIKKAT.md).
 
 **Hesaplar**
 
@@ -59,7 +59,7 @@ Yaklaşık 15–20 dakikalık gösterim. Her adımda hangi vize maddesinin karş
 - Göster:
   1. Çıkış → Öğrenci sekmesi → 121 ve geçici şifre ile giriş. Kayıt formu açılır; başka sayfaya geçilemez.
   2. Önce geçersiz bir T.C. (12345678901) gir; "T.C. kimlik numarası geçersiz." uyarısını göster.
-  3. Sonra geçerli örnek değerlerle (SUNUMDA-DIKKAT.md) tamamla.
+  3. Sonra geçerli örnek değerlerle ([docs/SUNUMDA-DIKKAT.md](../docs/SUNUMDA-DIKKAT.md) > Gösterim için hazır değerler) tamamla.
 - Karşılanan madde: öğrenci kaydı iş akışı, doğrulama.
 
 **8. Aylık çalışma planı oluşturma ve tekrar görüntüleme (2 dk)**

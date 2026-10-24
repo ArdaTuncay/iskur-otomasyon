@@ -1,6 +1,6 @@
 # Teknoloji Fakültesi İŞKUR Otomasyonu — Yazılım Geliştirme Gereksinimleri ve İşleyiş Dokümanı
 
-Kaynak: kullanıcının 20 Ekim 2026'da ilettiği doküman (metin aynen aktarıldı). Mevcut projeyle farkları: `docs/GEREKSINIM-FARK-RAPORU.md`.
+Kaynak: hocanın gönderdiği `iskur.pdf` (20 Ekim 2026; metin aynen aktarıldı). Vize teslim esasları: `docs/VIZE-ESASLARI.md`. Her maddenin nasıl karşılandığı: `docs/GEREKSINIM-ANALIZI.md`.
 
 ## 1. Projenin Amacı
 

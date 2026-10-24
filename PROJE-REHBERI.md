@@ -10,22 +10,7 @@ Sunumda projeyi anlatmak için kısa harita. Her adımdan sonra güncellenir.
 
 ## Aşama durumu
 
-Yeni gereksinimlere göre aşamalar (A–G) `docs/PLAN.md`'de ve hepsi bitti: A analiz, B roller ve profil, C aylık plan, D izin hakkı ve devam, E danışman ve görev, F raporlar ve filtreler, G güvenlik ve teslim. Aşağıdaki tablo ilk sürümün aşamalarıdır (0–6), geçmiş olarak durur.
-
-| Aşama | Kapsam | Durum |
-|---|---|---|
-| 0 · Kurulum | İskelet, git, veritabanı bağlantısı | Bitti |
-| 1 · Temel | Şema + migration, örnek veri, giriş ve roller, iki düzen | Bitti |
-| 2 · Çekirdek | Ana Sayfa, Gün Seçimi, QR giriş/çıkış, Onaylar, QR Ekranı | Bitti (QR telefonla da denendi) |
-| 3 · Yönetim | Genel Bakış, Öğrenciler, Birimler, Ayarlar | Bitti |
-| 4 · Öğrenci tarafı | İzin / Mazeret, Ders Programı, Profil | Bitti |
-| 5 · Raporlar | Puantaj, doluluk, birim grafiği, Excel (CSV) / PDF (yazdır) | Bitti |
-| 6 · Cila | Bildirimler, işlem kayıtları, içe aktarma, hata mesajları, temizlik | Büyük ölçüde bitti (aşağıda kalanlar) |
-
-**Aşama 6'da kalanlar:**
-- **Pasif kalan:** sadece Ayarlar'daki "SMS ile bildirim gönder" (SMS sağlayıcısı yok).
-- **Hata mesajları ve temizlik:** genel gözden geçirme.
-- **Plan dışı:** uygulama internete yayınlanmadı. Yeni dönem oluşturma ekranı yok (tasarımda yok; dönemler seed'den gelir).
+Aşamalar (A–H) ve kararlar `docs/PLAN.md`'de; hepsi bitti. İlk sürümün aşamaları (0–6: iki rol, haftalık gün seçimi) `v1-haftalik` etiketinde durur. Yapılmayanlar (SMS bildirimi, internette yayın, yeni dönem oluşturma ekranı) final planındadır: `vizesunum/4-final-gelistirme-plani.md`.
 
 **Testler:** `tests/IskurOtomasyon.Tests` (xUnit, 158 test). Veritabanı testleri (`SetupSeederTests`, `SampleStudentsSeederTests`, `SampleStaffSeederTests`, `StudentScopeTests`, `ReportDataTests`, `PlanListLoaderTests`) LocalDB'de geçici bir veritabanını gerçek migration'larla kurar ve siler; geri kalanı `Rules/` altındaki kuralları dener, veritabanı gerekmez. Kapsam (G2): hatalı veri (kayıt, öğrenci, personel, talep, ayar, görev, bildirim formları), yetkisiz erişim (her controller'da rol, öğrenci sayfaları yalnız öğrenciye, form gönderen her action'da antiforgery: `AuthorizationTests`; veri kapsamı: `StudentScopeTests`), gün sınırları ve aylık plan (`PlanRulesTests`), izin hakkı ve devamsızlık (`AbsenceAndRequestRulesTests`), QR geçerliliği (`QrTokenTests`: pencere, süre, bozuk/başka anahtarlı kod; `WorkDayRulesTests`: çalışma saati penceresi), rapor doğruluğu (`ReportDataTests`: örnek veride planlanan/gerçekleşen gün ve saat, filtreler, ay sonu dökümünde maskeleme, ödeme listesinde saat × ücret; Aylık planlar listesinde satırlar, durum filtresi ve danışman kapsamı: `PlanListLoaderTests`). Çalıştırma: `dotnet test tests/IskurOtomasyon.Tests`. Ana proje `tests/` klasörünü derlemez (`IskurOtomasyon.csproj` içinde `Compile Remove`). Sayfaların uçtan uca denemeleri her özellikten sonra elle yazılan betiklerle yapıldı.
 
@@ -94,7 +79,7 @@ Yeni gereksinimlere göre aşamalar (A–G) `docs/PLAN.md`'de ve hepsi bitti: A 
 | `wwwroot/js/reports.js` | Raporlar: "PDF olarak indir" düğmesi tarayıcının yazdır penceresini açar (`window.print()`). |
 | `wwwroot/js/qr.js` | Personel QR Ekranı: geri sayım, kodu süre dolmadan yenileme (saat dışında dakikada bir bakar), birim seçimi, tam ekran. |
 | `design/` | Tasarım dosyaları ve kuralları (kod değil, referans). |
-| `docs/` | `PLAN.md`: aşamalar ve kararlar. `GEREKSINIMLER.md`: 20 Ekim'de gelen yeni gereksinim dokümanı (4 rol, aylık plan, izin hakkı, görevler); `GEREKSINIM-FARK-RAPORU.md`: mevcut projeyle farkları, karar soruları ve aşama önerisi. `VERITABANI.md`: yeni sürümün veritabanı şeması (21 tablo, diyagram, migration sırası). |
+| `docs/` | `GEREKSINIMLER.md` ve `VIZE-ESASLARI.md`: hocanın iki belgesi (aynen). `PLAN.md`: aşamalar ve kararlar. Teslim belgeleri: `GEREKSINIM-ANALIZI.md` (her maddenin nasıl karşılandığı), `VERITABANI.md` (21 tablonun alanları, diyagram, migration'lar), `KULLANIM-KILAVUZU.md` (kurulum ve rol rol kullanım). `SUNUMDA-DIKKAT.md`: sunumu yapanın hazırlık notları (hocaya verilmez). |
 | `CLAUDE.md` | Claude Code'un okuduğu proje kuralları. |
 | `kurulum.ps1` | Sıfırdan kurulum (sunum günü sabahı): `appsettings.Production.json` var ve doldurulmuş mu bakar, 5166'daki IskurOtomasyon sürecini durdurur, veritabanını Production ayarlarıyla silip migration'larla kurar, `App_Data`'yı siler, "Sunum bilgileri" yazar (Wi-Fi IP'si, telefon adresi, QR Ekranı adresi `http://<IP>:5166/Staff/Qr`, şifrelerin bulunduğu ayar anahtarları; şifrelerin kendisi yazılmaz) ve uygulamayı Production'da `http://0.0.0.0:5166` ile başlatır. Kurulum verisi açılışta eklenir. Çalıştırma: `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1`. 19 Ekim'de boş veritabanında uçtan uca denendi. |
 
@@ -325,7 +310,7 @@ Tasarımda yok (kullanıcı isteği, onaylanan yerleşim): Filtreli raporlar'dak
 ## Vize teslim klasörü (`vizesunum/`, H5)
 
 Vize teslim esaslarındaki her madde için bir belge; hangi maddenin nerede karşılandığı `vizesunum/README.md`'deki tabloda.
-- **Belgeler:** `1-gereksinim-analizi-ve-sistem-tasarimi.md`, `2-veritabani-tasarimi.md`, `3-durum-raporu.md`, `4-final-gelistirme-plani.md`, `5-sunum-senaryosu.md`. `SUNUMDA-DIKKAT.md` hocaya değil sunumu yapana yöneliktir: kurulum, şifrelerin yeri, tarih ve saat koşulları, hazır değerler, olası sorular.
+- **Belgeler:** `1-gereksinim-analizi-ve-sistem-tasarimi.md`, `2-veritabani-tasarimi.md`, `3-durum-raporu.md`, `4-final-gelistirme-plani.md`, `5-sunum-senaryosu.md`. Sunumu yapanın hazırlık notları (kurulum, şifrelerin yeri, tarih ve saat koşulları, hazır değerler, olası sorular) teslim klasöründe değil, `docs/SUNUMDA-DIKKAT.md`'dedir.
 - **Diyagramlar:** iş akışları ve ER diyagramı mermaid ile `diyagramlar/is-akislari.html` ve `er-diyagrami.html`'de yazılı. ER, `docs/VERITABANI.md`'deki diyagramın aynısıdır. Tarayıcıda açılınca çizilir (mermaid internetten yüklenir). PNG'leri bu sayfalardan alındı.
 - **Ekran görüntüleri (`ekranlar/`, 36 adet):** geçici bir veritabanında kurulum verisiyle (kurulum günü 23 Ekim), çalışan uygulamadan, görünmez (headless) Chrome ile tam sayfa alındı. Öğrenci ekranları telefon boyutunda (390 px). QR ekranının açık hâli için geçici veritabanında çalışma bitiş saati kısa süre uzatılıp geri alındı (görüntü 19:30'da alındı; personel QR ekranı kod açıkken saat yazmaz).
 - **Veritabanı:** `veritabani/sema.sql` son şemadır (`dotnet ef dbcontext script`; migration geçmişini değil, son hâli verir: 21 tablo, 35 FK, 14 benzersiz indeks). `veritabani/ornek-sorgular.sql` sunumda SSMS'te çalıştırılacak sorgulardır; hepsi geçici veritabanında denendi.
@@ -372,13 +357,7 @@ Tasarımda yok (gereksinim §6). Öğrenciler > detay panelindeki "Devam kayıtl
 
 **Geliştirme ortamı:** Personel QR Ekranı'nda QR'ın altında okutma bağlantısı yazı olarak görünür (telefon olmadan denemek için). Sadece `Development` ortamında; canlıda gösterilmez.
 
-**Telefonla deneme (ağda açma) — şimdilik yapılmadı, sırayla ve kendin çalıştırarak:**
-1. PC'nin ağ adresini bul: `ipconfig` (Wi-Fi bağdaştırıcısının IPv4 adresi, örn. `192.168.1.20`).
-2. Uygulamayı tüm ağ arayüzlerinde dinleyecek şekilde çalıştır (proje klasöründe): `$env:ASPNETCORE_ENVIRONMENT = "Development"; dotnet run --no-launch-profile --urls "http://0.0.0.0:5166"`
-3. Windows Güvenlik Duvarı'nda 5166 için gelen bağlantıya izin ver (yönetici PowerShell): `New-NetFirewallRule -DisplayName "Iskur Otomasyon 5166" -Direction Inbound -Protocol TCP -LocalPort 5166 -Action Allow -Profile Public`. Ağ türünü `Get-NetConnectionProfile` gösterir; iPhone hotspot'u genelde "Public" görünür, ağ "Private" ise `-Profile Private` kullan.
-4. PC'de tarayıcıdan **localhost değil, ağ adresiyle** aç: `http://192.168.1.20:5166` (QR içindeki adres istekteki adrese göre yazılır). Personel (`1001`) olarak gir, "QR Ekranı"nda birimi seç.
-5. Telefon aynı Wi-Fi'da olmalı. Telefon kamerasıyla QR'ı okut, öğrenci olarak giriş yap. Öğrencinin bugün o birimde **onaylı** çalışma günü olmalı (Onaylar sayfasından onaylanabilir).
-6. İş bitince kuralı kaldır: `Remove-NetFirewallRule -DisplayName "Iskur Otomasyon 5166"`.
+**Telefonla deneme:** `kurulum.ps1` uygulamayı ağa açık başlatır ve telefonun açacağı adresi yazar; telefon ve bilgisayar aynı ağda olmalıdır. Windows Güvenlik Duvarı telefonu engellerse (yönetici PowerShell): `New-NetFirewallRule -DisplayName "Iskur Otomasyon 5166" -Direction Inbound -Protocol TCP -LocalPort 5166 -Action Allow -Profile Public` (ağ "Private" ise `-Profile Private`); iş bitince `Remove-NetFirewallRule -DisplayName "Iskur Otomasyon 5166"`.
 
 ## E-posta bildirimleri
 
@@ -414,31 +393,7 @@ Hangi sayfanın hangi düzeni kullandığını `Views/Student/_ViewStart.cshtml`
 
 ## Tablolar
 
-| Tablo | Tek satırlık özet |
-|---|---|
-| `Users` | Giriş yapan herkes: numara, hash'li şifre, ad, rol (öğrenci, Fakülte Yönetimi, bölüm başkanı, danışman); bölüm başkanı ve danışmanın bölümü. Öğrenci numarası öğrenciler arasında, sicil numarası personel arasında benzersiz; bir bölümün tek başkanı olur. |
-| `Departments` | 5 bölüm (ad benzersiz). |
-| `Units` | 22 çalışma birimi ve günlük kontenjanı (ad benzersiz). |
-| `Terms` | Dönemler (örn. 2026–2027 Güz); aynı anda tek aktif dönem. |
-| `Students` | Öğrenci profili: bölüm, öğretim türü, birim; ilk girişteki kayıt formunun alanları (T.C. benzersiz, IBAN, kayıt yılı, formun tamamlandığı an); bir `User`'a bağlı. |
-| `ProgramPeriods` | Öğrencinin programa katılım dönemleri (başlangıç, bitiş, bitişin türü ve gerekçesi). Bitişi boş dönem açıktır, öğrenci aktiftir; öğrencinin en fazla bir açık dönemi olur. |
-| `AdvisorAssignments` | Öğrencinin danışmanı ve danışman geçmişi (başlangıç–bitiş); bitişi boş satır güncel danışmandır. Ekranı B3'te. |
-| `Lessons` | Öğrencinin haftalık dersleri (kilitli günler buradan hesaplanır). |
-| `MonthlyPlans` | Öğrencinin aylık planı (yıl, ay, durum, öğrenci açıklaması, karar, ret gerekçesi); öğrenci + ay tekil. |
-| `PlanDays` | Plandaki gün: gerçek tarih, vardiya (tam / öğleden önce / öğleden sonra), plan anındaki birim, dersle çakışma. |
-| `UnitAssignments` | Öğrencinin birim geçmişi; bitişi boş satır güncel birim. |
-| `Attendances` | Günlük QR giriş/çıkış kaydı; geç mi, ders çakışması var mı. |
-| `AbsenceRequests` | İzin, mazeret ya da sağlık raporu talebi: tarih aralığı, gerekçe, isteğe bağlı açıklama, süre (planlı gün, yarım 0,5), onay durumu. |
-| `StudentTasks` | Danışmanın verdiği görev: başlık, açıklama, atanma ve hedef tarihi, tamamlanma tarihi (doluysa Tamamlandı). |
-| `TaskUpdates` | Göreve her değerlendirme ve durum değişikliği yeni satır (yazan, durum, not, tarih); silinmez. |
-| `StudentNotes` | Danışmanın öğrenci hakkındaki tarihli notları; öğrenci görmez. |
-| `AbsenceReports` | Danışmanın devamsızlık bildirimi ve yolu (bölüm başkanında → dekanlıkta → kapatıldı), ileten/kapatan, tarihleri ve notları. Bildirimler listesi bu tablodur. |
-| `AttendanceCorrections` | Yetkilinin devam kaydında yaptığı düzeltmeler: eski/yeni giriş-çıkış, neden, düzelten kullanıcı. Satırlar silinmez. |
-| `Holidays` | Tatil ve muafiyet günleri (seçim yapılamaz, devamsızlık yazılmaz). |
-| `Settings` | Anahtar-değer ayarlar (gün sınırları, çalışma saati, yarım gün, plan girme günleri, QR süresi, tolerans, izin hakkı, devamsızlık sınırı ve uyarı eşikleri). |
-| `AuditLogs` | "Kim neyi ne zaman değiştirdi" kaydı (Birimler ve Ayarlar yazar, Ayarlar listeler). Kayıt bir öğrenciye bağlanabilir (`StudentId`): öğrencinin işlem geçmişi ve kişisel verisine erişim listesi için. |
-
-Ek olarak EF'in kendi tuttuğu `__EFMigrationsHistory` tablosu var: hangi migration'ların uygulandığını söyler.
+21 tablonun alanları, anahtarları ve ilişki diyagramı `docs/VERITABANI.md`'dedir; vize için özeti `vizesunum/2-veritabani-tasarimi.md`. EF'in kendi tuttuğu `__EFMigrationsHistory` tablosu hangi migration'ların uygulandığını söyler.
 
 ## Demo kullanıcılar
 

@@ -1,6 +1,6 @@
 # Sunumda Dikkat
 
-Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Gösterim sırası [5-sunum-senaryosu.md](5-sunum-senaryosu.md)'de.
+Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Gösterim sırası [vizesunum/5-sunum-senaryosu.md](../vizesunum/5-sunum-senaryosu.md)'de.
 
 ## Sunumdan önce (sunum günü sabahı)
 
