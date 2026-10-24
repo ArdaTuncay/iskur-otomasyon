@@ -12,7 +12,7 @@ Bu klasör, "Vizeye Kadar Tamamlanması Gereken Çalışmalar ve Teslim Esaslar�
 | 1. Sistemin amacı ve kapsamı | [1-gereksinim-analizi-ve-sistem-tasarimi.md](1-gereksinim-analizi-ve-sistem-tasarimi.md) · 1.1, 1.2 |
 | 1. Kullanıcı rolleri ve her rolün işlemleri | aynı belge · 1.3, 1.4 |
 | 1. Öğrenci kaydı, aylık plan, danışman ataması, izin, devam ve raporlama iş akışları | aynı belge · 1.5 ve [diyagramlar/](diyagramlar/) (`akis-1` … `akis-6`) |
-| 1. Temel ekranlar ve ekran taslakları | aynı belge · 1.6 ve [ekranlar/](ekranlar/) (36 ekran görüntüsü) |
+| 1. Temel ekranlar ve ekran taslakları | aynı belge · 1.6 ve [ekranlar/](ekranlar/) (38 ekran görüntüsü) |
 | 1. Vize sonrasında geliştirilecek özellikler | aynı belge · 1.7 ve [4-final-gelistirme-plani.md](4-final-gelistirme-plani.md) |
 | 2. Tablolar, alanlar, ilişkiler, birincil ve yabancı anahtarlar | [2-veritabani-tasarimi.md](2-veritabani-tasarimi.md) · 2.3–2.5 ve [veritabani/sema.sql](veritabani/sema.sql) |
 | 2. ER diyagramı | [diyagramlar/er-iliskiler.png](diyagramlar/er-iliskiler.png), [diyagramlar/er-tablolar.png](diyagramlar/er-tablolar.png) |
@@ -43,7 +43,7 @@ Proje kökünde (Windows, .NET 10, SQL Server LocalDB):
 
 - Sunum kurulumu: `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1`. Bu komut sunum veritabanını sıfırdan kurar ve örnek veriyi ekler. Ardından uygulamayı `http://0.0.0.0:5166` adresinde başlatır ve telefon için adresi ekrana yazar.
 - Geliştirme: `dotnet run --launch-profile http` → http://localhost:5166
-- Testler: `dotnet test tests/IskurOtomasyon.Tests` (158 otomatik test)
+- Testler: `dotnet test tests/IskurOtomasyon.Tests` (164 otomatik test)
 
 Daha ayrıntılı belgeler projenin `docs/` klasöründedir:
 - [GEREKSINIM-ANALIZI.md](../docs/GEREKSINIM-ANALIZI.md): gereksinimin her maddesinin nasıl karşılandığı,

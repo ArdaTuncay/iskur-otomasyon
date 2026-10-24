@@ -4,7 +4,7 @@ Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Göst
 
 ## Sunumdan önce (sunum günü sabahı)
 
-1. **Testleri kurulumdan önce çalıştır (isteğe bağlı).** `dotnet test tests/IskurOtomasyon.Tests` komutu 158 testi yaklaşık 20 saniyede çalıştırır. Uygulama çalışırken test çalıştırılırsa derleme, kilitli DLL yüzünden hata verir; bu yüzden önce testler, sonra kurulum.
+1. **Testleri kurulumdan önce çalıştır (isteğe bağlı).** `dotnet test tests/IskurOtomasyon.Tests` komutu 164 testi yaklaşık 20 saniyede çalıştırır. Uygulama çalışırken test çalıştırılırsa derleme, kilitli DLL yüzünden hata verir; bu yüzden önce testler, sonra kurulum.
 2. **Kurulumu sunum günü yap:** `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1`
    - Sunum veritabanını (`IskurOtomasyon`) silip 20 örnek öğrenciyle yeniden kurar ve `App_Data`'yı temizler.
    - Uygulamayı Production'da `http://0.0.0.0:5166` ile başlatır; telefon adresini ve şifrelerin bulunduğu ayar anahtarlarını ekrana yazar.

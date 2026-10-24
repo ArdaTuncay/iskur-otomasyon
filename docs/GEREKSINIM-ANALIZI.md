@@ -171,9 +171,9 @@ Uygulama:
 
 ## 11. Testler (§12, madde 9)
 
-158 otomatik test vardır (`tests/IskurOtomasyon.Tests`, xUnit):
+164 otomatik test vardır (`tests/IskurOtomasyon.Tests`, xUnit):
 
-- hatalı veri (kayıt, öğrenci, personel, talep, ayar, görev ve bildirim formları),
+- hatalı veri (kayıt, öğrenci, personel, bölüm, talep, ayar, görev ve bildirim formları),
 - yetkisiz erişim (rol, antiforgery, veri kapsamı),
 - çalışma günü sınırları ve aylık plan kuralları,
 - izin hakkı ve devamsızlık hesabı,
@@ -183,7 +183,23 @@ Uygulama:
 
 Veritabanı testleri LocalDB'de geçici bir veritabanını gerçek migration'larla kurup siler. Her özellik ayrıca yerelde uçtan uca betiklerle denendi.
 
-## 12. Bilinen sınırlar
+## 12. Gereksinim dışı eklemeler
+
+Gereksinimde istenmeyen ama sistemi kullanışlı kılan özellikler. Hiçbiri gereksinimle çelişmez; bir kısmı ilk tasarımdan, bir kısmı kullanıcı isteğinden gelir.
+
+- **Ödeme listesi:** yalnız ad soyad, T.C., IBAN, çalışma saati ve ödenecek tutar (saat × Ayarlar'daki saatlik ücret).
+- **Aylık planlar sayfası:** seçilen ayda bütün öğrencilerin plan günleri tek tabloda; plan girmeyen öğrenci "Plan yok".
+- **Birim kontenjanı:** her birimin günlük kontenjanı; dolan gün takvimde seçilemez.
+- **Öğrenim türü** (1. / 2. öğretim) ve öğrencinin **ders programı:** program CSV ile yüklenir, dersli gün takvimde kendiliğinden sarı olur (gereksinim öğrenci beyanını yeterli sayıyor).
+- **Doğrulama:** T.C. kimlik no ve IBAN kontrol haneleriyle denetlenir.
+- **Hesap işlemleri:** "Şifremi unuttum" (30 dakika geçerli, tek kullanımlık bağlantı), şifre değiştirme, giriş deneme sınırı.
+- **E-posta:** onay sonucu bildirimi ve bir gün önceden çalışma günü hatırlatması.
+- **Aylık özet raporu:** bu ayın sayıları, puantaj, haftalık doluluk ve en kalabalık birimler; yazdırarak PDF.
+- **Devam işaretleri:** geç giriş ve ders saatine denk gelen giriş.
+- **Onaylar'da "Geri al":** bugün verilen karar geri alınabilir.
+- **Tek komutla kurulum** (`kurulum.ps1`): sunum veritabanını örnek veriyle kurar, telefonun açacağı adresi yazar.
+
+## 13. Bilinen sınırlar
 
 - Fakülte Yönetimi öğrencinin planını kendisi değiştiremez; onaylar ya da gerekçeyle reddeder, düzeltmeyi öğrenci yapar.
 - Öğrencinin geçmiş aylardaki planları korunur ve raporlarda görünür. Öğrencinin kendi ekranlarında ise bu ay ile gelecek ayın planı ve güncel katılım dönemindeki son 40 plan günü listelenir.

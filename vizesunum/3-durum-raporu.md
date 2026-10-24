@@ -100,8 +100,8 @@ Uygulama 20 örnek öğrenci, bir bölüm başkanı ve bir danışmanla kurulur.
 
 ## 3.7 Testler
 
-`tests/IskurOtomasyon.Tests` içinde 158 otomatik test (xUnit) vardır. Kapsadıkları:
-- hatalı veri: kayıt, öğrenci, personel, talep, ayar, görev ve bildirim formları,
+`tests/IskurOtomasyon.Tests` içinde 164 otomatik test (xUnit) vardır. Kapsadıkları:
+- hatalı veri: kayıt, öğrenci, personel, bölüm, talep, ayar, görev ve bildirim formları,
 - yetkisiz erişim: her sayfanın rol kısıtı, form koruması, veri kapsamı,
 - haftalık gün sınırları ve aylık plan kuralları,
 - izin hakkı ve devamsızlık hesabı,

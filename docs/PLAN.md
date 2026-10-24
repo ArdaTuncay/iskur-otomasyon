@@ -62,6 +62,7 @@ Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtrele
 3. H3 · Vize hazırlığı: Öğrenciler'e danışman filtresi (vize metni "bölüm ve danışman gibi kriterlere göre öğrenci filtreleme" istiyor): bitti.
 4. H4 · Örnek veri 20 öğrenci (kullanıcı isteği): 101–120, hepsinin kayıt formu dolu, şifreleri aynı; geçen ay ve bu ay onaylı planlar, bekleyen/reddedilen plan, plan girmeyen, devamsız ve geç gelen öğrenci (`SampleRoster`, `SampleWorkPlans`): bitti.
 5. H5 · Vize teslim klasörü `vizesunum/`: gereksinim analizi ve sistem tasarımı (iş akışları), veritabanı tasarımı (ER, şema betiği, örnek sorgular), durum raporu, final planı, sunum senaryosu, ekran görüntüleri, sunumda dikkat notları: bitti.
+6. H6 · Gereksinim karşılaştırması (24 Ekim): belgeler ve kod hocanın iki belgesiyle (`GEREKSINIMLER.md`, `VIZE-ESASLARI.md`) karşılaştırıldı. Eklenenler: profilde danışman (§3), Bölümler sayfası (§2.1), öğrencinin izin talepleri sayfası (§2.1–2.3). Belgeler sadeleşti: eski fark raporu kaldırıldı, veritabanı belgesindeki değişiklik etiketleri çıktı, sunum notları `docs/`'a taşındı: bitti.
 
 ## Kararlar
 
@@ -85,6 +86,9 @@ Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtrele
 | Devamsızlık sınırı | Ayarlar'da parametre; varsayılan katılım dönemi başına 5 gün, 4. günde uyarı (Aşama D'de verildi) | Doküman sınırları mevzuata göre yetkili birimin kesinleştireceğini söylüyor |
 | Ödeme listesi (23 Ekim) | Ayrı rapor, yalnız beş sütun (ad soyad, T.C., IBAN, çalışma saati, ödenecek tutar); ay sonu dökümü değişmez | Gereksinim §2.1 dökümde en az on alan istiyor; ödeme için yalnız beş sütun istendi |
 | Ödenecek tutar (23 Ekim) | Gerçekleşen saat × saatlik ücret; ücret Ayarlar'da, varsayılan 100 TL (temsili) | Kesin ödeme kuralı henüz yok; ücret Ayarlar'da durunca değişiklik kod gerektirmez |
+| Bölümler (24 Ekim) | Fakülte Yönetimi ekler ve adını düzeltir; silme yok | Gereksinim §2.1 bölüm kayıtlarını yönetmeyi istiyor; öğrenci ve personel bölüme bağlı olduğu için silme geçmişi bozar |
+| İzin talepleri sayfası (24 Ekim) | Öğrenci başına, üç personel rolünde kendi kapsamıyla, salt okunur; belgeyi yalnız Fakülte Yönetimi açar | Gereksinim §2.2 ve §2.3 bölüm başkanı ve danışmanın izin taleplerini görmesini istiyor; karar yine Onaylar'da |
+| Takvimde gri (24 Ekim) | Dönem dışı ve geçmiş gün | Gereksinimde gri "henüz belirlenmemiş gün"; uygun ama seçilmemiş gün gereksinimde zaten yeşil |
 | Aylık planlar listesi (23 Ekim) | Ayrı sayfa, üç personel rolünde kendi kapsamıyla; salt okunur | Onaylar yalnız bekleyen ve bugün karar verilen planları gösteriyor; gereksinim §2.2 ve §2.3 bölüm başkanı ve danışmanın da çalışma günlerini görmesini istiyor |
 
 İlk sürümden değişmeden kalan kararlar: devamsızlık tabloda tutulmaz, hesaplanır; kontenjana bekleyen ve onaylı kayıtlar sayılır; QR değeri imzalı ve zamanlıdır (tablo yok); şifre en az 4 karakter.
