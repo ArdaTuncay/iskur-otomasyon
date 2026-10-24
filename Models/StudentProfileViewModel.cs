@@ -8,6 +8,7 @@ public class StudentProfileViewModel
     public string StudentNo { get; set; } = "";
     public string Department { get; set; } = "";
     public string Unit { get; set; } = "";
+    public string Advisor { get; set; } = "";         // güncel danışman ya da "Atanmadı"
     public string EducationType { get; set; } = "";   // "1. Öğretim" ya da "2. Öğretim"
     public string TermName { get; set; } = "";
     public string WorkHours { get; set; } = "";       // "09:00–16:00"

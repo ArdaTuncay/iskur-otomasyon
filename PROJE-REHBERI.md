@@ -210,7 +210,7 @@ Tasarımda yok (gereksinim §2.4); Profil'deki "Görevlerim" bağlantısıyla a�
 ## Öğrenci Profil (`/Student/Profile`)
 
 - Üstte baş harfler, ad soyad ve "Öğrenci no". Baş harf ve ilk ad hesabı `User` sınıfında (`Initials`, `FirstName`), Ana Sayfa da aynısını kullanır.
-- Bilgi satırları: Bölüm, Çalıştığı birim, Öğrenim türü, Dönem (aktif dönem), Çalışma saati (Settings'ten), Seçili günler (bu haftanın **onaylı** günleri, yoksa "Henüz seçili gün yok").
+- Bilgi satırları: Bölüm, Çalıştığı birim, Danışman (güncel danışman, yoksa "Atanmadı"; tasarımda yok, gereksinim §3), Öğrenim türü, Dönem (aktif dönem), Çalışma saati (Settings'ten), Seçili günler (bu haftanın **onaylı** günleri, yoksa "Henüz seçili gün yok").
 - "Ders programım" `/Student/Schedule`'a, "İzin / mazeret taleplerim" `/Student/Requests`'e gider.
 - **Bildirimler:** "Çalışma günü hatırlatması" ve "Onay sonucu bildirimi" öğrencinin kendi tercihidir (`Students.NotifyReminder`, `NotifyDecision`, varsayılan açık). Anahtar gizli bir onay kutusudur; değişince form kendiliğinden gönderilir (`profile.js`), ayrı "Kaydet" düğmesi yok. Mail gitmesi için Ayarlar'daki genel anahtarların da açık olması gerekir.
 - "Çıkış Yap": kırmızı çerçeveli düğme, ortak çıkış formu.

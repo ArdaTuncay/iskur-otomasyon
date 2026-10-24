@@ -39,6 +39,10 @@ public class StudentProfileController : Controller
         var weekApproved = await PlanDayQueries.ApprovedThisWeekAsync(_db, monday);
         var daysText = StudentDetailLoader.WorkDaysText(weekApproved, student.Id);
         var unit = await CurrentUnit.ForStudentAsync(_db, student.Id);
+        var advisor = await _db.AdvisorAssignments
+            .Where(a => a.StudentId == student.Id && a.EndDate == null)   // bitişi boş atama = güncel danışman
+            .Select(a => a.AdvisorUser.FullName)
+            .FirstOrDefaultAsync();
 
         var model = new StudentProfileViewModel
         {
@@ -47,6 +51,7 @@ public class StudentProfileController : Controller
             StudentNo = student.User.LoginNo,
             Department = student.Department.Name,
             Unit = unit?.Name ?? "Atanmadı",
+            Advisor = advisor ?? "Atanmadı",
             EducationType = student.EducationType == EducationType.First ? "1. Öğretim" : "2. Öğretim",
             TermName = term?.Name ?? "",
             WorkHours = $"{rules.WorkStart:HH:mm}–{rules.WorkEnd:HH:mm}",
