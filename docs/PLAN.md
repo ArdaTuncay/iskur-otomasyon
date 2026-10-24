@@ -55,8 +55,6 @@ Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtrele
 2. G2 · Testler: hatalı veri, yetkisiz erişim, gün sınırları, izin hesabı, QR geçerliliği, rapor doğruluğu: bitti (150 test).
 3. G3 · Belgeler: gereksinim analizi (`docs/GEREKSINIM-ANALIZI.md`), veritabanı şemasının son hâli (`docs/VERITABANI.md`), kullanım kılavuzu (`docs/KULLANIM-KILAVUZU.md`); gereksinim karşılaştırmasında bulunan iki eksik kapatıldı (bölüm başkanı ve danışman devam kayıtlarını okur, öğrenci planlanan/gerçekleşen saatini görür): bitti.
 
-Kişisel veri erişim kaydının tamamlanması, yedekleme ve geri yükleme betiği, testler (hatalı veri, yetkisiz erişim, gün sınırları, izin hesabı, QR geçerliliği, rapor doğruluğu), gereksinim analizi dokümanı, veritabanı şemasının son hâli, kullanım kılavuzu.
-
 **H · Sunum sonrası istekler** (23 Ekim 2026)
 
 1. H1 · Ödeme listesi: Filtreli raporlar'da, yalnız Fakülte Yönetimi; ad soyad, T.C., IBAN, çalışma saati, ödenecek tutar (saat × Ayarlar'daki saatlik ücret). Ekranda maskeli, CSV'de tam, indirme işlem kaydına yazılır. Ay sonu dökümü olduğu gibi kalır: bitti.
@@ -84,7 +82,7 @@ Kişisel veri erişim kaydının tamamlanması, yedekleme ve geri yükleme beti�
 | Dışa aktarma | CSV, yeni paket yok | Doküman "Excel veya CSV" diyor; CSV Excel'de açılır |
 | Kontenjan, öğrenim türü | Kalır | Dokümanla çelişmez, mevcut tasarımda var |
 | Bildirimler | Sistem içi liste + mevcut e-posta | Doküman bildirim ekranı istiyor; e-posta altyapısı hazır |
-| Devamsızlık sınırı | Ayarlar'da parametre; varsayılanı Aşama D'de belirlenecek | Doküman sınırları mevzuata göre yetkili birimin kesinleştireceğini söylüyor |
+| Devamsızlık sınırı | Ayarlar'da parametre; varsayılan katılım dönemi başına 5 gün, 4. günde uyarı (Aşama D'de verildi) | Doküman sınırları mevzuata göre yetkili birimin kesinleştireceğini söylüyor |
 | Ödeme listesi (23 Ekim) | Ayrı rapor, yalnız beş sütun (ad soyad, T.C., IBAN, çalışma saati, ödenecek tutar); ay sonu dökümü değişmez | Gereksinim §2.1 dökümde en az on alan istiyor; ödeme için yalnız beş sütun istendi |
 | Ödenecek tutar (23 Ekim) | Gerçekleşen saat × saatlik ücret; ücret Ayarlar'da, varsayılan 100 TL (temsili) | Kesin ödeme kuralı henüz yok; ücret Ayarlar'da durunca değişiklik kod gerektirmez |
 | Aylık planlar listesi (23 Ekim) | Ayrı sayfa, üç personel rolünde kendi kapsamıyla; salt okunur | Onaylar yalnız bekleyen ve bugün karar verilen planları gösteriyor; gereksinim §2.2 ve §2.3 bölüm başkanı ve danışmanın da çalışma günlerini görmesini istiyor |

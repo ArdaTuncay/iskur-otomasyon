@@ -63,7 +63,7 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 - Tam gün 09:00–16:00 (7 saat). Yarım gün: öğleden önce 09:00–12:30, öğleden sonra 12:30–16:00 (3,5 saat). Saatler Ayarlar'dan.
 - Resmî tatil seçilemez. Birimin günlük kontenjanı dolan gün seçilemez (gönderilmiş ve onaylı planlar sayılır).
 - Dersi çalışma saatiyle çakışan gün kilitli değildir: sarı görünür, öğrenci not yazmadan seçemez. Dersler öğrencinin yüklediği ders programından gelir.
-- Takvim renkleri: yeşil uygun/seçili, kırmızı tatil/uygun değil, sarı dersli/not gerekli, gri belirlenmemiş. Rengin yanında metin ya da simge de olur.
+- Takvim renkleri: yeşil uygun/seçili, kırmızı tatil/uygun değil, sarı dersli/not gerekli, gri dönem dışı ya da geçmiş (bu plan için belirlenmeyen gün). Rengin yanında metin ya da simge de olur.
 - Onay ay bazındadır: Fakülte Yönetimi planın tamamını onaylar ya da gerekçeyle reddeder, öğrenci düzeltip yeniden gönderir. Planın durumu ve değişiklik tarihleri saklanır.
 - Tarihler hafta/gün olarak değil, **gerçek tarih** olarak saklanır.
 - Personel, öğrencilerin aylık planlarını Aylık planlar listesinde görür (kendi kapsamında, salt okunur).
@@ -74,7 +74,7 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 - Yetkilinin yaptığı düzeltme, nedeni ve düzelten kullanıcıyla saklanır.
 
 **İzin ve devamsızlık**
-- Türler: izin, mazeret, sağlık raporu (liste Aşama D'de kesinleşir). Durum: Bekliyor / Onaylandı / Reddedildi; kararı Fakülte Yönetimi verir.
+- Türler: izin, mazeret, sağlık raporu. Durum: Bekliyor / Onaylandı / Reddedildi; kararı Fakülte Yönetimi verir.
 - İzin hakkı Ayarlar'da (varsayılan 10 gün). Haktan izin aralığındaki planlı çalışma günleri düşer (yarım gün 0,5); tatil ve plansız gün düşmez. Sağlık raporu haktan düşmez, ayrı gösterilir.
 - Devamsızlık tabloda tutulmaz, hesaplanır: onaylı planlı gün, giriş yok, tatil ya da onaylı izin değil.
 - İzin hakkına ya da devamsızlık sınırına yaklaşan/aşan öğrenci uyarıyla gösterilir (eşikler Ayarlar'da). Sistem yalnızca uyarır; ilişik kesme kararını Fakülte Yönetimi verir ve kaydeder.
@@ -95,7 +95,7 @@ Proje kökünde çalıştır (proje adı `IskurOtomasyon`, .NET 10).
 - Çalıştır: `dotnet run --launch-profile http` → http://localhost:5166
 - Yerel ayar: `appsettings.Development.example.json` dosyasını `appsettings.Development.json` olarak kopyala (bağlantı dizesi LocalDB için hazır, dosya .gitignore'da).
 - Production (demo/sunum) ayarı: `appsettings.Production.example.json` → `appsettings.Production.json` (gitignore'da); `BURAYA-...` yer tutucularını doldur (QR anahtarı, personel ve örnek öğrenci şifreleri en az 4 karakter). Production'da ağa açık çalıştırma: `$env:ASPNETCORE_ENVIRONMENT = "Production"; dotnet run --no-launch-profile --urls "http://0.0.0.0:5166"`
-- Migration ekle: `dotnet ef migrations add <Ad>` (dotnet-ef aracı migration adımında projeye yerel araç olarak eklenecek)
+- Migration ekle: `dotnet ef migrations add <Ad>` (dotnet-ef projeye yerel araç olarak ekli: `dotnet-tools.json`)
 - Veritabanını güncelle: `dotnet ef database update`
 - Sıfırdan kurulum (sunum günü sabahı; örnek öğrencinin "bugün" onaylı günü kurulum gününe göre hesaplanır): `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1` (uygulamayı durdurur, veritabanını Production ayarlarıyla silip kurar, App_Data'yı temizler, telefon adreslerini yazar, uygulamayı Production'da `http://0.0.0.0:5166` ile başlatır). Kurulum verisi açılışta `SetupSeeder` / `SampleStudentsSeeder` ile eklenir.
 - Yedek: `powershell -ExecutionPolicy Bypass -File .\yedekle.ps1 [-Ortam Development]` → `yedekler\<veritabanı>-<tarih>.bak` (gitignore'da, App_Data dışında). Geri yükleme: `.\geri-yukle.ps1 -Yedek <dosya> [-Ortam Development] [-Hedef YeniAd]` (hedef verilmezse asıl veritabanının üzerine yazar, EVET onayı ister).

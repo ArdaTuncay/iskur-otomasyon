@@ -151,6 +151,7 @@ Uygulama:
 | Plan onayı | Ay bazında tek onay; ret gerekçesi zorunlu |
 | Yarım gün | 0,5 gün ve 3,5 saat; kontenjanda 1 yer tutar |
 | Dersli gün | Kilitli değil; sarı görünür, not zorunlu |
+| Takvim renkleri | Gereksinimdeki dört renk kullanılır. Gri, bu plan için durumu belirlenmeyen gündür: dönem dışı ve geçmiş günler. Uygun ama seçilmemiş gün gereksinimdeki gibi yeşildir ("Uygun"), seçilen gün yeşil ve vardiyasıyla görünür |
 | İzin hakkı | Katılım dönemi başına 10 gün; mazeret düşer, sağlık raporu düşmez |
 | Devamsızlık sınırı | Katılım dönemi başına 5 gün; uyarı 4. günde |
 | Kişisel veri | T.C. ve IBAN'ın tam hâlini yalnız öğrencinin kendisi ve Fakülte Yönetimi görür; listelerde maskeli. Veritabanında düz metin, erişim kayıtlı |
