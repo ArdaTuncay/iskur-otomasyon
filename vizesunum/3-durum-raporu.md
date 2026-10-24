@@ -24,7 +24,7 @@ Uygulama 20 örnek öğrenci, bir bölüm başkanı ve bir danışmanla kurulur.
 | Planın veritabanına kaydedilmesi ve tekrar görüntülenmesi | Tamamlandı. Plan `MonthlyPlans` ve `PlanDays`'e yazılır. Öğrenci sayfayı yeniden açınca, personel Onaylar ve Aylık planlar'da görür. | [31](ekranlar/31-calisma-plani-bu-ay.png), [08](ekranlar/08-onaylar-aylik-planlar.png), [10](ekranlar/10-aylik-planlar-bu-ay.png) |
 | Öğrenci listesinin yetkili kullanıcı ekranında görüntülenmesi | Tamamlandı. Her rol yalnız kendi kapsamındaki öğrencileri görür. | Öğrenciler ([03](ekranlar/03-ogrenciler.png)) |
 | Bölüm ve danışman gibi kriterlere göre öğrenci filtreleme | Tamamlandı. Öğrenciler'de bölüm, danışman, birim, öğrenim türü ve durum filtresi; Filtreli raporlar'da yıl, ay, bölüm, danışman, öğrenci ve durum. | [04](ekranlar/04-ogrenciler-danisman-filtresi.png), [14](ekranlar/14-filtreli-rapor-ogrenci-aylik.png) |
-| Kayıt ekleme, görüntüleme ve güncelleme | Tamamlandı. Öğrenci, kullanıcı ve birim eklenir ve düzenlenir; plan gönderilir ve düzeltilir; ayarlar ve profil güncellenir. | [05](ekranlar/05-ogrenci-ekle-formu.png), [06](ekranlar/06-kullanicilar.png), [07](ekranlar/07-birimler.png), [19](ekranlar/19-ayarlar.png) |
+| Kayıt ekleme, görüntüleme ve güncelleme | Tamamlandı. Öğrenci, kullanıcı, birim ve bölüm eklenir ve düzenlenir; plan gönderilir ve düzeltilir; ayarlar ve profil güncellenir. | [05](ekranlar/05-ogrenci-ekle-formu.png), [06](ekranlar/06-kullanicilar.png), [07](ekranlar/07-birimler.png), [26](ekranlar/26-bolumler.png), [19](ekranlar/19-ayarlar.png) |
 
 ## 3.3 Vize özellik tablosuna göre durum
 
@@ -46,6 +46,7 @@ Uygulama 20 örnek öğrenci, bir bölüm başkanı ve bir danışmanla kurulur.
   - Öğrenci ekleme (geçici şifre); ilk giriş kayıt formu (T.C. ve IBAN kontrol hanesi, tekil T.C.).
   - Profil düzenleme, şifre değiştirme, "Şifremi unuttum" (süreli, tek kullanımlık bağlantı).
   - Birim ve danışman atama (tarihli geçmiş).
+  - Personel hesapları, birimler ve bölümler (ekleme ve düzenleme).
   - Katılım dönemi, aktif/pasif durum ve ilişik kesme kararı.
 - **Aylık plan:**
   - Takvim renkleri ve metinleri; tam gün, öğleden önce, öğleden sonra.

@@ -25,7 +25,7 @@ Kişi başına tek rol vardır. Rol ve bölüm her istekte veritabanından okunu
 
 | Rol | Gördüğü öğrenciler | Yapabildikleri |
 |---|---|---|
-| Fakülte Yönetimi (Dekanlık, Fakülte Sekreterliği) | Hepsi | Öğrenci ekler ve düzenler, birim atar. Plan ve izin taleplerini onaylar ya da reddeder. Devam kaydını düzeltir. Ayarları yönetir; personel hesaplarını açar. İlişik kesme kararını kaydeder. Bütün raporları ve ay sonu dökümünü alır. Görev ve notları okur. |
+| Fakülte Yönetimi (Dekanlık, Fakülte Sekreterliği) | Hepsi | Öğrenci ekler ve düzenler, birim atar. Plan ve izin taleplerini onaylar ya da reddeder. Devam kaydını düzeltir. Ayarları yönetir; personel hesaplarını açar, bölüm ekler ve bölüm adını düzeltir. İlişik kesme kararını kaydeder. Bütün raporları ve ay sonu dökümünü alır. Görev ve notları okur. |
 | Bölüm Başkanı | Yalnız kendi bölümü | Danışman atar ve değiştirir. Devamsızlık bildirimini dekanlığa iletir ya da kapatır. Raporları alır. Görev, not ve devam kayıtlarını okur. Kendisi danışmansa danışman yetkileri de vardır. |
 | Danışman | Yalnız güncel olarak kendisine atanmış öğrenciler | Görev atar ve değerlendirir, tarihli not yazar, devamsızlık bildirir. Raporları alır; devam kayıtlarını okur. |
 | Öğrenci | Yalnız kendisi | Kayıt formunu doldurur, profilini düzenler. Aylık plan girer, QR ile giriş/çıkış yapar, izin talep eder. Kendi devam kayıtlarını ve görevlerini görür. |

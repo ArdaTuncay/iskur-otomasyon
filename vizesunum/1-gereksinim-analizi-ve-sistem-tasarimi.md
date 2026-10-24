@@ -82,7 +82,7 @@ Teslim esaslarındaki beş kullanıcı türü sistemde dört rolle karşılanır
 - Öğrenciyi ekler; geçici şifre ekranda bir kez gösterilir. Öğrenci bilgilerini düzenler ve birim atar.
 - Öğrenciyi programdan çıkarır ya da yeniden başlatır. İlişik kesme kararını gerekçesiyle kaydeder.
 - Bölüm başkanı, danışman ve Fakülte Yönetimi hesaplarını açar.
-- Birimleri ve günlük kontenjanlarını yönetir.
+- Birimleri ve günlük kontenjanlarını yönetir; bölüm ekler ve bölüm adını düzeltir.
 - Aylık planları ve izin taleplerini onaylar ya da gerekçeyle reddeder.
 - Birimdeki QR ekranını açar ve devam kaydını nedenini yazarak düzeltir.
 - Bütün öğrencilerin aylık planlarını, raporları, ay sonu dökümünü ve ödeme listesini alır.
@@ -176,6 +176,7 @@ Aşağıdaki görüntüler çalışan uygulamadan örnek veriyle alındı ([ekra
 | Öğrenci ekle / düzenle | Numara, ad, e-posta, bölüm, öğrenim türü; geçici şifre bir kez gösterilir | [05](ekranlar/05-ogrenci-ekle-formu.png), [25](ekranlar/25-ogrenci-eklendi.png) |
 | Kullanıcılar | Bölüm başkanı, danışman ve Fakülte Yönetimi hesapları | [06-kullanicilar](ekranlar/06-kullanicilar.png) |
 | Birimler | Birimler ve günlük kontenjan | [07-birimler](ekranlar/07-birimler.png) |
+| Bölümler | Bölümler, bölüm başkanları ve aktif öğrenci sayısı; yeni bölüm ve ad düzeltme | [26-bolumler](ekranlar/26-bolumler.png) |
 | Onaylar | Aylık planlar ve izin/mazeret talepleri: onayla, gerekçeyle reddet, bugünün kararını geri al | [08](ekranlar/08-onaylar-aylik-planlar.png), [09](ekranlar/09-onaylar-izin-mazeret.png) |
 | Aylık planlar | Seçilen ayda bütün öğrencilerin plan günleri, durumları, gün ve saat; ay/yıl, bölüm, durum filtreleri | [10](ekranlar/10-aylik-planlar-bu-ay.png), [11](ekranlar/11-aylik-planlar-gelecek-ay.png) |
 | QR Ekranı | Birimde gösterilen, 30 sn'de yenilenen kod; çalışma saati dışında kapalı | [12](ekranlar/12-qr-ekrani.png), [12 saat dışı](ekranlar/12-qr-ekrani-saat-disi.png) |

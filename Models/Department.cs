@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Models;
 
-// Öğrencinin okuduğu bölüm (Bilgisayar Mühendisliği gibi, toplam 5 tane). Aynı adla iki bölüm olamaz.
+// Öğrencinin okuduğu bölüm (Bilgisayar Mühendisliği gibi; kurulumda 5 tane, Bölümler sayfasından eklenir). Aynı adla iki bölüm olamaz.
 [Index(nameof(Name), IsUnique = true)]
 public class Department
 {

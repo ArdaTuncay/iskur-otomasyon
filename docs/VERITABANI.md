@@ -202,7 +202,7 @@ Kurallar:
 - Bir bölümün tek başkanı olur: `DepartmentId` benzersizdir, yalnızca `Role = DepartmentHead` satırlarında.
 
 #### Departments
-Bölümler (5 tane).
+Bölümler (kurulumda 5 tane). Fakülte Yönetimi Bölümler sayfasından ekler ve adını düzeltir; bölüm silinmez.
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|

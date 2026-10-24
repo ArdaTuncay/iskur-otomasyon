@@ -1,0 +1,64 @@
+@model StaffDepartmentsViewModel
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Bölümler";
+}
+
+@* Tasarımda yok (gereksinim §2.1, onaylanan yerleşim): Kullanıcılar sayfasının başlık ve tablosu, Birimler'deki ekleme formu *@
+<div class="students-page">
+    <header class="units-header">
+        <div class="units-header__text">
+            <h1 class="page-title">Bölümler</h1>
+            <p>Öğrencinin bölümü, bölüm başkanının hangi öğrencileri göreceğini belirler.</p>
+        </div>
+        <a class="btn btn--outline units-header__add" asp-controller="StaffDepartments" asp-action="Index" asp-route-add="true" hidden="@Model.FormOpen">Yeni bölüm ekle</a>
+    </header>
+
+    @if (Model.FormOpen)
+    {
+        <form asp-controller="StaffDepartments" asp-action="Save" method="post" class="card unit-add">
+            <h2 class="dashboard-title">@(Model.EditId == null ? "Yeni bölüm" : "Bölüm adını düzelt")</h2>
+            @if (Model.EditId != null)
+            {
+                <input type="hidden" name="id" value="@Model.EditId" />
+            }
+            <div class="settings-pair">
+                <div class="settings-field unit-add__name">
+                    <label for="departmentName">Bölüm adı</label>
+                    <input id="departmentName" type="text" name="name" maxlength="100" value="@Model.FormName" />
+                </div>
+            </div>
+            @if (Model.Error != null)
+            {
+                <div class="form-message form-message--error" role="alert">@Model.Error</div>
+            }
+            <div class="unit-add__actions">
+                <a class="btn btn--outline" asp-controller="StaffDepartments" asp-action="Index">Vazgeç</a>
+                <button type="submit" class="btn">@(Model.EditId == null ? "Bölümü ekle" : "Kaydet")</button>
+            </div>
+        </form>
+    }
+
+    @if (Model.SavedMessage != null)
+    {
+        <div class="form-message form-message--success" role="status">@Model.SavedMessage</div>
+    }
+
+    <section class="card students-table">
+        <table class="data-table">
+            <thead><tr><th>Bölüm</th><th>Bölüm başkanı</th><th>Aktif öğrenci</th><th><span class="visually-hidden">İşlem</span></th></tr></thead>
+            <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    <tr>
+                        <td>@row.Name</td>
+                        <td>@row.Head</td>
+                        <td>@row.ActiveStudents</td>
+                        <td><a class="text-link" asp-controller="StaffDepartments" asp-action="Index" asp-route-edit="@row.Id">Düzenle</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+    <p class="units-hint">Bölüm silinmez, çünkü öğrenciler ve personel bölüme bağlıdır. Bölüm başkanı Kullanıcılar sayfasından atanır.</p>
+</div>

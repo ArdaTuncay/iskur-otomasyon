@@ -82,7 +82,7 @@ Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, Talepler (İz
 
 ## 4. Fakülte Yönetimi (Dekanlık, Fakülte Sekreterliği)
 
-Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Onaylar, Aylık planlar, Bildirimler, QR Ekranı, Raporlar, Filtreli raporlar, Ayarlar.
+Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, Onaylar, Aylık planlar, Bildirimler, QR Ekranı, Raporlar, Filtreli raporlar, Ayarlar.
 
 1. **Genel Bakış:**
    - bugün çalışacaklar, gelenler, henüz gelmeyenler,
@@ -100,21 +100,22 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Onaylar, Aylı
      - **Programdan çıkar / yeniden başlat:** bitiş türü Tamamladı, Ayrıldı ya da İlişik kesildi. İlişik kesmede karar gerekçesi zorunludur.
 3. **Kullanıcılar:** bölüm başkanı ve danışman hesabı açılır. Her bölümün tek bölüm başkanı olur.
 4. **Birimler:** birim ekleme ve günlük kontenjan. Kontenjan dolan gün planda seçilemez.
-5. **Onaylar:**
+5. **Bölümler:** "Yeni bölüm ekle" ve "Düzenle" ile bölüm eklenir ve adı düzeltilir. Bölüm silinmez; bölüm başkanı Kullanıcılar'dan atanır.
+6. **Onaylar:**
    - "Aylık planlar" sekmesinde plan onaylanır ya da reddedilir; **ret gerekçesi zorunlu**.
    - "İzin / Mazeret" sekmesinde talepler karara bağlanır. Hakkı aşan talepte sarı uyarı çıkar, onay yine sizdedir.
    - Bugün verilen kararlar "Geri al" ile geri alınabilir.
-6. **Aylık planlar:** seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır: durum, gün ve saat, çalışma günleri.
+7. **Aylık planlar:** seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır: durum, gün ve saat, çalışma günleri.
    - Ay, yıl, bölüm, plan durumu ve öğrenci ile süzülür. "Plan yok" o ay plan girmemiş aktif öğrencileri gösterir.
    - Yarım gün "öö" (öğleden önce) ya da "ös" (öğleden sonra), dersli gün sarı yazılır. Sayfa salt okunurdur; onay ve ret Onaylar'dadır.
-7. **Bildirimler:** bölüm başkanlarının dekanlığa ilettiği devamsızlık bildirimleri. Sonuç notuyla "Kapat".
-8. **QR Ekranı:** birimi seçip ekranı birimde gösterin; "Tam ekran göster" ile ekranı kaplar. Çalışma saati dışında "Kod kapalı" yazar.
-9. **Raporlar:** bu ayın özeti, puantaj ve doluluk. "Excel olarak indir" CSV verir, "PDF olarak indir" yazdırma penceresini açar.
-10. **Filtreli raporlar:** rapor ve filtreleri seçip "Göster" ya da "CSV indir".
+8. **Bildirimler:** bölüm başkanlarının dekanlığa ilettiği devamsızlık bildirimleri. Sonuç notuyla "Kapat".
+9. **QR Ekranı:** birimi seçip ekranı birimde gösterin; "Tam ekran göster" ile ekranı kaplar. Çalışma saati dışında "Kod kapalı" yazar.
+10. **Raporlar:** bu ayın özeti, puantaj ve doluluk. "Excel olarak indir" CSV verir, "PDF olarak indir" yazdırma penceresini açar.
+11. **Filtreli raporlar:** rapor ve filtreleri seçip "Göster" ya da "CSV indir".
     - Ay sonu dökümü burada alınır: ekranda T.C./IBAN maskeli, CSV'de tam.
     - Ödeme listesi de buradadır: yalnız ad soyad, T.C., IBAN, çalışma saati ve ödenecek tutar. Tutar = çalışma saati × Ayarlar'daki saatlik ücret; çalışma saati olmayan öğrenci listede yer almaz.
     - Bu iki raporun indirilmesi işlem kaydına yazılır.
-11. **Ayarlar:**
+12. **Ayarlar:**
     - aktif dönem ve tarihleri, vize/final tarihleri,
     - haftalık gün sınırları, çalışma saatleri, yarım gün ayrımı, plan girme günleri, saatlik ücret (ödeme listesi için, varsayılan 100 TL),
     - QR yenileme süresi, geç giriş toleransı,
