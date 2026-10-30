@@ -5,6 +5,8 @@ Selçuk Üniversitesi Teknoloji Fakültesi · 2026–2027 Güz · Arda Tuncay
 
 Bu klasör, "Vizeye Kadar Tamamlanması Gereken Çalışmalar ve Teslim Esasları" belgesinde ([docs/VIZE-ESASLARI.md](../docs/VIZE-ESASLARI.md)) istenen belge ve dosyaları içerir. Uygulamanın kendisi projenin kök klasöründedir (ASP.NET Core MVC, SQL Server). Buradaki ekran görüntüleri çalışan uygulamadan, örnek test verisiyle alınmıştır.
 
+**Vize raporu:** [6-vize-raporu.docx](6-vize-raporu.docx) ve [6-vize-raporu.pdf](6-vize-raporu.pdf). Raporu hoca istedi: bitirme projesi şablonunda ve yazım kılavuzuna göre hazırlandı. Başlıklar Giriş, Kaynak Araştırması, Materyal ve Yöntem, Geliştirilen Uygulama, Sonuçlar ve Öneriler ile Kaynaklar. Raporda kod yoktur. Sarı vurgulu yerler (danışman ve jüri adları, özgeçmiş bilgileri) elle doldurulacaktır.
+
 ## Vize maddeleri ve karşılayan dosyalar
 
 | Vize maddesi | Karşılayan dosya |
@@ -32,6 +34,7 @@ Bu klasör, "Vizeye Kadar Tamamlanması Gereken Çalışmalar ve Teslim Esaslar�
 | `3-durum-raporu.md` | Vize tablosuna göre durum, asgari başarı ölçütü, tamamlanan ve geliştirilmeyen özellikler |
 | `4-final-gelistirme-plani.md` | Vize sonrasında geliştirilecek özellikler ve final dönemi takvimi |
 | `5-sunum-senaryosu.md` | Sunumda adım adım gösterilecekler |
+| `6-vize-raporu.docx`, `.pdf` | Bitirme projesi şablonunda vize raporu (59 sayfa, kodsuz) |
 | `diyagramlar/` | İş akışları ve ER diyagramı: PNG görüntüleri ve mermaid kaynakları (`is-akislari.html`, `er-diyagrami.html`, tarayıcıda açılır) |
 | `ekranlar/` | Çalışan uygulamanın ekran görüntüleri; öğrenci ekranları telefon boyutunda |
 | `veritabani/sema.sql` | Veritabanının son şeması (CREATE TABLE, PK, FK, indeksler); `dotnet ef dbcontext script` ile üretildi |

@@ -326,7 +326,15 @@ Tasarımda yok (kullanıcı isteği, onaylanan yerleşim): Filtreli raporlar'dak
 ## Vize teslim klasörü (`vizesunum/`, H5)
 
 Vize teslim esaslarındaki her madde için bir belge; hangi maddenin nerede karşılandığı `vizesunum/README.md`'deki tabloda.
-- **Belgeler:** `1-gereksinim-analizi-ve-sistem-tasarimi.md`, `2-veritabani-tasarimi.md`, `3-durum-raporu.md`, `4-final-gelistirme-plani.md`, `5-sunum-senaryosu.md`. Sunumu yapanın hazırlık notları (kurulum, şifrelerin yeri, tarih ve saat koşulları, hazır değerler, olası sorular) teslim klasöründe değil, `docs/SUNUMDA-DIKKAT.md`'dedir.
+- **Belgeler:** `1-gereksinim-analizi-ve-sistem-tasarimi.md`, `2-veritabani-tasarimi.md`, `3-durum-raporu.md`, `4-final-gelistirme-plani.md`, `5-sunum-senaryosu.md`.
+- **Vize raporu (31 Ekim, hocanın isteği):** `6-vize-raporu.docx` ve `.pdf`, 59 sayfa. Bölümün bitirme projesi şablonu ve yazım kılavuzuna göre hazırlandı:
+  - biçim: A4, sol kenar 3.5 cm, diğer kenarlar 2.5 cm, Times New Roman 12, 1.5 satır aralığı; ön sayfalar Roma rakamıyla, ana metin sağ üstte numaralı;
+  - bölümler: Giriş, Kaynak Araştırması, Materyal ve Yöntem, Geliştirilen Uygulama, Sonuçlar ve Öneriler; ardından Kaynaklar (yazar-yıl), Ekler (kontrol listesi, diğer ekranlar) ve Özgeçmiş;
+  - raporda kod, sınıf adı ve komut yoktur.
+
+  Sarı vurgulu yer tutucular (danışman ve jüri, özgeçmiş) elle doldurulacak. Belge geçici bir betikle üretildi ve içindekiler tablosu Word'de güncellendi; bundan sonra Word'de elle düzenlenir.
+
+Sunumu yapanın hazırlık notları (kurulum, şifrelerin yeri, tarih ve saat koşulları, hazır değerler, olası sorular) teslim klasöründe değil, `docs/SUNUMDA-DIKKAT.md`'dedir.
 - **Diyagramlar:** iş akışları ve ER diyagramı mermaid ile `diyagramlar/is-akislari.html` ve `er-diyagrami.html`'de yazılı. ER, `docs/VERITABANI.md`'deki diyagramın aynısıdır. Tarayıcıda açılınca çizilir (mermaid internetten yüklenir). PNG'leri bu sayfalardan alındı.
 - **Ekran görüntüleri (`ekranlar/`, 40 adet):** geçici bir veritabanında kurulum verisiyle (kurulum günü 23 Ekim; 26 Bölümler, 27 İzin talepleri ve 37 Profil 24 Ekim'de, Profil 104 Ali Yılmaz ile), çalışan uygulamadan, görünmez (headless) Chrome ile tam sayfa alındı. 31 Ekim'de değişen ekranlar aynı yolla, o günün kurulum verisiyle yeniden alındı: 10, 11, 14, 17 (104 Ali), 31, 35 ve 40 (104 Ali), 32 ve 34 (103 Zeynep; 32 için geçici veritabanında plan girme günleri 1–31 yapıldı), yeni 28 (Planı düzenle) ve 40 (Geçmiş planlar). Öğrenci ekranları telefon boyutunda (390 px). QR ekranının açık hâli için geçici veritabanında çalışma bitiş saati kısa süre uzatılıp geri alındı (görüntü 19:30'da alındı; personel QR ekranı kod açıkken saat yazmaz).
 - **Veritabanı:** `veritabani/sema.sql` son şemadır (`dotnet ef dbcontext script`; migration geçmişini değil, son hâli verir: 21 tablo, 35 FK, 14 benzersiz indeks). `veritabani/ornek-sorgular.sql` sunumda SSMS'te çalıştırılacak sorgulardır; hepsi geçici veritabanında denendi.
