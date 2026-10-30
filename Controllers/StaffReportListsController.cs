@@ -63,6 +63,11 @@ public class StaffReportListsController : Controller
             filter.Month ??= now.Month;
         }
         if (filter.Month < 1 || filter.Month > 12) filter.Month = null;
+        if (filter.Status < 1 || filter.Status > 4) filter.Status = null;            // listede olmayan değer "hepsi" sayılır
+        if (filter.Weekday < 1 || filter.Weekday > 5) filter.Weekday = null;
+        if (filter.Attendance < 1 || filter.Attendance > 3) filter.Attendance = null;
+        if (filter.Leave < 1 || filter.Leave > 3) filter.Leave = null;
+        if (filter.Warning < 1 || filter.Warning > 2) filter.Warning = null;
         if (!isStaff) filter.DepartmentId = null;   // bölüm başkanı ve danışman zaten kendi kapsamında
         if (report.Key == "student-yearly") filter.Month = null;
         if (ReportCatalog.HasPersonalData(report.Key)) filter.Month ??= now.Month;   // döküm ve ödeme listesi aylıktır

@@ -9,8 +9,15 @@ public class ReportFilter
     public int? DepartmentId { get; set; }
     public int? AdvisorId { get; set; }
     public string? Student { get; set; }           // ad ya da numara
-    public int? Status { get; set; }               // 1 aktif, 2 pasif (program durumu)
+    public int? Status { get; set; }               // 1 aktif, 2 pasif, 3 aralıkta başlayan, 4 aralıkta ayrılan (program dönemi)
     public int? Task { get; set; }                 // sadece görev raporu: 1 tamamlanmayan, 2 tamamlanan
+
+    // Gereksinim §10'un diğer filtreleri (31 Ekim; ReportExtraFilters uygular)
+    public int? Weekday { get; set; }              // çalışma günü: 1 Pazartesi … 5 Cuma (DayOfWeek sayısı)
+    public WorkShift? Shift { get; set; }          // çalışma saati: tam gün, öğleden önce, öğleden sonra
+    public int? Attendance { get; set; }           // devam: 1 devamsızlığı olan, 2 devamsızlığı olmayan, 3 geç girişi olan
+    public int? Leave { get; set; }                // izin: 1 bekleyen, 2 onaylı, 3 reddedilen talebi olan (aralıkta)
+    public int? Warning { get; set; }              // sınırlar: 1 izin hakkına yaklaşan/aşan, 2 devamsızlık sınırına yaklaşan/aşan
 
     // Metot (özellik değil): model doğrulaması özellikleri okur, yıl henüz boşken (0) tarih kurulamaz
     public DateOnly From() => new(Year, Month ?? 1, 1);

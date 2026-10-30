@@ -32,6 +32,11 @@ public class ReportData
         }
         if (filter.Status == 1) students = students.Where(s => db.ProgramPeriods.Any(p => p.StudentId == s.Id && p.EndDate == null));
         if (filter.Status == 2) students = students.Where(s => !db.ProgramPeriods.Any(p => p.StudentId == s.Id && p.EndDate == null));
+        // Program başlangıç ve bitiş tarihi (gereksinim §10): katılım dönemi rapor aralığında başlayan ya da biten
+        var from = filter.From();
+        var to = filter.To();
+        if (filter.Status == 3) students = students.Where(s => db.ProgramPeriods.Any(p => p.StudentId == s.Id && p.StartDate >= from && p.StartDate <= to));
+        if (filter.Status == 4) students = students.Where(s => db.ProgramPeriods.Any(p => p.StudentId == s.Id && p.EndDate >= from && p.EndDate <= to));
 
         var data = new ReportData { Filter = filter };
         data.Students = (await students.ToListAsync()).OrderBy(s => s.User.FullName, TurkishText.Comparer).ToList();
@@ -41,13 +46,22 @@ public class ReportData
             .Where(a => a.EndDate == null && ids.Contains(a.StudentId))
             .ToDictionaryAsync(a => a.StudentId, a => a.AdvisorUser.FullName);
         data.Days = await PlanDayQueries.Approved(db).Include(d => d.MonthlyPlan).Include(d => d.Attendance)
-            .Where(d => ids.Contains(d.MonthlyPlan.StudentId) && d.WorkDate >= filter.From() && d.WorkDate <= filter.To())
+            .Where(d => ids.Contains(d.MonthlyPlan.StudentId) && d.WorkDate >= from && d.WorkDate <= to)
             .ToListAsync();
         data.Holidays = await db.Holidays.ToListAsync();
         data.ApprovedRequests = await db.AbsenceRequests
             .Where(r => ids.Contains(r.StudentId) && r.Status == ApprovalStatus.Approved).ToListAsync();
         data.Rules = new WorkDayRules(await db.Settings.ToListAsync());
+        await ReportExtraFilters.ApplyAsync(db, data);   // çalışma günü/saati, devam, izin, uyarı filtreleri
         return data;
+    }
+
+    // Ek filtreler öğrenci listesini ve sayılan günleri daraltır; kalan öğrencilerin günleri tutulur
+    public void Narrow(List<Student> students, List<PlanDay> days)
+    {
+        var ids = students.Select(s => s.Id).ToHashSet();
+        Students = students;
+        Days = days.Where(d => ids.Contains(d.MonthlyPlan.StudentId)).ToList();
     }
 
     // Öğrencinin aralıktaki sayıları; month verilirse yalnız o ay (fakülte geneli aylık satırları için)

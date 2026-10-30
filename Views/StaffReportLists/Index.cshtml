@@ -51,10 +51,43 @@
         }
     </select>
     <input type="search" name="student" value="@f.Student" aria-label="Öğrenci" placeholder="Öğrenci adı veya no" class="filter-bar__unit" />
-    <select name="status" aria-label="Program durumu" class="filter-bar__education">
+    <select name="status" aria-label="Program durumu" class="filter-bar__unit">
         <option value="">Aktif ve pasif</option>
         <option value="1" selected="@(f.Status == 1)">Aktif</option>
         <option value="2" selected="@(f.Status == 2)">Pasif</option>
+        <option value="3" selected="@(f.Status == 3)">Programa bu aralıkta başlayan</option>
+        <option value="4" selected="@(f.Status == 4)">Programdan bu aralıkta ayrılan</option>
+    </select>
+    @* Gereksinim §10'un diğer filtreleri (31 Ekim): ilk seçenek "hepsi"; ekran ve CSV aynı (ReportExtraFilters) *@
+    <select name="weekday" aria-label="Çalışma günü" class="filter-bar__education">
+        <option value="">Tüm günler</option>
+        @for (var d = 1; d <= 5; d++)
+        {
+            <option value="@d" selected="@(f.Weekday == d)">@(new DateOnly(2026, 10, 18 + d).ToString("dddd"))</option>
+        }
+    </select>
+    <select name="shift" aria-label="Çalışma saati" class="filter-bar__education">
+        <option value="">Tüm vardiyalar</option>
+        <option value="Full" selected="@(f.Shift == WorkShift.Full)">Tam gün</option>
+        <option value="Morning" selected="@(f.Shift == WorkShift.Morning)">Öğleden önce</option>
+        <option value="Afternoon" selected="@(f.Shift == WorkShift.Afternoon)">Öğleden sonra</option>
+    </select>
+    <select name="attendance" aria-label="Devam durumu" class="filter-bar__unit">
+        <option value="">Devam: hepsi</option>
+        <option value="1" selected="@(f.Attendance == 1)">Devamsızlığı olan</option>
+        <option value="2" selected="@(f.Attendance == 2)">Devamsızlığı olmayan</option>
+        <option value="3" selected="@(f.Attendance == 3)">Geç girişi olan</option>
+    </select>
+    <select name="leave" aria-label="İzin durumu" class="filter-bar__unit">
+        <option value="">İzin: hepsi</option>
+        <option value="1" selected="@(f.Leave == 1)">Bekleyen talebi olan</option>
+        <option value="2" selected="@(f.Leave == 2)">Onaylı talebi olan</option>
+        <option value="3" selected="@(f.Leave == 3)">Reddedilen talebi olan</option>
+    </select>
+    <select name="warning" aria-label="İzin hakkı ve devamsızlık sınırı" class="filter-bar__unit">
+        <option value="">Sınırlar: hepsi</option>
+        <option value="1" selected="@(f.Warning == 1)">İzin hakkına yaklaşan/aşan</option>
+        <option value="2" selected="@(f.Warning == 2)">Devamsızlık sınırına yaklaşan/aşan</option>
     </select>
     @if (f.Report == "advisor-tasks")
     {
