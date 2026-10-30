@@ -28,6 +28,7 @@ public class MyRequestRow
 {
     public string TypeLabel { get; set; } = "";
     public string DateText { get; set; } = "";       // "27 – 28 Ekim · 1,5 gün"
+    public string DecisionText { get; set; } = "";   // "Başvuru 20 Eki 2026 · Karar: Ayşe Demir, 21 Eki 2026"
     public string StatusLabel { get; set; } = "";
     public string ChipClass { get; set; } = "";
 }

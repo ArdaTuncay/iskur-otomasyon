@@ -15,7 +15,6 @@ namespace IskurOtomasyon.Controllers;
 [Route("Student/Requests")]
 public class StudentRequestsController : Controller
 {
-    private const int MaxListed = 10;
     private readonly AppDbContext _db;
     private readonly AttachmentStore _attachments;
 
@@ -88,23 +87,29 @@ public class StudentRequestsController : Controller
         return model;
     }
 
-    // Son 10 talep, en yeniden eskiye
+    // Bütün talepler (geçmiş yıllar dahil, gereksinim §2.4), en yeniden eskiye. Başvuru tarihi, kararı veren ve karar
+    // tarihi de yazılır (gereksinim §5: personelin doldurduğu alanların son durumu öğrencinin formunda görünür).
     private async Task<List<MyRequestRow>> GetMyRequestsAsync(int studentId)
     {
-        var requests = await _db.AbsenceRequests
+        var requests = await _db.AbsenceRequests.Include(r => r.DecidedByUser)
             .Where(r => r.StudentId == studentId)
             .OrderByDescending(r => r.CreatedAt).ThenByDescending(r => r.Id)
-            .Take(MaxListed)
             .ToListAsync();
 
         var rows = new List<MyRequestRow>();
         foreach (var request in requests)
         {
             var status = LeaveRules.StatusChip(request.Status);
+            var decision = $"Başvuru {request.CreatedAt.ToLocalTime():d MMM yyyy}";
+            if (request.DecidedAt != null)
+            {
+                decision += $" · Karar: {request.DecidedByUser?.FullName ?? "Sistem"}, {request.DecidedAt.Value.ToLocalTime():d MMM yyyy}";
+            }
             rows.Add(new MyRequestRow
             {
                 TypeLabel = LeaveRules.TypeName(request.Type),
                 DateText = $"{DateText.Range(request.StartDate, request.EndDate)} · {request.DurationDays:0.#} gün",
+                DecisionText = decision,
                 StatusLabel = status.Label,
                 ChipClass = status.ChipClass
             });
