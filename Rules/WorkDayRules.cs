@@ -46,6 +46,10 @@ public class WorkDayRules
         WorkDayReminders = bool.Parse(GetValue(settings, SettingKeys.WorkDayReminders));
     }
 
+    // Çalışma Planı sayfalarındaki saat satırı: "Tam gün 09:00–16:00 · öğleden önce 09:00–12:30 · öğleden sonra 12:30–16:00"
+    public string ShiftHoursText =>
+        $"Tam gün {WorkStart:HH:mm}–{WorkEnd:HH:mm} · öğleden önce {WorkStart:HH:mm}–{HalfDaySplit:HH:mm} · öğleden sonra {HalfDaySplit:HH:mm}–{WorkEnd:HH:mm}";
+
     // Giriş anı bir dersin saat aralığına düşüyor mu (QR girişinde uyarı için)
     public bool IsDuringLesson(IEnumerable<Lesson> lessonsOfTheDay, TimeOnly time)
     {

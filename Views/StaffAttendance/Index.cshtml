@@ -49,11 +49,23 @@
     </form>
 }
 
+@* Ay seçici (gereksinim §6.5: günlük, aylık ve yıllık devam kayıtları): boşsa katılım dönemindeki son günler *@
+<form method="get" asp-controller="StaffAttendance" asp-action="Index" asp-route-id="@Model.StudentId" class="filter-bar">
+    <select name="month" aria-label="Ay" class="filter-bar__month">
+        <option value="">Bu katılım dönemi (son günler)</option>
+        @foreach (var month in Model.Months)
+        {
+            <option value="@month.ToString("yyyy-MM")" selected="@(month == Model.Month)">@month.ToString("MMMM yyyy")</option>
+        }
+    </select>
+    <button type="submit" class="btn">Göster</button>
+</form>
+
 <section class="card dashboard-list">
-    <h2 class="dashboard-title">Plan günleri</h2>
+    <h2 class="dashboard-title">Plan günleri@(Model.Month == null ? "" : " · " + Model.Month.Value.ToString("MMMM yyyy"))</h2>
     @if (Model.Days.Count == 0)
     {
-        <p class="dashboard-empty">Bu katılım döneminde onaylı plan günü yok</p>
+        <p class="dashboard-empty">@(Model.Month == null ? "Bu katılım döneminde" : "Bu ayda") onaylı plan günü yok</p>
     }
     else
     {
@@ -71,7 +83,7 @@
                             <td><span class="chip chip--compact @day.ChipClass">@day.Status@(day.IsCorrected ? " · düzeltildi" : "")</span></td>
                             @if (Model.CanCorrect)
                             {
-                                <td><a class="text-link" asp-controller="StaffAttendance" asp-action="Index" asp-route-id="@Model.StudentId" asp-route-day="@day.PlanDayId">Düzelt</a></td>
+                                <td><a class="text-link" asp-controller="StaffAttendance" asp-action="Index" asp-route-id="@Model.StudentId" asp-route-day="@day.PlanDayId" asp-route-month="@Model.Month?.ToString("yyyy-MM")">Düzelt</a></td>
                             }
                         </tr>
                     }

@@ -22,8 +22,9 @@ public class StaffAttendanceController : Controller
         _db = db;
     }
 
+    // month: ay seçici ("yyyy-MM"); boşsa katılım dönemindeki son günler
     [HttpGet("")]
-    public async Task<IActionResult> Index(int id, int? day)
+    public async Task<IActionResult> Index(int id, int? day, string? month)
     {
         var visible = await StudentScope.ForAsync(_db, User);
         var student = await visible.Include(s => s.User).FirstOrDefaultAsync(s => s.Id == id);
@@ -37,7 +38,7 @@ public class StaffAttendanceController : Controller
             form.CheckIn = TimeOnly.FromDateTime(planDay.Attendance.CheckInAt.ToLocalTime());
             form.CheckOut = planDay.Attendance.CheckOutAt == null ? null : TimeOnly.FromDateTime(planDay.Attendance.CheckOutAt.Value.ToLocalTime());
         }
-        return View(await FillAsync(form, student, planDay));
+        return View(await FillAsync(form, student, planDay, month));
     }
 
     [HttpPost("")]
@@ -100,13 +101,15 @@ public class StaffAttendanceController : Controller
         return date.ToDateTime(time, DateTimeKind.Local).ToUniversalTime();
     }
 
-    // Gün listesi ve düzeltme geçmişi (en yeni önce)
-    private async Task<AttendanceFormViewModel> FillAsync(AttendanceFormViewModel form, Student student, PlanDay? selected)
+    // Gün listesi (seçilen ay ya da katılım dönemi) ve düzeltme geçmişi (en yeni önce)
+    private async Task<AttendanceFormViewModel> FillAsync(AttendanceFormViewModel form, Student student, PlanDay? selected, string? month = null)
     {
         form.StudentId = student.Id;
         form.StudentName = student.User.FullName;
         form.CanCorrect = User.IsInRole("Staff");
-        form.Days = await AttendanceDays.LoadAsync(_db, student.Id);
+        form.Months = await AttendanceDays.MonthsAsync(_db, student.Id);
+        form.Month = AttendanceDays.ParseMonth(month, form.Months);
+        form.Days = await AttendanceDays.LoadAsync(_db, student.Id, form.Month);
         if (selected != null) form.SelectedDay = $"{selected.WorkDate:d MMMM dddd} · {PlanRules.ShiftName(selected.Shift)}";
 
         var corrections = await _db.AttendanceCorrections.Include(c => c.CorrectedByUser).Include(c => c.Attendance.PlanDay)

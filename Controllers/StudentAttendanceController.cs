@@ -21,33 +21,54 @@ public class StudentAttendanceController : Controller
         _db = db;
     }
 
+    // month: ay seçici ("yyyy-MM", geçmiş aylar ve yıllar dahil, gereksinim §2.4); boşsa güncel katılım dönemi
     [HttpGet("")]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? month)
     {
         var userId = CurrentUser.Id(User);
         var student = await _db.Students.FirstOrDefaultAsync(s => s.UserId == userId);
         if (student == null) return Forbid();
 
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
-        var standing = (await StudentStandings.LoadAsync(_db, new List<int> { student.Id }, rules))[student.Id];
+        var months = await AttendanceDays.MonthsAsync(_db, student.Id);
+        var selected = AttendanceDays.ParseMonth(month, months);
         var model = new StudentAttendanceViewModel
         {
-            Absences = $"{standing.Absences:0.#} / {standing.AbsenceLimit} gün",
-            Warning = standing.Warning,
-            WarningChip = standing.ChipClass,
-            Days = await AttendanceDays.LoadAsync(_db, student.Id)
+            Months = months,
+            Month = selected,
+            Days = await AttendanceDays.LoadAsync(_db, student.Id, selected)
         };
+        if (selected == null)
+        {
+            // Katılım dönemi: devamsızlık sınırı ve uyarı (Genel Bakış ve Öğrenciler ile aynı hesap)
+            var standing = (await StudentStandings.LoadAsync(_db, new List<int> { student.Id }, rules))[student.Id];
+            model.Absences = $"{standing.Absences:0.#} / {standing.AbsenceLimit} gün";
+            model.Warning = standing.Warning;
+            model.WarningChip = standing.ChipClass;
+        }
         await FillTotalsAsync(model, student.Id, rules);
         return View(model);
     }
 
-    // Katılım dönemindeki onaylı plan günleri: planlanan (vardiya saati) ve gerçekleşen (çıkışı yapılmış, kaydın saati)
+    // Seçilen ayın ya da katılım döneminin onaylı plan günleri: planlanan (vardiya saati) ve gerçekleşen (çıkışı yapılmış,
+    // kaydın saati). Ay seçildiyse o ayın devamsızlığı da burada sayılır (AbsenceRules, Genel Bakış ile aynı kural).
     private async Task FillTotalsAsync(StudentAttendanceViewModel model, int studentId, WorkDayRules rules)
     {
-        var period = await _db.ProgramPeriods.Where(p => p.StudentId == studentId).OrderByDescending(p => p.StartDate).FirstOrDefaultAsync();
-        var from = period?.StartDate ?? DateOnly.MinValue;
-        var days = await PlanDayQueries.Approved(_db).Include(d => d.Attendance)
-            .Where(d => d.MonthlyPlan.StudentId == studentId && d.WorkDate >= from).ToListAsync();
+        var from = model.Month ?? DateOnly.MinValue;
+        var to = model.Month?.AddMonths(1).AddDays(-1) ?? DateOnly.MaxValue;
+        if (model.Month == null)
+        {
+            var period = await _db.ProgramPeriods.Where(p => p.StudentId == studentId).OrderByDescending(p => p.StartDate).FirstOrDefaultAsync();
+            from = period?.StartDate ?? DateOnly.MinValue;
+        }
+        var days = await PlanDayQueries.Approved(_db).Include(d => d.MonthlyPlan).Include(d => d.Attendance)
+            .Where(d => d.MonthlyPlan.StudentId == studentId && d.WorkDate >= from && d.WorkDate <= to).ToListAsync();
+        if (model.Month != null)
+        {
+            var holidays = await _db.Holidays.ToListAsync();
+            var requests = await _db.AbsenceRequests.Where(r => r.StudentId == studentId && r.Status == ApprovalStatus.Approved).ToListAsync();
+            model.Absences = $"{AbsenceRules.CountAbsences(days, holidays, requests, DateOnly.FromDateTime(DateTime.Now)):0.#} gün";
+        }
 
         decimal plannedDays = 0, plannedHours = 0, actualDays = 0, actualHours = 0;
         foreach (var day in days)

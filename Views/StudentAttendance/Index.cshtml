@@ -9,11 +9,23 @@
     <p>Onaylı plan günleriniz ve QR giriş/çıkışlarınız.</p>
 </div>
 
+@* Ay seçici (gereksinim §2.4: geçmiş ay ve yıllar): personel sayfalarındaki filtre çubuğuyla aynı bileşen, tek GET formu *@
+<form method="get" asp-controller="StudentAttendance" asp-action="Index" class="filter-bar">
+    <select name="month" aria-label="Ay" class="filter-bar__month">
+        <option value="">Bu katılım dönemi</option>
+        @foreach (var month in Model.Months)
+        {
+            <option value="@month.ToString("yyyy-MM")" selected="@(month == Model.Month)">@month.ToString("MMMM yyyy")</option>
+        }
+    </select>
+    <button type="submit" class="btn btn--outline">Göster</button>
+</form>
+
 @* Tasarımda yok (gereksinim §5): Profil ve İzin / Mazeret sayfalarının bileşenleriyle yapıldı *@
 <section class="card profile-list">
-    <div class="profile-row"><span class="profile-row__label">Planlanan (bu katılım dönemi)</span><span class="profile-row__value">@Model.Planned</span></div>
+    <div class="profile-row"><span class="profile-row__label">Planlanan (@Model.PeriodLabel)</span><span class="profile-row__value">@Model.Planned</span></div>
     <div class="profile-row"><span class="profile-row__label">Gerçekleşen</span><span class="profile-row__value">@Model.Actual</span></div>
-    <div class="profile-row"><span class="profile-row__label">Devamsızlık (bu katılım dönemi)</span><span class="profile-row__value">@Model.Absences</span></div>
+    <div class="profile-row"><span class="profile-row__label">Devamsızlık (@Model.PeriodLabel)</span><span class="profile-row__value">@Model.Absences</span></div>
     @if (Model.Warning != null)
     {
         <div class="profile-row"><span class="profile-row__label">Uyarı</span><span class="chip chip--compact @Model.WarningChip">@Model.Warning</span></div>

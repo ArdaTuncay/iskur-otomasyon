@@ -4,22 +4,30 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Data;
 
-// Öğrencinin güncel katılım dönemindeki onaylı plan günleri (bugüne kadar, en yeni önce) ve her günün devam durumu.
+// Öğrencinin onaylı plan günleri (bugüne kadar, en yeni önce) ve her günün devam durumu. Ay verilmezse güncel katılım
+// dönemindeki son 40 gün; ay verilirse o ayın günleri (geçmiş yıllar dahil, gereksinim §2.4 ve §6.5).
 // Fakülte Yönetimi'nin düzeltme sayfası ve öğrencinin "Devam kayıtlarım" sayfası kullanır. Durumlar AbsenceRules ile aynı:
 // giriş yoksa tatil, onaylı talep ya da plan onayından önceki gün devamsızlık değildir.
 public static class AttendanceDays
 {
     private const int MaxDays = 40;
 
-    public static async Task<List<AttendanceDayRow>> LoadAsync(AppDbContext db, int studentId)
+    public static async Task<List<AttendanceDayRow>> LoadAsync(AppDbContext db, int studentId, DateOnly? month = null)
     {
         var today = DateOnly.FromDateTime(DateTime.Now);
         var period = await db.ProgramPeriods.Where(p => p.StudentId == studentId)
             .OrderByDescending(p => p.StartDate).FirstOrDefaultAsync();
         var from = period?.StartDate ?? DateOnly.MinValue;
+        var to = today;
+        if (month != null)
+        {
+            from = month.Value;
+            var monthEnd = month.Value.AddMonths(1).AddDays(-1);
+            if (monthEnd < today) to = monthEnd;
+        }
 
         var days = await PlanDayQueries.Approved(db).Include(d => d.MonthlyPlan).Include(d => d.Attendance)
-            .Where(d => d.MonthlyPlan.StudentId == studentId && d.WorkDate >= from && d.WorkDate <= today)
+            .Where(d => d.MonthlyPlan.StudentId == studentId && d.WorkDate >= from && d.WorkDate <= to)
             .OrderByDescending(d => d.WorkDate).Take(MaxDays).ToListAsync();
         var holidays = await db.Holidays.ToListAsync();
         var approvedRequests = await db.AbsenceRequests
@@ -54,6 +62,23 @@ public static class AttendanceDays
             rows.Add(row);
         }
         return rows;
+    }
+
+    // Ay seçicinin seçenekleri: onaylı planı olan bu ay ve önceki aylar (ayın 1'i), en yeni önce
+    public static async Task<List<DateOnly>> MonthsAsync(AppDbContext db, int studentId)
+    {
+        var now = DateTime.Now;
+        var thisMonth = new DateOnly(now.Year, now.Month, 1);
+        var plans = await db.MonthlyPlans.Where(p => p.StudentId == studentId && p.Status == ApprovalStatus.Approved)
+            .Select(p => new { p.Year, p.Month }).ToListAsync();
+        return plans.Select(p => new DateOnly(p.Year, p.Month, 1)).Where(m => m <= thisMonth).OrderByDescending(m => m).ToList();
+    }
+
+    // Adresteki "yyyy-MM" seçimi; boşsa ya da seçeneklerde yoksa ay seçilmemiş sayılır
+    public static DateOnly? ParseMonth(string? text, List<DateOnly> months)
+    {
+        if (!DateOnly.TryParseExact(text + "-01", "yyyy-MM-dd", out var month)) return null;
+        return months.Contains(month) ? month : null;
     }
 
     private static void Set(AttendanceDayRow row, string status, string chipClass)

@@ -1,0 +1,8 @@
+@model string
+@* Çalışma Planı'nın üstündeki ay sekmesi: Bu ay / Gelecek ay / Geçmiş. Model seçili sekme: "current", "next" ya da "past".
+   Geçmiş sekmesi gereksinim §2.4 için eklendi (31 Ekim); aynı segment bileşeni, bağlantı olarak. *@
+<nav class="segment" aria-label="Ay">
+    <a class="segment__option @(Model == "current" ? "is-active" : "")" asp-controller="StudentSelection" asp-action="Index" asp-route-month="current">Bu ay</a>
+    <a class="segment__option @(Model == "next" ? "is-active" : "")" asp-controller="StudentSelection" asp-action="Index" asp-route-month="next">Gelecek ay</a>
+    <a class="segment__option @(Model == "past" ? "is-active" : "")" asp-controller="StudentPlanHistory" asp-action="Index">Geçmiş</a>
+</nav>

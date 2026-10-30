@@ -1,0 +1,32 @@
+@model List<PlanHistoryRow>
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "Çalışma Planı";
+}
+
+@* Tasarımda yok (gereksinim §2.4, 31 Ekim): Çalışma Planı'nın Geçmiş sekmesi. Taleplerim listesiyle aynı satır bileşeni;
+   satıra dokununca o ayın takvimi salt okunur açılır. *@
+<div class="selection-header">
+    <h1 class="page-title">Çalışma Planı</h1>
+    <p>Geçmiş aylar</p>
+</div>
+
+<partial name="_PlanSegment" model="@("past")" />
+
+<section class="card home-card activity">
+    <h2 class="card-title">Geçmiş planlarım</h2>
+    @if (Model.Count == 0)
+    {
+        <p class="activity-empty">Geçmiş aylara ait planınız yok.</p>
+    }
+    @foreach (var row in Model)
+    {
+        <a class="request-row plan-history__row" asp-controller="StudentPlanHistory" asp-action="Month" asp-route-year="@row.Year" asp-route-month="@row.Month">
+            <span class="request-row__text">
+                <span class="request-row__type">@row.Title</span>
+                <span class="request-row__date">@row.Summary</span>
+            </span>
+            <span class="chip @row.ChipClass">@row.StatusLabel</span>
+        </a>
+    }
+</section>

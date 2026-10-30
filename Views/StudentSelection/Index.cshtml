@@ -19,10 +19,7 @@
     <p>@Model.MonthTitle</p>
 </div>
 
-<nav class="segment" aria-label="Ay">
-    <a class="segment__option @(Model.IsNextMonth ? "" : "is-active")" asp-controller="StudentSelection" asp-action="Index" asp-route-month="current">Bu ay</a>
-    <a class="segment__option @(Model.IsNextMonth ? "is-active" : "")" asp-controller="StudentSelection" asp-action="Index" asp-route-month="next">Gelecek ay</a>
-</nav>
+<partial name="_PlanSegment" model="@(Model.IsPastMonth ? "past" : Model.IsNextMonth ? "next" : "current")" />
 
 <section class="card selection-progress">
     <div class="selection-progress__row">
@@ -35,8 +32,15 @@
     }
     <span class="selection-progress__hint">@Model.WorkHours</span>
     <span class="selection-progress__hint">Haftada en az @Model.MinDays, en fazla @Model.MaxDays gün; yarım gün 0,5 sayılır. Sınav haftalarında en az gün aranmaz.</span>
-    <span class="selection-progress__hint">@Model.WindowText</span>
-    <a asp-controller="StudentSchedule" asp-action="Index" class="selection-link">Ders programımı gör</a>
+    @if (Model.IsPastMonth)
+    {
+        <a asp-controller="StudentAttendance" asp-action="Index" asp-route-month="@(new DateOnly(Model.Year, Model.Month, 1).ToString("yyyy-MM"))" class="selection-link">Bu ayın devam kayıtları</a>
+    }
+    else
+    {
+        <span class="selection-progress__hint">@Model.WindowText</span>
+        <a asp-controller="StudentSchedule" asp-action="Index" class="selection-link">Ders programımı gör</a>
+    }
 </section>
 
 <div class="plan-legend" aria-label="Renklerin anlamı">

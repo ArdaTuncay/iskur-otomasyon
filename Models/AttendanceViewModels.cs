@@ -10,6 +10,8 @@ public class AttendanceFormViewModel
     public List<CorrectionRow> Corrections { get; set; } = new();
     public bool Saved { get; set; }
     public bool CanCorrect { get; set; }                // yalnız Fakülte Yönetimi düzeltir; diğerleri okur
+    public List<DateOnly> Months { get; set; } = new(); // ay seçici: onaylı planı olan aylar
+    public DateOnly? Month { get; set; }                // seçilen ay; boşsa katılım dönemindeki son günler
 
     // Düzeltme formu: listeden seçilen plan günü ve yeni saatler
     public int? PlanDayId { get; set; }
@@ -22,12 +24,16 @@ public class AttendanceFormViewModel
 
 public class StudentAttendanceViewModel
 {
-    public string Absences { get; set; } = "";          // "1 / 5 gün"
-    public string Planned { get; set; } = "";           // "5 gün · 35 saat" (onaylı plan günleri, bu katılım dönemi)
+    public List<DateOnly> Months { get; set; } = new(); // ay seçici: onaylı planı olan aylar (geçmiş yıllar dahil)
+    public DateOnly? Month { get; set; }                // seçilen ay; boşsa bu katılım dönemi
+    public string Absences { get; set; } = "";          // "1 / 5 gün" (dönem) ya da "1 gün" (seçilen ay)
+    public string Planned { get; set; } = "";           // "5 gün · 35 saat" (onaylı plan günleri)
     public string Actual { get; set; } = "";            // "2 gün · 14 saat" (çıkışı yapılmış günler)
-    public string? Warning { get; set; }
+    public string? Warning { get; set; }                // yalnız katılım dönemi görünümünde
     public string WarningChip { get; set; } = "";
     public List<AttendanceDayRow> Days { get; set; } = new();
+
+    public string PeriodLabel => Month == null ? "bu katılım dönemi" : Month.Value.ToString("MMMM yyyy");
 }
 
 // Onaylı bir plan günü ve devam durumu

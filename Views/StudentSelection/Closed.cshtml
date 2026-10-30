@@ -9,3 +9,5 @@
     <h1 class="page-title">Çalışma Planı</h1>
 </div>
 <div class="notice notice--warning" role="status">@ViewData["Message"]</div>
+@* Pasif öğrenci de geçmiş planlarını görür (gereksinim §2.4) *@
+<a asp-controller="StudentPlanHistory" asp-action="Index" class="selection-link">Geçmiş planlarım</a>

@@ -812,6 +812,7 @@ a.profile-link:not([href]) { cursor: default; }
 .filter-bar__unit { flex: 0 1 200px; }
 .filter-bar__department { flex: 0 1 230px; }
 .filter-bar__education { flex: 0 1 150px; }
+.filter-bar__month { flex: 1 1 160px; min-width: 0; }   /* devam kayıtlarında ay seçici (öğrenci ve personel) */
 
 /* Tablo */
 .students-table { flex: 999 1 560px; min-width: 0; padding: 12px 16px; overflow-x: auto; }
@@ -1155,7 +1156,8 @@ a.profile-link:not([href]) { cursor: default; }
 /* ==========================================================================
    Çalışma Planı (aylık takvim, C aşaması; tasarımda yok, kullanıcı onayıyla mevcut renk ve bileşenlerle)
    ========================================================================== */
-.segment__option.is-active { background: var(--color-primary); color: #fff; }   /* bağlantı olarak segment (Bu ay / Gelecek ay) */
+.segment__option.is-active { background: var(--color-primary); color: #fff; }   /* bağlantı olarak segment (Bu ay / Gelecek ay / Geçmiş) */
+.plan-history__row { color: inherit; text-decoration: none; }   /* Geçmiş planlarım: satırın tamamı bağlantı */
 .plan-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--color-text-muted); }
 .plan-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .plan-legend__dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--color-border); }

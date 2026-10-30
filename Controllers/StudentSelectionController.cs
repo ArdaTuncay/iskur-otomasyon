@@ -50,7 +50,7 @@ public class StudentSelectionController : Controller
             IsNextMonth = isNext,
             CanEdit = PlanRules.CanEdit(data.Plan?.Status, isNext, today, rules),
             WindowText = $"Gelecek ayın planı her ayın {rules.PlanOpenDay}. ile {rules.PlanCloseDay}. günleri arasında girilir ve düzeltilir.",
-            WorkHours = $"Tam gün {rules.WorkStart:HH:mm}–{rules.WorkEnd:HH:mm} · öğleden önce {rules.WorkStart:HH:mm}–{rules.HalfDaySplit:HH:mm} · öğleden sonra {rules.HalfDaySplit:HH:mm}–{rules.WorkEnd:HH:mm}",
+            WorkHours = rules.ShiftHoursText,
             MinDays = rules.MinDaysPerWeek,
             MaxDays = rules.MaxDaysPerWeek,
             Days = data.Days,
