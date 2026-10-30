@@ -21,19 +21,19 @@ Uygulama 20 örnek öğrenci, bir bölüm başkanı ve bir danışmanla kurulur.
 | Öğrenci profil ekranı | Tamamlandı. Profil bilgileri, birim ve danışman görünür; telefon, e-posta, IBAN ve şifre değiştirilir. | Profil ([37](ekranlar/37-profil.png)) |
 | Öğrenci kayıtlarının veritabanında tutulması | Tamamlandı. Fakülte Yönetimi ekler; öğrenci ilk girişte kayıt formunu doldurur. Kayıtlar `Users`, `Students`, `ProgramPeriods` tablolarına yazılır. | Yeni öğrenci ([05](ekranlar/05-ogrenci-ekle-formu.png), [25](ekranlar/25-ogrenci-eklendi.png)), kayıt formu ([39](ekranlar/39-ilk-giris-kayit-formu.png)) |
 | Öğrencinin aylık çalışma planı oluşturabilmesi | Tamamlandı. Aylık takvim: tam ve yarım gün, dersli günde açıklama, kurallar sunucuda da denetlenir. | Çalışma Planı ([32](ekranlar/32-calisma-plani-gelecek-ay.png)) |
-| Planın veritabanına kaydedilmesi ve tekrar görüntülenmesi | Tamamlandı. Plan `MonthlyPlans` ve `PlanDays`'e yazılır. Öğrenci sayfayı yeniden açınca, personel Onaylar ve Aylık planlar'da görür. | [31](ekranlar/31-calisma-plani-bu-ay.png), [08](ekranlar/08-onaylar-aylik-planlar.png), [10](ekranlar/10-aylik-planlar-bu-ay.png) |
+| Planın veritabanına kaydedilmesi ve tekrar görüntülenmesi | Tamamlandı. Plan `MonthlyPlans` ve `PlanDays`'e yazılır. Öğrenci sayfayı yeniden açınca, geçmiş ayları Geçmiş sekmesinde; personel Onaylar ve Aylık planlar'da görür. | [31](ekranlar/31-calisma-plani-bu-ay.png), [40](ekranlar/40-calisma-plani-gecmis.png), [08](ekranlar/08-onaylar-aylik-planlar.png), [10](ekranlar/10-aylik-planlar-bu-ay.png) |
 | Öğrenci listesinin yetkili kullanıcı ekranında görüntülenmesi | Tamamlandı. Her rol yalnız kendi kapsamındaki öğrencileri görür. | Öğrenciler ([03](ekranlar/03-ogrenciler.png)) |
-| Bölüm ve danışman gibi kriterlere göre öğrenci filtreleme | Tamamlandı. Öğrenciler'de bölüm, danışman, birim, öğrenim türü ve durum filtresi; Filtreli raporlar'da yıl, ay, bölüm, danışman, öğrenci ve durum. | [04](ekranlar/04-ogrenciler-danisman-filtresi.png), [14](ekranlar/14-filtreli-rapor-ogrenci-aylik.png) |
-| Kayıt ekleme, görüntüleme ve güncelleme | Tamamlandı. Öğrenci, kullanıcı, birim ve bölüm eklenir ve düzenlenir; plan gönderilir ve düzeltilir; ayarlar ve profil güncellenir. | [05](ekranlar/05-ogrenci-ekle-formu.png), [06](ekranlar/06-kullanicilar.png), [07](ekranlar/07-birimler.png), [26](ekranlar/26-bolumler.png), [19](ekranlar/19-ayarlar.png) |
+| Bölüm ve danışman gibi kriterlere göre öğrenci filtreleme | Tamamlandı. Öğrenciler'de bölüm, danışman, birim, öğrenim türü ve durum filtresi; Filtreli raporlar'da yıl, ay, bölüm, danışman, öğrenci, program durumu, çalışma günü ve saati, devam, izin ve izin/devamsızlık sınırı. | [04](ekranlar/04-ogrenciler-danisman-filtresi.png), [14](ekranlar/14-filtreli-rapor-ogrenci-aylik.png) |
+| Kayıt ekleme, görüntüleme ve güncelleme | Tamamlandı. Öğrenci, kullanıcı, birim ve bölüm eklenir ve düzenlenir; plan gönderilir ve düzeltilir, Fakülte Yönetimi planın ileri günlerini değiştirir; ayarlar ve profil güncellenir. | [05](ekranlar/05-ogrenci-ekle-formu.png), [06](ekranlar/06-kullanicilar.png), [07](ekranlar/07-birimler.png), [26](ekranlar/26-bolumler.png), [28](ekranlar/28-plani-duzenle.png), [19](ekranlar/19-ayarlar.png) |
 
 ## 3.3 Vize özellik tablosuna göre durum
 
 | Özellik | Vizeye kadar istenen | Durum |
 |---|---|---|
 | Veritabanı ve ilişkiler | Tamamlanmalı | **Tamamlandı.** 21 tablo, 35 yabancı anahtar, 14 benzersiz indeks, ER diyagramı, 8 migration ([2-veritabani-tasarimi.md](2-veritabani-tasarimi.md)) |
-| Öğrenci profili ve çalışma planı | Temel sürüm çalışmalı | **Tam sürüm çalışıyor.** Kayıt formu, profil, aylık takvim, onay ve gerekçeli ret, düzeltip yeniden gönderme, plan girme günleri |
+| Öğrenci profili ve çalışma planı | Temel sürüm çalışmalı | **Tam sürüm çalışıyor.** Kayıt formu, profil, aylık takvim, onay ve gerekçeli ret, düzeltip yeniden gönderme, plan girme günleri, geçmiş aylar, Fakülte Yönetimi düzenlemesi |
 | Rol bazlı yetkilendirme | Temel sürüm | **Tam sürüm çalışıyor.** Dört rol ve veri kapsamı; her sayfanın rol kısıtı otomatik testle denetlenir |
-| Ay/yıl ve bölüm filtreleri | Temel filtreler çalışmalı | **Çalışıyor.** Filtreli raporlar (yıl, ay, bölüm, danışman, öğrenci, durum), Aylık planlar (ay, yıl, bölüm, plan durumu), Öğrenciler (bölüm, danışman, birim, öğrenim türü, durum) |
+| Ay/yıl ve bölüm filtreleri | Temel filtreler çalışmalı | **Çalışıyor.** Filtreli raporlar (yıl, ay, bölüm, danışman, öğrenci, program durumu ve gereksinim §10'un diğer filtreleri), Aylık planlar (ay, yıl, bölüm, plan durumu), Öğrenciler (bölüm, danışman, birim, öğrenim türü, durum), Devam kayıtları (ay) |
 | İzin talebi ve izin hakkı hesabı | Tasarımı yapılmalı | **Çalışıyor.** İzin, mazeret ve sağlık raporu; süre planlı günlerden hesaplanır; formda kalan hak görünür; onay ve uyarı |
 | Dinamik karekodla devam | Tasarımı ve iş akışı belirlenmeli | **Çalışıyor.** 30 sn'de yenilenen imzalı kod, giriş ve çıkış, geç giriş, yetkili düzeltmesi, devamsızlık hesabı ve uyarısı |
 | Danışman görev ve değerlendirme modülü | Ekran taslağı / veri modeli | **Çalışıyor.** Görev, Tamamlandı/Tamamlanmadı, tarihli değerlendirme ve not, devamsızlık bildirimi zinciri |
@@ -52,13 +52,14 @@ Uygulama 20 örnek öğrenci, bir bölüm başkanı ve bir danışmanla kurulur.
   - Takvim renkleri ve metinleri; tam gün, öğleden önce, öğleden sonra.
   - Kurallar: haftada 1–3 gün (yarım gün 0,5), resmî tatil, birim kontenjanı, dersli günde zorunlu açıklama, sınav haftasında en az gün aranmaz.
   - Plan girme günleri; ay bazında onay ve gerekçeli ret.
-  - Bütün öğrencilerin aylık plan listesi.
+  - Bütün öğrencilerin aylık plan listesi; Fakülte Yönetimi planın ileri günlerini nedenini yazarak değiştirir.
+  - Öğrencinin geçmiş ayların planları (geçmiş yıllar dahil).
 - **Devam:**
   - QR ekranı (30 sn, yalnız çalışma günü ve saatinde).
   - Telefonla giriş ve çıkış; aynı aralıkta tek giriş ve tek çıkış; geç giriş ve ders saatine denk gelme işareti.
-  - Yetkili düzeltmesi (neden ve düzelten kullanıcı); öğrencinin kendi devam listesi.
+  - Yetkili düzeltmesi (neden ve düzelten kullanıcı); öğrencinin kendi devam listesi; ikisinde de ay seçici.
 - **İzin ve devamsızlık:**
-  - Üç talep türü, katılım dönemi başına izin hakkı, sağlık raporu ayrı.
+  - Üç talep türü, katılım dönemi başına izin hakkı, sağlık raporu ayrı; öğrenci kararı vereni ve tarihini görür.
   - Öğrencinin izin talepleri sayfası: izin hakkı ve bütün talepler, üç personel rolünde kendi kapsamıyla.
   - Devamsızlık hesabı; sınıra yaklaşan ve aşan öğrenci için uyarı.
 - **Danışman ve görev:**
@@ -66,6 +67,7 @@ Uygulama 20 örnek öğrenci, bir bölüm başkanı ve bir danışmanla kurulur.
   - Devamsızlık bildirimi: danışman → bölüm başkanı → dekanlık; sistem içi liste ve e-posta.
 - **Raporlar:**
   - 11 gereksinim raporu, ay sonu dökümü ve ödeme listesi (saat × saatlik ücret).
+  - Gereksinim §10'un bütün filtreleri: yıl, ay, bölüm, öğrenci, danışman, program başlangıç/bitiş, aktif/pasif, çalışma günü ve saati, devam, izin, görev durumu, izin hakkı ve devamsızlık sınırı.
   - Aylık özet, puantaj ve doluluk; CSV ve yazdırma (PDF).
 - **Güvenlik ve işletim:**
   - Rol ve veri kapsamı; kişisel veri maskeleme ve erişim kaydı.
@@ -78,7 +80,6 @@ Uygulama 20 örnek öğrenci, bir bölüm başkanı ve bir danışmanla kurulur.
 |---|---|---|
 | Uygulama içinden kamerayla QR okutma | Kod telefonun kendi kamera uygulamasıyla okutulur. Tarayıcı kamerayı yalnız HTTPS'te açar. | HTTPS ile yayın + kamera düğmesi |
 | İnternette yayın | Yerel ağda çalışır (`http://bilgisayarın-IP'si:5166`) | Sunucuya kurulum, HTTPS |
-| Öğrencinin geçmiş ay ve yıl planları | Öğrenci kendi ekranında bu ayın ve gelecek ayın planını, devam listesinde son 40 plan gününü görür. Personel bütün ayları görür. | Öğrenci için ay/yıl seçici |
 | Yeni dönem oluşturma | Dönem kurulumdan gelir; tarihleri Ayarlar'dan değişir | Ayarlar'a "Yeni dönem" |
 | Ödeme tutarı | Temsilî: gerçekleşen saat × Ayarlar'daki saatlik ücret (varsayılan 100 TL) | İŞKUR esasına göre kural |
 | E-posta | Bildirimler hazır. SMTP tanımlı değilse postalar `App_Data/mails` klasörüne yazılır. | Gerçek SMTP hesabı |
@@ -100,7 +101,7 @@ Uygulama 20 örnek öğrenci, bir bölüm başkanı ve bir danışmanla kurulur.
 
 ## 3.7 Testler
 
-`tests/IskurOtomasyon.Tests` içinde 164 otomatik test (xUnit) vardır. Kapsadıkları:
+`tests/IskurOtomasyon.Tests` içinde 179 otomatik test (xUnit) vardır. Kapsadıkları:
 - hatalı veri: kayıt, öğrenci, personel, bölüm, talep, ayar, görev ve bildirim formları,
 - yetkisiz erişim: her sayfanın rol kısıtı, form koruması, veri kapsamı,
 - haftalık gün sınırları ve aylık plan kuralları,

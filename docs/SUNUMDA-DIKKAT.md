@@ -2,9 +2,18 @@
 
 Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Gösterim sırası [vizesunum/5-sunum-senaryosu.md](../vizesunum/5-sunum-senaryosu.md)'de.
 
+**Vize gösterimi: 6 Kasım 2026 Cuma, 09:30'dan itibaren** (kesin saat hoca tarafından duyurulacak). Ayrıca bitirme tezi şablonunda rapor istendi (giriş, kaynak araştırması, yöntem, geliştirilen uygulama, kaynaklar; raporda kod olmayacak).
+
+## 6 Kasım'a özel
+
+- Ayın 6'sı plan girme günlerinin (15–25) dışında: gelecek ay (Aralık) planı için Ayarlar'dan aç (aşağıda "Tarih ve saat koşulları").
+- O hafta vize haftası. Kurulum sınav tarihlerini doldurmaz; "sınav haftasında en az gün aranmaz" kuralını göstermek için Ayarlar > Dönem'de vize başlangıcı 2 Kasım, bitişi 6 Kasım girilebilir (aynı zamanda güncelleme gösterimi).
+- Kurulum 09:30'dan önce yapılmalı; QR 08:30'da açılır.
+- Grup kalabalık (39 kişi); senaryonun kısa sürümü (5–7 dk) senaryo belgesinin sonunda.
+
 ## Sunumdan önce (sunum günü sabahı)
 
-1. **Testleri kurulumdan önce çalıştır (isteğe bağlı).** `dotnet test tests/IskurOtomasyon.Tests` komutu 164 testi yaklaşık 20 saniyede çalıştırır. Uygulama çalışırken test çalıştırılırsa derleme, kilitli DLL yüzünden hata verir; bu yüzden önce testler, sonra kurulum.
+1. **Testleri kurulumdan önce çalıştır (isteğe bağlı).** `dotnet test tests/IskurOtomasyon.Tests` komutu 179 testi yaklaşık 20 saniyede çalıştırır. Uygulama çalışırken test çalıştırılırsa derleme, kilitli DLL yüzünden hata verir; bu yüzden önce testler, sonra kurulum.
 2. **Kurulumu sunum günü yap:** `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1`
    - Sunum veritabanını (`IskurOtomasyon`) silip 20 örnek öğrenciyle yeniden kurar ve `App_Data`'yı temizler.
    - Uygulamayı Production'da `http://0.0.0.0:5166` ile başlatır; telefon adresini ve şifrelerin bulunduğu ayar anahtarlarını ekrana yazar.
@@ -62,10 +71,20 @@ Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Göst
 - **Aynı öğrencinin farklı ayları:** 104 Ali Yılmaz'ın geçen ay ve bu ay onaylı planı, gelecek ay bekleyen planı var (`ornek-sorgular.sql`, 3. sorgu).
 - **Bekleyen onaylar:**
   - Aylık planlar: 102 Mert (dersli gün açıklamalı), 104, 109, 112, 117.
-  - İzin talebi: 103 Zeynep.
+  - İzin talebi: 103 Zeynep. Onaylandıktan sonra Zeynep'in Taleplerim listesinde kararı veren ve tarih görünür.
+- **Geçmiş aylar (öğrenci):** 104–120'nin geçen ay planı onaylı. Örneğin 104 Ali ile giriş → Günlerim → **Geçmiş** → geçen ay → "Bu ayın devam kayıtları".
+- **Planı düzenle (Fakülte Yönetimi):** Aylık planlar → bu ay → 104 Ali → **Düzenle** → yarından sonraki bir günün vardiyasını değiştir → neden yaz → **Değişikliği kaydet**. Haftaya 4. gün eklenirse sunucu reddeder (kural gösterimi). Değişiklik Ayarlar > İşlem kayıtları'nda görünür.
+- **§10 filtreleri:** Filtreli raporlar → Devam: "Devamsızlığı olan" ya da Sınırlar: "Devamsızlık sınırına yaklaşan/aşan" → 116 Kerem. Çalışma günü "Salı" seçilince yalnız Salı günleri sayılır.
 
 ## Hocanın sorabileceği sorular
 
+- **Fakülte Yönetimi öğrencinin planını değiştirebiliyor mu?**
+  - Evet (gereksinim §2.1): Aylık planlar → Düzenle. Yalnız yarından sonraki günler; geçmiş günlere girişler ve ödeme bağlı olduğu için değişmez.
+  - Plan onaylıysa onaylı kalır, onay tarihi değişmez (değişseydi önceki günlerin devamsızlık hesabı değişirdi). Neden zorunlu, işlem kaydına yazılır.
+- **Öğrenci geçmiş yıllarını görebiliyor mu?**
+  - Çalışma Planı → Geçmiş (bütün önceki aylar), Devam kayıtlarım'da ay seçici, Taleplerim'de bütün talepler.
+- **§10'daki filtreler nerede?**
+  - Filtreli raporlar'da: yıl, ay, bölüm, danışman, öğrenci, program durumu (başlangıç/bitiş dahil), çalışma günü ve saati, devam, izin, görev durumu, izin hakkı ve devamsızlık sınırı. Ekran ve CSV aynı filtreyi kullanır.
 - **Dekanlık ve fakülte sekreterliği neden ayrı rol değil?**
   - Gereksinim §2.1'de yetkileri aynı; tek rol aynı sonucu daha az kodla verir.
   - Ayrı kişiler için ayrı hesap Kullanıcılar ekranından açılır.

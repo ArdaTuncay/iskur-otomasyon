@@ -69,21 +69,23 @@ Yaklaşık 15–20 dakikalık gösterim. Her adımda hangi vize maddesinin karş
   3. Sayfa yeniden açılınca plan "Onay bekliyor" ve seçilen günlerle görünür.
   4. SSMS'te 7. sorgunun ikinci kısmı (bekleyen planlar): plan `MonthlyPlans`'ta. 4. sorguda numarayı `103` yaparak günleri de göster.
   5. Kural göstermek için haftada 4 gün seçmeyi dene; sunucu reddeder.
-- Karşılanan madde: 3, plan oluşturma, kaydetme ve tekrar görüntüleme.
+  6. **Geçmiş** sekmesi: öğrencinin önceki aylardaki planları (104 Ali ile giriş yapılırsa geçen ayın onaylı planı ve o ayın devam kayıtları).
+- Karşılanan madde: 3, plan oluşturma, kaydetme ve tekrar görüntüleme; aynı öğrencinin farklı aylarının ayrı tutulması.
 
 **9. Onay (1 dk)**
 - Göster:
   1. 1001 → Onaylar → Zeynep'in planı → **Onayla**.
   2. Mert'in planında dersli gün ve öğrencinin açıklaması görünür. Reddederken gerekçe zorunludur.
-  3. İzin / Mazeret sekmesinde Zeynep'in izin talebi görünür; hakkı aşan talepte satırda sarı uyarı çıkar, kararı yine personel verir.
-- Karşılanan madde: plan ve izin iş akışı.
+  3. İzin / Mazeret sekmesinde Zeynep'in izin talebi görünür; hakkı aşan talepte satırda sarı uyarı çıkar, kararı yine personel verir. Onaylanınca Zeynep'in Taleplerim listesinde kararı veren ve tarih görünür.
+  4. Aylık planlar → bu ay → 104 Ali → **Düzenle**: yarından sonraki bir günü değiştir, nedeni yaz → **Değişikliği kaydet**. Geçmiş günler değişmez; aynı haftalık sınır geçerlidir.
+- Karşılanan madde: plan ve izin iş akışı; kayıt güncelleme.
 
 **10. Ay/yıl filtresi (1 dk)**
 - Göster:
   1. Aylık planlar → bu ay: 20 öğrenci, durumları ve günleri.
   2. Ay: gelecek ay → bekleyen ve reddedilen planlar.
   3. Durum: Plan yok → plan girmeyen öğrenciler.
-  4. Filtreli raporlar → "Öğrenci bazında aylık çalışma" → yıl ve ay değiştir.
+  4. Filtreli raporlar → "Öğrenci bazında aylık çalışma" → yıl ve ay değiştir. Devam: "Devamsızlığı olan" seçilince Kerem Polat kalır; Çalışma günü "Salı" seçilince yalnız Salı günleri sayılır.
 - Karşılanan madde: asgari başarı ölçütünde ay/yıl filtresi.
 
 **11. Ay sonu dökümü ve dışa aktarma (1 dk)**
@@ -108,3 +110,15 @@ Yaklaşık 15–20 dakikalık gösterim. Her adımda hangi vize maddesinin karş
 **14. Kapanış (1 dk)**
 - Göster: [3-durum-raporu.md](3-durum-raporu.md) (tamamlanan ve henüz geliştirilmeyen) ve [4-final-gelistirme-plani.md](4-final-gelistirme-plani.md).
 - Karşılanan madde: 4, durum raporu ve final planı.
+
+## Kısa sürüm (5–7 dk)
+
+Süre kısıtlıysa vize belgesindeki asgari başarı ölçütünü (ekleme, görüntüleme, güncelleme, ay/yıl filtresi) ve şemayı gösteren adımlar:
+
+1. ER diyagramı ve `MonthlyPlans (StudentId, Year, Month)` benzersizliği (adım 2, 1 dk).
+2. 1001 ile giriş → Öğrenciler → bölüm ve danışman filtresi (adım 4, 30 sn).
+3. **Yeni öğrenci** 121 → listede görünür → SSMS 6. sorgu (adım 5, 1,5 dk).
+4. **Birim ata** ve **Bilgileri düzenle** (adım 6, 1 dk).
+5. 103 Zeynep → plan gönder → sayfada tekrar görünür → 1001 Onaylar → **Onayla** (adım 8–9, 1,5 dk).
+6. Aylık planlar → ay ve yıl değiştir; Filtreli raporlar → ay sonu dökümü ve CSV (adım 10–11, 1 dk).
+7. Kapanış: durum raporu ve final planı (adım 14, 30 sn).

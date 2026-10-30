@@ -28,9 +28,11 @@
     {
         <p class="settings-muted">Öğrencinin açıklaması: @plan.StudentNote</p>
     }
-    <div class="settings-field">
-        <label for="reason">Değişiklik nedeni</label>
-        <input id="reason" type="text" name="reason" maxlength="500" placeholder="Örn. birimin isteğiyle Perşembe'ye alındı" required />
+    <div class="settings-pair">
+        <div class="settings-field student-form__wide">
+            <label for="reason">Değişiklik nedeni</label>
+            <input id="reason" type="text" name="reason" maxlength="500" placeholder="Örn. birimin isteğiyle Perşembe'ye alındı" required />
+        </div>
     </div>
     <p class="settings-muted">Neden ve değişen günler öğrencinin işlem kaydına yazılır.</p>
     @if (Model.Saved)

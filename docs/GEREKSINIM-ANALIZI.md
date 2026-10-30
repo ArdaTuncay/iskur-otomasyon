@@ -25,10 +25,10 @@ Kişi başına tek rol vardır. Rol ve bölüm her istekte veritabanından okunu
 
 | Rol | Gördüğü öğrenciler | Yapabildikleri |
 |---|---|---|
-| Fakülte Yönetimi (Dekanlık, Fakülte Sekreterliği) | Hepsi | Öğrenci ekler ve düzenler, birim atar. Plan ve izin taleplerini onaylar ya da reddeder. Devam kaydını düzeltir. Ayarları yönetir; personel hesaplarını açar, bölüm ekler ve bölüm adını düzeltir. İlişik kesme kararını kaydeder. Bütün raporları ve ay sonu dökümünü alır. Görev ve notları okur. |
+| Fakülte Yönetimi (Dekanlık, Fakülte Sekreterliği) | Hepsi | Öğrenci ekler ve düzenler, birim atar. Plan ve izin taleplerini onaylar ya da reddeder; planın ileri günlerini değiştirir. Devam kaydını düzeltir. Ayarları yönetir; personel hesaplarını açar, bölüm ekler ve bölüm adını düzeltir. İlişik kesme kararını kaydeder. Bütün raporları ve ay sonu dökümünü alır. Görev ve notları okur. |
 | Bölüm Başkanı | Yalnız kendi bölümü | Danışman atar ve değiştirir. Devamsızlık bildirimini dekanlığa iletir ya da kapatır. Raporları alır. Görev, not, devam kayıtlarını ve izin taleplerini okur. Kendisi danışmansa danışman yetkileri de vardır. |
 | Danışman | Yalnız güncel olarak kendisine atanmış öğrenciler | Görev atar ve değerlendirir, tarihli not yazar, devamsızlık bildirir. Raporları alır; devam kayıtlarını ve izin taleplerini okur. |
-| Öğrenci | Yalnız kendisi | Kayıt formunu doldurur, profilini düzenler. Aylık plan girer, QR ile giriş/çıkış yapar, izin talep eder. Kendi devam kayıtlarını ve görevlerini görür. |
+| Öğrenci | Yalnız kendisi | Kayıt formunu doldurur, profilini düzenler. Aylık plan girer, QR ile giriş/çıkış yapar, izin talep eder. Kendi devam kayıtlarını, görevlerini ve geçmiş ayların planlarını görür. |
 
 Uygulama:
 
@@ -64,7 +64,9 @@ Uygulama:
   5. Yarım gün seçeneği vardır (madde 7): tam gün 09:00–16:00 (7 saat), öğleden önce 09:00–12:30, öğleden sonra 12:30–16:00 (3,5 saat). Saatler Ayarlar'dan değişir.
   6. Ayın başında ve sonunda bölünen haftalarda en az gün aranmaz; en fazla günde komşu ayın planı da sayılır.
 - **Onay:** Fakülte Yönetimi planın tamamını onaylar ya da gerekçeyle reddeder. Öğrenci gerekçeyi görür, planı düzeltip yeniden gönderir. Durum, oluşturma/değişiklik tarihleri, karar veren ve karar tarihi saklanır. Kararlar işlem kaydına da yazılır ve öğrenciye e-posta gider.
-- **Aylık planlar listesi** (sunumdan sonra istendi): seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır (durum, gün, saat, günler). Fakülte Yönetimi hepsini, bölüm başkanı kendi bölümünü, danışman kendi öğrencilerini görür (§2.2, §2.3); liste salt okunurdur.
+- **Aylık planlar listesi** (sunumdan sonra istendi): seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır (durum, gün, saat, günler). Fakülte Yönetimi hepsini, bölüm başkanı kendi bölümünü, danışman kendi öğrencilerini görür (§2.2, §2.3); bölüm başkanı ve danışman için salt okunurdur.
+- **Fakülte Yönetimi'nin plan değiştirmesi (§2.1 "çalışma günlerini görüntüleme/değiştirebilme"):** Aylık planlar'daki "Düzenle" ile bekleyen ya da onaylı planın yalnız yarından sonraki günleri değişir. Geçmiş günler ve girişleri olduğu gibi kalır, haftalık sınırda sayılır. Öğrencinin kuralları (haftalık sınır, tatil, kontenjan) geçerlidir, plan girme tarihleri aranmaz. Planın durumu ve kararı değişmez; değişiklik nedeni zorunludur ve değişen günlerle birlikte öğrencinin işlem kaydına yazılır.
+- **Öğrencinin geçmiş planları (§2.4, §4 madde 8):** Çalışma Planı'ndaki "Geçmiş" sekmesi bu aydan önceki bütün planları (geçmiş yıllar dahil) listeler; seçilen ayın takvimi salt okunur açılır.
 
 ## 5. İzin ve devamsızlık (§5)
 
@@ -73,7 +75,7 @@ Uygulama:
   - Tarihler: izin ve raporda başlangıç–bitiş, mazerette tek gün.
   - Gerekçe zorunlu; açıklama ve belge (PDF/JPG/PNG, 5 MB) isteğe bağlı.
   - Sistemin doldurduğu alanlar: başvuru tarihi ve süre karşılığı. Süre, aralıktaki planlı çalışma günleridir; yarım gün 0,5, saat karşılığı gün × vardiya saatidir.
-  - Personelin doldurduğu alanlar: onay durumu (Bekliyor / Onaylandı / Reddedildi), onaylayan ve onay tarihi.
+  - Personelin doldurduğu alanlar: onay durumu (Bekliyor / Onaylandı / Reddedildi), onaylayan ve onay tarihi. Son durum öğrencinin "Taleplerim" listesinde görünür: başvuru tarihi, durum, kararı veren ve karar tarihi; liste geçmiş yıllar dahil bütün talepleri gösterir.
   - Çakışan bekleyen ya da onaylı talep varsa yeni talep reddedilir.
 - **İzin hakkı (§5.1):** katılım dönemi başına, Ayarlar'da bir parametredir (varsayılan 10 gün).
   - Formda ayrı ayrı gösterilir: hak, kullanılan (onaylı izin + mazeret), onay bekleyen, kalan, sağlık raporu (haktan düşmez).
@@ -103,16 +105,17 @@ Uygulama:
 5. Sonraki pencerede okutma çıkışı yazar ve vardiyanın saatini kaydeder. Aynı koddan ikinci okutma reddedilir; ekran görüntüsü süre dolunca işe yaramaz.
 6. Görüntüleme:
    - günlük: Genel Bakış,
-   - öğrenci bazında: Devam kayıtları,
+   - öğrenci bazında: Devam kayıtları (katılım dönemi ya da seçilen ay, geçmiş yıllar dahil),
    - aylık ve yıllık: Filtreli raporlar,
-   - öğrencinin kendisi: Devam kayıtlarım.
+   - öğrencinin kendisi: Devam kayıtlarım (aynı ay seçiciyle).
 7. Düzeltme: Fakülte Yönetimi giriş/çıkışı nedenle düzeltir. Eski ve yeni değerler, neden ve düzelten kullanıcı `AttendanceCorrections`'ta saklanır ve silinmez.
 8. Devam kaydı plan gününe bağlıdır (her plan gününe en fazla bir kayıt). Böylece planlanan ile gerçekleşen karşılaştırılır.
 
 ## 7. Raporlar ve filtreler (§7, §10)
 
 - **Filtreli raporlar sayfası:**
-  - Filtreler: yıl, ay, bölüm, danışman, öğrenci, program durumu (aktif/pasif); görev raporunda ayrıca görev durumu.
+  - Filtreler: yıl, ay, bölüm, danışman, öğrenci, program durumu (aktif/pasif, programa aralıkta başlayan ya da aralıkta ayrılan); görev raporunda ayrıca görev durumu.
+  - §10'un diğer filtreleri: çalışma günü (Pazartesi–Cuma), çalışma saati (tam gün, öğleden önce, öğleden sonra), devam durumu (devamsızlığı olan / olmayan / geç girişi olan), izin durumu (bekleyen / onaylı / reddedilen talebi olan), izin hakkı ve devamsızlık sınırı (yaklaşan ya da aşan). Çalışma günü ya da saati seçilince yalnız o günler sayılır.
   - Filtreler ekrana ve CSV'ye aynı uygulanır.
   - Her rol kendi kapsamını görür.
 - **Raporlar:**
@@ -129,7 +132,6 @@ Uygulama:
 - **Ödeme listesi** (yalnız Fakülte Yönetimi; sunumdan sonra istendi): yalnız ad soyad, T.C., IBAN, çalışma saati ve ödenecek tutar. Tutar = gerçekleşen çalışma saati × Ayarlar'daki saatlik ücret (varsayılan 100 TL, temsili). Maskeleme ve işlem kaydı ay sonu dökümündeki gibidir.
 - **Aylık özet:** tasarımdaki Raporlar sayfası (bu ayın sayıları, puantaj, doluluk) ayrıca durur.
 - **CSV biçimi:** noktalı virgül ayırıcı, UTF-8 BOM, formül enjeksiyonuna karşı kaçış. Excel doğrudan açar.
-- **§10 filtreleri:** çalışma günü/saati, devam durumu, izin durumu, izin hakkı ve devamsızlık sınırı için ayrı filtre alanı yoktur. Bunlar rapor türü ("izin hakkı sınırına yaklaşanlar", "ilişik kesme değerlendirmesi gerekenler") ve rapor sütunu olarak karşılanır.
 
 ## 8. Görev ve danışman değerlendirmesi (§8)
 
@@ -171,14 +173,14 @@ Uygulama:
 
 ## 11. Testler (§12, madde 9)
 
-164 otomatik test vardır (`tests/IskurOtomasyon.Tests`, xUnit):
+179 otomatik test vardır (`tests/IskurOtomasyon.Tests`, xUnit):
 
 - hatalı veri (kayıt, öğrenci, personel, bölüm, talep, ayar, görev ve bildirim formları),
 - yetkisiz erişim (rol, antiforgery, veri kapsamı),
-- çalışma günü sınırları ve aylık plan kuralları,
+- çalışma günü sınırları ve aylık plan kuralları (personel düzenlemesinde geçmiş günlerin haftalık sınırda sayılması dahil),
 - izin hakkı ve devamsızlık hesabı,
 - QR geçerliliği (pencere, süre, bozuk ya da başka anahtarla üretilmiş kod, çalışma saati penceresi),
-- rapor doğruluğu (örnek veride planlanan/gerçekleşen gün ve saat, filtreler, ay sonu dökümünde maskeleme, ödeme listesi, Aylık planlar listesi),
+- rapor doğruluğu (örnek veride planlanan/gerçekleşen gün ve saat, §10 filtreleri dahil bütün filtreler, ay sonu dökümünde maskeleme, ödeme listesi, Aylık planlar listesi),
 - örnek verinin (20 öğrenci) kurallara uyması: hafta içi, tatil değil, haftada en fazla 3 gün, kontenjan.
 
 Veritabanı testleri LocalDB'de geçici bir veritabanını gerçek migration'larla kurup siler. Her özellik ayrıca yerelde uçtan uca betiklerle denendi.
@@ -201,7 +203,5 @@ Gereksinimde istenmeyen ama sistemi kullanışlı kılan özellikler. Hiçbiri g
 
 ## 13. Bilinen sınırlar
 
-- Fakülte Yönetimi öğrencinin planını kendisi değiştiremez; onaylar ya da gerekçeyle reddeder, düzeltmeyi öğrenci yapar.
-- Öğrencinin geçmiş aylardaki planları korunur ve raporlarda görünür. Öğrencinin kendi ekranlarında ise bu ay ile gelecek ayın planı ve güncel katılım dönemindeki son 40 plan günü listelenir.
-- §10'daki bazı ölçütler (çalışma saati, devam ve izin durumu) ayrı filtre alanı değil, rapor türü ve sütunu olarak sunulur.
+- Fakülte Yönetimi plandaki geçmiş günleri değiştirmez (girişler ve ödeme bunlara bağlıdır); devamı yanlış olan geçmiş gün devam düzeltmesiyle düzeltilir. Reddedilen planı öğrenci düzeltir.
 - Düzeltmede çıkış girilince QR'daki gibi vardiyanın saati yazılır (erken ayrılmada da 7 saat).

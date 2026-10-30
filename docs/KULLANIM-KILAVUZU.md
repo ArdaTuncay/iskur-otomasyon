@@ -66,7 +66,8 @@ Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, Talepler (İz
 1. **Kayıt formu (ilk giriş):** T.C. kimlik no, IBAN, cep telefonu, e-posta, üniversiteye kayıt yılı. T.C. ve IBAN'ın kontrol haneleri denetlenir.
 2. **Ders programı** (Profil > Ders programım): ders programını CSV ile yükleyin. Çalışma saatiyle çakışan günler takvimde sarı görünür.
 3. **Çalışma planı** (Günlerim):
-   - "Bu ay" ve "Gelecek ay" arasında geçilir. Gelecek ayın planı her ayın 15'i–25'i arasında girilir ve düzeltilir.
+   - "Bu ay", "Gelecek ay" ve "Geçmiş" arasında geçilir. Gelecek ayın planı her ayın 15'i–25'i arasında girilir ve düzeltilir.
+   - "Geçmiş" sekmesi önceki ayların planlarını (geçmiş yıllar dahil) listeler; bir aya dokununca o ayın takvimi değiştirilemez biçimde açılır.
    - Her gün için Tam gün, Öğleden önce ya da Öğleden sonra seçilir. Haftada en az 1, en fazla 3 gün; yarım gün 0,5 sayılır.
    - Kırmızı günler (tatil, kontenjanı dolu) seçilemez. Sarı (dersli) bir gün seçtiyseniz nedenini açıklama alanına yazın.
    - "Gönder" ile plan onaya gider. Reddedilirse gerekçe sayfada görünür; düzeltip yeniden gönderin.
@@ -75,10 +76,10 @@ Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, Talepler (İz
    - Üstte izin hakkı özeti var: hak, kullanılan, bekleyen, kalan, sağlık raporu.
    - Tür seçilir, tarihler girilir. Gerekçe zorunlu; açıklama ve belge isteğe bağlı.
    - Mazeret ve rapor en fazla 7 gün geriye bildirilir.
-   - "Taleplerim" listesinde durum görünür: Bekliyor / Onaylandı / Reddedildi.
+   - "Taleplerim" listesinde bütün talepleriniz durur: başvuru tarihi, durum (Bekliyor / Onaylandı / Reddedildi), kararı veren ve karar tarihi.
 6. **Profil:** bilgileriniz, birim ve danışmanınız. "Bilgilerimi düzenle" ile telefon, e-posta ve IBAN'ı değiştirebilirsiniz. Ayrıca:
    - **Görevlerim:** danışmanınızın verdiği görevler ve durumu.
-   - **Devam kayıtlarım:** planlanan ve gerçekleşen gün/saat, devamsızlık ve uyarı, gün gün giriş/çıkış.
+   - **Devam kayıtlarım:** planlanan ve gerçekleşen gün/saat, devamsızlık ve uyarı, gün gün giriş/çıkış. Üstteki seçiciden bir ay seçilirse o ayın kayıtları görünür (geçmiş yıllar dahil).
 
 ## 4. Fakülte Yönetimi (Dekanlık, Fakülte Sekreterliği)
 
@@ -95,7 +96,7 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
      - **Birim ata / değiştir:** geçmiş saklanır.
      - **Bilgileri düzenle.**
      - **Kişisel bilgileri göster:** T.C./IBAN'ın tam hâli; açılması işlem kaydına yazılır.
-     - **Devam kayıtları:** gün gün giriş/çıkış; "Düzelt" ile saat ve neden girilir.
+     - **Devam kayıtları:** gün gün giriş/çıkış; üstten ay seçilebilir. "Düzelt" ile saat ve neden girilir.
      - **İzin talepleri:** izin hakkı özeti ve bütün talepler, kararlarıyla (salt okunur; karar Onaylar'da).
      - **Görevler ve notlar:** salt okunur.
      - **Programdan çıkar / yeniden başlat:** bitiş türü Tamamladı, Ayrıldı ya da İlişik kesildi. İlişik kesmede karar gerekçesi zorunludur.
@@ -108,11 +109,13 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
    - Bugün verilen kararlar "Geri al" ile geri alınabilir.
 7. **Aylık planlar:** seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır: durum, gün ve saat, çalışma günleri.
    - Ay, yıl, bölüm, plan durumu ve öğrenci ile süzülür. "Plan yok" o ay plan girmemiş aktif öğrencileri gösterir.
-   - Yarım gün "öö" (öğleden önce) ya da "ös" (öğleden sonra), dersli gün sarı yazılır. Sayfa salt okunurdur; onay ve ret Onaylar'dadır.
+   - Yarım gün "öö" (öğleden önce) ya da "ös" (öğleden sonra), dersli gün sarı yazılır. Onay ve ret Onaylar'dadır.
+   - **Düzenle:** bekleyen ya da onaylı planın yalnız yarından sonraki günlerini değiştirir. Öğrencinin takvimi açılır; haftalık sınır, tatil ve kontenjan kuralları geçerlidir, plan girme tarihleri aranmaz. "Değişiklik nedeni" zorunludur; değişen günler ve neden öğrencinin işlem kaydına yazılır. Planın durumu değişmez.
 8. **Bildirimler:** bölüm başkanlarının dekanlığa ilettiği devamsızlık bildirimleri. Sonuç notuyla "Kapat".
 9. **QR Ekranı:** birimi seçip ekranı birimde gösterin; "Tam ekran göster" ile ekranı kaplar. Çalışma saati dışında "Kod kapalı" yazar.
 10. **Raporlar:** bu ayın özeti, puantaj ve doluluk. "Excel olarak indir" CSV verir, "PDF olarak indir" yazdırma penceresini açar.
 11. **Filtreli raporlar:** rapor ve filtreleri seçip "Göster" ya da "CSV indir".
+    - Filtreler: yıl, ay, bölüm, danışman, öğrenci, program durumu (aktif, pasif, programa bu aralıkta başlayan ya da ayrılan), çalışma günü, çalışma saati (tam/yarım gün), devam durumu, izin durumu, izin hakkı ve devamsızlık sınırına yaklaşanlar. Çalışma günü ya da saati seçilirse yalnız o günler sayılır.
     - Ay sonu dökümü burada alınır: ekranda T.C./IBAN maskeli, CSV'de tam.
     - Ödeme listesi de buradadır: yalnız ad soyad, T.C., IBAN, çalışma saati ve ödenecek tutar. Tutar = çalışma saati × Ayarlar'daki saatlik ücret; çalışma saati olmayan öğrenci listede yer almaz.
     - Bu iki raporun indirilmesi işlem kaydına yazılır.
@@ -178,4 +181,5 @@ Yan menü: Öğrenciler, Aylık planlar, Bildirimler, Filtreli raporlar. Yalnız
 | Öğrenci geldi ama okutamadı | Fakülte Yönetimi: Öğrenciler > Devam kayıtları > Düzelt (neden zorunlu). |
 | QR Ekranı "Kod kapalı" | Hafta sonu, tatil ya da çalışma saati dışı (08:30–16:30). |
 | E-posta gitmiyor | Ayarlar > Bildirimler'de e-posta açık mı, kullanıcının adresi var mı bakın. SMTP yoksa mailler `App_Data/mails`'tedir. |
-| Pasif öğrenci plan giremiyor | Beklenen davranış; Katılım durumu > Programa yeniden başlat. |
+| Pasif öğrenci plan giremiyor | Beklenen davranış; Katılım durumu > Programa yeniden başlat. Geçmiş planlarını "Geçmiş planlarım" bağlantısından görür. |
+| Aylık planlar'da "Düzenle" yok | Plan reddedilmiş (öğrenci düzeltir), plan yok ya da ayın kalan günü yok. Bölüm başkanı ve danışman planı değiştiremez. |

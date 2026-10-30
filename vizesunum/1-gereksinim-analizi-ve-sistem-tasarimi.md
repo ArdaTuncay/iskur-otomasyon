@@ -61,10 +61,10 @@ Teslim esaslarındaki beş kullanıcı türü sistemde dört rolle karşılanır
 - İlk girişte kayıt formunu doldurur: T.C., IBAN, telefon, e-posta, üniversiteye kayıt yılı. Form doldurulmadan başka sayfaya geçilemez.
 - Profilini görür. Telefon, e-posta ve IBAN'ı değiştirir, şifresini değiştirir.
 - Ders programını CSV ile yükler. Dersi çalışma saatine denk gelen günler takvimde sarı görünür.
-- Aylık çalışma planını takvimden girer ve onaya gönderir; reddedilirse gerekçeyi görüp düzeltir.
+- Aylık çalışma planını takvimden girer ve onaya gönderir; reddedilirse gerekçeyi görüp düzeltir. Geçmiş ayların planlarını (geçmiş yıllar dahil) ayrı sekmede görür.
 - Birimdeki QR'ı okutarak giriş ve çıkış yapar.
-- İzin, mazeret ya da sağlık raporu talebi gönderir. Kullanılan, bekleyen ve kalan izin hakkını formda görür.
-- Devam kayıtlarını, planlanan ve gerçekleşen saatini, danışmanın verdiği görevleri görür.
+- İzin, mazeret ya da sağlık raporu talebi gönderir. Kullanılan, bekleyen ve kalan izin hakkını formda görür; taleplerinin durumunu, kararı vereni ve karar tarihini izler.
+- Devam kayıtlarını (ay seçerek, geçmiş aylar dahil), planlanan ve gerçekleşen saatini, danışmanın verdiği görevleri görür.
 
 **Danışman öğretim elemanı**
 - Kendisine atanmış öğrencilerin çalışma günlerini, saatlerini, devam durumunu, izin hakkını ve izin taleplerini görür.
@@ -83,7 +83,7 @@ Teslim esaslarındaki beş kullanıcı türü sistemde dört rolle karşılanır
 - Öğrenciyi programdan çıkarır ya da yeniden başlatır. İlişik kesme kararını gerekçesiyle kaydeder.
 - Bölüm başkanı, danışman ve Fakülte Yönetimi hesaplarını açar.
 - Birimleri ve günlük kontenjanlarını yönetir; bölüm ekler ve bölüm adını düzeltir.
-- Aylık planları ve izin taleplerini onaylar ya da gerekçeyle reddeder.
+- Aylık planları ve izin taleplerini onaylar ya da gerekçeyle reddeder. Gerekirse planın ileri günlerini nedenini yazarak değiştirir.
 - Birimdeki QR ekranını açar ve devam kaydını nedenini yazarak düzeltir.
 - Bütün öğrencilerin aylık planlarını, raporları, ay sonu dökümünü ve ödeme listesini alır.
 - Ayarları yönetir:
@@ -112,7 +112,7 @@ Takvim renkleri:
 - sarı: dersli gün; seçilirse açıklama zorunludur,
 - gri: dönem dışı ya da geçmiş gün.
 
-Haftada 1–3 gün kuralı sunucuda da denetlenir; yarım gün 0,5 sayılır, sınav haftalarında en az gün aranmaz. Onay ay bazındadır. Reddedilen plan gerekçesiyle öğrenciye döner.
+Haftada 1–3 gün kuralı sunucuda da denetlenir; yarım gün 0,5 sayılır, sınav haftalarında en az gün aranmaz. Onay ay bazındadır. Reddedilen plan gerekçesiyle öğrenciye döner. Fakülte Yönetimi gerekirse planın yalnız ileri günlerini aynı kurallarla değiştirir; değişiklik nedeniyle kayda geçer.
 
 ![Aylık çalışma planı iş akışı](diyagramlar/akis-2.png)
 
@@ -159,10 +159,10 @@ Aşağıdaki görüntüler çalışan uygulamadan örnek veriyle alındı ([ekra
 | Giriş | Öğrenci ya da personel sekmesi, numara ve şifre; "Şifremi unuttum" | [01-giris](ekranlar/01-giris.png) |
 | İlk giriş kayıt formu | T.C., IBAN, telefon, e-posta, kayıt yılı; doldurulmadan başka sayfaya geçilmez | [39-ilk-giris-kayit-formu](ekranlar/39-ilk-giris-kayit-formu.png) |
 | Ana Sayfa | Bugünün durumu, QR ile giriş, haftanın günleri, bu ay çalışılan saat, son hareketler | [30-ogrenci-ana-sayfa](ekranlar/30-ogrenci-ana-sayfa.png) |
-| Çalışma Planı | Aylık takvim: bu ayın onaylı planı ve gelecek ayın planını girme | [31](ekranlar/31-calisma-plani-bu-ay.png), [32](ekranlar/32-calisma-plani-gelecek-ay.png) |
+| Çalışma Planı | Aylık takvim: bu ayın onaylı planı ve gelecek ayın planını girme; Geçmiş sekmesinde önceki aylar | [31](ekranlar/31-calisma-plani-bu-ay.png), [32](ekranlar/32-calisma-plani-gelecek-ay.png), [40 geçmiş](ekranlar/40-calisma-plani-gecmis.png) |
 | QR ile giriş/çıkış | Okutma yönergesi, çalışma saati, son hareketler; kod okutulunca açılan sayfada işlem onaylanır | [33-qr-okutma](ekranlar/33-qr-okutma.png) |
-| İzin / Mazeret | Talep formu, izin hakkı özeti, taleplerim | [34-izin-mazeret](ekranlar/34-izin-mazeret.png) |
-| Devam kayıtlarım | Gün gün giriş/çıkış, planlanan ve gerçekleşen saat | [35-devam-kayitlarim](ekranlar/35-devam-kayitlarim.png) |
+| İzin / Mazeret | Talep formu, izin hakkı özeti; taleplerim (başvuru tarihi, kararı veren ve tarihi) | [34-izin-mazeret](ekranlar/34-izin-mazeret.png) |
+| Devam kayıtlarım | Ay seçici; gün gün giriş/çıkış, planlanan ve gerçekleşen saat | [35-devam-kayitlarim](ekranlar/35-devam-kayitlarim.png) |
 | Görevlerim | Danışmanın verdiği görevler ve durumları | [36-gorevlerim](ekranlar/36-gorevlerim.png) |
 | Profil | Bilgiler, birim, danışman; bilgileri ve şifreyi değiştirme | [37-profil](ekranlar/37-profil.png) |
 | Ders Programı | CSV ile ders programı yükleme | [38-ders-programi](ekranlar/38-ders-programi.png) |
@@ -178,11 +178,12 @@ Aşağıdaki görüntüler çalışan uygulamadan örnek veriyle alındı ([ekra
 | Birimler | Birimler ve günlük kontenjan | [07-birimler](ekranlar/07-birimler.png) |
 | Bölümler | Bölümler, bölüm başkanları ve aktif öğrenci sayısı; yeni bölüm ve ad düzeltme | [26-bolumler](ekranlar/26-bolumler.png) |
 | Onaylar | Aylık planlar ve izin/mazeret talepleri: onayla, gerekçeyle reddet, bugünün kararını geri al | [08](ekranlar/08-onaylar-aylik-planlar.png), [09](ekranlar/09-onaylar-izin-mazeret.png) |
-| Aylık planlar | Seçilen ayda bütün öğrencilerin plan günleri, durumları, gün ve saat; ay/yıl, bölüm, durum filtreleri | [10](ekranlar/10-aylik-planlar-bu-ay.png), [11](ekranlar/11-aylik-planlar-gelecek-ay.png) |
+| Aylık planlar | Seçilen ayda bütün öğrencilerin plan günleri, durumları, gün ve saat; ay/yıl, bölüm, durum filtreleri; "Düzenle" | [10](ekranlar/10-aylik-planlar-bu-ay.png), [11](ekranlar/11-aylik-planlar-gelecek-ay.png) |
+| Planı düzenle | Öğrencinin takvimi; yalnız ileri günler, aynı kurallar, değişiklik nedeni | [28](ekranlar/28-plani-duzenle.png) |
 | QR Ekranı | Birimde gösterilen, 30 sn'de yenilenen kod; çalışma saati dışında kapalı | [12](ekranlar/12-qr-ekrani.png), [12 saat dışı](ekranlar/12-qr-ekrani-saat-disi.png) |
 | Raporlar | Bu ayın özeti, puantaj, doluluk; Excel (CSV) ve PDF (yazdır) | [13-raporlar](ekranlar/13-raporlar.png) |
-| Filtreli raporlar | 13 rapor; yıl, ay, bölüm, danışman, öğrenci, durum; CSV | [14](ekranlar/14-filtreli-rapor-ogrenci-aylik.png), [15 ay sonu dökümü](ekranlar/15-ay-sonu-dokumu.png), [16 ödeme listesi](ekranlar/16-odeme-listesi.png) |
-| Devam kayıtları | Öğrencinin gün gün girişleri; nedeniyle düzeltme | [17-devam-kayitlari](ekranlar/17-devam-kayitlari.png) |
+| Filtreli raporlar | 13 rapor; yıl, ay, bölüm, danışman, öğrenci, program durumu, çalışma günü ve saati, devam, izin, izin/devamsızlık sınırı; CSV | [14](ekranlar/14-filtreli-rapor-ogrenci-aylik.png), [15 ay sonu dökümü](ekranlar/15-ay-sonu-dokumu.png), [16 ödeme listesi](ekranlar/16-odeme-listesi.png) |
+| Devam kayıtları | Öğrencinin gün gün girişleri (ay seçerek); nedeniyle düzeltme | [17-devam-kayitlari](ekranlar/17-devam-kayitlari.png) |
 | Bildirimler | Dekanlığa iletilen devamsızlık bildirimleri | [18-bildirimler](ekranlar/18-bildirimler.png) |
 | Ayarlar | Dönem, çalışma kuralları, izin ve devamsızlık sınırları, tatiller, bildirimler, işlem kayıtları | [19-ayarlar](ekranlar/19-ayarlar.png) |
 
@@ -202,10 +203,9 @@ Aşağıdaki görüntüler çalışan uygulamadan örnek veriyle alındı ([ekra
 Vize tablosundaki özelliklerin hepsi çalışır durumdadır (bkz. [3-durum-raporu.md](3-durum-raporu.md)). Vize sonrasında yapılacaklar:
 
 1. Uygulamayı HTTPS ile bir sunucuda yayına almak ve QR'ın uygulama içinden kamerayla okutulmasını sağlamak. Tarayıcı kamerayı yalnız HTTPS'te açar; şu an kod telefonun kendi kamera uygulamasıyla okutuluyor.
-2. Öğrencinin geçmiş ay ve yıllara ait planlarını kendi ekranında ay seçerek görmesi. Şu an kendi ekranında bu ayın ve gelecek ayın planını, devam listesinde de son 40 plan gününü görüyor; personel bütün ayları görüyor.
-3. Yeni dönem oluşturma ekranı. Şu an dönemler kurulumdan geliyor; Ayarlar'da tarihleri değiştirilebiliyor.
-4. Ödeme tutarı kuralının İŞKUR esaslarına göre kesinleştirilmesi: günlük mü saatlik mi, izinli gün ödenir mi. Şu an tutar saat × Ayarlar'daki saatlik ücret ile hesaplanıyor, ücret temsilî.
-5. Gerçek e-posta sunucusu (SMTP) ile bildirimlerin gönderilmesi; isteğe bağlı SMS.
-6. Dini bayramların her yıl için hazır listeden eklenmesi. Şu an Ayarlar'dan elle ekleniyor.
+2. Yeni dönem oluşturma ekranı. Şu an dönemler kurulumdan geliyor; Ayarlar'da tarihleri değiştirilebiliyor.
+3. Ödeme tutarı kuralının İŞKUR esaslarına göre kesinleştirilmesi: günlük mü saatlik mi, izinli gün ödenir mi. Şu an tutar saat × Ayarlar'daki saatlik ücret ile hesaplanıyor, ücret temsilî.
+4. Gerçek e-posta sunucusu (SMTP) ile bildirimlerin gönderilmesi; isteğe bağlı SMS.
+5. Dini bayramların her yıl için hazır listeden eklenmesi. Şu an Ayarlar'dan elle ekleniyor.
 
 Ayrıntılar ve takvim: [4-final-gelistirme-plani.md](4-final-gelistirme-plani.md).
