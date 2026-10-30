@@ -11,7 +11,7 @@ public class HomeController : Controller
     {
         if (User.IsInRole("Student")) return RedirectToAction("Index", "Student");
         if (User.IsInRole("Staff")) return RedirectToAction("Index", "Staff");
-        // Bölüm başkanı ve danışmanın şimdilik tek sayfası Öğrenciler (yalnız kendi kapsamındaki öğrenciler)
+        // Bölüm başkanı ve danışmanın ilk sayfası Öğrenciler (yalnız kendi kapsamındaki öğrenciler); diğerleri yan menüde
         if (User.IsInRole("DepartmentHead") || User.IsInRole("Advisor")) return RedirectToAction("Index", "StaffStudents");
         return RedirectToAction("Login", "Account");
     }

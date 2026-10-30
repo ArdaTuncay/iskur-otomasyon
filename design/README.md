@@ -24,7 +24,6 @@ Bu klasördeki dosyalar uygulamanın tasarımıdır. Kaynak dosyalar `screens/` 
 | `Personel-Ayarlar.dc.html` | Ayarlar | Personel | Dönem, kurallar, tatiller, bildirimler, işlem kayıtları |
 | `Kapak.dc.html` | Kapak | — | Teslim kapağı, uygulamaya dahil değil |
 | `Ogrenci-Panel.dc.html` | Birleşik öğrenci prototipi | — | Sadece gösterim, uygulamaya dahil değil |
-| `canvas.json` | Yerleşim indeksi | — | Önemsiz, uygulamada kullanılmaz |
 
 Öğrenci ekranları mobil için tasarlandı (390 px genişlik, altta 5 sekmeli menü: Ana Sayfa, Günlerim, QR, Talepler, Profil). Ders Programı, Profil'den açılır ve Profil sekmesi aktif görünür. Personel ekranları masaüstü için tasarlandı: solda koyu lacivert menü (232–260 px), sağda içerik, menü sırası: Genel Bakış, Öğrenciler, Birimler, Onaylar, QR Ekranı, Raporlar, Ayarlar. Dar ekranda menü içeriğin üstüne yığılır.
 

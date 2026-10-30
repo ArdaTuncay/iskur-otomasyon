@@ -44,7 +44,7 @@ builder.Services.AddRateLimiter(options =>
 var app = builder.Build();
 
 // İlk kurulum (her ortamda): eksikse ayarlar, bölümler, birimler, aktif dönem ve ilk personel eklenir (Data/SetupSeeder.cs)
-// Setup:SampleStudents açıksa demo verisi de eklenir: hiç öğrenci yoksa 3 örnek öğrenci (Data/SampleStudentsSeeder.cs),
+// Setup:SampleStudents açıksa demo verisi de eklenir: hiç öğrenci yoksa 20 örnek öğrenci, 101–120 (Data/SampleStudentsSeeder.cs),
 // hiç bölüm başkanı/danışman yoksa örnek bölüm başkanı ve danışman (Data/SampleStaffSeeder.cs)
 using (var scope = app.Services.CreateScope())   // DbContext "scoped" olduğu için kısa bir kapsam açılır
 {
