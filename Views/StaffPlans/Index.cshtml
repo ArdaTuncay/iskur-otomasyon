@@ -5,7 +5,7 @@
 }
 
 @* Tasarımda yok (kullanıcı isteği, onaylanan yerleşim): Filtreli raporlar ile aynı başlık, filtre çubuğu, kart ve tablo;
-   durumlar ve günler çip. Salt okunur, onay ve ret Onaylar'da. *@
+   durumlar ve günler çip. Onay ve ret Onaylar'da; Fakülte Yönetimi'nde son sütunda "Düzenle" (31 Ekim, gereksinim §2.1). *@
 <header class="units-header">
     <div class="units-header__text">
         <h1 class="page-title">Aylık planlar</h1>
@@ -52,7 +52,7 @@
     {
         <div class="table-scroll">
             <table class="data-table">
-                <thead><tr><th>Öğrenci</th><th>Bölüm</th><th>Birim</th><th>Durum</th><th>Gün</th><th>Saat</th><th>Çalışma günleri</th></tr></thead>
+                <thead><tr><th>Öğrenci</th><th>Bölüm</th><th>Birim</th><th>Durum</th><th>Gün</th><th>Saat</th><th>Çalışma günleri</th>@if (Model.CanEditPlans) { <th></th> }</tr></thead>
                 <tbody>
                     @foreach (var row in Model.Rows)
                     {
@@ -79,6 +79,16 @@
                                     </div>
                                 }
                             </td>
+                            @if (Model.CanEditPlans)
+                            {
+                                @* Fakülte Yönetimi: bekleyen ya da onaylı planın ileri günlerini değiştirir (gereksinim §2.1) *@
+                                <td>
+                                    @if (Model.IsEditable(row))
+                                    {
+                                        <a class="text-link" asp-controller="StaffPlanEdit" asp-action="Index" asp-route-studentId="@row.StudentId" asp-route-year="@Model.Year" asp-route-month="@Model.Month">Düzenle</a>
+                                    }
+                                </td>
+                            }
                         </tr>
                     }
                 </tbody>

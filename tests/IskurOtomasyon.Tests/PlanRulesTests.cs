@@ -115,7 +115,7 @@ public class PlanRulesTests
     }
 
     // Kasım 2026'nın iş günleri; choices: ayın günü -> vardiya
-    private static List<PlanCalendarDay> November(Dictionary<int, WorkShift> choices, int[]? examDays = null)
+    internal static List<PlanCalendarDay> November(Dictionary<int, WorkShift> choices, int[]? examDays = null)
     {
         var days = new List<PlanCalendarDay>();
         foreach (var date in PlanRules.WorkDaysOfMonth(2026, 11))

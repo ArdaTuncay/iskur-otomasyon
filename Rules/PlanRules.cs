@@ -92,12 +92,13 @@ public static class PlanRules
         return midterm || final;
     }
 
-    // Kayıttan önceki kontrol. days: takvimdeki günler (durumu ve öğrencinin seçimi dolu); otherMonthWeights: aynı
-    // haftaya düşen komşu ay günlerinin ağırlığı (ay başı ve sonundaki yarım haftalarda haftalık en fazla kuralı için).
-    public static string? Validate(List<PlanCalendarDay> days, string? note, Dictionary<DateOnly, decimal> otherMonthWeights, WorkDayRules rules)
+    // Kayıttan önceki kontrol. days: takvimdeki günler (durumu ve seçim dolu); fixedWeights: aynı haftaya düşen, bu formda
+    // değişmeyen günlerin ağırlığı (komşu ayın günleri; personel düzenlemesinde geçmiş günler) haftalık sınırda sayılır.
+    // allowEmpty: personel düzenlemesinde geçmiş günler kaldıysa ileri günlerin hepsi çıkarılabilir.
+    public static string? Validate(List<PlanCalendarDay> days, string? note, Dictionary<DateOnly, decimal> fixedWeights, WorkDayRules rules, bool allowEmpty = false)
     {
         var chosen = days.Where(d => d.Shift != null).ToList();
-        if (chosen.Count == 0) return "En az bir çalışma günü seçin.";
+        if (chosen.Count == 0 && !allowEmpty) return "En az bir çalışma günü seçin.";
 
         foreach (var day in chosen)
         {
@@ -114,7 +115,7 @@ public static class PlanRules
         }
         if (note != null && note.Trim().Length > 500) return "Açıklama en fazla 500 karakter olabilir.";
 
-        return ValidateWeeks(days, otherMonthWeights, rules);
+        return ValidateWeeks(days, fixedWeights, rules);
     }
 
     // Seçilen vardiya dersle çakışıyor mu (sarı gün)
@@ -127,19 +128,19 @@ public static class PlanRules
 
     // Her hafta (Pzt–Cum) en fazla MaxDays; en az MinDays yalnız ayın içinde tam kalan, sınav günü olmayan ve en az bir
     // seçilebilir günü olan haftalarda aranır (ay başı/sonu yarım haftalar, sınav ve tamamen tatil haftaları hariç)
-    private static string? ValidateWeeks(List<PlanCalendarDay> days, Dictionary<DateOnly, decimal> otherMonthWeights, WorkDayRules rules)
+    private static string? ValidateWeeks(List<PlanCalendarDay> days, Dictionary<DateOnly, decimal> fixedWeights, WorkDayRules rules)
     {
         foreach (var week in days.GroupBy(d => WorkDayRules.StartOfWeek(d.Date)))
         {
             var weight = week.Where(d => d.Shift != null).Sum(d => Weight(d.Shift!.Value));
-            var other = otherMonthWeights.Where(o => WorkDayRules.StartOfWeek(o.Key) == week.Key).Sum(o => o.Value);
+            var other = fixedWeights.Where(o => WorkDayRules.StartOfWeek(o.Key) == week.Key).Sum(o => o.Value);
             var title = DateText.WeekTitle(week.Key);
             if (weight + other > rules.MaxDaysPerWeek) return $"{title}: haftada en fazla {rules.MaxDaysPerWeek} gün çalışılabilir.";
 
             var isFullWeek = week.Count() == 5;
             var hasExam = week.Any(d => d.IsExamDay);
             var hasSelectable = week.Any(d => d.Status == PlanDayStatus.Open || d.Status == PlanDayStatus.LessonDay);
-            if (isFullWeek && !hasExam && hasSelectable && weight < rules.MinDaysPerWeek)
+            if (isFullWeek && !hasExam && hasSelectable && weight + other < rules.MinDaysPerWeek)
             {
                 return $"{title}: haftada en az {rules.MinDaysPerWeek} gün çalışılmalı.";
             }

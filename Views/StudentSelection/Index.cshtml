@@ -2,8 +2,6 @@
 @{
     Layout = "_StudentLayout";
     ViewData["Title"] = "Çalışma Planı";
-    var first = new DateOnly(Model.Year, Model.Month, 1);
-    var leading = Model.Days.Count > 0 ? ((int)Model.Days[0].Date.DayOfWeek + 6) % 7 : 0;   // ilk iş gününden önceki boş hücreler
 
     var statusText = "Henüz plan gönderilmedi";
     var statusClass = "chip--muted";
@@ -43,61 +41,10 @@
     }
 </section>
 
-<div class="plan-legend" aria-label="Renklerin anlamı">
-    <span><i class="plan-legend__dot plan-cell--green"></i>Uygun / seçili</span>
-    <span><i class="plan-legend__dot plan-cell--yellow"></i>Dersli (açıklama gerekir)</span>
-    <span><i class="plan-legend__dot plan-cell--red"></i>Tatil / kontenjan dolu</span>
-    <span><i class="plan-legend__dot plan-cell--gray"></i>Dönem dışı / geçmiş</span>
-</div>
-
 <form id="planForm" asp-controller="StudentSelection" asp-action="Submit" method="post" class="request-page">
     <input type="hidden" name="year" value="@Model.Year" />
     <input type="hidden" name="month" value="@Model.Month" />
-    <section class="card plan-calendar">
-        <div class="plan-grid" role="grid" aria-label="@Model.MonthTitle takvimi">
-            @foreach (var name in new[] { "Pzt", "Sal", "Çar", "Per", "Cum" })
-            {
-                <span class="plan-grid__head">@name</span>
-            }
-            @for (var i = 0; i < leading; i++)
-            {
-                <span class="plan-grid__empty"></span>
-            }
-            @foreach (var day in Model.Days)
-            {
-                var color = "plan-cell--green";
-                var label = "Uygun";
-                if (day.Status == PlanDayStatus.LessonDay) { color = "plan-cell--yellow"; label = "Dersli"; }
-                else if (day.Status == PlanDayStatus.Holiday) { color = "plan-cell--red"; label = "Tatil"; }
-                else if (day.Status == PlanDayStatus.QuotaFull) { color = "plan-cell--red"; label = "Dolu"; }
-                else if (day.Status == PlanDayStatus.OutOfTerm) { color = "plan-cell--gray"; label = "Dönem dışı"; }
-                else if (day.Status == PlanDayStatus.Past) { color = "plan-cell--gray"; label = "Geçti"; }
-                if (day.IsExamDay) { label += " · Sınav"; }
-                var editable = Model.CanEdit && (day.Status == PlanDayStatus.Open || day.Status == PlanDayStatus.LessonDay);
-                var title = day.Date.ToString("d MMMM dddd") + (day.HolidayName != null ? " · " + day.HolidayName : "") + (day.LessonText != "" ? " · Ders: " + day.LessonText : "");
-
-                <div class="plan-cell @color @(day.Shift != null ? "is-chosen" : "")" title="@title">
-                    <span class="plan-cell__day">@day.Date.Day</span>
-                    <span class="plan-cell__label">@label</span>
-                    @if (editable)
-                    {
-                        <select name="days[@day.Date.ToString("yyyy-MM-dd")]" aria-label="@day.Date.ToString("d MMMM dddd")"
-                                data-conflict="@(day.FullConflict ? "full " : "")@(day.MorningConflict ? "morning " : "")@(day.AfternoonConflict ? "afternoon" : "")">
-                            <option value="">—</option>
-                            <option value="Full" selected="@(day.Shift == WorkShift.Full)">Tam</option>
-                            <option value="Morning" selected="@(day.Shift == WorkShift.Morning)">Ö. önce</option>
-                            <option value="Afternoon" selected="@(day.Shift == WorkShift.Afternoon)">Ö. sonra</option>
-                        </select>
-                    }
-                    else if (day.Shift != null)
-                    {
-                        <span class="plan-cell__shift">@(day.Shift == WorkShift.Full ? "Tam" : day.Shift == WorkShift.Morning ? "Ö. önce" : "Ö. sonra")</span>
-                    }
-                </div>
-            }
-        </div>
-        <span class="selection-progress__hint">Seçilen: <strong id="planTotal">@Model.SelectedWeight.ToString("0.#")</strong> gün · Tam: 09:00–16:00, Ö. önce: öğleden önce, Ö. sonra: öğleden sonra</span>
-    </section>
+    <partial name="_PlanCalendar" model="Model" />
 
     @if (Model.CanEdit)
     {

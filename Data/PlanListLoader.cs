@@ -58,6 +58,7 @@ public class PlanListLoader
     {
         var row = new PlanListRow
         {
+            StudentId = student.Id,
             Name = student.User.FullName,
             StudentNo = student.User.LoginNo,
             Department = student.Department.Name,

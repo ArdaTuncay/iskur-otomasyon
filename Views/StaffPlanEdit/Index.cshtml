@@ -1,0 +1,52 @@
+@model StaffPlanEditViewModel
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Planı düzenle";
+    var plan = Model.Calendar;
+    var status = IskurOtomasyon.Rules.LeaveRules.StatusChip(plan.Status ?? ApprovalStatus.Pending);
+}
+
+@* Tasarımda yok (gereksinim §2.1, 31 Ekim): Aylık planlar sayfasının başlığı, öğrencinin takvimi (_PlanCalendar) ve
+   personel formlarının alanları. Yalnız yarından sonraki günler seçilebilir; geçmiş günler yazı olarak kalır. *@
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Planı düzenle</h1>
+        <p>@Model.StudentName · @Model.StudentNo · @plan.MonthTitle</p>
+    </div>
+    <span class="chip @status.ChipClass">@status.Label</span>
+</header>
+
+<form id="planForm" asp-controller="StaffPlanEdit" asp-action="Index" asp-route-studentId="@Model.StudentId"
+      asp-route-year="@plan.Year" asp-route-month="@plan.Month" method="post" class="card student-form plan-edit">
+    <p class="settings-muted">
+        Yalnız yarından sonraki günler değişir; geçmiş günler ve girişleri olduğu gibi kalır. Öğrencinin kuralları geçerlidir
+        (haftada @plan.MinDays–@plan.MaxDays gün, tatil, birim kontenjanı); plan girme tarihleri aranmaz. Planın durumu değişmez.
+        @plan.WorkHours.
+    </p>
+    <partial name="_PlanCalendar" model="plan" />
+    @if (plan.StudentNote != null)
+    {
+        <p class="settings-muted">Öğrencinin açıklaması: @plan.StudentNote</p>
+    }
+    <div class="settings-field">
+        <label for="reason">Değişiklik nedeni</label>
+        <input id="reason" type="text" name="reason" maxlength="500" placeholder="Örn. birimin isteğiyle Perşembe'ye alındı" required />
+    </div>
+    <p class="settings-muted">Neden ve değişen günler öğrencinin işlem kaydına yazılır.</p>
+    @if (Model.Saved)
+    {
+        <div class="form-message form-message--success" role="status">Plan değiştirildi.</div>
+    }
+    else if (Model.ErrorMessage != null)
+    {
+        <div class="form-message form-message--error" role="alert">@Model.ErrorMessage</div>
+    }
+    <div class="student-form__actions">
+        <a class="btn btn--outline" asp-controller="StaffPlans" asp-action="Index" asp-route-year="@plan.Year" asp-route-month="@plan.Month">Aylık planlara dön</a>
+        <button type="submit" class="btn">Değişikliği kaydet</button>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="~/js/selection.js" asp-append-version="true"></script>
+}

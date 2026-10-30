@@ -16,11 +16,29 @@ public class StaffPlansViewModel
     public List<PlanListRow> Rows { get; set; } = new();
 
     public string MonthTitle => new DateOnly(Year, Month, 1).ToString("MMMM yyyy");
+
+    // Fakülte Yönetimi bekleyen ve onaylı planı, ayın yarından sonraki günü kaldıkça değiştirebilir (StaffPlanEditController)
+    public bool CanEditPlans { get; set; }
+    public bool IsEditable(PlanListRow row) =>
+        CanEditPlans && (row.Status == ApprovalStatus.Pending || row.Status == ApprovalStatus.Approved)
+        && new DateOnly(Year, Month, 1).AddMonths(1).AddDays(-1) > DateOnly.FromDateTime(DateTime.Now);
+}
+
+// Fakülte Yönetimi'nin plan düzenleme sayfası: öğrenci ve öğrencinin takvim görünümüyle aynı model
+public class StaffPlanEditViewModel
+{
+    public int StudentId { get; set; }
+    public string StudentName { get; set; } = "";
+    public string StudentNo { get; set; } = "";
+    public StudentPlanViewModel Calendar { get; set; } = new();
+    public bool Saved { get; set; }
+    public string? ErrorMessage { get; set; }
 }
 
 // Bir öğrencinin o ayki planı; planı yoksa Status boştur ("Plan yok")
 public class PlanListRow
 {
+    public int StudentId { get; set; }              // "Planı düzenle" bağlantısı için
     public string Name { get; set; } = "";
     public string StudentNo { get; set; } = "";
     public string Department { get; set; } = "";

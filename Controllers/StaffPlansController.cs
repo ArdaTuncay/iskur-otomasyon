@@ -7,7 +7,8 @@ using Microsoft.EntityFrameworkCore;
 namespace IskurOtomasyon.Controllers;
 
 // Personel Aylık planlar sayfası (/Staff/Plans). Tasarımda yok (kullanıcı isteği, 23 Ekim): seçilen ayda öğrencilerin plan
-// günleri, öğrenci başına bir satır. Salt okunur; onay ve ret Onaylar'da. Her rol kendi kapsamını görür (StudentScope).
+// günleri, öğrenci başına bir satır. Onay ve ret Onaylar'da; Fakülte Yönetimi satırdaki "Düzenle" ile planın ileri günlerini
+// değiştirir (StaffPlanEditController), diğer roller salt okur. Her rol kendi kapsamını görür (StudentScope).
 // Satırları PlanListLoader hazırlar.
 [Authorize(Roles = "Staff,DepartmentHead,Advisor")]
 [Route("Staff/Plans")]
@@ -37,6 +38,7 @@ public class StaffPlansController : Controller
             Status = status,
             Query = q,
             CanFilterDepartment = isStaff,
+            CanEditPlans = isStaff,   // planı değiştirme yalnız Fakülte Yönetimi'nde (StaffPlanEditController)
             Departments = await _db.Departments.OrderBy(d => d.Id).ToListAsync()
         };
         var visible = await StudentScope.ForAsync(_db, User);

@@ -7,9 +7,12 @@
     var total = document.getElementById('planTotal');
     var note = document.getElementById('note');
     var conflictOf = { Full: 'full', Morning: 'morning', Afternoon: 'afternoon' };
+    // Değiştirilemeyen seçili günler (ör. personel düzenlemesinde geçmiş günler) toplama sabit olarak eklenir
+    var fixedSum = 0;
+    form.querySelectorAll('.plan-cell__shift[data-weight]').forEach(function (shift) { fixedSum += parseFloat(shift.dataset.weight); });
 
     function update() {
-        var sum = 0;
+        var sum = fixedSum;
         var needsNote = false;
         selects.forEach(function (select) {
             var value = select.value;
