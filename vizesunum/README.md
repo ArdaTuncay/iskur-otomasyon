@@ -14,7 +14,7 @@ Bu klasör, "Vizeye Kadar Tamamlanması Gereken Çalışmalar ve Teslim Esaslar�
 | 1. Sistemin amacı ve kapsamı | [1-gereksinim-analizi-ve-sistem-tasarimi.md](1-gereksinim-analizi-ve-sistem-tasarimi.md) · 1.1, 1.2 |
 | 1. Kullanıcı rolleri ve her rolün işlemleri | aynı belge · 1.3, 1.4 |
 | 1. Öğrenci kaydı, aylık plan, danışman ataması, izin, devam ve raporlama iş akışları | aynı belge · 1.5 ve [diyagramlar/](diyagramlar/) (`akis-1` … `akis-6`) |
-| 1. Temel ekranlar ve ekran taslakları | aynı belge · 1.6 ve [ekranlar/](ekranlar/) (40 ekran görüntüsü) |
+| 1. Temel ekranlar ve ekran taslakları | aynı belge · 1.6 ve [ekranlar/](ekranlar/) (41 ekran görüntüsü) |
 | 1. Vize sonrasında geliştirilecek özellikler | aynı belge · 1.7 ve [4-final-gelistirme-plani.md](4-final-gelistirme-plani.md) |
 | 2. Tablolar, alanlar, ilişkiler, birincil ve yabancı anahtarlar | [2-veritabani-tasarimi.md](2-veritabani-tasarimi.md) · 2.3–2.5 ve [veritabani/sema.sql](veritabani/sema.sql) |
 | 2. ER diyagramı | [diyagramlar/er-iliskiler.png](diyagramlar/er-iliskiler.png), [diyagramlar/er-tablolar.png](diyagramlar/er-tablolar.png) |
@@ -34,7 +34,7 @@ Bu klasör, "Vizeye Kadar Tamamlanması Gereken Çalışmalar ve Teslim Esaslar�
 | `3-durum-raporu.md` | Vize tablosuna göre durum, asgari başarı ölçütü, tamamlanan ve geliştirilmeyen özellikler |
 | `4-final-gelistirme-plani.md` | Vize sonrasında geliştirilecek özellikler ve final dönemi takvimi |
 | `5-sunum-senaryosu.md` | Sunumda adım adım gösterilecekler |
-| `6-vize-raporu.docx`, `.pdf` | Bitirme projesi şablonunda vize raporu (59 sayfa, kodsuz) |
+| `6-vize-raporu.docx`, `.pdf` | Bitirme projesi şablonunda vize raporu (60 sayfa, kodsuz) |
 | `diyagramlar/` | İş akışları ve ER diyagramı: PNG görüntüleri ve mermaid kaynakları (`is-akislari.html`, `er-diyagrami.html`, tarayıcıda açılır) |
 | `ekranlar/` | Çalışan uygulamanın ekran görüntüleri; öğrenci ekranları telefon boyutunda |
 | `veritabani/sema.sql` | Veritabanının son şeması (CREATE TABLE, PK, FK, indeksler); `dotnet ef dbcontext script` ile üretildi |

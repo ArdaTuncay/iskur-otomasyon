@@ -330,7 +330,7 @@ Tasarımda yok (kullanıcı isteği, onaylanan yerleşim): Filtreli raporlar'dak
 
 Vize teslim esaslarındaki her madde için bir belge; hangi maddenin nerede karşılandığı `vizesunum/README.md`'deki tabloda.
 - **Belgeler:** `1-gereksinim-analizi-ve-sistem-tasarimi.md`, `2-veritabani-tasarimi.md`, `3-durum-raporu.md`, `4-final-gelistirme-plani.md`, `5-sunum-senaryosu.md`.
-- **Vize raporu (31 Ekim, hocanın isteği):** `6-vize-raporu.docx` ve `.pdf`, 59 sayfa. Bölümün bitirme projesi şablonu ve yazım kılavuzuna göre hazırlandı:
+- **Vize raporu (31 Ekim, hocanın isteği):** `6-vize-raporu.docx` ve `.pdf`, 60 sayfa (güncelleme: Çalışma tablosu için Şekil 4.10 eklendi, Şekil 4.7a reddedilen planı düzeltme ekranıyla, Şekil 4.9 yeni Aylık planlar ekranıyla değişti, test sayısı 183). Bölümün bitirme projesi şablonu ve yazım kılavuzuna göre hazırlandı:
   - biçim: A4, sol kenar 3.5 cm, diğer kenarlar 2.5 cm, Times New Roman 12, 1.5 satır aralığı; ön sayfalar Roma rakamıyla, ana metin sağ üstte numaralı;
   - bölümler: Giriş, Kaynak Araştırması, Materyal ve Yöntem, Geliştirilen Uygulama, Sonuçlar ve Öneriler; ardından Kaynaklar (yazar-yıl), Ekler (kontrol listesi, diğer ekranlar) ve Özgeçmiş;
   - raporda kod, sınıf adı ve komut yoktur.

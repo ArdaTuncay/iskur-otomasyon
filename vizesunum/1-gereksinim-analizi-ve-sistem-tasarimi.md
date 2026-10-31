@@ -159,7 +159,7 @@ Aşağıdaki görüntüler çalışan uygulamadan örnek veriyle alındı ([ekra
 | Giriş | Öğrenci ya da personel sekmesi, numara ve şifre; "Şifremi unuttum" | [01-giris](ekranlar/01-giris.png) |
 | İlk giriş kayıt formu | T.C., IBAN, telefon, e-posta, kayıt yılı; doldurulmadan başka sayfaya geçilmez | [39-ilk-giris-kayit-formu](ekranlar/39-ilk-giris-kayit-formu.png) |
 | Ana Sayfa | Bugünün durumu, QR ile giriş, haftanın günleri, bu ay çalışılan saat, son hareketler | [30-ogrenci-ana-sayfa](ekranlar/30-ogrenci-ana-sayfa.png) |
-| Çalışma Planı | Aylık takvim: bu ayın onaylı planı ve gelecek ayın planını girme; Geçmiş sekmesinde önceki aylar | [31](ekranlar/31-calisma-plani-bu-ay.png), [32](ekranlar/32-calisma-plani-gelecek-ay.png), [40 geçmiş](ekranlar/40-calisma-plani-gecmis.png) |
+| Çalışma Planı | Aylık takvim: bu ayın onaylı planı ve gelecek ayın planını girme (reddedilen plan her zaman düzeltilir); Geçmiş sekmesinde önceki aylar | [31](ekranlar/31-calisma-plani-bu-ay.png), [32](ekranlar/32-calisma-plani-gelecek-ay.png), [40 geçmiş](ekranlar/40-calisma-plani-gecmis.png) |
 | QR ile giriş/çıkış | Okutma yönergesi, çalışma saati, son hareketler; kod okutulunca açılan sayfada işlem onaylanır | [33-qr-okutma](ekranlar/33-qr-okutma.png) |
 | İzin / Mazeret | Talep formu, izin hakkı özeti; taleplerim (başvuru tarihi, kararı veren ve tarihi) | [34-izin-mazeret](ekranlar/34-izin-mazeret.png) |
 | Devam kayıtlarım | Ay seçici; gün gün giriş/çıkış, planlanan ve gerçekleşen saat | [35-devam-kayitlarim](ekranlar/35-devam-kayitlarim.png) |
@@ -178,7 +178,7 @@ Aşağıdaki görüntüler çalışan uygulamadan örnek veriyle alındı ([ekra
 | Birimler | Birimler ve günlük kontenjan | [07-birimler](ekranlar/07-birimler.png) |
 | Bölümler | Bölümler, bölüm başkanları ve aktif öğrenci sayısı; yeni bölüm ve ad düzeltme | [26-bolumler](ekranlar/26-bolumler.png) |
 | Onaylar | Aylık planlar ve izin/mazeret talepleri: onayla, gerekçeyle reddet, bugünün kararını geri al | [08](ekranlar/08-onaylar-aylik-planlar.png), [09](ekranlar/09-onaylar-izin-mazeret.png) |
-| Aylık planlar | Seçilen ayda bütün öğrencilerin planları: durum, gün ve saat; "Çalışma tablosunu göster" ile öğrencinin takvimi; ay/yıl, bölüm, durum filtreleri; "Düzenle" | [10](ekranlar/10-aylik-planlar-bu-ay.png), [11](ekranlar/11-aylik-planlar-gelecek-ay.png) |
+| Aylık planlar | Seçilen ayda bütün öğrencilerin planları: durum, gün ve saat; "Çalışma tablosunu göster" ile öğrencinin takvimi; ay/yıl, bölüm, durum filtreleri; "Düzenle" | [10](ekranlar/10-aylik-planlar-bu-ay.png), [11](ekranlar/11-aylik-planlar-gelecek-ay.png), [29](ekranlar/29-calisma-tablosu.png) |
 | Planı düzenle | Öğrencinin takvimi; yalnız ileri günler, aynı kurallar, değişiklik nedeni | [28](ekranlar/28-plani-duzenle.png) |
 | QR Ekranı | Birimde gösterilen, 30 sn'de yenilenen kod; çalışma saati dışında kapalı | [12](ekranlar/12-qr-ekrani.png), [12 saat dışı](ekranlar/12-qr-ekrani-saat-disi.png) |
 | Raporlar | Bu ayın özeti, puantaj, doluluk; Excel (CSV) ve PDF (yazdır) | [13-raporlar](ekranlar/13-raporlar.png) |
