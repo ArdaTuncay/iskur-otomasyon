@@ -63,8 +63,8 @@ Uygulama:
   4. Vize ve final haftalarında (Ayarlar > Dönem) en az gün kuralı aranmaz (madde 6).
   5. Yarım gün seçeneği vardır (madde 7): tam gün 09:00–16:00 (7 saat), öğleden önce 09:00–12:30, öğleden sonra 12:30–16:00 (3,5 saat). Saatler Ayarlar'dan değişir.
   6. Ayın başında ve sonunda bölünen haftalarda en az gün aranmaz; en fazla günde komşu ayın planı da sayılır.
-- **Onay:** Fakülte Yönetimi planın tamamını onaylar ya da gerekçeyle reddeder. Öğrenci gerekçeyi görür, planı düzeltip yeniden gönderir. Durum, oluşturma/değişiklik tarihleri, karar veren ve karar tarihi saklanır. Kararlar işlem kaydına da yazılır ve öğrenciye e-posta gider.
-- **Aylık planlar listesi** (sunumdan sonra istendi): seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır (durum, gün, saat, günler). Fakülte Yönetimi hepsini, bölüm başkanı kendi bölümünü, danışman kendi öğrencilerini görür (§2.2, §2.3); bölüm başkanı ve danışman için salt okunurdur.
+- **Onay:** Fakülte Yönetimi planın tamamını onaylar ya da gerekçeyle reddeder. Öğrenci gerekçeyi görür, planı düzeltip yeniden gönderir; reddedilen plan plan girme döneminin dışında da düzeltilebilir. Durum, oluşturma/değişiklik tarihleri, karar veren ve karar tarihi saklanır. Kararlar işlem kaydına da yazılır ve öğrenciye e-posta gider.
+- **Aylık planlar listesi** (sunumdan sonra istendi): seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır (durum, gün, saat, günler). Fakülte Yönetimi hepsini, bölüm başkanı kendi bölümünü, danışman kendi öğrencilerini görür (§2.2, §2.3); bölüm başkanı ve danışman için salt okunurdur. "Çalışma tablosunu göster" öğrencinin takvimini, onay durumunu, karar veren ve tarihini, gönderim ve son değişiklik tarihini gösterir (§4).
 - **Fakülte Yönetimi'nin plan değiştirmesi (§2.1 "çalışma günlerini görüntüleme/değiştirebilme"):** Aylık planlar'daki "Düzenle" ile bekleyen ya da onaylı planın yalnız yarından sonraki günleri değişir. Geçmiş günler ve girişleri olduğu gibi kalır, haftalık sınırda sayılır. Öğrencinin kuralları (haftalık sınır, tatil, kontenjan) geçerlidir, plan girme tarihleri aranmaz. Planın durumu ve kararı değişmez; değişiklik nedeni zorunludur ve değişen günlerle birlikte öğrencinin işlem kaydına yazılır.
 - **Öğrencinin geçmiş planları (§2.4, §4 madde 8):** Çalışma Planı'ndaki "Geçmiş" sekmesi bu aydan önceki bütün planları (geçmiş yıllar dahil) listeler; seçilen ayın takvimi salt okunur açılır.
 
@@ -173,7 +173,7 @@ Uygulama:
 
 ## 11. Testler (§12, madde 9)
 
-179 otomatik test vardır (`tests/IskurOtomasyon.Tests`, xUnit):
+180 otomatik test vardır (`tests/IskurOtomasyon.Tests`, xUnit):
 
 - hatalı veri (kayıt, öğrenci, personel, bölüm, talep, ayar, görev ve bildirim formları),
 - yetkisiz erişim (rol, antiforgery, veri kapsamı),

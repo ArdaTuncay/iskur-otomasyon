@@ -64,6 +64,11 @@ Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtrele
 5. H5 · Vize teslim klasörü `vizesunum/`: gereksinim analizi ve sistem tasarımı (iş akışları), veritabanı tasarımı (ER, şema betiği, örnek sorgular), durum raporu, final planı, sunum senaryosu, ekran görüntüleri, sunumda dikkat notları: bitti.
 6. H6 · Gereksinim karşılaştırması (24 Ekim): belgeler ve kod hocanın iki belgesiyle (`GEREKSINIMLER.md`, `VIZE-ESASLARI.md`) karşılaştırıldı. Eklenenler: profilde danışman (§3), Bölümler sayfası (§2.1), öğrencinin izin talepleri sayfası (§2.1–2.3). Belgeler sadeleşti: eski fark raporu kaldırıldı, veritabanı belgesindeki değişiklik etiketleri çıktı, sunum notları `docs/`'a taşındı: bitti.
 7. H7 · Vize öncesi son kontrol (31 Ekim): kalan dört gereksinim farkı kapatıldı. Öğrenci geçmiş ayların planını (Çalışma Planı > Geçmiş) ve devam kayıtlarını ay seçerek görür (§2.4; ay seçici personelin Devam kayıtları sayfasında da, §6.5). Taleplerim'de bütün talepler, başvuru tarihi, kararı veren ve karar tarihi (§5). Filtreli raporlar'a §10 filtreleri: çalışma günü ve saati, devam durumu, izin durumu, izin hakkı ve devamsızlık sınırı, programa başlangıç/ayrılış. Fakülte Yönetimi Aylık planlar'dan planın ileri günlerini değiştirir (§2.1). Ayrıca eski yorumlar düzeltildi, 150 satırı aşan test dosyası bölündü, kullanılmayan dosyalar kaldırıldı. 179 test: bitti.
+8. H8 · Takvim tasarımı ve ret düzeltmesi (31 Ekim, kullanıcı isteği):
+   - Gün seçiminde açılır listeler kalktı: güne dokununca tam gün seçilir, seçili güne dokununca vardiya çubuğu açılır; her haftanın toplamı yazar.
+   - Aylık planlar'da günler yerine haftalık düzen metni ve "Çalışma tablosunu göster" düğmesi var; düğme salt okunur takvim sayfasını açar.
+   - Reddedilen plan plan girme günlerinin dışında da düzeltilip yeniden gönderilir.
+   - 180 test: bitti.
 
 ## Kararlar
 
@@ -94,6 +99,8 @@ Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtrele
 | Personelin plan değiştirmesi (31 Ekim) | Yalnız Fakülte Yönetimi; bekleyen ya da onaylı planın yarından sonraki günleri; öğrencinin kuralları geçerli, plan girme tarihleri aranmaz; durum ve karar değişmez; neden zorunlu, işlem kaydında | Gereksinim §2.1 "çalışma günlerini görüntüleme/değiştirebilme". Geçmiş gün ve girişler değişirse devam ve ödeme kayıtları bozulur; onay tarihi değişirse önceki günlerin devamsızlık hesabı değişir |
 | §10 filtreleri (31 Ekim) | Filtreli raporlar'da öğrenci listesini daraltan seçimler; çalışma günü ve saati seçilince yalnız o günler sayılır; izin/devamsızlık uyarısı güncel katılım dönemine göre | Gereksinim §10 bu filtreleri istiyor ve "rapor ve dışa aktarma ile birlikte çalışmalı" diyor; ekran ve CSV aynı veriden |
 | Öğrencinin geçmiş kayıtları (31 Ekim) | Çalışma Planı'na "Geçmiş" sekmesi (salt okunur takvim), Devam kayıtlarım'a ay seçici; Taleplerim'de bütün talepler | Gereksinim §2.4 "kendisine ait geçmiş ay ve yılların kayıtlarını inceleme" |
+| Reddedilen planın düzeltilmesi (31 Ekim) | Plan girme günlerinin dışında da düzeltilip yeniden gönderilir (bu ay ve gelecek ay) | Ret ayın 25'inden sonra gelirse öğrenci bir sonraki döneme kadar bekletilmesin (kullanıcı kararı) |
+| Takvimde gün seçimi (31 Ekim) | Dokun: tam gün; seçili güne dokun: vardiya çubuğu; hafta toplamı | Açılır listeler telefonda kullanışsızdı (kullanıcı isteği); sunucu tarafı aynı alanları okur |
 
 İlk sürümden değişmeden kalan kararlar: devamsızlık tabloda tutulmaz, hesaplanır; kontenjana bekleyen ve onaylı kayıtlar sayılır; QR değeri imzalı ve zamanlıdır (tablo yok); şifre en az 4 karakter.
 

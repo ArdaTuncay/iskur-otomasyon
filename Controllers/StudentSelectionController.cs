@@ -10,7 +10,7 @@ namespace IskurOtomasyon.Controllers;
 // Öğrencinin aylık çalışma planı (Günlerim, /Student/Selection). Takvimde ayın iş günleri renkli görünür; öğrenci her gün
 // için tam gün ya da yarım gün seçer ve planı onaya gönderir. Kurallar sunucuda yeniden kontrol edilir (PlanRules).
 // Düzenleme: sonraki ayın planı plan girme döneminde (Ayarlar, varsayılan her ayın 15–25'i); bu ayın planı yalnız hiç planı
-// olmayan ya da planı reddedilen öğrenci için (ay ortasında katılan), kalan günlere.
+// olmayan öğrenci için (ay ortasında katılan), kalan günlere. Reddedilen plan her zaman düzeltilip yeniden gönderilir.
 [Authorize(Roles = "Student")]
 [Route("Student/Selection")]
 public class StudentSelectionController : Controller
@@ -49,7 +49,7 @@ public class StudentSelectionController : Controller
             MonthTitle = target.ToString("MMMM yyyy"),
             IsNextMonth = isNext,
             CanEdit = PlanRules.CanEdit(data.Plan?.Status, isNext, today, rules),
-            WindowText = $"Gelecek ayın planı her ayın {rules.PlanOpenDay}. ile {rules.PlanCloseDay}. günleri arasında girilir ve düzeltilir.",
+            WindowText = $"Gelecek ayın planı her ayın {rules.PlanOpenDay}. ile {rules.PlanCloseDay}. günleri arasında girilir ve düzeltilir. Reddedilen plan her zaman düzeltilip yeniden gönderilebilir.",
             WorkHours = rules.ShiftHoursText,
             MinDays = rules.MinDaysPerWeek,
             MaxDays = rules.MaxDaysPerWeek,

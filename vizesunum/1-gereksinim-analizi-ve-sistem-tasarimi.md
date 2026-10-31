@@ -112,7 +112,7 @@ Takvim renkleri:
 - sarı: dersli gün; seçilirse açıklama zorunludur,
 - gri: dönem dışı ya da geçmiş gün.
 
-Haftada 1–3 gün kuralı sunucuda da denetlenir; yarım gün 0,5 sayılır, sınav haftalarında en az gün aranmaz. Onay ay bazındadır. Reddedilen plan gerekçesiyle öğrenciye döner. Fakülte Yönetimi gerekirse planın yalnız ileri günlerini aynı kurallarla değiştirir; değişiklik nedeniyle kayda geçer.
+Haftada 1–3 gün kuralı sunucuda da denetlenir; yarım gün 0,5 sayılır, sınav haftalarında en az gün aranmaz. Onay ay bazındadır. Reddedilen plan gerekçesiyle öğrenciye döner; öğrenci plan girme günlerini beklemeden düzeltip yeniden gönderir. Fakülte Yönetimi gerekirse planın yalnız ileri günlerini aynı kurallarla değiştirir; değişiklik nedeniyle kayda geçer.
 
 ![Aylık çalışma planı iş akışı](diyagramlar/akis-2.png)
 
@@ -178,7 +178,7 @@ Aşağıdaki görüntüler çalışan uygulamadan örnek veriyle alındı ([ekra
 | Birimler | Birimler ve günlük kontenjan | [07-birimler](ekranlar/07-birimler.png) |
 | Bölümler | Bölümler, bölüm başkanları ve aktif öğrenci sayısı; yeni bölüm ve ad düzeltme | [26-bolumler](ekranlar/26-bolumler.png) |
 | Onaylar | Aylık planlar ve izin/mazeret talepleri: onayla, gerekçeyle reddet, bugünün kararını geri al | [08](ekranlar/08-onaylar-aylik-planlar.png), [09](ekranlar/09-onaylar-izin-mazeret.png) |
-| Aylık planlar | Seçilen ayda bütün öğrencilerin plan günleri, durumları, gün ve saat; ay/yıl, bölüm, durum filtreleri; "Düzenle" | [10](ekranlar/10-aylik-planlar-bu-ay.png), [11](ekranlar/11-aylik-planlar-gelecek-ay.png) |
+| Aylık planlar | Seçilen ayda bütün öğrencilerin planları: durum, gün ve saat, haftalık düzen; "Çalışma tablosunu göster" ile öğrencinin takvimi; ay/yıl, bölüm, durum filtreleri; "Düzenle" | [10](ekranlar/10-aylik-planlar-bu-ay.png), [11](ekranlar/11-aylik-planlar-gelecek-ay.png) |
 | Planı düzenle | Öğrencinin takvimi; yalnız ileri günler, aynı kurallar, değişiklik nedeni | [28](ekranlar/28-plani-duzenle.png) |
 | QR Ekranı | Birimde gösterilen, 30 sn'de yenilenen kod; çalışma saati dışında kapalı | [12](ekranlar/12-qr-ekrani.png), [12 saat dışı](ekranlar/12-qr-ekrani-saat-disi.png) |
 | Raporlar | Bu ayın özeti, puantaj, doluluk; Excel (CSV) ve PDF (yazdır) | [13-raporlar](ekranlar/13-raporlar.png) |

@@ -68,9 +68,10 @@ Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, Talepler (İz
 3. **Çalışma planı** (Günlerim):
    - "Bu ay", "Gelecek ay" ve "Geçmiş" arasında geçilir. Gelecek ayın planı her ayın 15'i–25'i arasında girilir ve düzeltilir.
    - "Geçmiş" sekmesi önceki ayların planlarını (geçmiş yıllar dahil) listeler; bir aya dokununca o ayın takvimi değiştirilemez biçimde açılır.
-   - Her gün için Tam gün, Öğleden önce ya da Öğleden sonra seçilir. Haftada en az 1, en fazla 3 gün; yarım gün 0,5 sayılır.
+   - Bir güne dokununca tam gün seçilir. Seçili güne dokununca altta çubuk açılır: Tam gün, Öğleden önce, Öğleden sonra ya da Kaldır.
+   - Haftada en az 1, en fazla 3 gün; yarım gün 0,5 sayılır. Her haftanın sağında o haftanın toplamı yazar, sınır aşılınca kırmızı olur.
    - Kırmızı günler (tatil, kontenjanı dolu) seçilemez. Sarı (dersli) bir gün seçtiyseniz nedenini açıklama alanına yazın.
-   - "Gönder" ile plan onaya gider. Reddedilirse gerekçe sayfada görünür; düzeltip yeniden gönderin.
+   - "Planı Onaya Gönder" ile plan onaya gider. Reddedilirse gerekçe sayfada görünür; planı düzeltip yeniden gönderin. Reddedilen plan plan girme günlerinin dışında da düzeltilebilir.
 4. **QR ile giriş/çıkış:** birimdeki ekranda gösterilen kodu telefon kamerasıyla okutun. İlk okutma giriş, sonraki çıkıştır; kod 30 saniyede bir yenilenir. Yalnız onaylı plan gününüzde ve çalışma saatlerinde çalışır.
 5. **İzin / mazeret / sağlık raporu** (Talepler):
    - Üstte izin hakkı özeti var: hak, kullanılan, bekleyen, kalan, sağlık raporu.
@@ -107,9 +108,10 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
    - "Aylık planlar" sekmesinde plan onaylanır ya da reddedilir; **ret gerekçesi zorunlu**.
    - "İzin / Mazeret" sekmesinde talepler karara bağlanır. Hakkı aşan talepte sarı uyarı çıkar, onay yine sizdedir.
    - Bugün verilen kararlar "Geri al" ile geri alınabilir.
-7. **Aylık planlar:** seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır: durum, gün ve saat, çalışma günleri.
+7. **Aylık planlar:** seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır: durum, gün ve saat, haftalık düzen ("Sal, Per · tam gün").
+   - **Çalışma tablosunu göster:** öğrencinin o ayki takvimini açar. Takvim salt okunurdur; üstünde planlanan gün ve saat, gönderim ve son değişiklik tarihi, karar veren ve tarihi, varsa ret gerekçesi ve öğrencinin açıklaması yazar.
    - Ay, yıl, bölüm, plan durumu ve öğrenci ile süzülür. "Plan yok" o ay plan girmemiş aktif öğrencileri gösterir.
-   - Yarım gün "öö" (öğleden önce) ya da "ös" (öğleden sonra), dersli gün sarı yazılır. Onay ve ret Onaylar'dadır.
+   - Düzen metninde yarım gün "öö" (öğleden önce) ya da "ös" (öğleden sonra) yazılır; dersli gün sayısı da belirtilir, takvimde dersli gün sarıdır. Onay ve ret Onaylar'dadır.
    - **Düzenle:** bekleyen ya da onaylı planın yalnız yarından sonraki günlerini değiştirir. Öğrencinin takvimi açılır; haftalık sınır, tatil ve kontenjan kuralları geçerlidir, plan girme tarihleri aranmaz. "Değişiklik nedeni" zorunludur; değişen günler ve neden öğrencinin işlem kaydına yazılır. Planın durumu değişmez.
 8. **Bildirimler:** bölüm başkanlarının dekanlığa ilettiği devamsızlık bildirimleri. Sonuç notuyla "Kapat".
 9. **QR Ekranı:** birimi seçip ekranı birimde gösterin; "Tam ekran göster" ile ekranı kaplar. Çalışma saati dışında "Kod kapalı" yazar.
@@ -175,7 +177,7 @@ Yan menü: Öğrenciler, Aylık planlar, Bildirimler, Filtreli raporlar. Yalnız
 | Durum | Neden / Çözüm |
 |---|---|
 | Öğrenci plan sayfasında "Birim atanmadı" görüyor | Fakülte Yönetimi önce birim atamalı (Öğrenciler > Birim ata). |
-| Gelecek ayın planı düzenlenemiyor | Plan girme dönemi dışında (varsayılan 15–25). Ayarlar'dan değişir. |
+| Gelecek ayın planı düzenlenemiyor | Plan girme dönemi dışında (varsayılan 15–25). Ayarlar'dan değişir. Plan reddedildiyse dönem dışında da düzeltilebilir. |
 | QR "Kod süresi doldu" diyor | Ekrandaki güncel kodu okutun; kod 30 sn'de yenilenir, bir önceki kod kısa süre daha geçerlidir. |
 | QR "Bugün için onaylı bir çalışma günün yok" diyor | Öğrencinin o gün o birimde onaylı plan günü yok; plan onayını kontrol edin. |
 | Öğrenci geldi ama okutamadı | Fakülte Yönetimi: Öğrenciler > Devam kayıtları > Düzelt (neden zorunlu). |

@@ -13,7 +13,7 @@ Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Göst
 
 ## Sunumdan önce (sunum günü sabahı)
 
-1. **Testleri kurulumdan önce çalıştır (isteğe bağlı).** `dotnet test tests/IskurOtomasyon.Tests` komutu 179 testi yaklaşık 20 saniyede çalıştırır. Uygulama çalışırken test çalıştırılırsa derleme, kilitli DLL yüzünden hata verir; bu yüzden önce testler, sonra kurulum.
+1. **Testleri kurulumdan önce çalıştır (isteğe bağlı).** `dotnet test tests/IskurOtomasyon.Tests` komutu 180 testi yaklaşık 20 saniyede çalıştırır. Uygulama çalışırken test çalıştırılırsa derleme, kilitli DLL yüzünden hata verir; bu yüzden önce testler, sonra kurulum.
 2. **Kurulumu sunum günü yap:** `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1`
    - Sunum veritabanını (`IskurOtomasyon`) silip 20 örnek öğrenciyle yeniden kurar ve `App_Data`'yı temizler.
    - Uygulamayı Production'da `http://0.0.0.0:5166` ile başlatır; telefon adresini ve şifrelerin bulunduğu ayar anahtarlarını ekrana yazar.
@@ -43,7 +43,7 @@ Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Göst
   - Yalnız planı olmayan (103 Zeynep, 107 Fatma, 114 Oğuzhan) ya da planı reddedilen öğrenci girebilir.
   - Yalnız yarından sonraki günler seçilebilir.
   - Ayın son iş günündeysen bu ay için gün kalmaz: gelecek ayı kullan (gerekirse plan girme günlerini aç).
-- **110 Can Aslan'ın reddedilen planı** gelecek aya aittir; düzeltmek için plan girme günleri açık olmalı.
+- **110 Can Aslan'ın reddedilen planı** gelecek aya aittir. Reddedilen plan plan girme günlerinin dışında da düzeltilip yeniden gönderilir; bunun için ayar açmaya gerek yok.
 - **QR:**
   - Kod yalnız hafta içi, tatil olmayan bir günde **08:30–16:30** arasında üretilir; dışında QR Ekranı "Kod kapalı" der. Bu da bir kuraldır, gösterilebilir.
   - Elif için QR Ekranı'nda birim **Öğrenci İşleri** seçilmeli; başka birimin kodu reddedilir.

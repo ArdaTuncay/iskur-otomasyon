@@ -1,0 +1,46 @@
+@model StaffPlanDetailViewModel
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Çalışma tablosu";
+    var plan = Model.Calendar;
+}
+
+@* Tasarımda yok (31 Ekim, kullanıcı isteği): Aylık planlar'daki "Çalışma tablosunu göster" ile açılır. Planı düzenle sayfasının
+   başlığı ve kartı, Genel Bakış'taki bilgi satırları ve öğrencinin takvimi (_PlanCalendar, salt okunur). *@
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Çalışma tablosu</h1>
+        <p>@Model.StudentName · @Model.StudentNo · @plan.MonthTitle</p>
+    </div>
+    <span class="chip @Model.ChipClass">@Model.StatusText</span>
+</header>
+
+<section class="card plan-detail">
+    <div class="plan-detail__info">
+        <div class="dashboard-line"><span>Planlanan</span><strong>@Model.Totals</strong></div>
+        <div class="dashboard-line"><span>Haftalık düzen</span><strong>@Model.Pattern</strong></div>
+        <div class="dashboard-line"><span>Gönderildi</span><strong>@Model.Sent</strong></div>
+        <div class="dashboard-line"><span>Son değişiklik</span><strong>@Model.Updated</strong></div>
+        @if (Model.Decision != null)
+        {
+            <div class="dashboard-line"><span>Karar</span><strong>@Model.Decision</strong></div>
+        }
+        @if (Model.RejectReason != null)
+        {
+            <div class="dashboard-line"><span>Ret gerekçesi</span><strong>@Model.RejectReason</strong></div>
+        }
+        @if (plan.StudentNote != null)
+        {
+            <div class="dashboard-line"><span>Öğrencinin açıklaması</span><strong>@plan.StudentNote</strong></div>
+        }
+    </div>
+    <p class="settings-muted">@plan.WorkHours.</p>
+    <partial name="_PlanCalendar" model="plan" />
+    <div class="student-form__actions">
+        <a class="btn btn--outline" asp-controller="StaffPlans" asp-action="Index" asp-route-year="@plan.Year" asp-route-month="@plan.Month">Aylık planlara dön</a>
+        @if (Model.CanEdit)
+        {
+            <a class="btn" asp-controller="StaffPlanEdit" asp-action="Index" asp-route-studentId="@Model.StudentId" asp-route-year="@plan.Year" asp-route-month="@plan.Month">Düzenle</a>
+        }
+    </div>
+</section>

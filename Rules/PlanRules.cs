@@ -49,12 +49,12 @@ public static class PlanRules
         return today.Day >= rules.PlanOpenDay && today.Day <= rules.PlanCloseDay;
     }
 
-    // Plan düzenlenebilir mi: gelecek ayın planı plan girme döneminde; bu ayın planı yalnız hiç planı olmayan ya da planı
-    // reddedilen öğrenci için (ay ortasında katılan öğrenci kalan günlere plan girebilsin)
+    // Plan düzenlenebilir mi: reddedilen plan her zaman düzeltilip yeniden gönderilir (31 Ekim, kullanıcı kararı); gelecek ayın
+    // planı plan girme döneminde; bu ayın planı yalnız hiç planı olmayan öğrenci için (ay ortasında katılan, kalan günlere)
     public static bool CanEdit(ApprovalStatus? currentStatus, bool isNextMonth, DateOnly today, WorkDayRules rules)
     {
-        if (isNextMonth) return IsWindowOpen(today, rules);
-        return currentStatus == null || currentStatus == ApprovalStatus.Rejected;
+        if (currentStatus == ApprovalStatus.Rejected) return true;
+        return isNextMonth ? IsWindowOpen(today, rules) : currentStatus == null;
     }
 
     // Formdaki seçimler ("yyyy-MM-dd" -> "Full" / "Morning" / "Afternoon") takvim günlerine yazılır; geçmiş ve bugünkü

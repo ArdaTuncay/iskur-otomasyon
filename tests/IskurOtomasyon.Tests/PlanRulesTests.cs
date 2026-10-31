@@ -46,6 +46,17 @@ public class PlanRulesTests
     }
 
     [Fact]
+    public void Rejected_plan_can_be_corrected_outside_the_window()
+    {
+        var day31 = new DateOnly(2026, 10, 31);   // plan girme dönemi (15–25) kapalı
+        Assert.True(PlanRules.CanEdit(ApprovalStatus.Rejected, isNextMonth: true, day31, Rules));
+        Assert.False(PlanRules.CanEdit(ApprovalStatus.Pending, isNextMonth: true, day31, Rules));
+        Assert.False(PlanRules.CanEdit(null, isNextMonth: true, day31, Rules));
+        Assert.True(PlanRules.CanEdit(ApprovalStatus.Rejected, isNextMonth: false, day31, Rules));
+        Assert.False(PlanRules.CanEdit(ApprovalStatus.Approved, isNextMonth: false, day31, Rules));
+    }
+
+    [Fact]
     public void November_2026_has_21_work_days()
     {
         var days = PlanRules.WorkDaysOfMonth(2026, 11);
