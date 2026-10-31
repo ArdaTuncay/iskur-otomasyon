@@ -68,8 +68,7 @@ Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, Talepler (İz
 3. **Çalışma planı** (Günlerim):
    - "Bu ay", "Gelecek ay" ve "Geçmiş" arasında geçilir. Gelecek ayın planı her ayın 15'i–25'i arasında girilir ve düzeltilir.
    - "Geçmiş" sekmesi önceki ayların planlarını (geçmiş yıllar dahil) listeler; bir aya dokununca o ayın takvimi değiştirilemez biçimde açılır.
-   - Bir güne dokununca tam gün seçilir. Seçili güne dokununca altta çubuk açılır: Tam gün, Öğleden önce, Öğleden sonra ya da Kaldır.
-   - Haftada en az 1, en fazla 3 gün; yarım gün 0,5 sayılır. Her haftanın sağında o haftanın toplamı yazar, sınır aşılınca kırmızı olur.
+   - Her gün için açılır listeden Tam gün, Öğleden önce ya da Öğleden sonra seçilir. Haftada en az 1, en fazla 3 gün; yarım gün 0,5 sayılır.
    - Kırmızı günler (tatil, kontenjanı dolu) seçilemez. Sarı (dersli) bir gün seçtiyseniz nedenini açıklama alanına yazın.
    - "Planı Onaya Gönder" ile plan onaya gider. Reddedilirse gerekçe sayfada görünür; planı düzeltip yeniden gönderin. Reddedilen plan plan girme günlerinin dışında da düzeltilebilir.
 4. **QR ile giriş/çıkış:** birimdeki ekranda gösterilen kodu telefon kamerasıyla okutun. İlk okutma giriş, sonraki çıkıştır; kod 30 saniyede bir yenilenir. Yalnız onaylı plan gününüzde ve çalışma saatlerinde çalışır.

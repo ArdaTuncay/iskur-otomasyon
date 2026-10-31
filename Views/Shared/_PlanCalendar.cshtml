@@ -1,102 +1,60 @@
 @model StudentPlanViewModel
-@using IskurOtomasyon.Rules
 @{
-    // Haftalar alt alta (Pzt–Cum) ve satır sonunda haftanın toplamı; ayın dışındaki günler boş hücre
-    var weeks = Model.Days.GroupBy(d => WorkDayRules.StartOfWeek(d.Date)).ToList();
-    string ShiftClass(WorkShift? s) => s == WorkShift.Full ? "is-full" : s == WorkShift.Morning ? "is-morning" : s == WorkShift.Afternoon ? "is-afternoon" : "";
-    string ShiftText(WorkShift? s) => s == WorkShift.Full ? "Tam" : s == WorkShift.Morning ? "ÖÖ" : s == WorkShift.Afternoon ? "ÖS" : "";   // dar hücre için kısa
+    var leading = Model.Days.Count > 0 ? ((int)Model.Days[0].Date.DayOfWeek + 6) % 7 : 0;   // ilk iş gününden önceki boş hücreler
 }
-@* Aylık plan takvimi: renk açıklaması, ızgara ve vardiya çubuğu. Öğrencinin Çalışma Planı (ve Geçmiş) ile Fakülte Yönetimi'nin
-   plan düzenleme sayfası kullanır. 31 Ekim (kullanıcı isteği): açılır listeler kalktı. Model.CanEdit ise uygun ve dersli günler
-   düğmedir: dokununca tam gün seçilir, seçili güne dokununca altta vardiya çubuğu açılır (selection.js). Seçim gizli alanlarda
-   durur; sunucu aynı alanları okur. Renk + metin + simge birlikte: yeşil uygun, koyu yeşil seçili, kırmızı tatil/kontenjan
-   dolu, sarı dersli (seçilirse açıklama gerekir), gri dönem dışı/geçmiş; daire simgesi vardiyayı gösterir. *@
+@* Aylık plan takvimi: renk açıklaması ve ızgara. Öğrencinin Çalışma Planı (ve Geçmiş) ile Fakülte Yönetimi'nin plan düzenleme
+   sayfası kullanır. Model.CanEdit ise uygun ve dersli günlerde vardiya seçimi açılır; diğer seçili günler yazı olarak görünür
+   (data-weight: selection.js toplamı bu günleri de sayar). Renk + metin birlikte: yeşil uygun/seçili, kırmızı tatil/kontenjan
+   dolu, sarı dersli (seçilirse açıklama gerekir), gri dönem dışı/geçmiş. *@
 <div class="plan-legend" aria-label="Renklerin anlamı">
-    <span><i class="plan-legend__dot plan-cell--green"></i>Uygun</span>
-    <span><i class="plan-legend__dot plan-legend__dot--chosen"></i>Seçili: ● Tam gün, ◐ ÖÖ öğleden önce, ◑ ÖS öğleden sonra</span>
+    <span><i class="plan-legend__dot plan-cell--green"></i>Uygun / seçili</span>
     <span><i class="plan-legend__dot plan-cell--yellow"></i>Dersli (açıklama gerekir)</span>
     <span><i class="plan-legend__dot plan-cell--red"></i>Tatil / kontenjan dolu</span>
     <span><i class="plan-legend__dot plan-cell--gray"></i>Dönem dışı / geçmiş</span>
 </div>
 
 <section class="card plan-calendar">
-    @if (Model.CanEdit)
-    {
-        <p class="plan-hint">Bir güne dokunun: tam gün seçilir. Seçili güne dokunarak vardiyasını değiştirin ya da kaldırın. Sağdaki sayı haftanın toplamıdır (en fazla @Model.MaxDays gün).</p>
-    }
-    <div class="plan-grid" role="group" aria-label="@Model.MonthTitle takvimi" data-max="@Model.MaxDays">
+    <div class="plan-grid" role="grid" aria-label="@Model.MonthTitle takvimi">
         @foreach (var name in new[] { "Pzt", "Sal", "Çar", "Per", "Cum" })
         {
             <span class="plan-grid__head">@name</span>
         }
-        <span class="plan-grid__head" title="Haftanın toplamı">Hf.</span>
-        @foreach (var week in weeks)
+        @for (var i = 0; i < leading; i++)
         {
-            var weekKey = week.Key.ToString("yyyy-MM-dd");
-            for (var i = 0; i < 5; i++)
-            {
-                var day = week.FirstOrDefault(d => d.Date == week.Key.AddDays(i));
-                if (day == null)
+            <span class="plan-grid__empty"></span>
+        }
+        @foreach (var day in Model.Days)
+        {
+            var color = "plan-cell--green";
+            var label = "Uygun";
+            if (day.Status == PlanDayStatus.LessonDay) { color = "plan-cell--yellow"; label = "Dersli"; }
+            else if (day.Status == PlanDayStatus.Holiday) { color = "plan-cell--red"; label = "Tatil"; }
+            else if (day.Status == PlanDayStatus.QuotaFull) { color = "plan-cell--red"; label = "Dolu"; }
+            else if (day.Status == PlanDayStatus.OutOfTerm) { color = "plan-cell--gray"; label = "Dönem dışı"; }
+            else if (day.Status == PlanDayStatus.Past) { color = "plan-cell--gray"; label = "Geçti"; }
+            if (day.IsExamDay) { label += " · Sınav"; }
+            var editable = Model.CanEdit && (day.Status == PlanDayStatus.Open || day.Status == PlanDayStatus.LessonDay);
+            var title = day.Date.ToString("d MMMM dddd") + (day.HolidayName != null ? " · " + day.HolidayName : "") + (day.LessonText != "" ? " · Ders: " + day.LessonText : "");
+
+            <div class="plan-cell @color @(day.Shift != null ? "is-chosen" : "")" title="@title">
+                <span class="plan-cell__day">@day.Date.Day</span>
+                <span class="plan-cell__label">@label</span>
+                @if (editable)
                 {
-                    <span class="plan-grid__empty"></span>
-                    continue;
-                }
-                var color = "plan-cell--green";
-                var label = "Uygun";
-                if (day.Status == PlanDayStatus.LessonDay) { color = "plan-cell--yellow"; label = "Dersli"; }
-                else if (day.Status == PlanDayStatus.Holiday) { color = "plan-cell--red"; label = "Tatil"; }
-                else if (day.Status == PlanDayStatus.QuotaFull) { color = "plan-cell--red"; label = "Dolu"; }
-                else if (day.Status == PlanDayStatus.OutOfTerm) { color = "plan-cell--gray"; label = "Dönem dışı"; }
-                else if (day.Status == PlanDayStatus.Past) { color = "plan-cell--gray"; label = "Geçti"; }
-                if (day.IsExamDay) { label += " · Sınav"; }
-                var editable = Model.CanEdit && (day.Status == PlanDayStatus.Open || day.Status == PlanDayStatus.LessonDay);
-                var classes = $"plan-cell {color} {(day.Shift != null ? "is-chosen" : "")} {ShiftClass(day.Shift)}";
-                var name = day.Date.ToString("d MMMM dddd");
-                var title = name + (day.HolidayName != null ? " · " + day.HolidayName : "") + (day.LessonText != "" ? " · Ders: " + day.LessonText : "");
-                if (editable)
-                {
-                    <button type="button" class="@classes" title="@title" aria-pressed="@(day.Shift != null ? "true" : "false")"
-                            data-date="@day.Date.ToString("yyyy-MM-dd")" data-week="@weekKey" data-name="@name" data-shift="@(day.Shift?.ToString() ?? "")"
+                    <select name="days[@day.Date.ToString("yyyy-MM-dd")]" aria-label="@day.Date.ToString("d MMMM dddd")"
                             data-conflict="@(day.FullConflict ? "full " : "")@(day.MorningConflict ? "morning " : "")@(day.AfternoonConflict ? "afternoon" : "")">
-                        <span class="plan-cell__day">@day.Date.Day</span>
-                        <span class="plan-cell__label">@label</span>
-                        <span class="plan-cell__shift">@ShiftText(day.Shift)</span>
-                    </button>
+                        <option value="">—</option>
+                        <option value="Full" selected="@(day.Shift == WorkShift.Full)">Tam</option>
+                        <option value="Morning" selected="@(day.Shift == WorkShift.Morning)">Ö. önce</option>
+                        <option value="Afternoon" selected="@(day.Shift == WorkShift.Afternoon)">Ö. sonra</option>
+                    </select>
                 }
-                else
+                else if (day.Shift != null)
                 {
-                    @* Değiştirilemeyen seçili gün: data-weight ile toplamlara sabit olarak girer *@
-                    <div class="@classes" title="@title" data-week="@weekKey" data-weight="@(day.Shift == null ? "" : day.Shift == WorkShift.Full ? "1" : "0.5")">
-                        <span class="plan-cell__day">@day.Date.Day</span>
-                        <span class="plan-cell__label">@label</span>
-                        <span class="plan-cell__shift">@ShiftText(day.Shift)</span>
-                    </div>
+                    <span class="plan-cell__shift" data-weight="@(day.Shift == WorkShift.Full ? "1" : "0.5")">@(day.Shift == WorkShift.Full ? "Tam" : day.Shift == WorkShift.Morning ? "Ö. önce" : "Ö. sonra")</span>
                 }
-            }
-            var weekWeight = week.Where(d => d.Shift != null).Sum(d => PlanRules.Weight(d.Shift!.Value));
-            <span class="plan-grid__week @(weekWeight > Model.MaxDays ? "is-over" : "")" data-week-total="@weekKey" title="Haftanın toplamı">@weekWeight.ToString("0.#")/@Model.MaxDays</span>
+            </div>
         }
     </div>
-
-    @if (Model.CanEdit)
-    {
-        @* Formun gönderdiği seçimler: "yyyy-MM-dd" -> "Full" / "Morning" / "Afternoon" (boşsa o gün plana girmez) *@
-        <div hidden>
-            @foreach (var day in Model.Days.Where(d => d.Status == PlanDayStatus.Open || d.Status == PlanDayStatus.LessonDay))
-            {
-                <input type="hidden" name="days[@day.Date.ToString("yyyy-MM-dd")]" value="@(day.Shift?.ToString() ?? "")" />
-            }
-        </div>
-        <div class="shift-bar" id="shiftBar" hidden>
-            <span class="shift-bar__title" id="shiftBarTitle"></span>
-            <div class="shift-bar__options" role="group" aria-label="Vardiya">
-                <button type="button" class="shift-bar__option" data-shift="Full" aria-pressed="false">Tam gün</button>
-                <button type="button" class="shift-bar__option" data-shift="Morning" aria-pressed="false">Öğleden önce</button>
-                <button type="button" class="shift-bar__option" data-shift="Afternoon" aria-pressed="false">Öğleden sonra</button>
-                <button type="button" class="shift-bar__option shift-bar__option--remove" data-shift="">Kaldır</button>
-            </div>
-            <span class="shift-bar__note" id="shiftBarNote" hidden>Bu vardiya ders saatine denk geliyor; açıklama yazmanız gerekir.</span>
-        </div>
-    }
-    <span class="selection-progress__hint">Seçilen: <strong id="planTotal">@Model.SelectedWeight.ToString("0.#")</strong> gün · yarım gün (öğleden önce ya da öğleden sonra) 0,5 gün sayılır.</span>
+    <span class="selection-progress__hint">Seçilen: <strong id="planTotal">@Model.SelectedWeight.ToString("0.#")</strong> gün · Tam: 09:00–16:00, Ö. önce: öğleden önce, Ö. sonra: öğleden sonra</span>
 </section>
