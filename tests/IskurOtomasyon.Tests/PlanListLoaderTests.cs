@@ -41,7 +41,6 @@ public class PlanListLoaderTests : IDisposable
 
         Assert.Equal("20 öğrenci · 16 onaylı · 4 plan yok", model.Summary);
         Assert.Equal((ApprovalStatus.Approved, 4m, 28m), (elif.Status!.Value, elif.DayCount, elif.Hours));
-        Assert.Equal("Pzt, Sal, Çar, Cum · tam gün", elif.Pattern);   // 16 Cuma, 19 Pzt, 20 Salı, 21 Çarşamba
         var noPlan = model.Rows.Where(r => r.Status == null).Select(r => r.StudentNo).OrderBy(n => n);
         Assert.Equal(new[] { "102", "103", "107", "114" }, noPlan);
         Assert.All(model.Rows.Where(r => r.Status == null), r => Assert.Equal("Plan yok", r.StatusText));
@@ -56,8 +55,6 @@ public class PlanListLoaderTests : IDisposable
         Assert.Equal("20 öğrenci · 5 bekliyor · 1 reddedildi · 14 plan yok", model.Summary);
         Assert.Equal(new[] { "102", "104", "109", "112", "117" }, model.Rows.Select(r => r.StudentNo).OrderBy(n => n));
         Assert.Equal(("102", 6.5m, 45.5m), (mert.StudentNo, mert.DayCount, mert.Hours));
-        // 2 Kasım Pazartesi sabahı (dersli), Salılar tam gün, Perşembeler öğleden sonra
-        Assert.Equal("Pzt (öö), Sal, Per (ös) · 1 dersli gün", mert.Pattern);
     }
 
     [Fact]

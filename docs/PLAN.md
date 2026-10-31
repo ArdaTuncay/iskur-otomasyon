@@ -66,9 +66,9 @@ Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtrele
 7. H7 · Vize öncesi son kontrol (31 Ekim): kalan dört gereksinim farkı kapatıldı. Öğrenci geçmiş ayların planını (Çalışma Planı > Geçmiş) ve devam kayıtlarını ay seçerek görür (§2.4; ay seçici personelin Devam kayıtları sayfasında da, §6.5). Taleplerim'de bütün talepler, başvuru tarihi, kararı veren ve karar tarihi (§5). Filtreli raporlar'a §10 filtreleri: çalışma günü ve saati, devam durumu, izin durumu, izin hakkı ve devamsızlık sınırı, programa başlangıç/ayrılış. Fakülte Yönetimi Aylık planlar'dan planın ileri günlerini değiştirir (§2.1). Ayrıca eski yorumlar düzeltildi, 150 satırı aşan test dosyası bölündü, kullanılmayan dosyalar kaldırıldı. 179 test: bitti.
 8. H8 · Plan listesi ve ret düzeltmesi (31 Ekim, kullanıcı isteği):
    - Gün seçiminde dokunarak seçme ve vardiya çubuğu denendi; kullanıcı beğenmediği için açılır listelere geri dönüldü.
-   - Aylık planlar'da günler yerine haftalık düzen metni ve "Çalışma tablosunu göster" düğmesi var; düğme salt okunur takvim sayfasını açar.
+   - Aylık planlar'da günler yerine yalnız "Çalışma tablosunu göster" düğmesi var; düğme salt okunur takvim sayfasını açar.
    - Reddedilen plan plan girme günlerinin dışında da düzeltilip yeniden gönderilir.
-   - 180 test: bitti.
+   - 183 test: bitti.
 
 ## Kararlar
 

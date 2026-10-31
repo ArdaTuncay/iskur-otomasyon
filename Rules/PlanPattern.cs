@@ -2,8 +2,8 @@ using IskurOtomasyon.Models;
 
 namespace IskurOtomasyon.Rules;
 
-// Aylık planlar listesindeki haftalık düzen metni: planın günleri tek tek yazılmaz, hangi hafta günlerinde çalışıldığı özetlenir.
-// Günlerin kendisi "Çalışma tablosunu göster" ile açılan takvimde görünür (StaffPlanViewController). Veritabanına bağlı değildir.
+// Çalışma tablosu sayfasındaki "Haftalık düzen" satırı (StaffPlanViewController): planın günleri tek tek yazılmaz, hangi hafta
+// günlerinde çalışıldığı özetlenir. Veritabanına bağlı değildir.
 public static class PlanPattern
 {
     private static readonly string[] DayNames = { "Pzt", "Sal", "Çar", "Per", "Cum" };

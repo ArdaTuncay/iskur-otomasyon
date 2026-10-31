@@ -1180,8 +1180,7 @@ a.profile-link:not([href]) { cursor: default; }
    Personel Aylık planlar (tasarımda yok, kullanıcı onayıyla: Filtreli raporlar'ın tablosu ve mevcut çipler)
    ========================================================================== */
 .plan-list__no { display: block; font-size: 12px; color: var(--color-text-muted); }
-/* Haftalık düzen metni ve takvimi açan düğme (31 Ekim, kullanıcı isteği) */
-.plan-list__days { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+/* Takvimi açan düğme (31 Ekim, kullanıcı isteği) */
 .plan-list__show { min-height: 34px; padding: 0 12px; border-width: 1.5px; font-size: 13px; white-space: nowrap; }
 /* Çalışma tablosu sayfası: planın bilgileri (sol etiket, sağ değer) */
 .plan-detail { display: flex; flex-direction: column; gap: 16px; max-width: 720px; padding: 20px; }

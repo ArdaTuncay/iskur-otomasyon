@@ -68,5 +68,4 @@ public class PlanListRow
     public string ChipClass { get; set; } = "";
     public decimal DayCount { get; set; }           // tam gün 1, yarım gün 0,5
     public decimal Hours { get; set; }              // planlanan saat
-    public string Pattern { get; set; } = "";       // haftalık düzen: "Sal, Per · tam gün" ya da "Pzt (öö), Sal, Per (ös)"
 }

@@ -66,7 +66,7 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 - Takvim renkleri: yeşil uygun/seçili, kırmızı tatil/uygun değil, sarı dersli/not gerekli, gri dönem dışı ya da geçmiş (bu plan için belirlenmeyen gün). Rengin yanında metin ya da simge de olur.
 - Onay ay bazındadır: Fakülte Yönetimi planın tamamını onaylar ya da gerekçeyle reddeder, öğrenci düzeltip yeniden gönderir. Reddedilen plan plan girme tarihlerinin dışında da düzeltilip gönderilebilir. Planın durumu ve değişiklik tarihleri saklanır.
 - Tarihler hafta/gün olarak değil, **gerçek tarih** olarak saklanır.
-- Personel, öğrencilerin aylık planlarını Aylık planlar listesinde görür (kendi kapsamında); satırda haftalık düzen yazar, günler "Çalışma tablosunu göster" ile açılan takvimdedir. Fakülte Yönetimi bekleyen ya da onaylı planın yalnız yarından sonraki günlerini değiştirir: aynı kurallar, plan girme tarihleri aranmaz, durum ve karar değişmez, neden zorunlu ve işlem kaydına yazılır.
+- Personel, öğrencilerin aylık planlarını Aylık planlar listesinde görür (kendi kapsamında); satırda yalnız "Çalışma tablosunu göster" düğmesi vardır, günler bu düğmeyle açılan takvimdedir. Fakülte Yönetimi bekleyen ya da onaylı planın yalnız yarından sonraki günlerini değiştirir: aynı kurallar, plan girme tarihleri aranmaz, durum ve karar değişmez, neden zorunlu ve işlem kaydına yazılır.
 - Öğrenci geçmiş ayların planını (Çalışma Planı > Geçmiş) ve devam kayıtlarını ay seçerek görür; talepleri geçmiş yıllar dahil, kararı veren ve tarihiyle listelenir.
 
 **Devam (QR)**

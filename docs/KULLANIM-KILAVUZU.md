@@ -107,10 +107,10 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
    - "Aylık planlar" sekmesinde plan onaylanır ya da reddedilir; **ret gerekçesi zorunlu**.
    - "İzin / Mazeret" sekmesinde talepler karara bağlanır. Hakkı aşan talepte sarı uyarı çıkar, onay yine sizdedir.
    - Bugün verilen kararlar "Geri al" ile geri alınabilir.
-7. **Aylık planlar:** seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır: durum, gün ve saat, haftalık düzen ("Sal, Per · tam gün").
+7. **Aylık planlar:** seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır: durum, gün ve saat ve "Çalışma tablosunu göster" düğmesi.
    - **Çalışma tablosunu göster:** öğrencinin o ayki takvimini açar: çalışma günleri yeşil ve vardiyası yazılı (Tam / ÖÖ öğleden önce / ÖS öğleden sonra), diğer günler gri. Takvim salt okunurdur; üstünde planlanan gün ve saat, gönderim ve son değişiklik tarihi, karar veren ve tarihi, varsa ret gerekçesi ve öğrencinin açıklaması yazar.
    - Ay, yıl, bölüm, plan durumu ve öğrenci ile süzülür. "Plan yok" o ay plan girmemiş aktif öğrencileri gösterir.
-   - Düzen metninde yarım gün "öö" (öğleden önce) ya da "ös" (öğleden sonra) yazılır; dersli gün sayısı da belirtilir, takvimde dersli gün sarıdır. Onay ve ret Onaylar'dadır.
+   - Çalışma tablosundaki "Haftalık düzen" satırında yarım gün "öö" (öğleden önce) ya da "ös" (öğleden sonra) yazılır; dersli gün sayısı da belirtilir. Onay ve ret Onaylar'dadır.
    - **Düzenle:** bekleyen ya da onaylı planın yalnız yarından sonraki günlerini değiştirir. Öğrencinin takvimi açılır; haftalık sınır, tatil ve kontenjan kuralları geçerlidir, plan girme tarihleri aranmaz. "Değişiklik nedeni" zorunludur; değişen günler ve neden öğrencinin işlem kaydına yazılır. Planın durumu değişmez.
 8. **Bildirimler:** bölüm başkanlarının dekanlığa ilettiği devamsızlık bildirimleri. Sonuç notuyla "Kapat".
 9. **QR Ekranı:** birimi seçip ekranı birimde gösterin; "Tam ekran göster" ile ekranı kaplar. Çalışma saati dışında "Kod kapalı" yazar.

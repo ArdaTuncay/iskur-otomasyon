@@ -46,15 +46,11 @@ public class PlanListLoader
 
         model.Summary = Summary(rows);
         model.Rows = rows.Where(r => Matches(r, model.Status)).ToList();
-        var morning = PlanRules.Times(WorkShift.Morning, rules);
-        var afternoon = PlanRules.Times(WorkShift.Afternoon, rules);
-        model.Legend = $"öö: öğleden önce ({morning.Start:HH:mm}–{morning.End:HH:mm}) · ös: öğleden sonra ({afternoon.Start:HH:mm}–{afternoon.End:HH:mm}) · "
-            + "dersli gün: öğrenci açıklama yazarak seçti. Günlerin kendisi “Çalışma tablosunu göster” ile açılan takvimdedir. "
-            + "Gün ve saat planlanandır; yarım gün 0,5 gün sayılır.";
+        model.Legend = "Gün ve saat planlanandır; yarım gün 0,5 gün sayılır. Çalışma günleri “Çalışma tablosunu göster” ile açılan takvimdedir.";
         return model;
     }
 
-    // Plan varsa durumu, haftalık düzeni, gün ve saat toplamı ve planın birimi; yoksa güncel birim ve "Plan yok"
+    // Plan varsa durumu, gün ve saat toplamı ve planın birimi; yoksa güncel birim ve "Plan yok"
     private static PlanListRow NewRow(Student student, MonthlyPlan? plan, Dictionary<int, string> unitNames, WorkDayRules rules)
     {
         var row = new PlanListRow
@@ -90,7 +86,6 @@ public class PlanListLoader
             row.DayCount += PlanRules.Weight(day.Shift);
             row.Hours += PlanRules.Hours(day.Shift, rules);
         }
-        row.Pattern = PlanPattern.Text(days);
         return row;
     }
 
