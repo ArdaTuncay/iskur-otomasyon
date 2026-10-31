@@ -6,7 +6,7 @@
 }
 
 @* Tasarımda yok (31 Ekim, kullanıcı isteği): Aylık planlar'daki "Çalışma tablosunu göster" ile açılır. Planı düzenle sayfasının
-   başlığı ve kartı, Genel Bakış'taki bilgi satırları ve öğrencinin takvimi (_PlanCalendar, salt okunur). *@
+   başlığı ve kartı, Genel Bakış'taki bilgi satırları ve sade takvim (_CalendarSummary: çalışma günleri yeşil, diğerleri gri). *@
 <header class="units-header">
     <div class="units-header__text">
         <h1 class="page-title">Çalışma tablosu</h1>
@@ -35,7 +35,7 @@
         }
     </div>
     <p class="settings-muted">@plan.WorkHours.</p>
-    <partial name="_PlanCalendar" model="plan" />
+    <partial name="_CalendarSummary" model="plan" />
     <div class="student-form__actions">
         <a class="btn btn--outline" asp-controller="StaffPlans" asp-action="Index" asp-route-year="@plan.Year" asp-route-month="@plan.Month">Aylık planlara dön</a>
         @if (Model.CanEdit)

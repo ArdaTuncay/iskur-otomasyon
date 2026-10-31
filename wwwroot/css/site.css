@@ -1186,3 +1186,12 @@ a.profile-link:not([href]) { cursor: default; }
 /* Çalışma tablosu sayfası: planın bilgileri (sol etiket, sağ değer) */
 .plan-detail { display: flex; flex-direction: column; gap: 16px; max-width: 720px; padding: 20px; }
 .plan-detail__info .dashboard-line:first-child { border-top: 0; }
+/* Çalışma tablosunun sade takvimi: çalışma günü yeşil ve vardiyası yazılı, diğer günler gri */
+.plan-summary { display: flex; flex-direction: column; gap: 10px; }
+.plan-summary__grid { display: grid; grid-template-columns: repeat(5, 54px); gap: 6px; }
+.plan-summary__head { font-size: 12px; font-weight: 600; text-align: center; color: var(--color-text-muted); }
+.plan-summary__day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 46px; border-radius: 8px; background: var(--color-muted-bg); color: var(--color-text-muted); font-size: 13px; }
+.plan-summary__day.is-work { background: var(--color-primary); color: #fff; }
+.plan-summary__num { font-weight: 700; }
+.plan-summary__shift { font-size: 11px; font-weight: 700; }
+.plan-summary__dot { background: var(--color-primary); border-color: var(--color-primary); }
