@@ -48,12 +48,17 @@ public class PlanListRow
     public string ChipClass { get; set; } = "";
     public decimal DayCount { get; set; }           // tam gün 1, yarım gün 0,5
     public decimal Hours { get; set; }              // planlanan saat
-    public List<PlanDayChip> Days { get; set; } = new();
+    public string Pattern { get; set; } = "";       // haftalık düzen: "Sal, Per · tam gün" ya da "Pzt (öö), Sal, Per (ös)"
+    public List<MiniDay> Calendar { get; set; } = new();   // mini takvim; plan yoksa boş
 }
 
-// Plan günü çipi: "3 Sal", yarım günde "5 Per · öö"; dersli gün sarı
-public class PlanDayChip
+// Mini takvimde bir kare: ayın bir iş günü (Pzt–Cum) ya da ay başındaki boşluk. Plan günüyse vardiyası dolu.
+// CssClass: is-blank (boşluk), is-full / is-morning / is-afternoon (vardiya), is-lesson (dersli gün).
+public class MiniDay
 {
-    public string Text { get; set; } = "";
+    public DateOnly? Date { get; set; }
+    public WorkShift? Shift { get; set; }
     public bool HasLesson { get; set; }
+    public string Title { get; set; } = "";         // "3 Kasım Salı · Tam gün"
+    public string CssClass { get; set; } = "";
 }

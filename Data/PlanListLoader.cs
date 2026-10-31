@@ -41,20 +41,21 @@ public class PlanListLoader
         {
             var plan = plans.FirstOrDefault(p => p.StudentId == student.Id);
             if (plan == null && !activeIds.Contains(student.Id)) continue;
-            rows.Add(NewRow(student, plan, unitNames, rules));
+            rows.Add(NewRow(student, plan, unitNames, rules, model.Year, model.Month));
         }
 
         model.Summary = Summary(rows);
         model.Rows = rows.Where(r => Matches(r, model.Status)).ToList();
         var morning = PlanRules.Times(WorkShift.Morning, rules);
         var afternoon = PlanRules.Times(WorkShift.Afternoon, rules);
-        model.Legend = $"öö: öğleden önce ({morning.Start:HH:mm}–{morning.End:HH:mm}) · ös: öğleden sonra ({afternoon.Start:HH:mm}–{afternoon.End:HH:mm}) · "
-            + "sarı: dersli gün (öğrenci açıklama yazarak seçti). Gün ve saat planlanandır; yarım gün 0,5 gün sayılır.";
+        model.Legend = $"Mini takvim: dolu kare tam gün; sol yarısı dolu kare öğleden önce (öö, {morning.Start:HH:mm}–{morning.End:HH:mm}), "
+            + $"sağ yarısı dolu kare öğleden sonra (ös, {afternoon.Start:HH:mm}–{afternoon.End:HH:mm}); sarı çerçeve dersli gün (öğrenci açıklama yazarak seçti). "
+            + "Karenin üzerine gelince tarih yazar. Gün ve saat planlanandır; yarım gün 0,5 gün sayılır.";
         return model;
     }
 
-    // Plan varsa durumu, günleri, gün ve saat toplamı ve planın birimi; yoksa güncel birim ve "Plan yok"
-    private static PlanListRow NewRow(Student student, MonthlyPlan? plan, Dictionary<int, string> unitNames, WorkDayRules rules)
+    // Plan varsa durumu, mini takvimi, gün ve saat toplamı ve planın birimi; yoksa güncel birim ve "Plan yok"
+    private static PlanListRow NewRow(Student student, MonthlyPlan? plan, Dictionary<int, string> unitNames, WorkDayRules rules, int year, int month)
     {
         var row = new PlanListRow
         {
@@ -88,19 +89,10 @@ public class PlanListLoader
         {
             row.DayCount += PlanRules.Weight(day.Shift);
             row.Hours += PlanRules.Hours(day.Shift, rules);
-            row.Days.Add(new PlanDayChip { Text = DayText(day), HasLesson = day.HasLessonConflict });
         }
+        row.Calendar = MiniCalendar.Build(year, month, days);
+        row.Pattern = MiniCalendar.Pattern(days);
         return row;
-    }
-
-    // "3 Sal"; yarım günde "5 Per · öö" ya da "· ös"; dersle çakışan günde sonuna "· dersli"
-    private static string DayText(PlanDay day)
-    {
-        var text = day.WorkDate.ToString("d ddd");
-        if (day.Shift == WorkShift.Morning) text += " · öö";
-        if (day.Shift == WorkShift.Afternoon) text += " · ös";
-        if (day.HasLessonConflict) text += " · dersli";
-        return text;
     }
 
     // Durum filtresi; boş ya da tanınmayan değer hepsini gösterir

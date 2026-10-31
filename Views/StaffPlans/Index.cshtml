@@ -65,17 +65,25 @@
                             <td>@(hasPlan ? row.DayCount.ToString("0.#") : "—")</td>
                             <td>@(hasPlan ? row.Hours.ToString("0.#") : "—")</td>
                             <td>
-                                @if (row.Days.Count == 0)
+                                @if (row.Calendar.Count == 0)
                                 {
                                     <span>—</span>
                                 }
                                 else
                                 {
-                                    <div class="plan-list__days">
-                                        @foreach (var day in row.Days)
-                                        {
-                                            <span class="chip chip--compact @(day.HasLesson ? "chip--warning" : "chip--success")">@day.Text</span>
-                                        }
+                                    @* Mini takvim (31 Ekim, kullanıcı isteği): haftalar alt alta, Pzt–Cum yan yana; yanında haftalık düzen metni *@
+                                    <div class="mini-plan">
+                                        <div class="mini-cal" role="img" aria-label="@row.Name, @Model.MonthTitle: @row.Pattern">
+                                            @foreach (var head in new[] { "P", "S", "Ç", "P", "C" })
+                                            {
+                                                <span class="mini-cal__head" aria-hidden="true">@head</span>
+                                            }
+                                            @foreach (var day in row.Calendar)
+                                            {
+                                                <span class="mini-cal__day @day.CssClass" title="@day.Title"></span>
+                                            }
+                                        </div>
+                                        <span class="mini-plan__text">@row.Pattern</span>
                                     </div>
                                 }
                             </td>
