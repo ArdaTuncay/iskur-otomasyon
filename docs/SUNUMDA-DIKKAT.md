@@ -1,6 +1,6 @@
 # Sunumda Dikkat
 
-Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Gösterim sırası [vizesunum/5-sunum-senaryosu.md](../vizesunum/5-sunum-senaryosu.md)'de.
+Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Gösterim sırası [vizesunum/5-sunum-senaryosu.md](../vizesunum/5-sunum-senaryosu.md)'de, adım adım prova listesi [PROVA-LISTESI.md](PROVA-LISTESI.md)'de.
 
 **Vize gösterimi: 6 Kasım 2026 Cuma, 09:30'dan itibaren** (kesin saat hoca tarafından duyurulacak). Ayrıca bitirme tezi şablonunda rapor istendi (giriş, kaynak araştırması, yöntem, geliştirilen uygulama, kaynaklar; raporda kod olmayacak).
 
