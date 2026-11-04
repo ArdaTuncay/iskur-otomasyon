@@ -343,7 +343,7 @@ Anahtar–değer ayarları (Ayarlar sayfası): `Key` nvarchar(50) PK, `Value` nv
 | LeaveAllowanceDays | 10 | İzin hakkı |
 | LeaveWarningDays | 2 | Kalan hak bu sayıya inince uyarı |
 | AbsenceLimitDays, AbsenceWarningDays | 5, 4 (katılım dönemi başına) | Devamsızlık sınırı ve uyarı eşiği |
-| HourlyWage | 100 | Saatlik ücret, TL (temsili); ödeme listesindeki tutar = çalışma saati × ücret. Migration gerekmez: eksik anahtarı açılışta `SetupSeeder` ekler |
+| DailyWage | 1375 | Günlük ücret, TL (tam gün, 7 saat); ödeme listesindeki tutar = çalışma saati ÷ 7 × ücret. Migration gerekmez: eksik anahtarı açılışta `SetupSeeder` ekler (4 Kasım'a kadar `HourlyWage`, saatlik 100 TL idi) |
 | EmailNotifications, WorkDayReminders | true, true | |
 | LastReminderDate | (boş) | Sistem yazar |
 

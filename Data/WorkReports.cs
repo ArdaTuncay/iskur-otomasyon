@@ -96,22 +96,28 @@ public static class WorkReports
         return table;
     }
 
-    // Ödeme listesi (yalnız Fakülte Yönetimi; kullanıcı isteği, 23 Ekim): yalnız ad soyad, T.C., IBAN, çalışma saati ve tutar.
-    // Tutar = gerçekleşen çalışma saati × Ayarlar'daki saatlik ücret. Saati olmayan öğrenciye ödeme çıkmaz, listeye girmez.
+    // Ödeme listesi (yalnız Fakülte Yönetimi; kullanıcı isteği, 23 Ekim ve 4 Kasım): ad soyad, T.C., telefon, IBAN, çalışma
+    // saati ve tutar. Ücret tam gün (7 saat) için Ayarlar'dan (1375 TL); tutar saate göre orantılı: yarım gün 687,50 TL.
+    // Saati olmayan öğrenciye ödeme çıkmaz, listeye girmez.
     public static ReportTable Payment(ReportData data, bool fullPersonalData)
     {
-        var table = new ReportTable { Columns = new[] { "Ad soyad", "T.C. kimlik no", "IBAN", "Çalışma saati", "Ödenecek tutar (TL)" } };
-        var wage = data.Rules.HourlyWage;
+        var table = new ReportTable { Columns = new[] { "Ad soyad", "T.C. kimlik no", "Telefon", "IBAN", "Çalışma saati", "Ödenecek tutar (TL)" } };
+        var dailyWage = data.Rules.DailyWage;
+        var fullDayHours = PlanRules.Hours(WorkShift.Full, data.Rules);   // 09:00–16:00 = 7 saat
         var totalHours = 0m;
+        var totalAmount = 0m;
         foreach (var s in data.Students)
         {
             var hours = data.Stats(s.Id).Hours;
             if (hours == 0) continue;
+            var amount = Math.Round(hours * dailyWage / fullDayHours, 2);
             var (nationalId, iban) = PersonalData(s, fullPersonalData);
-            table.Rows.Add(new[] { s.User.FullName, nationalId, iban, N(hours), Money(hours * wage) });
+            table.Rows.Add(new[] { s.User.FullName, nationalId, s.User.Phone ?? "", iban, N(hours), Money(amount) });
             totalHours += hours;
+            totalAmount += amount;
         }
-        table.Note = $"Tutar = çalışma saati × saatlik ücret ({wage} TL, Ayarlar'dan). Toplam {N(totalHours)} saat, {Money(totalHours * wage)} TL. {MaskNote}";
+        table.Note = $"Tutar = çalışma saati ÷ {N(fullDayHours)} × günlük ücret ({Money(dailyWage)} TL, Ayarlar'dan); yarım gün {Money(dailyWage / 2m)} TL. "
+            + $"Toplam {N(totalHours)} saat, {Money(totalAmount)} TL. {MaskNote}";
         return table;
     }
 

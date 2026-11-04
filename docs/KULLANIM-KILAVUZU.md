@@ -118,11 +118,11 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
 11. **Filtreli raporlar:** rapor ve filtreleri seçip "Göster" ya da "CSV indir".
     - Filtreler: yıl, ay, bölüm, danışman, öğrenci, program durumu (aktif, pasif, programa bu aralıkta başlayan ya da ayrılan), çalışma günü, çalışma saati (tam/yarım gün), devam durumu, izin durumu, izin hakkı ve devamsızlık sınırına yaklaşanlar. Çalışma günü ya da saati seçilirse yalnız o günler sayılır.
     - Ay sonu dökümü burada alınır: ekranda T.C./IBAN maskeli, CSV'de tam.
-    - Ödeme listesi de buradadır: yalnız ad soyad, T.C., IBAN, çalışma saati ve ödenecek tutar. Tutar = çalışma saati × Ayarlar'daki saatlik ücret; çalışma saati olmayan öğrenci listede yer almaz.
+    - Ödeme listesi de buradadır: ad soyad, T.C., telefon, IBAN, çalışma saati ve ödenecek tutar. Tutar = çalışma saati ÷ 7 × Ayarlar'daki günlük ücret (tam gün 1375 TL, yarım gün 687,50 TL); çalışma saati olmayan öğrenci listede yer almaz.
     - Bu iki raporun indirilmesi işlem kaydına yazılır.
 12. **Ayarlar:**
     - aktif dönem ve tarihleri, vize/final tarihleri,
-    - haftalık gün sınırları, çalışma saatleri, yarım gün ayrımı, plan girme günleri, saatlik ücret (ödeme listesi için, varsayılan 100 TL),
+    - haftalık gün sınırları, çalışma saatleri, yarım gün ayrımı, plan girme günleri, günlük ücret (tam gün, ödeme listesi için, varsayılan 1375 TL),
     - QR yenileme süresi, geç giriş toleransı,
     - izin hakkı ve devamsızlık sınırı (uyarı eşikleriyle),
     - tatil ve muafiyet günleri, bildirim anahtarları.

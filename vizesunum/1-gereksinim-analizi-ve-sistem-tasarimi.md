@@ -91,7 +91,7 @@ Teslim esaslarındaki beş kullanıcı türü sistemde dört rolle karşılanır
   - haftalık gün sınırları ve çalışma saatleri,
   - plan girme günleri,
   - izin hakkı ve devamsızlık sınırı,
-  - saatlik ücret,
+  - günlük ücret,
   - tatiller ve bildirimler.
 
 ## 1.5 İş akışları
@@ -204,7 +204,7 @@ Vize tablosundaki özelliklerin hepsi çalışır durumdadır (bkz. [3-durum-rap
 
 1. Uygulamayı HTTPS ile bir sunucuda yayına almak ve QR'ın uygulama içinden kamerayla okutulmasını sağlamak. Tarayıcı kamerayı yalnız HTTPS'te açar; şu an kod telefonun kendi kamera uygulamasıyla okutuluyor.
 2. Yeni dönem oluşturma ekranı. Şu an dönemler kurulumdan geliyor; Ayarlar'da tarihleri değiştirilebiliyor.
-3. Ödeme tutarı kuralının İŞKUR esaslarına göre kesinleştirilmesi: günlük mü saatlik mi, izinli gün ödenir mi. Şu an tutar saat × Ayarlar'daki saatlik ücret ile hesaplanıyor, ücret temsilî.
+3. Ödeme tutarı kuralının İŞKUR esaslarına göre kesinleştirilmesi: izinli gün ödenir mi. Şu an ücret günlük (tam gün 7 saat 1375 TL, Ayarlar'da); tutar gerçekleşen saate göre orantılı hesaplanıyor.
 4. Gerçek e-posta sunucusu (SMTP) ile bildirimlerin gönderilmesi; isteğe bağlı SMS.
 5. Dini bayramların her yıl için hazır listeden eklenmesi. Şu an Ayarlar'dan elle ekleniyor.
 

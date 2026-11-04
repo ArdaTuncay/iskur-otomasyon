@@ -54,7 +54,7 @@ Diyagramın kaynağı [diyagramlar/er-diyagrami.html](diyagramlar/er-diyagrami.h
 | `Terms` | Akademik dönemler ve sınav tarihleri | `Name`, `StartDate`, `EndDate`, `IsActive`, `MidtermStart/End`, `FinalStart/End` |
 | `Holidays` | Resmî tatil ve muafiyet günleri | `TermId`, `Name`, `StartDate`, `EndDate`, `Kind` |
 | `Lessons` | Öğrencinin ders programı | `StudentId`, `TermId`, `DayOfWeek`, `StartTime`, `EndTime`, `Title` |
-| `Settings` | Ayarlar (anahtar–değer) | `Key`, `Value`: haftalık gün sınırları, çalışma saatleri, plan girme günleri, QR süresi, izin hakkı, devamsızlık sınırı, saatlik ücret |
+| `Settings` | Ayarlar (anahtar–değer) | `Key`, `Value`: haftalık gün sınırları, çalışma saatleri, plan girme günleri, QR süresi, izin hakkı, devamsızlık sınırı, günlük ücret |
 
 **Aylık plan ve devam**
 
@@ -152,7 +152,7 @@ Kontenjan sayımı hızlı olsun diye `PlanDays (UnitId, WorkDate)` üzerinde be
 - 5 bölüm ve günlük kontenjanlarıyla 22 birim.
 - Aktif dönem: 2026–2027 Güz, 21 Eylül 2026 – 31 Ocak 2027.
 - Dönemin içine düşen resmî tatiller: 29 Ekim, 1 Ocak.
-- Ayarların varsayılanları: haftada 1–3 gün, 09:00–16:00, yarım gün ayrımı 12:30, plan girme günleri 15–25, QR 30 sn, izin hakkı 10 gün, devamsızlık sınırı 5 gün, saatlik ücret 100 TL.
+- Ayarların varsayılanları: haftada 1–3 gün, 09:00–16:00, yarım gün ayrımı 12:30, plan girme günleri 15–25, QR 30 sn, izin hakkı 10 gün, devamsızlık sınırı 5 gün, günlük ücret 1375 TL (tam gün, 7 saat).
 
 **Personel hesapları**
 

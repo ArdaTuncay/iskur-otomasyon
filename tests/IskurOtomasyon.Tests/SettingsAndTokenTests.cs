@@ -15,17 +15,17 @@ public class SettingsAndTokenTests
         TermId = 1, TermStart = ActiveTerm.StartDate, TermEnd = ActiveTerm.EndDate, MinDays = 1, MaxDays = 3,
         WorkStart = new TimeOnly(9, 0), WorkEnd = new TimeOnly(16, 0), QrSeconds = 30, LateTolerance = 15,
         HalfDaySplit = new TimeOnly(12, 30), PlanOpenDay = 15, PlanCloseDay = 25,
-        LeaveAllowance = 10, LeaveWarning = 2, AbsenceLimit = 5, AbsenceWarning = 4, HourlyWage = 100
+        LeaveAllowance = 10, LeaveWarning = 2, AbsenceLimit = 5, AbsenceWarning = 4, DailyWage = 1375
     };
 
     [Theory]
     [InlineData(0)]
-    [InlineData(SettingsRules.MaxHourlyWage + 1)]
-    public void Hourly_wage_must_be_in_range(int wage)
+    [InlineData(SettingsRules.MaxDailyWage + 1)]
+    public void Daily_wage_must_be_in_range(int wage)
     {
         var form = ValidForm();
-        form.HourlyWage = wage;
-        Assert.Equal("Saatlik ücret 1 ile 10000 TL arasında olmalı.", SettingsRules.Validate(form, ActiveTerm, Today));
+        form.DailyWage = wage;
+        Assert.Equal("Günlük ücret 1 ile 100000 TL arasında olmalı.", SettingsRules.Validate(form, ActiveTerm, Today));
     }
 
     [Fact]

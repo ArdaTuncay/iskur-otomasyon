@@ -66,7 +66,7 @@ Uygulama 20 örnek öğrenci, bir bölüm başkanı ve bir danışmanla kurulur.
   - Görevler, değerlendirmeler ve notlar (silinmez).
   - Devamsızlık bildirimi: danışman → bölüm başkanı → dekanlık; sistem içi liste ve e-posta.
 - **Raporlar:**
-  - 11 gereksinim raporu, ay sonu dökümü ve ödeme listesi (saat × saatlik ücret).
+  - 11 gereksinim raporu, ay sonu dökümü ve ödeme listesi (saat ÷ 7 × günlük ücret).
   - Gereksinim §10'un bütün filtreleri: yıl, ay, bölüm, öğrenci, danışman, program başlangıç/bitiş, aktif/pasif, çalışma günü ve saati, devam, izin, görev durumu, izin hakkı ve devamsızlık sınırı.
   - Aylık özet, puantaj ve doluluk; CSV ve yazdırma (PDF).
 - **Güvenlik ve işletim:**
@@ -81,7 +81,7 @@ Uygulama 20 örnek öğrenci, bir bölüm başkanı ve bir danışmanla kurulur.
 | Uygulama içinden kamerayla QR okutma | Kod telefonun kendi kamera uygulamasıyla okutulur. Tarayıcı kamerayı yalnız HTTPS'te açar. | HTTPS ile yayın + kamera düğmesi |
 | İnternette yayın | Yerel ağda çalışır (`http://bilgisayarın-IP'si:5166`) | Sunucuya kurulum, HTTPS |
 | Yeni dönem oluşturma | Dönem kurulumdan gelir; tarihleri Ayarlar'dan değişir | Ayarlar'a "Yeni dönem" |
-| Ödeme tutarı | Temsilî: gerçekleşen saat × Ayarlar'daki saatlik ücret (varsayılan 100 TL) | İŞKUR esasına göre kural |
+| Ödeme tutarı | Günlük ücret 1375 TL (tam gün, 7 saat; Ayarlar'da), tutar gerçekleşen saate göre orantılı | İzinli günün ödenip ödenmeyeceği İŞKUR esasına göre |
 | E-posta | Bildirimler hazır. SMTP tanımlı değilse postalar `App_Data/mails` klasörüne yazılır. | Gerçek SMTP hesabı |
 | SMS | Yok (Ayarlar'da pasif anahtar) | İsteğe bağlı |
 | Dini bayramlar | Ayarlar'dan elle eklenir (sabit tarihli tatiller otomatik) | Yıllık hazır liste |

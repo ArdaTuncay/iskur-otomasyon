@@ -17,7 +17,7 @@ Her iş tek başına bitirilip test edilir ve belgelere işlenir. Bu yöntem viz
 | 2 | QR'ın uygulama içinden kamerayla okutulması ("Kamerayı aç" düğmesi) | Öğrenci kendi kamera uygulamasına geçmeden okutabilsin. Tarayıcı kamerayı yalnız HTTPS'te açar. | 1. madde. Okuma için küçük bir açık kaynak kitaplık (jsQR, Apache-2.0) ya da tarayıcının kendi barkod okuyucusu |
 | 3 | Yeni dönem oluşturma ekranı (Ayarlar) | Şu an dönem kurulumdan geliyor; yeni dönemde ders programı ve tatiller o döneme bağlanmalı | Yok |
 | 4 | Dini bayramların yıllık hazır listeden eklenmesi | Ramazan ve Kurban bayramı tarihleri her yıl değişiyor; şu an Ayarlar'dan elle ekleniyor | Resmî tatil takvimi |
-| 5 | Ödeme kuralının kesinleştirilmesi | Ödeme listesindeki tutar şu an temsilî (saat × saatlik ücret). Günlük ya da saatlik ödeme, izinli günün ödenip ödenmemesi netleşmeli. | İŞKUR / fakülte sekreterliği |
+| 5 | Ödeme kuralının kesinleştirilmesi | Ödeme listesindeki tutar günlük ücretle (tam gün 7 saat 1375 TL) saate göre orantılı hesaplanıyor. İzinli günün ödenip ödenmemesi netleşmeli. | İŞKUR / fakülte sekreterliği |
 | 6 | Gerçek e-posta sunucusu (SMTP) ile bildirim | Onay sonucu, hatırlatma ve "Şifremi unuttum" postaları hazır; geliştirmede klasöre yazılıyor | Kurumsal e-posta hesabı |
 | 7 | SMS bildirimi (isteğe bağlı) | Ayarlar'da anahtarı var, sağlayıcı yok | SMS sağlayıcısı ve maliyeti |
 | 8 | Excel (.xlsx) dışa aktarma (gerekirse) | CSV Excel'de açılıyor; biçimli dosya istenirse eklenecek | Yeni paket gerekir (onaylanırsa) |

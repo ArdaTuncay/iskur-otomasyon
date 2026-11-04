@@ -39,7 +39,7 @@ public static class SetupSeeder
     // QR yenileme 30 sn (gereksinim dokümanı §6; Ayarlar'dan 15/30/60). Plan girme günleri: sonraki ayın planı
     // her ayın 15'i ile 25'i arasında girilir ve düzeltilir (Ayarlar'dan değişir). İzin hakkı 10 gün (2 gün kala uyarı),
     // devamsızlık sınırı 5 gün (4. günde uyarı); ikisi de katılım dönemi başına (kullanıcı kararı, 20 Ekim).
-    // Saatlik ücret 100 TL: temsili rakam, tam gün 700 TL (ödeme listesi, kullanıcı kararı 23 Ekim).
+    // Günlük ücret 1375 TL: 7 saatlik tam gün; yarım gün 687,50 TL (ödeme listesi, kullanıcı kararı 4 Kasım).
     private static void AddMissingSettings(AppDbContext db)
     {
         var settings = new (string Key, string Value)[]
@@ -49,7 +49,7 @@ public static class SetupSeeder
             (SettingKeys.PlanOpenDay, "15"), (SettingKeys.PlanCloseDay, "25"),
             (SettingKeys.QrRefreshSeconds, "30"), (SettingKeys.LateToleranceMinutes, "15"),
             (SettingKeys.LeaveAllowanceDays, "10"), (SettingKeys.LeaveWarningDays, "2"),
-            (SettingKeys.AbsenceLimitDays, "5"), (SettingKeys.AbsenceWarningDays, "4"), (SettingKeys.HourlyWage, "100"),
+            (SettingKeys.AbsenceLimitDays, "5"), (SettingKeys.AbsenceWarningDays, "4"), (SettingKeys.DailyWage, "1375"),
             (SettingKeys.EmailNotifications, "true"), (SettingKeys.WorkDayReminders, "true"),
             (SettingKeys.LastReminderDate, "")
         };

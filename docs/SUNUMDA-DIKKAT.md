@@ -99,7 +99,7 @@ Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Göst
   - Değer sunucunun gizli anahtarıyla imzalı ve 30 saniyelik pencereye bağlı; süre dolunca reddedilir.
   - Aynı aralıkta tek giriş ve tek çıkış yapılabilir.
 - **Ödeme tutarı nasıl hesaplanıyor?**
-  - Temsilî: gerçekleşen saat × Ayarlar'daki saatlik ücret (100 TL).
+  - Günlük ücret: tam gün (7 saat) 1375 TL, Ayarlar'dan değişir. Tutar saate göre orantılı: gerçekleşen saat ÷ 7 × 1375 (yarım gün 687,50 TL).
   - Kural netleşince yalnız tek bir yöntem değişir (`WorkReports.Payment`).
 - **T.C. ve IBAN neden şifrelenmiyor?**
   - Erişim sınırlı ve her görüntüleme kayıtlı; listelerde maskeli.

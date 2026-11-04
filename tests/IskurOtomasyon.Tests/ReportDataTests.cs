@@ -58,8 +58,8 @@ public class ReportDataTests : IDisposable
         Assert.Equal(new[] { "10/2026", "4", "2", "14" }, csv[5..9]);
     }
 
-    // Ödeme listesi: yalnız 5 sütun, tutar = saat × saatlik ücret (varsayılan 100 TL); Ekim'de saati olmayan öğrenci
-    // (Mert, Zeynep, planı olmayan 107 ve 114) listede yok
+    // Ödeme listesi: 6 sütun, tutar = saat ÷ 7 × günlük ücret (varsayılan 1375 TL; 14 saat = 2 tam gün = 2750 TL); Ekim'de
+    // saati olmayan öğrenci (Mert, Zeynep, planı olmayan 107 ve 114) listede yok
     [Fact]
     public async Task Payment_list_is_hours_times_wage_for_students_who_worked()
     {
@@ -68,9 +68,9 @@ public class ReportDataTests : IDisposable
         var csv = WorkReports.Payment(data, fullPersonalData: true);
         var elif = data.Students.Single(s => s.User.LoginNo == "101");
 
-        Assert.Equal(new[] { "Ad soyad", "T.C. kimlik no", "IBAN", "Çalışma saati", "Ödenecek tutar (TL)" }, screen.Columns);
+        Assert.Equal(new[] { "Ad soyad", "T.C. kimlik no", "Telefon", "IBAN", "Çalışma saati", "Ödenecek tutar (TL)" }, screen.Columns);
         Assert.All(screen.Rows, row => Assert.StartsWith("*******", row[1]));
-        Assert.Equal(new[] { elif.User.FullName, elif.NationalId, elif.Iban, "14", 1400m.ToString("N2") }, csv.Rows.Single(r => r[0] == elif.User.FullName));
+        Assert.Equal(new[] { elif.User.FullName, elif.NationalId, elif.User.Phone, elif.Iban, "14", 2750m.ToString("N2") }, csv.Rows.Single(r => r[0] == elif.User.FullName));
         Assert.DoesNotContain(csv.Rows, r => r[0] is "Mert Yıldız" or "Zeynep Aydın" or "Fatma Arslan" or "Oğuzhan Kurt");
     }
 }

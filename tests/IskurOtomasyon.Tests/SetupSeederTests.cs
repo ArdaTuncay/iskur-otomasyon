@@ -40,7 +40,7 @@ public class SetupSeederTests : IDisposable
         Assert.Equal(30, rules.QrRefreshSeconds);   // gereksinim dokümanı §6
         Assert.Equal(new TimeOnly(12, 30), rules.HalfDaySplit);
         Assert.Equal(15, rules.PlanOpenDay);
-        Assert.Equal(100, rules.HourlyWage);   // temsili saatlik ücret (ödeme listesi)
+        Assert.Equal(1375, rules.DailyWage);   // tam gün ücreti (ödeme listesi)
     }
 
     [Fact]
