@@ -52,6 +52,7 @@ public class StaffPlanDetailViewModel
     public string? Decision { get; set; }           // "Demo Personel · 24 Eki 2026 10:00"; karar yoksa boş
     public string? RejectReason { get; set; }
     public bool CanEdit { get; set; }               // Fakülte Yönetimi ve plan düzenlenebilir
+    public bool FromApprovals { get; set; }         // Onaylar'dan açıldıysa dönüş düğmesi "Onaylara dön"
     public StudentPlanViewModel Calendar { get; set; } = new();
 }
 

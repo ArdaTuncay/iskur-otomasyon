@@ -66,27 +66,12 @@ public class ApprovalRowLoader
                 CanUndo = days.All(d => d.Attendance == null),   // girişi olan planın kararı geri alınamaz
                 IsExpired = plan.Status == ApprovalStatus.Pending && days.Count > 0 && days.Max(d => d.WorkDate) < today,
                 NeedsReason = true,
-                PlanWeeks = WeekLines(days)
+                StudentId = plan.StudentId,
+                PlanYear = plan.Year,
+                PlanMonth = plan.Month
             });
         }
         return rows;
-    }
-
-    // Planın günleri hafta hafta: "2 – 6 Kasım haftası: Salı (tam gün), Perşembe (öğleden sonra, dersli)"
-    private static List<string> WeekLines(List<PlanDay> days)
-    {
-        var lines = new List<string>();
-        foreach (var week in days.GroupBy(d => WorkDayRules.StartOfWeek(d.WorkDate)))
-        {
-            var items = new List<string>();
-            foreach (var day in week)
-            {
-                var detail = PlanRules.ShiftName(day.Shift).ToLower() + (day.HasLessonConflict ? ", dersli" : "");
-                items.Add($"{day.WorkDate:dddd} ({detail})");
-            }
-            lines.Add($"{DateText.WeekTitle(week.Key)}: {string.Join(", ", items)}");
-        }
-        return lines;
     }
 
     // İzin / mazeret satırları, her talep bir satır

@@ -7,8 +7,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Controllers;
 
-// Çalışma tablosu (/Staff/Plans/{öğrenci}/{yıl}/{ay}): Aylık planlar'daki "Çalışma tablosunu göster" ile açılır (31 Ekim,
-// kullanıcı isteği). Öğrencinin o ayki planı öğrenci takvimiyle aynı görünümde, salt okunur; üstte gün ve saat, haftalık düzen,
+// Çalışma tablosu (/Staff/Plans/{öğrenci}/{yıl}/{ay}): Aylık planlar'daki ve Onaylar'daki "Çalışma tablosunu göster" ile
+// açılır (31 Ekim ve 4 Kasım, kullanıcı isteği; Onaylar'dan gelince ?from=approvals). Öğrencinin o ayki planı öğrenci takvimiyle aynı görünümde, salt okunur; üstte gün ve saat, haftalık düzen,
 // gönderim ve son değişiklik tarihi, karar (gereksinim §4: planın onaylanıp onaylanmadığı ve hangi tarihte değiştirildiği).
 // Üç personel rolü kendi kapsamıyla açar (StudentScope); Fakülte Yönetimi buradan düzenleme sayfasına geçer.
 [Authorize(Roles = "Staff,DepartmentHead,Advisor")]
@@ -23,7 +23,7 @@ public class StaffPlanViewController : Controller
     }
 
     [HttpGet("")]
-    public async Task<IActionResult> Index(int studentId, int year, int month)
+    public async Task<IActionResult> Index(int studentId, int year, int month, string? from)
     {
         var visible = await StudentScope.ForAsync(_db, User);
         var student = await visible.Include(s => s.User).FirstOrDefaultAsync(s => s.Id == studentId);
@@ -52,6 +52,7 @@ public class StaffPlanViewController : Controller
             Decision = plan.DecidedAt == null ? null : $"{plan.DecidedByUser?.FullName ?? "Sistem"} · {plan.DecidedAt.Value.ToLocalTime():d MMMM yyyy HH:mm}",
             RejectReason = plan.RejectReason,
             CanEdit = User.IsInRole("Staff") && StaffPlansViewModel.PlanEditable(plan.Status, year, month),
+            FromApprovals = from == "approvals",
             Calendar = new StudentPlanViewModel
             {
                 Year = year, Month = month, MonthTitle = new DateOnly(year, month, 1).ToString("MMMM yyyy"), CanEdit = false,

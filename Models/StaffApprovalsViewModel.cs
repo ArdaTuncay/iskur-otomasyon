@@ -30,6 +30,9 @@ public class ApprovalRow
     public bool HasAttachment { get; set; }           // sadece talepler için: öğrenci belge eklediyse
     public bool IsExpired { get; set; }               // bekleyen ama ayı geçmiş plan: onaylanamaz, sadece reddedilir
     public bool NeedsReason { get; set; }             // plan reddedilirken gerekçe zorunlu (gerekçe kutusu gösterilir)
-    public string? LeaveWarning { get; set; }
-    public List<string> PlanWeeks { get; set; } = new();   // sadece planlar: "2 – 6 Kasım haftası: Salı (tam gün), ..."         // bekleyen izin/mazeret hakkı aşıyor ya da hakka yaklaştırıyorsa
+    public string? LeaveWarning { get; set; }          // bekleyen izin/mazeret hakkı aşıyor ya da hakka yaklaştırıyorsa
+    // Sadece planlar: "Çalışma tablosunu göster" bağlantısı (öğrenci, yıl, ay); talep satırlarında 0 kalır
+    public int StudentId { get; set; }
+    public int PlanYear { get; set; }
+    public int PlanMonth { get; set; }
 }

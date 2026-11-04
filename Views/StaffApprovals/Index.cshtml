@@ -70,18 +70,11 @@
                     </div>
                     <span class="approval-row__title">@row.Title</span>
                     <span class="approval-row__note">@row.Note</span>
-                    @* Tasarımda yok (kullanıcı isteği): planın günleri tıklayınca açılır; <details> tarayıcının kendi aç/kapa öğesi, JS yok *@
-                    @if (row.PlanWeeks.Count > 0)
+                    @* Tasarımda yok (4 Kasım, kullanıcı isteği): Aylık planlar'daki gibi planın Çalışma tablosu sayfasını açar; oradan Onaylar'a dönülür *@
+                    @if (row.PlanMonth > 0)
                     {
-                        <details class="approval-days">
-                            <summary>Çalışma günlerini göster</summary>
-                            <ul>
-                                @foreach (var week in row.PlanWeeks)
-                                {
-                                    <li>@week</li>
-                                }
-                            </ul>
-                        </details>
+                        <a class="btn btn--outline plan-list__show approval-row__show" asp-controller="StaffPlanView" asp-action="Index"
+                           asp-route-studentId="@row.StudentId" asp-route-year="@row.PlanYear" asp-route-month="@row.PlanMonth" asp-route-from="approvals">Çalışma tablosunu göster</a>
                     }
                     @* Tasarımda yok (gereksinim): izin hakkı uyarısı; sistem yalnızca uyarır, kararı personel verir *@
                     @if (row.LeaveWarning != null)

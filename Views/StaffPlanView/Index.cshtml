@@ -37,7 +37,14 @@
     <p class="settings-muted">@plan.WorkHours.</p>
     <partial name="_CalendarSummary" model="plan" />
     <div class="student-form__actions">
-        <a class="btn btn--outline" asp-controller="StaffPlans" asp-action="Index" asp-route-year="@plan.Year" asp-route-month="@plan.Month">Aylık planlara dön</a>
+        @if (Model.FromApprovals)
+        {
+            <a class="btn btn--outline" asp-controller="StaffApprovals" asp-action="Index" asp-route-tab="plan">Onaylara dön</a>
+        }
+        else
+        {
+            <a class="btn btn--outline" asp-controller="StaffPlans" asp-action="Index" asp-route-year="@plan.Year" asp-route-month="@plan.Month">Aylık planlara dön</a>
+        }
         @if (Model.CanEdit)
         {
             <a class="btn" asp-controller="StaffPlanEdit" asp-action="Index" asp-route-studentId="@Model.StudentId" asp-route-year="@plan.Year" asp-route-month="@plan.Month">Düzenle</a>
