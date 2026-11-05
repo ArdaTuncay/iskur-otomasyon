@@ -37,7 +37,11 @@
     <p class="settings-muted">@plan.WorkHours.</p>
     <partial name="_CalendarSummary" model="plan" />
     <div class="student-form__actions">
-        @if (Model.FromApprovals)
+        @if (Model.StudentsUrl != null)
+        {
+            <a class="btn btn--outline" href="@Model.StudentsUrl">Öğrencilere dön</a>
+        }
+        else if (Model.FromApprovals)
         {
             <a class="btn btn--outline" asp-controller="StaffApprovals" asp-action="Index" asp-route-tab="plan">Onaylara dön</a>
         }

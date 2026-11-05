@@ -35,7 +35,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 ## [x] Adım 0: Testler
 
 - **Yap:** VS Code → Terminal → New Terminal → `dotnet test tests/IskurOtomasyon.Tests`
-- **Görmelisin:** "toplam: 183; başarısız: 0; başarılı: 183". Uygulama açıkken çalıştırma (dosya kilitli hatası verir).
+- **Görmelisin:** "toplam: 184; başarısız: 0; başarılı: 184". Uygulama açıkken çalıştırma (dosya kilitli hatası verir).
 
 ## [x] Adım 1: Kurulum
 
@@ -65,8 +65,8 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 
 ## [ ] Adım 4: Öğrenci listesi ve filtre
 
-- **Yap:** 1001 → **Öğrenciler** → bölüm listesinden **Bilgisayar Mühendisliği**, danışman listesinden **Ayşe Şahin** → **Ara**. Bir öğrencinin adına tıkla.
-- **Görmelisin:** dört öğrenci kalır. Ada tıklayınca detay paneli açılır; T.C. ve IBAN maskeli (`*******1234`).
+- **Yap:** 1001 → **Öğrenciler** → bölüm listesinden **Bilgisayar Mühendisliği**, danışman listesinden **Ayşe Şahin** → **Ara**. Bir öğrencinin adına tıkla. Sonra bir satırda **Çalışma tablosunu göster** → **Öğrencilere dön**.
+- **Görmelisin:** dört öğrenci kalır. Ada tıklayınca detay paneli açılır; T.C. ve IBAN maskeli (`*******1234`). Çalışma tablosu öğrencinin bu ayki takvimini açar; dönünce filtreler duruyor.
 - **Söyle:** "Bölüm ve danışmana göre süzüyorum; kişisel veriler listede maskeli, tam hâlini görmek işlem kaydına yazılır."
 
 ## [ ] Adım 5: Kayıt ekleme ve veritabanında görme
@@ -124,7 +124,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 ## [ ] Adım 10: Ay/yıl filtresi ve raporlar
 
 - **Yap:**
-  1. **Aylık planlar** → ay: bu ay → **Göster** (20 öğrenci); ay: gelecek ay (bekleyen ve reddedilen planlar); durum: **Plan yok**.
+  1. **Aylık planlar** → ay: bu ay → **Göster** (20 öğrenci); ay: gelecek ay (bekleyen ve reddedilen planlar); durum: **Plan yok**. Birim: **Öğrenci İşleri** → yalnız o birim. **CSV indir** ve **Excel indir** → her öğrenci tek satır, ayın her iş günü bir sütun; Excel dosyasında sütunlar yazıya göre geniş.
   2. **Filtreli raporlar** → rapor: **Öğrenci bazında aylık çalışma** → yıl ve ay değiştir → **Göster**.
   3. Devam: **Devamsızlığı olan** → yalnız Kerem Polat kalır. Çalışma günü: **Salı** → yalnız Salı günleri sayılır.
 - **Söyle:** "Asgari başarı ölçütündeki ay/yıl filtresi; aynı filtre ekrana ve CSV'ye uygulanıyor."

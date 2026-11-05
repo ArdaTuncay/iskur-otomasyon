@@ -33,7 +33,8 @@ public class PlanListLoader
             .Where(p => ids.Contains(p.StudentId) && p.Year == model.Year && p.Month == model.Month)
             .ToListAsync();
         var activeIds = await _db.ProgramPeriods.Where(p => p.EndDate == null).Select(p => p.StudentId).ToListAsync();
-        var unitNames = await CurrentUnit.NamesAsync(_db);
+        var currentUnits = await _db.UnitAssignments.Include(a => a.Unit).Where(a => a.EndDate == null)
+            .ToDictionaryAsync(a => a.StudentId, a => a.Unit);
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
 
         var rows = new List<PlanListRow>();
@@ -41,8 +42,11 @@ public class PlanListLoader
         {
             var plan = plans.FirstOrDefault(p => p.StudentId == student.Id);
             if (plan == null && !activeIds.Contains(student.Id)) continue;
-            rows.Add(NewRow(student, plan, unitNames, rules));
+            rows.Add(NewRow(student, plan, currentUnits.GetValueOrDefault(student.Id), rules));
         }
+
+        // Birim filtresi tabloda görünen birime göredir (planın birimi, plan yoksa güncel birim); özetten önce uygulanır
+        if (model.UnitId != null) rows = rows.Where(r => r.UnitId == model.UnitId).ToList();
 
         model.Summary = Summary(rows);
         model.Rows = rows.Where(r => Matches(r, model.Status)).ToList();
@@ -51,7 +55,7 @@ public class PlanListLoader
     }
 
     // Plan varsa durumu, gün ve saat toplamı ve planın birimi; yoksa güncel birim ve "Plan yok"
-    private static PlanListRow NewRow(Student student, MonthlyPlan? plan, Dictionary<int, string> unitNames, WorkDayRules rules)
+    private static PlanListRow NewRow(Student student, MonthlyPlan? plan, Unit? currentUnit, WorkDayRules rules)
     {
         var row = new PlanListRow
         {
@@ -59,7 +63,8 @@ public class PlanListLoader
             Name = student.User.FullName,
             StudentNo = student.User.LoginNo,
             Department = student.Department.Name,
-            Unit = unitNames.GetValueOrDefault(student.Id, "Atanmadı"),
+            Unit = currentUnit?.Name ?? "Atanmadı",
+            UnitId = currentUnit?.Id,
             StatusText = "Plan yok",
             ChipClass = "chip--muted"
         };
@@ -80,7 +85,12 @@ public class PlanListLoader
         }
 
         var days = plan.Days.OrderBy(d => d.WorkDate).ToList();
-        if (days.Count > 0) row.Unit = days[0].Unit.Name;
+        row.Days = days;
+        if (days.Count > 0)
+        {
+            row.Unit = days[0].Unit.Name;
+            row.UnitId = days[0].UnitId;
+        }
         foreach (var day in days)
         {
             row.DayCount += PlanRules.Weight(day.Shift);

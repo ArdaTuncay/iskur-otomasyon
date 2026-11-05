@@ -1,9 +1,11 @@
+using System.IO.Compression;
 using System.Text;
 using IskurOtomasyon.Rules;
 
 namespace IskurOtomasyon.Tests;
 
-// Türkçe ekler ve Türkçe sıralama (TurkishText), e-posta temizleme (EmailRules) ve ders programı CSV okuma (ScheduleCsv).
+// Türkçe ekler ve Türkçe sıralama (TurkishText), e-posta temizleme (EmailRules), ders programı CSV okuma (ScheduleCsv)
+// ve Excel dosyası yazımı (XlsxFile).
 public class TextAndCsvTests
 {
     [Theory]
@@ -76,5 +78,23 @@ public class TextAndCsvTests
         Assert.Equal("elif@example.com", EmailRules.Clean("  elif@example.com "));
         Assert.Null(EmailRules.Clean("   "));
         Assert.Null(EmailRules.Clean(null));
+    }
+
+    // Excel dosyası bir zip: sayfada sütun genişliği en uzun yazıya göre, sayı sayı olarak, metin XML kaçışıyla, boş hücre yazılmaz
+    [Fact]
+    public void Xlsx_has_column_widths_numbers_and_escaped_text()
+    {
+        var rows = new List<string[]> { new[] { "104", "Ali Yılmaz & Ortak", "6,5", "" } };
+        var bytes = XlsxFile.ToBytes("Aylık planlar", new[] { "No", "Ad soyad", "Gün", "3 Kas Sal" }, rows);
+
+        using var zip = new ZipArchive(new MemoryStream(bytes));
+        using var reader = new StreamReader(zip.GetEntry("xl/worksheets/sheet1.xml")!.Open());
+        var sheet = reader.ReadToEnd();
+        Assert.NotNull(zip.GetEntry("[Content_Types].xml"));
+        Assert.Contains("<col min=\"2\" max=\"2\" width=\"20\" customWidth=\"1\"/>", sheet);
+        Assert.Contains("<c r=\"A2\"><v>104</v></c>", sheet);
+        Assert.Contains("<c r=\"C2\"><v>6.5</v></c>", sheet);
+        Assert.Contains("Ali Yılmaz &amp; Ortak", sheet);
+        Assert.DoesNotContain("r=\"D2\"", sheet);
     }
 }

@@ -52,6 +52,8 @@ public class StudentListLoader
         var today = DateOnly.FromDateTime(DateTime.Now);
         var monday = WorkDayRules.StartOfWeek(today);
         var weekApproved = await PlanDayQueries.ApprovedThisWeekAsync(_db, monday);
+        var planned = await _db.MonthlyPlans.Where(p => p.Year == today.Year && p.Month == today.Month && p.Days.Any())
+            .Select(p => p.StudentId).ToListAsync();   // bu ay planı olanlar (5 Kasım, kullanıcı isteği)
         var unitNames = await CurrentUnit.NamesAsync(_db);
         var openRequests = await _db.AbsenceRequests
             .Where(r => (r.Status == ApprovalStatus.Pending || r.Status == ApprovalStatus.Approved) && r.EndDate >= today)
@@ -72,7 +74,7 @@ public class StudentListLoader
                 Name = student.User.FullName,
                 Department = student.Department.Name,
                 Unit = unitNames.GetValueOrDefault(student.Id, "Atanmadı"),
-                WorkDays = StudentDetailLoader.WorkDaysText(weekApproved, student.Id),
+                HasPlanThisMonth = planned.Contains(student.Id),
                 Status = "Aktif",
                 ChipClass = "chip--success",
                 IsSelected = student == selected

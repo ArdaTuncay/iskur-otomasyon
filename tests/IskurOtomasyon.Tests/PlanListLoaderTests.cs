@@ -1,5 +1,6 @@
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
+using IskurOtomasyon.Rules;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -55,6 +56,24 @@ public class PlanListLoaderTests : IDisposable
         Assert.Equal("20 öğrenci · 5 bekliyor · 1 reddedildi · 14 plan yok", model.Summary);
         Assert.Equal(new[] { "102", "104", "109", "112", "117" }, model.Rows.Select(r => r.StudentNo).OrderBy(n => n));
         Assert.Equal(("102", 6.5m, 45.5m), (mert.StudentNo, mert.DayCount, mert.Hours));
+    }
+
+    // Birim filtresi tablodaki birime göre süzer; CSV'de her öğrenci tek satır, ayın her iş günü bir sütun (Ekim 2026: 22 iş günü)
+    [Fact]
+    public async Task Unit_filter_and_csv_with_one_row_per_student()
+    {
+        var unit = _db.Units.Single(u => u.Name == "Öğrenci İşleri");
+        var model = new StaffPlansViewModel { Year = 2026, Month = 10, UnitId = unit.Id };
+        model = await new PlanListLoader(_db).LoadAsync(_db.Students, model);
+        var (columns, rows) = PlanExport.Build(model);
+        var elif = rows.Single(r => r[0] == "101");
+
+        Assert.All(model.Rows, r => Assert.Equal("Öğrenci İşleri", r.Unit));
+        Assert.Equal(model.Rows.Count, rows.Count);
+        Assert.Equal(7 + 22, columns.Length);
+        Assert.Equal(columns.Length, elif.Length);
+        Assert.Equal(4, elif.Skip(7).Count(c => c == "Tam gün"));
+        Assert.Equal("Tam gün", elif[7 + 11]);   // 16 Ekim, ayın 12. iş günü
     }
 
     [Fact]

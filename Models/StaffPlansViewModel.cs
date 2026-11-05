@@ -6,10 +6,12 @@ public class StaffPlansViewModel
     public int Year { get; set; }
     public int Month { get; set; }
     public int? DepartmentId { get; set; }
+    public int? UnitId { get; set; }               // planın birimi (plan yoksa güncel birim); 5 Kasım, kullanıcı isteği
     public string? Status { get; set; }            // "approved", "pending", "rejected", "none" (plan yok) ya da boş (hepsi)
     public string? Query { get; set; }             // öğrenci adı ya da no
     public bool CanFilterDepartment { get; set; }  // yalnız Fakülte Yönetimi bölüm seçer
     public List<Department> Departments { get; set; } = new();
+    public List<Unit> Units { get; set; } = new();
 
     public string Summary { get; set; } = "";      // "3 öğrenci · 1 onaylı · 2 plan yok" (durum filtresinden önce sayılır)
     public string Legend { get; set; } = "";       // tablonun altındaki kısaltma açıklaması
@@ -53,6 +55,7 @@ public class StaffPlanDetailViewModel
     public string? RejectReason { get; set; }
     public bool CanEdit { get; set; }               // Fakülte Yönetimi ve plan düzenlenebilir
     public bool FromApprovals { get; set; }         // Onaylar'dan açıldıysa dönüş düğmesi "Onaylara dön"
+    public string? StudentsUrl { get; set; }        // Öğrenciler'den açıldıysa filtreleriyle dönüş adresi ("Öğrencilere dön")
     public StudentPlanViewModel Calendar { get; set; } = new();
 }
 
@@ -64,9 +67,11 @@ public class PlanListRow
     public string StudentNo { get; set; } = "";
     public string Department { get; set; } = "";
     public string Unit { get; set; } = "";          // planın birimi (plan anındaki); plan yoksa güncel birim
+    public int? UnitId { get; set; }                // birim filtresi için; birim atanmamışsa boş
     public ApprovalStatus? Status { get; set; }
     public string StatusText { get; set; } = "";
     public string ChipClass { get; set; } = "";
     public decimal DayCount { get; set; }           // tam gün 1, yarım gün 0,5
     public decimal Hours { get; set; }              // planlanan saat
+    public List<PlanDay> Days { get; set; } = new();   // tarih sırasıyla; CSV ve Excel dosyasındaki gün sütunları için (PlanExport)
 }

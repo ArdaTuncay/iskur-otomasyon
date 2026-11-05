@@ -32,6 +32,14 @@
             }
         </select>
     }
+    @* 5 Kasım (kullanıcı isteği): birim filtresi; tablodaki birime (planın birimi) göre süzer *@
+    <select name="unitId" aria-label="Birim" class="filter-bar__department">
+        <option value="">Tüm birimler</option>
+        @foreach (var unit in Model.Units)
+        {
+            <option value="@unit.Id" selected="@(unit.Id == Model.UnitId)">@unit.Name</option>
+        }
+    </select>
     <select name="status" aria-label="Plan durumu" class="filter-bar__education">
         <option value="">Tüm durumlar</option>
         <option value="approved" selected="@(Model.Status == "approved")">Onaylandı</option>
@@ -41,6 +49,9 @@
     </select>
     <input type="search" name="q" value="@Model.Query" aria-label="Öğrenci" placeholder="Öğrenci adı veya no" class="filter-bar__search" />
     <button type="submit" class="btn">Göster</button>
+    @* 5 Kasım (kullanıcı isteği): aynı alanları Csv ya da Xlsx adresine gönderir; her öğrenci tek satır, ayın her iş günü bir sütun *@
+    <button type="submit" class="btn btn--outline" formaction="@Url.Action("Csv", "StaffPlans")">CSV indir</button>
+    <button type="submit" class="btn btn--outline" formaction="@Url.Action("Xlsx", "StaffPlans")">Excel indir</button>
 </form>
 
 <section class="card dashboard-list">

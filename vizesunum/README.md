@@ -46,7 +46,7 @@ Proje kökünde (Windows, .NET 10, SQL Server LocalDB):
 
 - Sunum kurulumu: `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1`. Bu komut sunum veritabanını sıfırdan kurar ve örnek veriyi ekler. Ardından uygulamayı `http://0.0.0.0:5166` adresinde başlatır ve telefon için adresi ekrana yazar.
 - Geliştirme: `dotnet run --launch-profile http` → http://localhost:5166
-- Testler: `dotnet test tests/IskurOtomasyon.Tests` (183 otomatik test)
+- Testler: `dotnet test tests/IskurOtomasyon.Tests` (184 otomatik test)
 
 Daha ayrıntılı belgeler projenin `docs/` klasöründedir:
 - [GEREKSINIM-ANALIZI.md](../docs/GEREKSINIM-ANALIZI.md): gereksinimin her maddesinin nasıl karşılandığı,

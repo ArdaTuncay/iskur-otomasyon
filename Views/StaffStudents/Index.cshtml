@@ -82,7 +82,19 @@
                             </td>
                             <td>@row.Department</td>
                             <td>@row.Unit</td>
-                            <td>@row.WorkDays</td>
+                            <td>
+                                @if (!row.HasPlanThisMonth)
+                                {
+                                    <span>—</span>
+                                }
+                                else
+                                {
+                                    @* 5 Kasım (kullanıcı isteği): gün metni yerine Aylık planlar'daki düğme; bu ayın Çalışma tablosunu açar, "Öğrencilere dön" filtreleri korur *@
+                                    <a class="btn btn--outline plan-list__show" asp-controller="StaffPlanView" asp-action="Index"
+                                       asp-route-studentId="@row.Id" asp-route-year="@DateTime.Now.Year" asp-route-month="@DateTime.Now.Month"
+                                       asp-route-back="@(Context.Request.Path + Context.Request.QueryString)">Çalışma tablosunu göster</a>
+                                }
+                            </td>
                             <td><span class="chip chip--compact @row.ChipClass">@row.Status</span></td>
                         </tr>
                     }
