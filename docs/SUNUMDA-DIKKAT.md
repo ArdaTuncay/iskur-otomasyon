@@ -13,7 +13,7 @@ Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Göst
 
 ## Sunumdan önce (sunum günü sabahı)
 
-1. **Testleri kurulumdan önce çalıştır (isteğe bağlı).** `dotnet test tests/IskurOtomasyon.Tests` komutu 184 testi yaklaşık 20 saniyede çalıştırır. Uygulama çalışırken test çalıştırılırsa derleme, kilitli DLL yüzünden hata verir; bu yüzden önce testler, sonra kurulum.
+1. **Testleri kurulumdan önce çalıştır (isteğe bağlı).** `dotnet test tests/IskurOtomasyon.Tests` komutu 186 testi yaklaşık 20 saniyede çalıştırır. Uygulama çalışırken test çalıştırılırsa derleme, kilitli DLL yüzünden hata verir; bu yüzden önce testler, sonra kurulum.
 2. **Kurulumu sunum günü yap:** `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1`
    - Sunum veritabanını (`IskurOtomasyon`) silip 20 örnek öğrenciyle yeniden kurar ve `App_Data`'yı temizler.
    - Uygulamayı Production'da `http://0.0.0.0:5166` ile başlatır; telefon adresini ve şifrelerin bulunduğu ayar anahtarlarını ekrana yazar.
@@ -23,7 +23,7 @@ Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Göst
    - `appsettings.Production.json` gerekir (repoda yok). İçindeki `BURAYA-...` yer tutucuları dolu olmalı.
 3. **Şifreler repoda yok.** `appsettings.Production.json` içinde:
    - `Setup:StaffPassword`: 1001'in şifresi,
-   - `Setup:SamplePassword`: 101–120, 2001 ve 2002'nin şifresi (hepsi aynı).
+   - `Setup:SamplePassword`: 101–120 ve 2001–2010'un şifresi (hepsi aynı).
 4. **Bilgisayar ve ağ:**
    - Uyku ve ekran koruyucuyu kapat, şarja tak.
    - Telefon ile bilgisayar aynı ağda olmalı (gerekirse telefonun hotspot'u).

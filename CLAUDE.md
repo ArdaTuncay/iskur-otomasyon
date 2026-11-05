@@ -87,7 +87,7 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 **Raporlar**
 - Filtreler (yıl, ay, bölüm, danışman, öğrenci, durum) ekrana ve CSV'ye aynı uygulanır.
 - Ay sonu dökümü: T.C., ad soyad, IBAN, bölüm, birim, ay/yıl, planlanan gün, gerçekleşen gün, toplam saat, izinli gün.
-- Ödeme listesi (yalnız Fakülte Yönetimi): ad soyad, T.C., telefon, IBAN, çalışma saati, ödenecek tutar. Ücret Ayarlar'da günlük (tam gün, 7 saat; varsayılan 1375 TL); tutar = gerçekleşen saat ÷ 7 × günlük ücret (yarım gün 687,50 TL).
+- Ödeme listesi (yalnız Fakülte Yönetimi): ad soyad, telefon, IBAN, çalışma saati, ödenecek tutar (T.C. yok, 5 Kasım). Ücret Ayarlar'da günlük (tam gün, 7 saat; varsayılan 1375 TL); tutar = gerçekleşen saat ÷ 7 × günlük ücret (yarım gün 687,50 TL).
 
 ## Komutlar
 Proje kökünde çalıştır (proje adı `IskurOtomasyon`, .NET 10).

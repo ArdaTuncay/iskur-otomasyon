@@ -45,7 +45,7 @@ public class StaffPlansController : Controller
         var model = await LoadAsync(year, month, departmentId, unitId, status, q);
         var (columns, rows) = PlanExport.Build(model);
         var fileName = $"aylik-planlar-{model.Year}-{model.Month:00}.xlsx";
-        return File(XlsxFile.ToBytes("Aylık planlar", columns, rows), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", fileName);
+        return File(XlsxFile.ToBytes("Aylık planlar", columns, rows), XlsxFile.ContentType, fileName);
     }
 
     // Filtreler adreste durur (tek GET formu). Ay ya da yıl yoksa veya geçersizse bu ay.

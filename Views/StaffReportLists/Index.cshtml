@@ -16,8 +16,8 @@
     }
 </header>
 
-@* Tasarımda yok (gereksinim §7): Öğrenciler sayfasındaki filtre çubuğuyla aynı bileşen. Tek GET formu; "CSV indir"
-   aynı alanları Csv adresine gönderir, böylece ekran ve dosya aynı filtreyi kullanır. *@
+@* Tasarımda yok (gereksinim §7): Öğrenciler sayfasındaki filtre çubuğuyla aynı bileşen. Tek GET formu; "CSV indir" ve "Excel indir"
+   aynı alanları Csv ya da Xlsx adresine gönderir, böylece ekran ve dosya aynı filtreyi kullanır. *@
 <form method="get" asp-controller="StaffReportLists" asp-action="Index" class="filter-bar">
     <select name="report" aria-label="Rapor" class="filter-bar__search">
         @foreach (var report in Model.Reports)
@@ -99,6 +99,7 @@
     }
     <button type="submit" class="btn">Göster</button>
     <button type="submit" class="btn btn--outline" formaction="@Url.Action("Csv", "StaffReportLists")">CSV indir</button>
+    <button type="submit" class="btn btn--outline" formaction="@Url.Action("Xlsx", "StaffReportLists")">Excel indir</button>
 </form>
 
 <section class="card dashboard-list">

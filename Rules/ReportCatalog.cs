@@ -4,7 +4,7 @@ namespace IskurOtomasyon.Rules;
 public static class ReportCatalog
 {
     public const string MonthEnd = "month-end";
-    public const string Payment = "payment";   // kullanıcı isteği (23 Ekim): ad, T.C., IBAN, saat ve ödenecek tutar
+    public const string Payment = "payment";   // kullanıcı isteği (23 Ekim; T.C. 5 Kasım'da çıktı): ad, telefon, IBAN, saat ve ödenecek tutar
 
     private static readonly (string Key, string Title)[] All =
     {

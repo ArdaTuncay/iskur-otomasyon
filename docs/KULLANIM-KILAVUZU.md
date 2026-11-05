@@ -27,7 +27,7 @@ Bütün komutlar proje kökünde (`IskurOtomasyon` klasörü) çalıştırılır
 - ayarlar, bölümler, birimler ve aktif dönem,
 - dönemin içine düşen sabit tarihli resmî tatiller (29 Ekim, 1 Ocak, 23 Nisan, 1 Mayıs, 19 Mayıs, 15 Temmuz, 30 Ağustos); Ramazan ve Kurban bayramının tarihi her yıl değiştiği için onları Ayarlar > Tatil / muafiyet günü ekle ile siz eklersiniz,
 - ilk personel hesabı,
-- örnek veri (açıksa): 101–120 numaralı 20 öğrenci (hepsinin kayıt formu dolu, şifreleri aynı: `Setup:SamplePassword`), 2001 bölüm başkanı ve 2002 danışman.
+- örnek veri (açıksa): 101–120 numaralı 20 öğrenci (hepsinin kayıt formu dolu, şifreleri aynı: `Setup:SamplePassword`), her bölüme bir bölüm başkanı (2001, 2003, 2005, 2007, 2009) ve bir danışman (2002, 2004, 2006, 2008, 2010).
 
 ### Sunum / demo (ağdan, telefonla)
 
@@ -114,11 +114,11 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
    - **Düzenle:** bekleyen ya da onaylı planın yalnız yarından sonraki günlerini değiştirir. Öğrencinin takvimi açılır; haftalık sınır, tatil ve kontenjan kuralları geçerlidir, plan girme tarihleri aranmaz. "Değişiklik nedeni" zorunludur; değişen günler ve neden öğrencinin işlem kaydına yazılır. Planın durumu değişmez.
 8. **Bildirimler:** bölüm başkanlarının dekanlığa ilettiği devamsızlık bildirimleri. Sonuç notuyla "Kapat".
 9. **QR Ekranı:** birimi seçip ekranı birimde gösterin; "Tam ekran göster" ile ekranı kaplar. Çalışma saati dışında "Kod kapalı" yazar.
-10. **Raporlar:** bu ayın özeti, puantaj ve doluluk. "Excel olarak indir" CSV verir, "PDF olarak indir" yazdırma penceresini açar.
+10. **Raporlar:** bu ayın özeti, puantaj ve doluluk. "CSV indir" CSV, "Excel olarak indir" Excel dosyası (.xlsx) verir, "PDF olarak indir" yazdırma penceresini açar. Filtreli raporlar ve Aylık planlar'da da "CSV indir"in yanında "Excel indir" vardır.
 11. **Filtreli raporlar:** rapor ve filtreleri seçip "Göster" ya da "CSV indir".
     - Filtreler: yıl, ay, bölüm, danışman, öğrenci, program durumu (aktif, pasif, programa bu aralıkta başlayan ya da ayrılan), çalışma günü, çalışma saati (tam/yarım gün), devam durumu, izin durumu, izin hakkı ve devamsızlık sınırına yaklaşanlar. Çalışma günü ya da saati seçilirse yalnız o günler sayılır.
     - Ay sonu dökümü burada alınır: ekranda T.C./IBAN maskeli, CSV'de tam.
-    - Ödeme listesi de buradadır: ad soyad, T.C., telefon, IBAN, çalışma saati ve ödenecek tutar. Tutar = çalışma saati ÷ 7 × Ayarlar'daki günlük ücret (tam gün 1375 TL, yarım gün 687,50 TL); çalışma saati olmayan öğrenci listede yer almaz.
+    - Ödeme listesi de buradadır: ad soyad, telefon, IBAN, çalışma saati ve ödenecek tutar. Tutar = çalışma saati ÷ 7 × Ayarlar'daki günlük ücret (tam gün 1375 TL, yarım gün 687,50 TL); çalışma saati olmayan öğrenci listede yer almaz.
     - Bu iki raporun indirilmesi işlem kaydına yazılır.
 12. **Ayarlar:**
     - aktif dönem ve tarihleri, vize/final tarihleri,

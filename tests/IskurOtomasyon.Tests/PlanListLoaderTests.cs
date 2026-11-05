@@ -79,7 +79,7 @@ public class PlanListLoaderTests : IDisposable
     [Fact]
     public async Task Advisor_sees_only_own_students()
     {
-        var advisor = _db.Users.Single(u => u.Role == UserRole.Advisor);
+        var advisor = _db.Users.Single(u => u.LoginNo == "2002");   // Ayşe Şahin
         var model = await LoadAsync(10, visible: StudentScope.Visible(_db, advisor));
 
         Assert.Equal(new[] { "101", "103", "104", "108" }, model.Rows.Select(r => r.StudentNo).OrderBy(n => n));

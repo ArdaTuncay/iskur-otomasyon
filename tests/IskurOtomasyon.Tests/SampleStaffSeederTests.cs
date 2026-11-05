@@ -6,7 +6,8 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace IskurOtomasyon.Tests;
 
-// Örnek bölüm başkanı ve danışmanın bir kez eklenmesi, Elif'e danışman atanması ve danışman atama kuralı (AdvisorRules).
+// Örnek bölüm başkanları ve danışmanların (her bölüme bir tane) bir kez eklenmesi, öğrencilere danışman atanması ve
+// danışman atama kuralı (AdvisorRules).
 // Veritabanı testleri LocalDB'de geçici veritabanı kullanır (bkz. TestDatabase).
 [Trait("Category", "Veritabani")]
 public class SampleStaffSeederTests : IDisposable
@@ -30,14 +31,22 @@ public class SampleStaffSeederTests : IDisposable
     }
 
     [Fact]
-    public void Adds_head_and_advisor_once_and_assigns_elif()
+    public void Adds_heads_and_advisors_once_and_assigns_students()
     {
         SampleStaffSeeder.Run(_db, _config, NullLogger.Instance);
         SampleStaffSeeder.Run(_db, _config, NullLogger.Instance);   // ikinci kez: değişiklik yok
 
-        Assert.Equal("2001", _db.Users.Single(u => u.Role == UserRole.DepartmentHead).LoginNo);
-        var advisor = _db.Users.Single(u => u.Role == UserRole.Advisor);
-        Assert.Equal("2002", advisor.LoginNo);
+        // Her bölümde bir başkan ve bir danışman: başkanlar tek, danışmanlar çift numaralı
+        var heads = _db.Users.Where(u => u.Role == UserRole.DepartmentHead).Select(u => u.LoginNo).OrderBy(n => n);
+        var advisors = _db.Users.Where(u => u.Role == UserRole.Advisor).Select(u => u.LoginNo).OrderBy(n => n);
+        Assert.Equal(new[] { "2001", "2003", "2005", "2007", "2009" }, heads);
+        Assert.Equal(new[] { "2002", "2004", "2006", "2008", "2010" }, advisors);
+        Assert.Equal(5, _db.Users.Where(u => u.Role == UserRole.Advisor).Select(u => u.DepartmentId).Distinct().Count());
+
+        var advisor = _db.Users.Single(u => u.LoginNo == "2002");
+        var makine = _db.Users.Single(u => u.LoginNo == "2008");
+        var makineStudents = StudentScope.Visible(_db, makine).Select(s => s.User.LoginNo).OrderBy(n => n).ToList();
+        Assert.Equal(new[] { "106", "111", "116", "120" }, makineStudents);
 
         // Danışman yalnız güncel olarak kendisine atanan dört öğrenciyi görür; 113'ün danışmanı bölüm başkanı, 118 danışmansız
         var visible = StudentScope.Visible(_db, advisor).Select(s => s.User.LoginNo).OrderBy(n => n).ToList();

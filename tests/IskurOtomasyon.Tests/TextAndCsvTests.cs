@@ -97,4 +97,21 @@ public class TextAndCsvTests
         Assert.Contains("Ali Yılmaz &amp; Ortak", sheet);
         Assert.DoesNotContain("r=\"D2\"", sheet);
     }
+
+    // T.C. (11 hane), telefon (0 ile başlar) ve tutar ("1.375,00") metin kalır; 31 karakterden uzun sayfa adı kısaltılır
+    [Fact]
+    public void Xlsx_keeps_id_phone_and_amount_as_text_and_shortens_sheet_name()
+    {
+        var rows = new List<string[]> { new[] { "12345678901", "05550000104", "1.375,00" } };
+        var bytes = XlsxFile.ToBytes("İlişik kesme değerlendirmesi gerekenler", new[] { "T.C.", "Telefon", "Tutar" }, rows);
+
+        using var zip = new ZipArchive(new MemoryStream(bytes));
+        using var sheetReader = new StreamReader(zip.GetEntry("xl/worksheets/sheet1.xml")!.Open());
+        using var bookReader = new StreamReader(zip.GetEntry("xl/workbook.xml")!.Open());
+        var sheet = sheetReader.ReadToEnd();
+        Assert.Contains("<c r=\"A2\" t=\"inlineStr\"><is><t>12345678901</t></is></c>", sheet);
+        Assert.Contains("<c r=\"B2\" t=\"inlineStr\"><is><t>05550000104</t></is></c>", sheet);
+        Assert.Contains("<c r=\"C2\" t=\"inlineStr\"><is><t>1.375,00</t></is></c>", sheet);
+        Assert.Contains("name=\"İlişik kesme değerlendirmesi ge\"", bookReader.ReadToEnd());
+    }
 }

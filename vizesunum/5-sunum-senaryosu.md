@@ -11,6 +11,7 @@ Yaklaşık 15–20 dakikalık gösterim. Her adımda hangi vize maddesinin karş
 | 1001 | Fakülte Yönetimi | Personel |
 | 2001 | Ahmet Demir, Bölüm Başkanı (Bilgisayar Mühendisliği) | Personel |
 | 2002 | Ayşe Şahin, Danışman (Bilgisayar Mühendisliği) | Personel |
+| 2003–2010 | Diğer dört bölümün başkanları (tek numara) ve danışmanları (çift numara) | Personel |
 | 101 | Elif Kaya: bugün çalışma günü var (QR gösterimi) | Öğrenci |
 | 103 | Zeynep Aydın: bu ay planı yok (plan oluşturma gösterimi) | Öğrenci |
 | 121 | Sunumda eklenecek yeni öğrenci (kayıt formu gösterimi) | Öğrenci |
@@ -89,7 +90,7 @@ Yaklaşık 15–20 dakikalık gösterim. Her adımda hangi vize maddesinin karş
 - Karşılanan madde: asgari başarı ölçütünde ay/yıl filtresi.
 
 **11. Ay sonu dökümü ve dışa aktarma (1 dk)**
-- Göster: Filtreli raporlar → **Ay sonu dökümü** (ekranda T.C./IBAN maskeli) → **CSV indir** → Excel'de aç (tam hâli). Aynısı **Ödeme listesi** için: ad soyad, T.C., IBAN, çalışma saati, ödenecek tutar.
+- Göster: Filtreli raporlar → **Ay sonu dökümü** (ekranda T.C./IBAN maskeli) → **CSV indir** → Excel'de aç (tam hâli). Aynısı **Ödeme listesi** için: ad soyad, telefon, IBAN, çalışma saati, ödenecek tutar (T.C. yok).
 - Karşılanan madde: aylık son döküm ve dışa aktarma.
 
 **12. Dinamik karekodla devam (2 dk, yalnız hafta içi 08:30–16:30)**

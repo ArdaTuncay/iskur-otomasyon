@@ -36,18 +36,33 @@ public class StaffReportListsController : Controller
         return View(model);
     }
 
-    // Ekrandakiyle aynı filtre ve rapor. Ay sonu dökümünde ve ödeme listesinde T.C./IBAN tam yazılır ve dışa aktarma işlem kaydına girer.
     [HttpGet("Csv")]
     public async Task<IActionResult> Csv(ReportFilter filter)
+    {
+        var (_, table, fileName) = await ExportAsync(filter, "CSV");
+        return File(CsvText.ToBytes(table.Columns, table.Rows), "text/csv; charset=utf-8", fileName + ".csv");
+    }
+
+    // Aynı tablo Excel dosyası olarak (5 Kasım, kullanıcı isteği; XlsxFile)
+    [HttpGet("Xlsx")]
+    public async Task<IActionResult> Xlsx(ReportFilter filter)
+    {
+        var (title, table, fileName) = await ExportAsync(filter, "Excel");
+        return File(XlsxFile.ToBytes(title, table.Columns, table.Rows), XlsxFile.ContentType, fileName + ".xlsx");
+    }
+
+    // Ekrandakiyle aynı filtre ve rapor. Ay sonu dökümünde T.C. ve IBAN, ödeme listesinde IBAN tam yazılır; dışa aktarma işlem kaydına girer.
+    private async Task<(string Title, ReportTable Table, string FileName)> ExportAsync(ReportFilter filter, string format)
     {
         var (title, table) = await BuildAsync(filter, fullPersonalData: true);
         if (ReportCatalog.HasPersonalData(filter.Report))
         {
-            Audit.Add(_db, CurrentUser.Id(User), "Kişisel veri dışa aktarıldı", $"{title} CSV olarak indirildi ({filter.Month:00}/{filter.Year}, {table.Rows.Count} öğrenci; T.C. ve IBAN tam)");
+            var fields = filter.Report == ReportCatalog.Payment ? "IBAN tam" : "T.C. ve IBAN tam";   // ödeme listesinde T.C. yok
+            Audit.Add(_db, CurrentUser.Id(User), "Kişisel veri dışa aktarıldı", $"{title} {format} olarak indirildi ({filter.Month:00}/{filter.Year}, {table.Rows.Count} öğrenci; {fields})");
             await _db.SaveChangesAsync();
         }
-        var fileName = $"{filter.Report}-{filter.Year}{(filter.Month == null ? "" : "-" + filter.Month.Value.ToString("00"))}.csv";
-        return File(CsvText.ToBytes(table.Columns, table.Rows), "text/csv; charset=utf-8", fileName);
+        var fileName = $"{filter.Report}-{filter.Year}{(filter.Month == null ? "" : "-" + filter.Month.Value.ToString("00"))}";
+        return (title, table, fileName);
     }
 
     // Filtreyi düzeltir (yıl yoksa bu yıl, ay 1–12, yetkisiz rapor ilk rapora döner), veriyi okur ve raporu üretir

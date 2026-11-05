@@ -24,3 +24,6 @@ App_Data/
 
 # Veritabanı yedekleri (gerçek kişi verisi içerir)
 yedekler/
+
+# Demo hesaplarının giriş bilgileri (şifre içerir)
+hesaplar.txt

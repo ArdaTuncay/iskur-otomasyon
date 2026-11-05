@@ -129,7 +129,7 @@ Uygulama:
   - izin hakkı sınırına yaklaşanlar,
   - ilişik kesme değerlendirmesi gerekenler.
 - **Ay sonu dökümü** (yalnız Fakülte Yönetimi): T.C., ad soyad, IBAN, bölüm, birim, ay/yıl, planlanan gün, gerçekleşen gün, toplam saat, izinli gün. Ekranda T.C. ve IBAN maskelidir; CSV'de tam yazılır ve indirme işlem kaydına girer.
-- **Ödeme listesi** (yalnız Fakülte Yönetimi; sunumdan sonra istendi): ad soyad, T.C., telefon, IBAN, çalışma saati ve ödenecek tutar. Tutar = gerçekleşen çalışma saati ÷ 7 × Ayarlar'daki günlük ücret (tam gün 7 saat, varsayılan 1375 TL; yarım gün 687,50 TL). Maskeleme ve işlem kaydı ay sonu dökümündeki gibidir.
+- **Ödeme listesi** (yalnız Fakülte Yönetimi; sunumdan sonra istendi): ad soyad, telefon, IBAN, çalışma saati ve ödenecek tutar (T.C. 5 Kasım'da çıkarıldı). Tutar = gerçekleşen çalışma saati ÷ 7 × Ayarlar'daki günlük ücret (tam gün 7 saat, varsayılan 1375 TL; yarım gün 687,50 TL). IBAN maskeleme ve işlem kaydı ay sonu dökümündeki gibidir.
 - **Aylık özet:** tasarımdaki Raporlar sayfası (bu ayın sayıları, puantaj, doluluk) ayrıca durur.
 - **CSV biçimi:** noktalı virgül ayırıcı, UTF-8 BOM, formül enjeksiyonuna karşı kaçış. Excel doğrudan açar.
 
@@ -173,7 +173,7 @@ Uygulama:
 
 ## 11. Testler (§12, madde 9)
 
-184 otomatik test vardır (`tests/IskurOtomasyon.Tests`, xUnit):
+186 otomatik test vardır (`tests/IskurOtomasyon.Tests`, xUnit):
 
 - hatalı veri (kayıt, öğrenci, personel, bölüm, talep, ayar, görev ve bildirim formları),
 - yetkisiz erişim (rol, antiforgery, veri kapsamı),
@@ -189,7 +189,7 @@ Veritabanı testleri LocalDB'de geçici bir veritabanını gerçek migration'lar
 
 Gereksinimde istenmeyen ama sistemi kullanışlı kılan özellikler. Hiçbiri gereksinimle çelişmez; bir kısmı ilk tasarımdan, bir kısmı kullanıcı isteğinden gelir.
 
-- **Ödeme listesi:** ad soyad, T.C., telefon, IBAN, çalışma saati ve ödenecek tutar (saat ÷ 7 × Ayarlar'daki günlük ücret).
+- **Ödeme listesi:** ad soyad, telefon, IBAN, çalışma saati ve ödenecek tutar (saat ÷ 7 × Ayarlar'daki günlük ücret).
 - **Aylık planlar sayfası:** seçilen ayda bütün öğrencilerin plan günleri tek tabloda; plan girmeyen öğrenci "Plan yok".
 - **Birim kontenjanı:** her birimin günlük kontenjanı; dolan gün takvimde seçilemez.
 - **Öğrenim türü** (1. / 2. öğretim) ve öğrencinin **ders programı:** program CSV ile yüklenir, dersli gün takvimde kendiliğinden sarı olur (gereksinim öğrenci beyanını yeterli sayıyor).

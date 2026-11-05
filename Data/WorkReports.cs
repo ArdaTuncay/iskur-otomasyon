@@ -96,12 +96,12 @@ public static class WorkReports
         return table;
     }
 
-    // Ödeme listesi (yalnız Fakülte Yönetimi; kullanıcı isteği, 23 Ekim ve 4 Kasım): ad soyad, T.C., telefon, IBAN, çalışma
-    // saati ve tutar. Ücret tam gün (7 saat) için Ayarlar'dan (1375 TL); tutar saate göre orantılı: yarım gün 687,50 TL.
+    // Ödeme listesi (yalnız Fakülte Yönetimi; kullanıcı isteği, 23 Ekim, 4 ve 5 Kasım): ad soyad, telefon, IBAN, çalışma
+    // saati ve tutar; T.C. 5 Kasım'da çıkarıldı (kullanıcı isteği). Ücret tam gün (7 saat) için Ayarlar'dan (1375 TL); tutar saate göre orantılı: yarım gün 687,50 TL.
     // Saati olmayan öğrenciye ödeme çıkmaz, listeye girmez.
     public static ReportTable Payment(ReportData data, bool fullPersonalData)
     {
-        var table = new ReportTable { Columns = new[] { "Ad soyad", "T.C. kimlik no", "Telefon", "IBAN", "Çalışma saati", "Ödenecek tutar (TL)" } };
+        var table = new ReportTable { Columns = new[] { "Ad soyad", "Telefon", "IBAN", "Çalışma saati", "Ödenecek tutar (TL)" } };
         var dailyWage = data.Rules.DailyWage;
         var fullDayHours = PlanRules.Hours(WorkShift.Full, data.Rules);   // 09:00–16:00 = 7 saat
         var totalHours = 0m;
@@ -111,13 +111,13 @@ public static class WorkReports
             var hours = data.Stats(s.Id).Hours;
             if (hours == 0) continue;
             var amount = Math.Round(hours * dailyWage / fullDayHours, 2);
-            var (nationalId, iban) = PersonalData(s, fullPersonalData);
-            table.Rows.Add(new[] { s.User.FullName, nationalId, s.User.Phone ?? "", iban, N(hours), Money(amount) });
+            var (_, iban) = PersonalData(s, fullPersonalData);
+            table.Rows.Add(new[] { s.User.FullName, s.User.Phone ?? "", iban, N(hours), Money(amount) });
             totalHours += hours;
             totalAmount += amount;
         }
         table.Note = $"Tutar = çalışma saati ÷ {N(fullDayHours)} × günlük ücret ({Money(dailyWage)} TL, Ayarlar'dan); yarım gün {Money(dailyWage / 2m)} TL. "
-            + $"Toplam {N(totalHours)} saat, {Money(totalAmount)} TL. {MaskNote}";
+            + $"Toplam {N(totalHours)} saat, {Money(totalAmount)} TL. Ekranda IBAN maskelidir; tam hâli CSV ve Excel dosyasındadır, dışa aktarma işlem kaydına yazılır.";
         return table;
     }
 

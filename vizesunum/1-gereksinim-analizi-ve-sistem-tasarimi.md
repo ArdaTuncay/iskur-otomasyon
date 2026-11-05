@@ -139,7 +139,7 @@ Devamsızlık tabloda tutulmaz. Onaylı planlı gün, giriş yok, tatil ya da on
 ![Devam takibi iş akışı](diyagramlar/akis-5.png)
 
 ### 6. Raporlama
-Rapor ekranında ve CSV'de aynı filtreler aynı biçimde uygulanır. Ay sonu dökümü ve ödeme listesi T.C. ve IBAN içerdiği için yalnız Fakülte Yönetimi'ndedir: ekranda maskeli, CSV'de tamdır ve her indirme işlem kaydına yazılır.
+Rapor ekranında ve CSV'de aynı filtreler aynı biçimde uygulanır. Ay sonu dökümü (T.C. ve IBAN) ve ödeme listesi (IBAN) kişisel veri içerdiği için yalnız Fakülte Yönetimi'ndedir: ekranda maskeli, CSV'de tamdır ve her indirme işlem kaydına yazılır.
 
 ![Raporlama iş akışı](diyagramlar/akis-6.png)
 

@@ -15,27 +15,30 @@
     <span class="chip @Model.ChipClass">@Model.StatusText</span>
 </header>
 
+@* 5 Kasım (kullanıcı isteği): kart tam genişlik, bilgiler solda ve takvim sağda; dar ekranda alt alta *@
 <section class="card plan-detail">
-    <div class="plan-detail__info">
-        <div class="dashboard-line"><span>Planlanan</span><strong>@Model.Totals</strong></div>
-        <div class="dashboard-line"><span>Haftalık düzen</span><strong>@Model.Pattern</strong></div>
-        <div class="dashboard-line"><span>Gönderildi</span><strong>@Model.Sent</strong></div>
-        <div class="dashboard-line"><span>Son değişiklik</span><strong>@Model.Updated</strong></div>
-        @if (Model.Decision != null)
-        {
-            <div class="dashboard-line"><span>Karar</span><strong>@Model.Decision</strong></div>
-        }
-        @if (Model.RejectReason != null)
-        {
-            <div class="dashboard-line"><span>Ret gerekçesi</span><strong>@Model.RejectReason</strong></div>
-        }
-        @if (plan.StudentNote != null)
-        {
-            <div class="dashboard-line"><span>Öğrencinin açıklaması</span><strong>@plan.StudentNote</strong></div>
-        }
+    <div class="plan-detail__body">
+        <div class="plan-detail__info">
+            <div class="dashboard-line"><span>Planlanan</span><strong>@Model.Totals</strong></div>
+            <div class="dashboard-line"><span>Haftalık düzen</span><strong>@Model.Pattern</strong></div>
+            <div class="dashboard-line"><span>Gönderildi</span><strong>@Model.Sent</strong></div>
+            <div class="dashboard-line"><span>Son değişiklik</span><strong>@Model.Updated</strong></div>
+            @if (Model.Decision != null)
+            {
+                <div class="dashboard-line"><span>Karar</span><strong>@Model.Decision</strong></div>
+            }
+            @if (Model.RejectReason != null)
+            {
+                <div class="dashboard-line"><span>Ret gerekçesi</span><strong>@Model.RejectReason</strong></div>
+            }
+            @if (plan.StudentNote != null)
+            {
+                <div class="dashboard-line"><span>Öğrencinin açıklaması</span><strong>@plan.StudentNote</strong></div>
+            }
+            <p class="settings-muted">@plan.WorkHours.</p>
+        </div>
+        <partial name="_CalendarSummary" model="plan" />
     </div>
-    <p class="settings-muted">@plan.WorkHours.</p>
-    <partial name="_CalendarSummary" model="plan" />
     <div class="student-form__actions">
         @if (Model.StudentsUrl != null)
         {

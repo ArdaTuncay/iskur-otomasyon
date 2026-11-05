@@ -94,7 +94,7 @@ Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtrele
 | Kontenjan, öğrenim türü | Kalır | Dokümanla çelişmez, mevcut tasarımda var |
 | Bildirimler | Sistem içi liste + mevcut e-posta | Doküman bildirim ekranı istiyor; e-posta altyapısı hazır |
 | Devamsızlık sınırı | Ayarlar'da parametre; varsayılan katılım dönemi başına 5 gün, 4. günde uyarı (Aşama D'de verildi) | Doküman sınırları mevzuata göre yetkili birimin kesinleştireceğini söylüyor |
-| Ödeme listesi (23 Ekim; 4 Kasım'da telefon eklendi) | Ayrı rapor, altı sütun (ad soyad, T.C., telefon, IBAN, çalışma saati, ödenecek tutar); ay sonu dökümü değişmez | Gereksinim §2.1 dökümde en az on alan istiyor; ödeme için bu sütunlar istendi |
+| Ödeme listesi (23 Ekim; 4 Kasım'da telefon eklendi, 5 Kasım'da T.C. çıkarıldı) | Ayrı rapor, beş sütun (ad soyad, telefon, IBAN, çalışma saati, ödenecek tutar); ay sonu dökümü değişmez | Gereksinim §2.1 dökümde en az on alan istiyor; ödeme için bu sütunlar istendi |
 | Ödenecek tutar (23 Ekim; 4 Kasım'da değişti) | Ücret günlük: tam gün (7 saat) 1375 TL, Ayarlar'da; tutar = gerçekleşen saat ÷ 7 × günlük ücret (yarım gün 687,50 TL) | Kullanıcı tam günün 1375 TL olduğunu bildirdi; ücret Ayarlar'da durunca değişiklik kod gerektirmez |
 | Bölümler (24 Ekim) | Fakülte Yönetimi ekler ve adını düzeltir; silme yok | Gereksinim §2.1 bölüm kayıtlarını yönetmeyi istiyor; öğrenci ve personel bölüme bağlı olduğu için silme geçmişi bozar |
 | İzin talepleri sayfası (24 Ekim) | Öğrenci başına, üç personel rolünde kendi kapsamıyla, salt okunur; belgeyi yalnız Fakülte Yönetimi açar | Gereksinim §2.2 ve §2.3 bölüm başkanı ve danışmanın izin taleplerini görmesini istiyor; karar yine Onaylar'da |

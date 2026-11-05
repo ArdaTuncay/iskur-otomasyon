@@ -4,41 +4,61 @@ using Microsoft.AspNetCore.Identity;
 
 namespace IskurOtomasyon.Data;
 
-// Demo için örnek bölüm başkanı (2001 Ahmet Demir) ve danışman (2002 Ayşe Şahin), ikisi de Bilgisayar Mühendisliği'nde
-// (uydurma isimler). Sadece Setup:SampleStudents açıksa ve hiç bölüm başkanı/danışman yokken eklenir. Bölümün örnek
-// öğrencilerine danışman atanır (danışman filtresi ve danışman ekranı dolu olsun); 118 danışmansız kalır, sunumda bölüm
-// başkanı atar. Şifre Setup:SamplePassword (örnek öğrencilerle aynı).
+// Demo için her bölüme bir örnek bölüm başkanı ve bir danışman (uydurma isimler; 5 Kasım, kullanıcı isteği: 5 bölüm başkanı,
+// 5 danışman). Numaralar bölüm sırasıyla: başkan tek (2001, 2003 …), danışman çift (2002, 2004 …). Sadece Setup:SampleStudents
+// açıksa ve hiç bölüm başkanı/danışman yokken eklenir. Danışman kendi bölümünün örnek öğrencilerine atanır; Bilgisayar
+// Mühendisliği'nde 113'ün danışmanı bölüm başkanının kendisi, 118 danışmansız kalır (sunumda bölüm başkanı atar).
+// Şifre Setup:SamplePassword (örnek öğrencilerle aynı).
 public static class SampleStaffSeeder
 {
-    private const string DepartmentName = "Bilgisayar Mühendisliği";
+    private static readonly (string Department, string HeadNo, string HeadName, string AdvisorNo, string AdvisorName, string[] AdvisorStudents, string[] HeadStudents)[] Departments =
+    {
+        ("Bilgisayar Mühendisliği", "2001", "Ahmet Demir", "2002", "Ayşe Şahin", new[] { "101", "103", "104", "108" }, new[] { "113" }),
+        ("Mekatronik Mühendisliği", "2003", "Mustafa Koçak", "2004", "Zehra Yıldırım", new[] { "107", "112", "117" }, new string[0]),
+        ("Elektrik-Elektronik Mühendisliği", "2005", "Hasan Erdem", "2006", "Seda Kaplan", new[] { "105", "110", "115", "119" }, new string[0]),
+        ("Makine Mühendisliği", "2007", "Murat Şen", "2008", "Ömer Aksoy", new[] { "106", "111", "116", "120" }, new string[0]),
+        ("Metalurji ve Malzeme Mühendisliği", "2009", "Kemal Uçar", "2010", "Nur Tekin", new[] { "102", "109", "114" }, new string[0])
+    };
 
     public static void Run(AppDbContext db, IConfiguration config, ILogger logger)
     {
-        // Daha önce eklenmiş ya da gerçek bölüm başkanı/danışman var, ya da 2001/2002 başka personelde: dokunulmaz
+        // Daha önce eklenmiş ya da gerçek bölüm başkanı/danışman var, ya da numaralardan biri başka personelde: dokunulmaz
+        var numbers = new List<string>();
+        foreach (var entry in Departments)
+        {
+            numbers.Add(entry.HeadNo);
+            numbers.Add(entry.AdvisorNo);
+        }
         var personnelExists = db.Users.Any(u => u.Role == UserRole.DepartmentHead || u.Role == UserRole.Advisor
-            || (u.Role != UserRole.Student && (u.LoginNo == "2001" || u.LoginNo == "2002")));
+            || (u.Role != UserRole.Student && numbers.Contains(u.LoginNo)));
         if (personnelExists) return;
 
         var password = config["Setup:SamplePassword"] ?? "";
-        var department = db.Departments.FirstOrDefault(d => d.Name == DepartmentName);
-        if (PasswordRules.ValidateNew(password, password) != null || department == null)
+        if (PasswordRules.ValidateNew(password, password) != null)
         {
-            logger.LogWarning("Kurulum: örnek bölüm başkanı ve danışman eklenmedi (Setup:SamplePassword en az 4 karakter olmalı, bölüm olmalı).");
+            logger.LogWarning("Kurulum: örnek bölüm başkanları ve danışmanlar eklenmedi (Setup:SamplePassword en az 4 karakter olmalı).");
             return;
         }
 
-        var head = NewUser(UserRole.DepartmentHead, "2001", "Ahmet Demir", department, password);
-        var advisor = NewUser(UserRole.Advisor, "2002", "Ayşe Şahin", department, password);
-        db.Users.AddRange(head, advisor);
-
-        // Ayşe Şahin dört öğrencinin danışmanı; 113'ün danışmanı bölüm başkanının kendisi (bölüm başkanı danışman da olabilir)
-        foreach (var studentNo in new[] { "101", "103", "104", "108" })
+        foreach (var entry in Departments)
         {
-            Assign(db, studentNo, advisor, head);
+            var department = db.Departments.FirstOrDefault(d => d.Name == entry.Department);
+            if (department == null) continue;   // bölüm silinmiş ya da adı değişmiş
+
+            var head = NewUser(UserRole.DepartmentHead, entry.HeadNo, entry.HeadName, department, password);
+            var advisor = NewUser(UserRole.Advisor, entry.AdvisorNo, entry.AdvisorName, department, password);
+            db.Users.AddRange(head, advisor);
+            foreach (var studentNo in entry.AdvisorStudents)
+            {
+                Assign(db, studentNo, advisor, head);
+            }
+            foreach (var studentNo in entry.HeadStudents)
+            {
+                Assign(db, studentNo, head, head);   // bölüm başkanı danışman da olabilir
+            }
         }
-        Assign(db, "113", head, head);
         db.SaveChanges();
-        logger.LogInformation("Kurulum: örnek bölüm başkanı (2001) ve danışman (2002) eklendi.");
+        logger.LogInformation("Kurulum: örnek bölüm başkanları (2001–2009, tek) ve danışmanlar (2002–2010, çift) eklendi.");
     }
 
     // Öğrenci yoksa ya da danışman öğrencinin bölümünden değilse atama yapılmaz (AdvisorRules)

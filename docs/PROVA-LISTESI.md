@@ -8,7 +8,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 
 ## Hazır bilgiler
 
-- **Şifreler:** `appsettings.Production.json` > `Setup`. `StaffPassword` 1001'in, `SamplePassword` 101–120, 2001 ve 2002'nin şifresidir.
+- **Şifreler:** `appsettings.Production.json` > `Setup`. `StaffPassword` 1001'in, `SamplePassword` 101–120 ve 2001–2010'un şifresidir.
 - **Adres:** bilgisayarda `http://localhost:5166`. Telefonda kurulumun yazdığı `http://IP:5166` (hotspot'ta 172.20.10.8 idi).
 - **Hesaplar:**
 
@@ -17,6 +17,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
   | 1001 | Fakülte Yönetimi (Demo Personel) | Personel |
   | 2001 | Ahmet Demir, Bölüm Başkanı (Bilgisayar Müh.) | Personel |
   | 2002 | Ayşe Şahin, Danışman (Bilgisayar Müh.) | Personel |
+  | 2003–2010 | Diğer bölümlerin başkanları (tek: 2003 Mekatronik, 2005 Elektrik-Elektronik, 2007 Makine, 2009 Metalurji) ve danışmanları (çift: 2004, 2006, 2008, 2010) | Personel |
   | 101 | Elif Kaya: bugün çalışma günü var (QR) | Öğrenci |
   | 103 | Zeynep Aydın: bu ay planı yok, bekleyen izin talebi var | Öğrenci |
   | 104 | Ali Yılmaz: geçen ay, bu ay ve gelecek ay planı var | Öğrenci |
@@ -35,7 +36,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 ## [x] Adım 0: Testler
 
 - **Yap:** VS Code → Terminal → New Terminal → `dotnet test tests/IskurOtomasyon.Tests`
-- **Görmelisin:** "toplam: 184; başarısız: 0; başarılı: 184". Uygulama açıkken çalıştırma (dosya kilitli hatası verir).
+- **Görmelisin:** "toplam: 186; başarısız: 0; başarılı: 186". Uygulama açıkken çalıştırma (dosya kilitli hatası verir).
 
 ## [x] Adım 1: Kurulum
 
@@ -134,11 +135,12 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 - **Yap:**
   1. Filtreli raporlar → **Ay sonu dökümü** → 2026, Ekim → **Göster** → **CSV indir** → dosyayı Excel'de aç.
   2. Rapor: **Ödeme listesi** → 2026, Ekim → **Göster** → **CSV indir** → Excel.
-  3. **Ayarlar** → İşlem kayıtları.
+  3. İstersen aynı raporu **Excel indir** ile: sütunlar yazıya göre geniş açılır.
+  4. **Ayarlar** → İşlem kayıtları.
 - **Görmelisin:**
-  - Ekranda T.C. ve IBAN maskeli, Excel'de tam.
-  - Ödeme listesi sütunları: Ad soyad, T.C. kimlik no, Telefon, IBAN, Çalışma saati, Ödenecek tutar. Örnek: 49 saat → 9.625,00 TL; 14 saat → 2.750,00 TL.
-  - İşlem kayıtlarında "… CSV olarak indirildi".
+  - Ekranda T.C. ve IBAN maskeli, Excel'de tam (ödeme listesinde yalnız IBAN).
+  - Ödeme listesi sütunları (T.C. yok): Ad soyad, Telefon, IBAN, Çalışma saati, Ödenecek tutar. Örnek: 49 saat → 9.625,00 TL; 14 saat → 2.750,00 TL.
+  - İşlem kayıtlarında "… CSV olarak indirildi" (Excel ile indirildiyse "… Excel olarak indirildi").
 - **Söyle:** "Ücret Ayarlar'da günlük: tam gün 1375 TL, yarım gün 687,50 TL; tutar çalışılan saate göre. Kişisel veri dışa aktarımı kayda geçiyor."
 
 ## [ ] Adım 12: Karekodla devam (telefon, hotspot gerekli; hafta içi 08:30–16:30)

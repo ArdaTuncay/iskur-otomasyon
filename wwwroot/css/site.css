@@ -1182,14 +1182,17 @@ a.profile-link:not([href]) { cursor: default; }
 /* Takvimi açan düğme (31 Ekim, kullanıcı isteği) */
 .plan-list__show { min-height: 34px; padding: 0 12px; border-width: 1.5px; font-size: 13px; white-space: nowrap; }
 /* Çalışma tablosu sayfası: planın bilgileri (sol etiket, sağ değer) */
-.plan-detail { display: flex; flex-direction: column; gap: 16px; max-width: 720px; padding: 20px; }
+/* 5 Kasım (kullanıcı isteği): kart tam genişlik; bilgiler solda, takvim sağda, dar ekranda alt alta (flex-wrap) */
+.plan-detail { display: flex; flex-direction: column; gap: 16px; padding: 20px; }
+.plan-detail__body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 40px; }
+.plan-detail__info { flex: 1 1 320px; min-width: 0; }
 .plan-detail__info .dashboard-line:first-child { border-top: 0; }
-/* Çalışma tablosunun sade takvimi: çalışma günü yeşil ve vardiyası yazılı, diğer günler gri */
-.plan-summary { display: flex; flex-direction: column; gap: 10px; }
-.plan-summary__grid { display: grid; grid-template-columns: repeat(5, 54px); gap: 6px; }
+/* Çalışma tablosunun sade takvimi: çalışma günü yeşil ve vardiyası yazılı, diğer günler gri; sütunlar kalan genişliğe yayılır */
+.plan-summary { display: flex; flex-direction: column; gap: 10px; flex: 2 1 420px; min-width: 0; }
+.plan-summary__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .plan-summary__head { font-size: 12px; font-weight: 600; text-align: center; color: var(--color-text-muted); }
-.plan-summary__day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 46px; border-radius: 8px; background: var(--color-muted-bg); color: var(--color-text-muted); font-size: 13px; }
+.plan-summary__day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 60px; border-radius: 8px; background: var(--color-muted-bg); color: var(--color-text-muted); font-size: 15px; }
 .plan-summary__day.is-work { background: var(--color-primary); color: #fff; }
 .plan-summary__num { font-weight: 700; }
-.plan-summary__shift { font-size: 11px; font-weight: 700; }
+.plan-summary__shift { font-size: 12px; font-weight: 700; }
 .plan-summary__dot { background: var(--color-primary); border-color: var(--color-primary); }

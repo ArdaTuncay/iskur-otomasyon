@@ -161,6 +161,10 @@ Kontenjan sayımı hızlı olsun diye `PlanDays (UnitId, WorkDate)` üzerinde be
 | 1001 | İŞKUR Birim Sorumlusu (ad kurulum ayarından gelir) | Fakülte Yönetimi |
 | 2001 | Ahmet Demir | Bölüm Başkanı, Bilgisayar Mühendisliği |
 | 2002 | Ayşe Şahin | Danışman, Bilgisayar Mühendisliği |
+| 2003 / 2004 | Mustafa Koçak / Zehra Yıldırım | Bölüm Başkanı / Danışman, Mekatronik Mühendisliği |
+| 2005 / 2006 | Hasan Erdem / Seda Kaplan | Bölüm Başkanı / Danışman, Elektrik-Elektronik Mühendisliği |
+| 2007 / 2008 | Murat Şen / Ömer Aksoy | Bölüm Başkanı / Danışman, Makine Mühendisliği |
+| 2009 / 2010 | Kemal Uçar / Nur Tekin | Bölüm Başkanı / Danışman, Metalurji ve Malzeme Mühendisliği |
 
 **20 öğrenci (101–120)**
 
