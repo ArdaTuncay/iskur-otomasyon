@@ -71,6 +71,16 @@ public class LeaveRequestRulesTests
     }
 
     [Fact]
+    public void Zero_duration_note_only_for_leave_and_excuse_that_count()
+    {
+        Assert.NotNull(LeaveRules.ZeroDurationNote(RequestType.Leave, ApprovalStatus.Approved, 0));
+        Assert.Contains("yeniden hesaplanır", LeaveRules.ZeroDurationNote(RequestType.Excuse, ApprovalStatus.Pending, 0));
+        Assert.Null(LeaveRules.ZeroDurationNote(RequestType.Leave, ApprovalStatus.Approved, 0.5m));
+        Assert.Null(LeaveRules.ZeroDurationNote(RequestType.Leave, ApprovalStatus.Rejected, 0));
+        Assert.Null(LeaveRules.ZeroDurationNote(RequestType.HealthReport, ApprovalStatus.Approved, 0));
+    }
+
+    [Fact]
     public void Request_status_has_label_and_chip_colour()
     {
         Assert.Equal(("Bekliyor", "chip--warning"), LeaveRules.StatusChip(ApprovalStatus.Pending));

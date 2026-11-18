@@ -17,6 +17,7 @@ public static class StudentStandings
             .Where(d => studentIds.Contains(d.MonthlyPlan.StudentId) && d.WorkDate < today)
             .ToListAsync();
         var requests = await db.AbsenceRequests.Where(r => studentIds.Contains(r.StudentId)).ToListAsync();
+        await LeaveData.RefreshPendingAsync(db, requests);   // "onay bekleyen" güncel plandan
 
         var result = new Dictionary<int, StudentStanding>();
         foreach (var id in studentIds)

@@ -33,6 +33,7 @@ public class StaffStudentRequestsController : Controller
             .Where(r => r.StudentId == id)
             .OrderByDescending(r => r.StartDate).ThenByDescending(r => r.Id)
             .ToListAsync();
+        await LeaveData.RefreshPendingAsync(_db, requests);   // bekleyen talebin süresi güncel plandan
 
         var model = new StaffStudentRequestsViewModel
         {
@@ -50,6 +51,7 @@ public class StaffStudentRequestsController : Controller
                 Type = LeaveRules.TypeName(request.Type),
                 DateText = $"{DateText.Range(request.StartDate, request.EndDate)} {request.EndDate.Year}",
                 Duration = $"{request.DurationDays:0.#} gün",
+                DurationNote = LeaveRules.ZeroDurationNote(request.Type, request.Status, request.DurationDays),
                 Reason = request.Reason,
                 Description = request.Description,
                 HasAttachment = request.AttachmentPath != null,

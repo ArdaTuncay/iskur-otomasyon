@@ -63,7 +63,7 @@
 
         @if (Model.Sent)
         {
-            <div class="form-message form-message--success">Talebiniz personele iletildi.</div>
+            <div class="form-message form-message--success">Talebiniz personele iletildi. @Model.SentNote</div>
         }
         @if (Model.Error != null)
         {
@@ -86,6 +86,10 @@
                 <span class="request-row__type">@request.TypeLabel</span>
                 <span class="request-row__date">@request.DateText</span>
                 <span class="request-row__date">@request.DecisionText</span>
+                @if (request.DurationNote != null)
+                {
+                    <span class="request-row__date">@request.DurationNote</span>
+                }
             </div>
             <span class="chip @request.ChipClass">@request.StatusLabel</span>
         </div>

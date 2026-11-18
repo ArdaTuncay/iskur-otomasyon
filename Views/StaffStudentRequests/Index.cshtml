@@ -62,7 +62,13 @@
                         <tr>
                             <td><span class="chip chip--compact">@row.Type</span></td>
                             <td class="data-table__strong">@row.DateText</td>
-                            <td>@row.Duration</td>
+                            <td>
+                                @row.Duration
+                                @if (row.DurationNote != null)
+                                {
+                                    <div class="settings-muted">@row.DurationNote</div>
+                                }
+                            </td>
                             <td>
                                 @row.Reason
                                 @if (row.Description != null)

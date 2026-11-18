@@ -102,7 +102,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 
 - **Yap:**
   1. Çıkış → Öğrenci → **103** (Zeynep) → alt menüde **Günlerim** → **Bu ay**.
-  2. 9–13, 16–20 ve 23–27 Kasım haftalarının her birinde 1–3 gün seç (listeden "Tam", "Ö. önce" ya da "Ö. sonra"); birini "Ö. sonra" yap. Sarı (dersli) gün seçersen alttaki açıklama zorunlu.
+  2. 9–13, 16–20 ve 23–27 Kasım haftalarının her birinde 1–3 gün seç (listeden "Tam", "Ö. önce" ya da "Ö. sonra"); birini "Ö. sonra" yap. Sarı (dersli) gün seçersen alttaki açıklama zorunlu. **İzin için:** Zeynep'in bekleyen izin talebi kurulumdan sonraki haftanın Pazartesi–Salı'sıdır; o hafta bu iki günden en az birini seç. Seçmezsen izin haktan 0 gün düşer (kural gereği: plansız gün düşmez) ve Adım 9'da "Kullanılan" artmaz.
   3. **Planı Onaya Gönder**. Sayfayı yenile.
   4. Kural denemesi: bir haftada 4 gün seçip göndermeyi dene.
   5. SSMS'te F5 → **7. sonuç** (bekleyen planlar). 4. sorgudaki `'101'`'i `'103'` yapıp yeniden F5 → planın günleri gerçek tarihlerle.
@@ -119,7 +119,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
   3. Başka bir planda gerekçe kutusu boşken **Reddet**'e bas: plan reddedilmez, üstte "Planı reddederken gerekçe yazın." uyarısı çıkar.
   4. **İzin / Mazeret** sekmesi → Zeynep'in izin talebi → **Onayla**.
   5. **Aylık planlar** → bu ay → 104 Ali satırında **Düzenle** → yarından sonraki bir günün vardiyasını değiştir → nedeni yaz → **Değişikliği kaydet**.
-- **Görmelisin:** onaylanan satırda "Onaylandı" çipi; Zeynep'in Taleplerim'inde karar veren ve tarih; düzenleme Ayarlar > İşlem kayıtları'nda.
+- **Görmelisin:** onaylanan satırda "Onaylandı" çipi; Zeynep'in Taleplerim'inde karar veren ve tarih; düzenleme Ayarlar > İşlem kayıtları'nda. İzin satırındaki süre Adım 8'de seçilen Pazartesi/Salı kadardır (1 ya da 2 gün, yarım gün 0,5); onaydan sonra Zeynep'in İzin / Mazeret sayfasında "Kullanılan" bu kadar artar, "Kalan" o kadar azalır. Süre 0 görünüyorsa satırın altında "planlı çalışma günü yok" notu çıkar.
 - **Söyle:** "Onay ay bazında; ret gerekçesiz yapılamaz. Fakülte Yönetimi yalnız ileri günleri değiştirebilir ve nedeni kayda geçer."
 
 ## [ ] Adım 10: Ay/yıl filtresi ve raporlar

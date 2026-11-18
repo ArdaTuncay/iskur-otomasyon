@@ -18,6 +18,7 @@ public class StaffRequestRow
     public string Type { get; set; } = "";         // "İzin", "Mazeret", "Sağlık raporu"
     public string DateText { get; set; } = "";     // "19 – 23 Ekim 2026"
     public string Duration { get; set; } = "";     // "3 gün"
+    public string? DurationNote { get; set; }      // haktan 0 gün düşüyorsa nedeni
     public string Reason { get; set; } = "";
     public string? Description { get; set; }
     public bool HasAttachment { get; set; }

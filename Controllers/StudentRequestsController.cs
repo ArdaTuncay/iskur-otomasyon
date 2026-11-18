@@ -31,7 +31,8 @@ public class StudentRequestsController : Controller
         var student = await GetStudentAsync();
         if (student == null) return Forbid();
 
-        var model = new StudentRequestsViewModel { Sent = TempData["RequestSent"] != null };   // TempData: yönlendirmeden sonra bir kez okunan mesaj
+        // TempData: yönlendirmeden sonra bir kez okunan mesaj
+        var model = new StudentRequestsViewModel { Sent = TempData["RequestSent"] != null, SentNote = TempData["RequestNote"] as string };
         return View(await FillAsync(model, student.Id));
     }
 
@@ -60,6 +61,7 @@ public class StudentRequestsController : Controller
 
         var start = form.StartDate!.Value;
         var end = form.Type == RequestType.Excuse ? start : form.EndDate!.Value;
+        var duration = await LeaveData.DurationAsync(_db, student.Id, start, end);
         _db.AbsenceRequests.Add(new AbsenceRequest
         {
             StudentId = student.Id,
@@ -68,7 +70,7 @@ public class StudentRequestsController : Controller
             EndDate = end,
             Reason = form.Reason!.Trim(),
             Description = string.IsNullOrWhiteSpace(form.Description) ? null : form.Description.Trim(),
-            DurationDays = await LeaveData.DurationAsync(_db, student.Id, start, end),
+            DurationDays = duration,
             AttachmentPath = attachmentPath,
             Status = ApprovalStatus.Pending,
             CreatedAt = DateTime.UtcNow
@@ -76,6 +78,7 @@ public class StudentRequestsController : Controller
         await _db.SaveChangesAsync();
 
         TempData["RequestSent"] = true;
+        TempData["RequestNote"] = LeaveRules.ZeroDurationNote(form.Type, ApprovalStatus.Pending, duration);
         return RedirectToAction("Index");
     }
 
@@ -95,6 +98,7 @@ public class StudentRequestsController : Controller
             .Where(r => r.StudentId == studentId)
             .OrderByDescending(r => r.CreatedAt).ThenByDescending(r => r.Id)
             .ToListAsync();
+        await LeaveData.RefreshPendingAsync(_db, requests);   // bekleyen talebin süresi güncel plandan
 
         var rows = new List<MyRequestRow>();
         foreach (var request in requests)
@@ -110,6 +114,7 @@ public class StudentRequestsController : Controller
                 TypeLabel = LeaveRules.TypeName(request.Type),
                 DateText = $"{DateText.Range(request.StartDate, request.EndDate)} · {request.DurationDays:0.#} gün",
                 DecisionText = decision,
+                DurationNote = LeaveRules.ZeroDurationNote(request.Type, request.Status, request.DurationDays),
                 StatusLabel = status.Label,
                 ChipClass = status.ChipClass
             });

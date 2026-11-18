@@ -83,6 +83,7 @@ public class ApprovalRowLoader
             .Where(r => r.Status == ApprovalStatus.Pending || r.DecidedAt >= startOfToday)
             .OrderBy(r => r.StartDate)
             .ToListAsync();
+        await LeaveData.RefreshPendingAsync(_db, requests);   // bekleyen talebin süresi güncel plandan
 
         var today = DateOnly.FromDateTime(DateTime.Now);
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
@@ -112,9 +113,12 @@ public class ApprovalRowLoader
         return rows;
     }
 
-    // Bekleyen izin/mazeret onaylanırsa kalan hak ne olur: aşıyorsa ya da uyarı eşiğine iniyorsa yazılır (sadece uyarı)
+    // Talep haktan 0 gün düşüyorsa nedeni; değilse bekleyen izin/mazeret onaylanırsa kalan hak ne olur: aşıyorsa ya da
+    // uyarı eşiğine iniyorsa yazılır (sadece uyarı)
     private async Task<string?> LeaveWarningAsync(AbsenceRequest request, WorkDayRules rules)
     {
+        var zeroNote = LeaveRules.ZeroDurationNote(request.Type, request.Status, request.DurationDays);
+        if (zeroNote != null) return zeroNote;
         if (request.Status != ApprovalStatus.Pending || request.Type == RequestType.HealthReport) return null;
         var summary = await LeaveData.SummaryAsync(_db, request.StudentId, rules);
         var after = summary.Remaining - request.DurationDays;

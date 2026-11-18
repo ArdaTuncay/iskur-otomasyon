@@ -76,7 +76,7 @@
                         <a class="btn btn--outline plan-list__show approval-row__show" asp-controller="StaffPlanView" asp-action="Index"
                            asp-route-studentId="@row.StudentId" asp-route-year="@row.PlanYear" asp-route-month="@row.PlanMonth" asp-route-from="approvals">Çalışma tablosunu göster</a>
                     }
-                    @* Tasarımda yok (gereksinim): izin hakkı uyarısı; sistem yalnızca uyarır, kararı personel verir *@
+                    @* Tasarımda yok (gereksinim): izin hakkı uyarısı ya da "haktan gün düşmez" notu; sistem yalnızca uyarır, kararı personel verir *@
                     @if (row.LeaveWarning != null)
                     {
                         <span class="approval-row__expired">@row.LeaveWarning</span>

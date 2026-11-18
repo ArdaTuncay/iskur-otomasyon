@@ -42,6 +42,15 @@ public static class LeaveRules
         return total;
     }
 
+    // İzin ya da mazeret haktan 0 gün düşüyorsa nedeni (aralıkta planlı gün yok). Sağlık raporu zaten haktan düşmez,
+    // reddedilen talep de düşmez; onlar için not yok. Öğrencinin Taleplerim'i, Onaylar ve personelin İzin talepleri gösterir.
+    public static string? ZeroDurationNote(RequestType type, ApprovalStatus status, decimal durationDays)
+    {
+        if (type == RequestType.HealthReport || status == ApprovalStatus.Rejected || durationDays > 0) return null;
+        if (status == ApprovalStatus.Pending) return "Seçilen tarihlerde planlı çalışma günü yok; plan girilirse süre yeniden hesaplanır.";
+        return "Seçilen tarihlerde planlı çalışma günü yoktu; izin hakkından gün düşmedi.";
+    }
+
     // requests: öğrencinin bu katılım dönemindeki talepleri
     public static LeaveSummary Summarize(List<AbsenceRequest> requests, WorkDayRules rules)
     {
