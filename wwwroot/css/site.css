@@ -536,6 +536,9 @@ button:disabled { cursor: not-allowed; }
 .scan-card .notice { width: 100%; }
 .scan-card .btn--block, .scan-card__form { width: 100%; }
 .scan-card .btn--outline { height: 48px; margin-top: 8px; font-size: 15px; }
+/* "Kamerayı Aç": gizli fotoğraf alanını açan etiket (tasarımdaki "Kodu okut" düğmesi); klavyeyle seçilince çerçeve */
+.scan-card__camera { margin-top: 4px; }
+.scan-card__camera:focus-within { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 
 /* ==========================================================================
    Personel QR Ekranı

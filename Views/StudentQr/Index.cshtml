@@ -52,15 +52,21 @@ else
     {
         <div class="notice notice--error" role="alert">@Model.Error</div>
     }
-    @* Varsayılan: kamera çerçevesi yerine yönerge (kod telefonun kendi kamerasıyla okutulur) *@
+    @* Varsayılan: yönerge ve tasarımdaki okutma düğmesi. "Kamerayı Aç" telefonun kamerasını doğrudan açar (capture);
+       çekilen fotoğraftaki kod tarayıcıda çözülür (qr-scan.js). Telefonun kendi kamera uygulamasıyla okutmak da çalışır. *@
     <section class="card scan-card">
         <div class="scan-card__icon">
             <partial name="_Icon" model='"qr"' />
         </div>
         <p class="scan-card__text">
-            Telefonunuzun kamerasıyla birimdeki ekranda görünen kodu okutun, açılan sayfada işlemi onaylayın.
+            Kamerayı açıp birimdeki ekranda görünen kodun fotoğrafını çekin, açılan özette işlemi onaylayın.
             Kod her @Model.RefreshSeconds saniyede bir yenilendiği için ekran görüntüsü geçerli olmaz.
         </p>
+        <div class="notice notice--error" id="qrScanMessage" role="alert" hidden></div>
+        <label class="btn btn--block scan-card__camera">
+            <input type="file" id="qrPhoto" accept="image/*" capture="environment" class="visually-hidden" />
+            Kamerayı Aç
+        </label>
     </section>
 }
 
@@ -80,3 +86,11 @@ else
         </div>
     }
 </section>
+
+@section Scripts {
+    @if (Model.Result == null && Model.Confirm == null)
+    {
+        <script src="~/lib/jsqr/jsQR.js" asp-append-version="true"></script>
+        <script src="~/js/qr-scan.js" asp-append-version="true"></script>
+    }
+}

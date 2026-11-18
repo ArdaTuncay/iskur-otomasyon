@@ -71,7 +71,7 @@ Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, Talepler (İz
    - Her gün için açılır listeden Tam gün, Öğleden önce ya da Öğleden sonra seçilir. Haftada en az 1, en fazla 3 gün; yarım gün 0,5 sayılır.
    - Kırmızı günler (tatil, kontenjanı dolu) seçilemez. Sarı (dersli) bir gün seçtiyseniz nedenini açıklama alanına yazın.
    - "Planı Onaya Gönder" ile plan onaya gider. Reddedilirse gerekçe sayfada görünür; planı düzeltip yeniden gönderin. Reddedilen plan plan girme günlerinin dışında da düzeltilebilir.
-4. **QR ile giriş/çıkış:** birimdeki ekranda gösterilen kodu telefon kamerasıyla okutun. İlk okutma giriş, sonraki çıkıştır; kod 30 saniyede bir yenilenir. Yalnız onaylı plan gününüzde ve çalışma saatlerinde çalışır.
+4. **QR ile giriş/çıkış:** alt menüde **QR** → **Kamerayı Aç**'a basın, birimdeki ekranda gösterilen kodun fotoğrafını çekin ve açılan özette işlemi onaylayın (telefonun kendi kamera uygulamasıyla okutmak da olur). İlk okutma giriş, sonraki çıkıştır; kod 30 saniyede bir yenilenir. Yalnız onaylı plan gününüzde ve çalışma saatlerinde çalışır.
 5. **İzin / mazeret / sağlık raporu** (Talepler):
    - Üstte izin hakkı özeti var: hak, kullanılan, bekleyen, kalan, sağlık raporu.
    - Tür seçilir, tarihler girilir. Gerekçe zorunlu; açıklama ve belge isteğe bağlı.

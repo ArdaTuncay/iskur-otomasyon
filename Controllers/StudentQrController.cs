@@ -7,8 +7,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Controllers;
 
-// Öğrencinin QR ile giriş/çıkış yaptığı sayfa (/Student/Qr). Öğrenci telefonunun kamerasıyla birimdeki kodu okutur,
-// kod bu sayfanın adresini ve imzalı token'ı içerir. Sayfa özeti gösterir, kayıt "Onayla" düğmesiyle (POST) yapılır.
+// Öğrencinin QR ile giriş/çıkış yaptığı sayfa (/Student/Qr). Öğrenci sayfadaki "Kamerayı Aç" ile (qr-scan.js) ya da
+// telefonun kamera uygulamasıyla birimdeki kodu okutur; kod bu sayfanın adresini ve imzalı token'ı içerir.
+// Sayfa özeti gösterir, kayıt "Onayla" düğmesiyle (POST) yapılır.
 // Okutmanın kuralları QrScanEvaluator'dadır.
 [Authorize(Roles = "Student")]
 [Route("Student/Qr")]

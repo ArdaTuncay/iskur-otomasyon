@@ -147,7 +147,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 
 - **Yap:**
   1. Bilgisayarda **`http://IP:5166/Staff/Qr`** adresini aç (localhost ile değil) → birim **Öğrenci İşleri**. Kod 30 sn'de yenilenir; istersen **Tam ekran göster**.
-  2. Telefonun varsayılan tarayıcısında (iPhone'da Safari) `http://IP:5166` → Öğrenci → 101 (Elif) ile giriş. Sonra telefonun kamerasıyla ekrandaki kodu okut ve açılan bağlantıya dokun; kamera bağlantıyı bu tarayıcıda açar, oturum açık olduğu için giriş kaydedilir.
+  2. Telefonun varsayılan tarayıcısında (iPhone'da Safari) `http://IP:5166` → Öğrenci → 101 (Elif) ile giriş. Alt menüde **QR** → **Kamerayı Aç** → kamera açılır, ekrandaki kodun fotoğrafını çek (iPhone'da "Fotoğrafı Kullan") → özet kartında **Girişi Onayla**. Olmazsa yedek yol: telefonun kamera uygulamasıyla kodu okut ve açılan bağlantıya dokun.
   3. Bilgisayarda Genel Bakış → "Çalışıyor" 1. Öğrenciler → Elif → **Devam kayıtları**.
   4. Çıkış için 30 sn sonraki yeni kodu okut.
 - **Görmelisin:** girişin saati Elif'in devam kayıtlarında; aynı kod ikinci kez kabul edilmez; başka birimin kodu reddedilir.
