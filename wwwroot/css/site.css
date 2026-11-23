@@ -1139,6 +1139,7 @@ a.profile-link:not([href]) { cursor: default; }
 /* Form alanı: etiket + girdi (girdi yüksekliği 48 px) */
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-size: 14px; font-weight: 600; }
+.field__hint { font-size: 13px; line-height: 1.5; color: var(--color-text-muted); }   /* alanın altındaki kısa not (IBAN, 19 Kasım) */
 .field input {
   height: var(--input-height);
   padding: 0 14px;

@@ -2,8 +2,9 @@
 
 Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde sırayla, onay alınarak yapılacak.
 
-## 1. IBAN öğrencinin kendisine ait olmalı
+## 1. IBAN öğrencinin kendisine ait olmalı ✔ (23 Kasım)
 - Kayıt formunda ve IBAN değiştirme ekranında IBAN alanının yanında, IBAN'ın öğrencinin kendi adına olması gerektiği yazacak.
+- **Yapıldı:** iki formda IBAN alanının altında "IBAN kendi adınıza açılmış bir hesaba ait olmalıdır." Yalnız metin (kullanıcı kararı, 23 Kasım).
 
 ## 2. İzin: tek tür, çalışma tablosundan, otomatik onay
 - Türler kalkıyor (izin / mazeret / sağlık raporu). Hepsinin adı **İzin**.
@@ -47,7 +48,7 @@ Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde s
 ---
 
 ## Uygulamadan önce netleşmesi gerekenler
-1. **IBAN:** Yalnızca uyarı metni mi olacak, yoksa "IBAN'ın bana ait olduğunu onaylıyorum" kutusu ya da "aynı IBAN iki öğrencide olamaz" kontrolü de eklenecek mi?
+1. ~~**IBAN:**~~ **Cevap: yalnız metin.** Yalnızca uyarı metni mi olacak, yoksa "IBAN'ın bana ait olduğunu onaylıyorum" kutusu ya da "aynı IBAN iki öğrencide olamaz" kontrolü de eklenecek mi?
 2. **İzin geri alma:** Öğrenci aldığı izni iptal edebilecek mi? Yarım gün izin olacak mı? İzin en geç kaç gün önceden (ya da aynı gün) alınabilir?
 3. **Eski izin kayıtları:** Var olan mazeret ve sağlık raporu kayıtları "İzin" olarak mı görünecek? Sağlık raporu bundan sonra da haktan düşecek mi? (Şu anda düşmüyor.)
 4. **Ayda en az 1 gün:** Sınav döneminde de geçerli mi? Şu anda sınav döneminde en az gün kuralı aranmıyor.

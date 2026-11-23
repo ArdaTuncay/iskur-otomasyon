@@ -36,7 +36,8 @@
         </div>
         <div class="field">
             <label for="iban">IBAN</label>
-            <input id="iban" type="text" name="Iban" value="@Model.Iban" maxlength="34" placeholder="TR00 0000 0000 0000 0000 0000 00" autocomplete="off" required />
+            <input id="iban" type="text" name="Iban" value="@Model.Iban" maxlength="34" placeholder="TR00 0000 0000 0000 0000 0000 00" autocomplete="off" aria-describedby="ibanHint" required />
+            <p class="field__hint" id="ibanHint">IBAN kendi adınıza açılmış bir hesaba ait olmalıdır.</p>
         </div>
         <div class="field">
             <label for="phone">Cep telefonu</label>
