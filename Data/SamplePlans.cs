@@ -6,7 +6,7 @@ namespace IskurOtomasyon.Data;
 // Örnek öğrencilerin aylık planları ve girişleri (SampleStudentsSeeder çağırır; tarihler kurulum gününe göre):
 // Elif: onaylı planında bugün tam gün (QR demosu), önceki iki iş günü giriş-çıkışlı, sonraki iki iş günü planlı;
 // bir haftada en fazla 3 gün (Ayarlar'daki sınır), sığmayan gün eklenmez.
-// Mert: gelecek ayın planı onay bekliyor: her hafta Salı tam gün + Perşembe öğleden sonra; ilk Pazartesi sabahı dersli
+// Mert: gelecek ayın planı onay bekliyor: her hafta Salı + Perşembe; ilk Pazartesi de dersli gün olarak seçili
 // (sarı gün), açıklamasıyla. Onaylı plan bir hafta önce onaylanmış sayılır; "bugün" olsaydı Onaylar'da bugünün kararı görünürdü.
 public static class SamplePlans
 {
@@ -31,7 +31,7 @@ public static class SamplePlans
             daysPerWeek[monday] = used + 1;
 
             var plan = GetPlan(db, plans, elif, date, staff);
-            var day = new PlanDay { WorkDate = date, Shift = WorkShift.Full, Unit = elifUnit };
+            var day = new PlanDay { WorkDate = date, Unit = elifUnit };
             plan.Days.Add(day);
             if (offset < 0)
             {
@@ -40,7 +40,7 @@ public static class SamplePlans
                 {
                     CheckInAt = date.ToDateTime(new TimeOnly(8, 56), DateTimeKind.Local).ToUniversalTime(),
                     CheckOutAt = date.ToDateTime(new TimeOnly(16, 2), DateTimeKind.Local).ToUniversalTime(),
-                    Hours = PlanRules.Hours(WorkShift.Full, rules)
+                    Hours = PlanRules.Hours(rules)
                 };
             }
         }
@@ -50,21 +50,21 @@ public static class SamplePlans
         var mertPlan = new MonthlyPlan
         {
             Student = mert, Year = next.Year, Month = next.Month, Status = ApprovalStatus.Pending,
-            StudentNote = "İlk hafta başka boş günüm olmadığı için Pazartesi sabahını da yazdım.",
+            StudentNote = "İlk hafta başka boş günüm olmadığı için dersim olan Pazartesiyi de yazdım.",
             CreatedAt = DateTime.UtcNow.AddDays(-1), UpdatedAt = DateTime.UtcNow.AddDays(-1)
         };
         var firstMonday = true;
         foreach (var date in PlanRules.WorkDaysOfMonth(next.Year, next.Month))
         {
-            WorkShift? shift = date.DayOfWeek == DayOfWeek.Tuesday ? WorkShift.Full : date.DayOfWeek == DayOfWeek.Thursday ? WorkShift.Afternoon : null;
+            var works = date.DayOfWeek == DayOfWeek.Tuesday || date.DayOfWeek == DayOfWeek.Thursday;
             var conflict = false;
             if (date.DayOfWeek == DayOfWeek.Monday && firstMonday)
             {
-                shift = WorkShift.Morning;
+                works = true;
                 conflict = true;   // Mert'in Pazartesi 09:00–12:00 dersi var
                 firstMonday = false;
             }
-            if (shift != null) mertPlan.Days.Add(new PlanDay { WorkDate = date, Shift = shift.Value, Unit = mertUnit, HasLessonConflict = conflict });
+            if (works) mertPlan.Days.Add(new PlanDay { WorkDate = date, Unit = mertUnit, HasLessonConflict = conflict });
         }
         db.MonthlyPlans.Add(mertPlan);
     }

@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Data;
 
-// Öğrencinin bir ayının takvimini hazırlar: her iş gününün durumu (takvim rengi), dersle çakışan vardiyalar, sınav günü
+// Öğrencinin bir ayının takvimini hazırlar: her iş gününün durumu (takvim rengi), dersle çakışma, sınav günü
 // ve öğrencinin planındaki seçim. Plan sayfası gösterirken ve kaydı doğrularken aynı kodu kullanır.
 public class PlanMonthLoader
 {
@@ -21,8 +21,8 @@ public class PlanMonthLoader
         public Unit Unit { get; set; } = null!;
         public MonthlyPlan? Plan { get; set; }
         public List<PlanCalendarDay> Days { get; set; } = new();
-        // Ay başı/sonundaki yarım haftalarda komşu ayın plan günleri (haftalık en fazla kuralı için): tarih -> ağırlık
-        public Dictionary<DateOnly, decimal> OtherMonthWeights { get; set; } = new();
+        // Ay başı/sonundaki yarım haftalarda komşu ayın plan günleri (haftalık en fazla kuralı için)
+        public List<DateOnly> OtherMonthDays { get; set; } = new();
     }
 
     // unit: öğrencinin güncel birimi (controller bulur; birimi olmayan öğrenci bu sayfaya gelmez)
@@ -58,20 +58,18 @@ public class PlanMonthLoader
             var day = new PlanCalendarDay
             {
                 Date = date,
-                Shift = own?.Shift,
+                IsChosen = own != null,
                 HolidayName = holiday?.Name,
                 IsExamDay = PlanRules.IsExamDay(date, term),
                 IsLeave = leaveDates.Contains(date),
-                FullConflict = PlanRules.HasLessonConflict(WorkShift.Full, lessonsOfDay, rules),
-                MorningConflict = PlanRules.HasLessonConflict(WorkShift.Morning, lessonsOfDay, rules),
-                AfternoonConflict = PlanRules.HasLessonConflict(WorkShift.Afternoon, lessonsOfDay, rules),
+                HasConflict = rules.HasLessonConflict(lessonsOfDay),
                 LessonText = string.Join(", ", lessonsOfDay.OrderBy(l => l.StartTime).Select(l => $"{l.StartTime:HH:mm}–{l.EndTime:HH:mm}"))
             };
             day.Status = GetStatus(day, term, holiday, own, othersByDate.GetValueOrDefault(date), unit.DailyQuota, today);
             data.Days.Add(day);
         }
 
-        data.OtherMonthWeights = await GetOtherMonthWeightsAsync(student.Id, first, last);
+        data.OtherMonthDays = await GetOtherMonthDaysAsync(student.Id, first, last);
         return data;
     }
 
@@ -82,19 +80,19 @@ public class PlanMonthLoader
         if (term == null) return PlanDayStatus.OutOfTerm;
         if (day.Date <= today) return PlanDayStatus.Past;
         if (othersCount >= quota && own == null) return PlanDayStatus.QuotaFull;
-        if (day.FullConflict) return PlanDayStatus.LessonDay;
+        if (day.HasConflict) return PlanDayStatus.LessonDay;
         return PlanDayStatus.Open;
     }
 
     // Ayın ilk ve son haftasına düşen komşu ay günleri (öğrencinin yer tutan planlarından)
-    private async Task<Dictionary<DateOnly, decimal>> GetOtherMonthWeightsAsync(int studentId, DateOnly first, DateOnly last)
+    private Task<List<DateOnly>> GetOtherMonthDaysAsync(int studentId, DateOnly first, DateOnly last)
     {
         var from = WorkDayRules.StartOfWeek(first);
         var to = WorkDayRules.StartOfWeek(last).AddDays(4);
-        var days = await PlanDayQueries.Holding(_db)
+        return PlanDayQueries.Holding(_db)
             .Where(d => d.MonthlyPlan.StudentId == studentId && d.WorkDate >= from && d.WorkDate <= to)
             .Where(d => d.WorkDate < first || d.WorkDate > last)
+            .Select(d => d.WorkDate)
             .ToListAsync();
-        return days.ToDictionary(d => d.WorkDate, d => PlanRules.Weight(d.Shift));
     }
 }

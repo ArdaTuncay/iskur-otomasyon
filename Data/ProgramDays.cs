@@ -8,7 +8,7 @@ namespace IskurOtomasyon.Data;
 public static class ProgramDays
 {
     // exceptPlanId: gönderilen ya da düzenlenen planın kendi günleri sayılmaz (yerine formdaki günler gelir)
-    public static async Task<decimal> CountAsync(AppDbContext db, int studentId, DateOnly today, int? exceptPlanId = null)
+    public static async Task<int> CountAsync(AppDbContext db, int studentId, DateOnly today, int? exceptPlanId = null)
     {
         var days = await PlanDayQueries.Holding(db).Include(d => d.Attendance)
             .Where(d => d.MonthlyPlan.StudentId == studentId && d.MonthlyPlanId != exceptPlanId)
@@ -21,6 +21,6 @@ public static class ProgramDays
     public static async Task<string> RemainingTextAsync(AppDbContext db, int studentId, DateOnly today)
     {
         var used = await CountAsync(db, studentId, today);
-        return $"kalan {Math.Max(0, ProgramDayRules.MaxDays - used):0.#} / {ProgramDayRules.MaxDays} gün";
+        return $"kalan {Math.Max(0, ProgramDayRules.MaxDays - used)} / {ProgramDayRules.MaxDays} gün";
     }
 }

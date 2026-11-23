@@ -4,13 +4,13 @@ namespace IskurOtomasyon.Rules;
 
 // Devamsızlık kuralı. Devamsızlık tabloda tutulmaz, her seferinde bu kuralla hesaplanır.
 // Devamsız gün: onaylı planın bugünden önceki günü; o gün giriş kaydı yok, tatil/muafiyet değil, izinli gün değil
-// (leaveDates: öğrencinin geri alınmamış izinlerinin tarihleri). Yarım gün 0,5 sayılır. Plan ay ortasında onaylandıysa onaydan önceki günler
+// (leaveDates: öğrencinin geri alınmamış izinlerinin tarihleri). Her gün 1 sayılır. Plan ay ortasında onaylandıysa onaydan önceki günler
 // devamsızlık sayılmaz. approvedDays'in MonthlyPlan ve Attendance bilgileri yüklenmiş olmalı.
 public static class AbsenceRules
 {
-    public static decimal CountAbsences(List<PlanDay> approvedDays, List<Holiday> holidays, List<DateOnly> leaveDates, DateOnly today)
+    public static int CountAbsences(List<PlanDay> approvedDays, List<Holiday> holidays, List<DateOnly> leaveDates, DateOnly today)
     {
-        decimal count = 0;
+        var count = 0;
         foreach (var planDay in approvedDays)
         {
             var day = planDay.WorkDate;
@@ -19,14 +19,14 @@ public static class AbsenceRules
             if (planDay.MonthlyPlan.DecidedAt != null && day < DateOnly.FromDateTime(planDay.MonthlyPlan.DecidedAt.Value.ToLocalTime())) continue;
             if (WorkDayRules.FindHoliday(day, holidays) != null) continue;
             if (leaveDates.Contains(day)) continue;
-            count += PlanRules.Weight(planDay.Shift);
+            count++;
         }
         return count;
     }
 
     // Öğrencinin durumu ve uyarısı. Sistem yalnızca uyarır; ilişik kesme kararını Fakülte Yönetimi verir.
     // Öncelik: devamsızlık sınırı > izin hakkı aşıldı > devamsızlığa yaklaştı > izin hakkı azaldı.
-    public static StudentStanding Standing(decimal absences, LeaveSummary leave, WorkDayRules rules)
+    public static StudentStanding Standing(int absences, LeaveSummary leave, WorkDayRules rules)
     {
         var standing = new StudentStanding { Absences = absences, AbsenceLimit = rules.AbsenceLimitDays, Leave = leave };
         if (absences > rules.AbsenceLimitDays) standing.Set("Devamsızlık sınırı aşıldı", "chip--error");
@@ -41,7 +41,7 @@ public static class AbsenceRules
 // Öğrencinin güncel katılım dönemindeki devamsızlığı ve izin hakkı; uyarı yoksa Warning boştur
 public class StudentStanding
 {
-    public decimal Absences { get; set; }
+    public int Absences { get; set; }
     public int AbsenceLimit { get; set; }
     public LeaveSummary Leave { get; set; } = new();
     public string? Warning { get; private set; }

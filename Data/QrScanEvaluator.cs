@@ -68,5 +68,5 @@ public class QrScan
     public Unit? Unit { get; set; }
     public Attendance? Attendance { get; set; }   // çıkışta güncellenecek bugünkü kayıt
     public WorkDayRules? Rules { get; set; }
-    public PlanDay? PlanDay { get; set; }         // bugünkü onaylı plan günü (vardiya: geç giriş ve saat için)
+    public PlanDay? PlanDay { get; set; }         // bugünkü onaylı plan günü
 }

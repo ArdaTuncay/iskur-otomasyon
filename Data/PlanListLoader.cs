@@ -50,7 +50,7 @@ public class PlanListLoader
 
         model.Summary = Summary(rows);
         model.Rows = rows.Where(r => Matches(r, model.Status)).ToList();
-        model.Legend = "Gün ve saat planlanandır; yarım gün 0,5 gün sayılır. Çalışma günleri “Çalışma tablosunu göster” ile açılan takvimdedir.";
+        model.Legend = "Gün ve saat planlanandır; her gün tam gündür. Çalışma günleri “Çalışma tablosunu göster” ile açılan takvimdedir.";
         return model;
     }
 
@@ -91,11 +91,8 @@ public class PlanListLoader
             row.Unit = days[0].Unit.Name;
             row.UnitId = days[0].UnitId;
         }
-        foreach (var day in days)
-        {
-            row.DayCount += PlanRules.Weight(day.Shift);
-            row.Hours += PlanRules.Hours(day.Shift, rules);
-        }
+        row.DayCount = days.Count;
+        row.Hours = days.Count * PlanRules.Hours(rules);
         return row;
     }
 

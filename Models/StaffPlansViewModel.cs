@@ -71,7 +71,7 @@ public class PlanListRow
     public ApprovalStatus? Status { get; set; }
     public string StatusText { get; set; } = "";
     public string ChipClass { get; set; } = "";
-    public decimal DayCount { get; set; }           // tam gün 1, yarım gün 0,5
+    public int DayCount { get; set; }               // planlanan gün
     public decimal Hours { get; set; }              // planlanan saat
     public List<PlanDay> Days { get; set; } = new();   // tarih sırasıyla; CSV ve Excel dosyasındaki gün sütunları için (PlanExport)
 }

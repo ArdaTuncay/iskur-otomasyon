@@ -10,7 +10,6 @@ public class WorkDayRules
     public int MaxDaysPerWeek { get; }
     public TimeOnly WorkStart { get; }
     public TimeOnly WorkEnd { get; }
-    public TimeOnly HalfDaySplit { get; }      // öğleden önce / öğleden sonra ayrımı
     public int PlanOpenDay { get; }            // sonraki ayın planı her ayın bu gününden...
     public int PlanCloseDay { get; }           // ...bu gününe kadar (ikisi de dahil) girilir ve düzeltilir
     public int QrRefreshSeconds { get; }
@@ -34,7 +33,6 @@ public class WorkDayRules
         MaxDaysPerWeek = int.Parse(GetValue(settings, SettingKeys.MaxDaysPerWeek));
         WorkStart = TimeOnly.Parse(GetValue(settings, SettingKeys.WorkStart));
         WorkEnd = TimeOnly.Parse(GetValue(settings, SettingKeys.WorkEnd));
-        HalfDaySplit = TimeOnly.Parse(GetValue(settings, SettingKeys.HalfDaySplit));
         PlanOpenDay = int.Parse(GetValue(settings, SettingKeys.PlanOpenDay));
         PlanCloseDay = int.Parse(GetValue(settings, SettingKeys.PlanCloseDay));
         QrRefreshSeconds = int.Parse(GetValue(settings, SettingKeys.QrRefreshSeconds));
@@ -50,9 +48,8 @@ public class WorkDayRules
         WorkDayReminders = bool.Parse(GetValue(settings, SettingKeys.WorkDayReminders));
     }
 
-    // Çalışma Planı sayfalarındaki saat satırı: "Tam gün 09:00–16:00 · öğleden önce 09:00–12:30 · öğleden sonra 12:30–16:00"
-    public string ShiftHoursText =>
-        $"Tam gün {WorkStart:HH:mm}–{WorkEnd:HH:mm} · öğleden önce {WorkStart:HH:mm}–{HalfDaySplit:HH:mm} · öğleden sonra {HalfDaySplit:HH:mm}–{WorkEnd:HH:mm}";
+    // Çalışma Planı sayfalarındaki saat satırı. Yarım gün yok, her gün tam gün (toplantı kararı, 23 Kasım).
+    public string WorkHoursText => $"Çalışma saati {WorkStart:HH:mm}–{WorkEnd:HH:mm} (tam gün)";
 
     // Giriş anı bir dersin saat aralığına düşüyor mu (QR girişinde uyarı için)
     public bool IsDuringLesson(IEnumerable<Lesson> lessonsOfTheDay, TimeOnly time)
@@ -61,7 +58,7 @@ public class WorkDayRules
     }
 
     // Verilen günün dersleri tam günlük çalışma saatleriyle bir dakika bile çakışıyorsa o gün "yoğun"dur
-    // (Ana Sayfa ve Öğrenciler'deki haftalık şerit; vardiyaya göre çakışma PlanRules'ta)
+    // (Ana Sayfa ve Öğrenciler'deki haftalık şerit, Çalışma Planı takvimindeki sarı gün)
     public bool HasLessonConflict(IEnumerable<Lesson> lessonsOfTheDay)
     {
         foreach (var lesson in lessonsOfTheDay)

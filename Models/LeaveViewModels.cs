@@ -23,8 +23,7 @@ public class LeaveDayCard
 {
     public DateOnly Date { get; set; }
     public string Title { get; set; } = "";        // "25 Kasım Çarşamba"
-    public string ShiftText { get; set; } = "";    // "Tam gün · 09:00–16:00"
-    public decimal Days { get; set; }              // haktan düşecek gün: 1 ya da 0,5
+    public string HoursText { get; set; } = "";    // "Tam gün · 09:00–16:00"
     public bool IsLeave { get; set; }              // izinli gün: düğme "İzni geri al"
     public string? Blocked { get; set; }           // düğme neden pasif (yoksa boş)
     public LeaveSummary Leave { get; set; } = new();
@@ -34,7 +33,6 @@ public class LeaveDayCard
 public class LeaveRow
 {
     public string DateText { get; set; } = "";     // "25 Kasım 2026 Çarşamba"
-    public string Days { get; set; } = "";         // "1 gün" ya da "0,5 gün"
     public string TakenText { get; set; } = "";    // "Alındı 20 Kas 2026" (geri alındıysa tarihi de)
     public string StatusLabel { get; set; } = "";  // "İzinli" ya da "Geri alındı"
     public string ChipClass { get; set; } = "";

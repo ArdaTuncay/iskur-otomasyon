@@ -49,7 +49,7 @@ public class SampleStudentsSeederTests : IDisposable
         var elifAttendances = _db.Attendances.Where(a => a.PlanDay.MonthlyPlan.Student.User.LoginNo == "101").OrderBy(a => a.PlanDay.WorkDate).ToList();
         Assert.Equal(new[] { new DateOnly(2026, 10, 16), new DateOnly(2026, 10, 19) }, elifAttendances.Select(a => a.PlanDay.WorkDate));
         Assert.All(elifAttendances, a => Assert.Equal(7m, a.Hours));
-        // Mert: Kasım planı bekliyor (her hafta Salı tam gün + Perşembe öğleden sonra, ilk Pazartesi sabahı dersli)
+        // Mert: Kasım planı bekliyor (her hafta Salı + Perşembe, ilk Pazartesi dersli)
         var mertPlan = _db.MonthlyPlans.Include(p => p.Days).Single(p => p.Student.User.LoginNo == "102");
         Assert.Equal((2026, 11), (mertPlan.Year, mertPlan.Month));
         Assert.Equal(new DateOnly(2026, 11, 2), mertPlan.Days.Single(d => d.HasLessonConflict).WorkDate);
@@ -80,7 +80,7 @@ public class SampleStudentsSeederTests : IDisposable
 
     // 104–120'nin planları da kurallara uyar: hafta içi, tatil değil, haftada en fazla 3 gün, birim kontenjanı aşılmaz.
     // Demo durumları: 107 ve 114'ün Ekim planı yok, 110'un Kasım planı gerekçeyle reddedilmiş, 116 son günlerinde toplam
-    // 4 gün gelmemiş (yarım gün 0,5; devamsızlık uyarısının eşiği 4).
+    // 4 gün gelmemiş (devamsızlık uyarısının eşiği 4).
     [Fact]
     public void Generated_plans_follow_the_rules_and_cover_the_demo_cases()
     {
@@ -91,7 +91,7 @@ public class SampleStudentsSeederTests : IDisposable
 
         Assert.All(days, d => Assert.True(d.WorkDate.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday)));
         Assert.All(days, d => Assert.Null(WorkDayRules.FindHoliday(d.WorkDate, holidays)));
-        Assert.All(days.GroupBy(d => (d.MonthlyPlan.StudentId, WorkDayRules.StartOfWeek(d.WorkDate))), week => Assert.True(week.Sum(d => PlanRules.Weight(d.Shift)) <= 3));
+        Assert.All(days.GroupBy(d => (d.MonthlyPlan.StudentId, WorkDayRules.StartOfWeek(d.WorkDate))), week => Assert.True(week.Count() <= 3));
         var holding = days.Where(d => d.MonthlyPlan.Status != ApprovalStatus.Rejected);
         Assert.All(holding.GroupBy(d => (d.UnitId, d.WorkDate)), g => Assert.True(g.Count() <= g.First().Unit.DailyQuota));
 
@@ -102,7 +102,7 @@ public class SampleStudentsSeederTests : IDisposable
         foreach (var group in days.Where(d => d.MonthlyPlan.Status == ApprovalStatus.Approved).GroupBy(d => d.MonthlyPlan.Student.User.LoginNo))
         {
             if (string.Compare(group.Key, "104") < 0) continue;   // 101–103'ün planları SamplePlans'ta
-            var expected = group.Key == "116" ? 4m : 0m;
+            var expected = group.Key == "116" ? 4 : 0;
             Assert.Equal(expected, AbsenceRules.CountAbsences(group.ToList(), holidays, new(), Tuesday));
         }
     }
@@ -142,8 +142,8 @@ public class SampleStudentsSeederTests : IDisposable
         {
             Date = date,
             Status = PlanDayStatus.Open,
-            Shift = plan.Days.FirstOrDefault(d => d.WorkDate == date)?.Shift,
-            MorningConflict = date == new DateOnly(2026, 11, 2)
+            IsChosen = plan.Days.Any(d => d.WorkDate == date),
+            HasConflict = date == new DateOnly(2026, 11, 2)
         }).ToList();
     }
 }

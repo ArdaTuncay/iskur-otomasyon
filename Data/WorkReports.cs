@@ -13,7 +13,7 @@ public static class WorkReports
         foreach (var s in data.Students)
         {
             var st = data.Stats(s.Id);
-            table.Rows.Add(new[] { s.User.FullName, s.User.LoginNo, s.Department.Name, data.Unit(s.Id), N(st.Planned), N(st.Actual), N(st.Hours), st.Late.ToString(), N(st.Absences), N(st.LeaveDays) });
+            table.Rows.Add(new[] { s.User.FullName, s.User.LoginNo, s.Department.Name, data.Unit(s.Id), st.Planned.ToString(), st.Actual.ToString(), N(st.Hours), st.Late.ToString(), st.Absences.ToString(), st.LeaveDays.ToString() });
         }
         return table;
     }
@@ -63,7 +63,7 @@ public static class WorkReports
         foreach (var s in data.Students)
         {
             var st = data.Stats(s.Id);
-            var rate = st.Planned == 0 ? "—" : $"%{Math.Round(st.Actual * 100 / st.Planned)}";
+            var rate = st.Planned == 0 ? "—" : $"%{Math.Round(st.Actual * 100m / st.Planned)}";
             table.Rows.Add(new[] { s.User.FullName, s.Department.Name, N(st.Planned), N(st.Actual), N(st.Actual - st.Planned), rate });
         }
         return table;
@@ -90,34 +90,35 @@ public static class WorkReports
         {
             var st = data.Stats(s.Id);
             var (nationalId, iban) = PersonalData(s, fullPersonalData);
-            table.Rows.Add(new[] { nationalId, s.User.FullName, iban, s.Department.Name, data.Unit(s.Id), period, N(st.Planned), N(st.Actual), N(st.Hours), N(st.LeaveDays) });
+            table.Rows.Add(new[] { nationalId, s.User.FullName, iban, s.Department.Name, data.Unit(s.Id), period, st.Planned.ToString(), st.Actual.ToString(), N(st.Hours), st.LeaveDays.ToString() });
         }
         table.Note = MaskNote;
         return table;
     }
 
     // Ödeme listesi (yalnız Fakülte Yönetimi; kullanıcı isteği, 23 Ekim, 4 Kasım, 19 Kasım): T.C., ad soyad, telefon, IBAN, çalışma
-    // saati ve tutar; T.C. 19 Kasım'da geri geldi, ekranda maskeli, CSV/Excel'de tam. Ücret tam gün (7 saat) için Ayarlar'dan (1375 TL); tutar saate göre orantılı: yarım gün 687,50 TL.
-    // Saati olmayan öğrenciye ödeme çıkmaz, listeye girmez.
+    // saati ve tutar; T.C. 19 Kasım'da geri geldi, ekranda maskeli, CSV/Excel'de tam. Ücret günlük, Ayarlar'dan (1375 TL); her gün tam
+    // gün olduğu için (yarım gün 23 Kasım'da kalktı) tutar = gerçekleşen gün × günlük ücret. Gerçekleşen günü olmayan listeye girmez.
     public static ReportTable Payment(ReportData data, bool fullPersonalData)
     {
         var table = new ReportTable { Columns = new[] { "T.C. kimlik no", "Ad soyad", "Telefon", "IBAN", "Çalışma saati", "Ödenecek tutar (TL)" } };
         var dailyWage = data.Rules.DailyWage;
-        var fullDayHours = PlanRules.Hours(WorkShift.Full, data.Rules);   // 09:00–16:00 = 7 saat
+        var totalDays = 0;
         var totalHours = 0m;
         var totalAmount = 0m;
         foreach (var s in data.Students)
         {
-            var hours = data.Stats(s.Id).Hours;
-            if (hours == 0) continue;
-            var amount = Math.Round(hours * dailyWage / fullDayHours, 2);
+            var stats = data.Stats(s.Id);
+            if (stats.Actual == 0) continue;
+            var amount = stats.Actual * dailyWage;
             var (nationalId, iban) = PersonalData(s, fullPersonalData);
-            table.Rows.Add(new[] { nationalId, s.User.FullName, s.User.Phone ?? "", iban, N(hours), Money(amount) });
-            totalHours += hours;
+            table.Rows.Add(new[] { nationalId, s.User.FullName, s.User.Phone ?? "", iban, N(stats.Hours), Money(amount) });
+            totalDays += stats.Actual;
+            totalHours += stats.Hours;
             totalAmount += amount;
         }
-        table.Note = $"Tutar = çalışma saati ÷ {N(fullDayHours)} × günlük ücret ({Money(dailyWage)} TL, Ayarlar'dan); yarım gün {Money(dailyWage / 2m)} TL. "
-            + $"Toplam {N(totalHours)} saat, {Money(totalAmount)} TL. Ekranda T.C. ve IBAN maskelidir; tam hâli CSV ve Excel dosyasındadır, dışa aktarma işlem kaydına yazılır.";
+        table.Note = $"Tutar = gerçekleşen gün × günlük ücret ({Money(dailyWage)} TL, Ayarlar'dan). "
+            + $"Toplam {totalDays} gün, {N(totalHours)} saat, {Money(totalAmount)} TL. Ekranda T.C. ve IBAN maskelidir; tam hâli CSV ve Excel dosyasındadır, dışa aktarma işlem kaydına yazılır.";
         return table;
     }
 

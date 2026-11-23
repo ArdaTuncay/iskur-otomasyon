@@ -308,10 +308,6 @@ namespace IskurOtomasyon.Migrations
                     b.Property<DateOnly>("Date")
                         .HasColumnType("date");
 
-                    b.Property<decimal>("Days")
-                        .HasPrecision(3, 1)
-                        .HasColumnType("decimal(3,1)");
-
                     b.Property<int>("StudentId")
                         .HasColumnType("int");
 
@@ -423,9 +419,6 @@ namespace IskurOtomasyon.Migrations
                         .HasColumnType("bit");
 
                     b.Property<int>("MonthlyPlanId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Shift")
                         .HasColumnType("int");
 
                     b.Property<int>("UnitId")

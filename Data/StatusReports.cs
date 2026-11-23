@@ -15,7 +15,7 @@ public static class StatusReports
         foreach (var s in data.Students)
         {
             var st = standings[s.Id];
-            table.Rows.Add(new[] { s.User.FullName, s.Department.Name, st.Leave.Allowance.ToString(), N(st.Leave.Used), N(st.Leave.Remaining), $"{N(st.Absences)} / {st.AbsenceLimit}", st.Warning ?? "—" });
+            table.Rows.Add(new[] { s.User.FullName, s.Department.Name, st.Leave.Allowance.ToString(), st.Leave.Used.ToString(), st.Leave.Remaining.ToString(), $"{st.Absences} / {st.AbsenceLimit}", st.Warning ?? "—" });
         }
         table.Note = "Katılım dönemi başına; yıl ve ay filtresi bu raporu etkilemez.";
         return table;
@@ -61,7 +61,7 @@ public static class StatusReports
         {
             var leave = standings[s.Id].Leave;
             if (!leave.IsNear && !leave.IsExceeded) continue;
-            table.Rows.Add(new[] { s.User.FullName, s.Department.Name, leave.Allowance.ToString(), N(leave.Used), N(leave.Remaining), leave.IsExceeded ? "Hak aşıldı" : "Hakkı azaldı" });
+            table.Rows.Add(new[] { s.User.FullName, s.Department.Name, leave.Allowance.ToString(), leave.Used.ToString(), leave.Remaining.ToString(), leave.IsExceeded ? "Hak aşıldı" : "Hakkı azaldı" });
         }
         table.Note = $"Kalan hakkı {data.Rules.LeaveWarningDays} gün ya da daha az olanlar (Ayarlar).";
         return table;
@@ -82,12 +82,11 @@ public static class StatusReports
             if (st.Leave.IsExceeded) reasons.Add("izin hakkı aşıldı");
             if (atDean.Contains(s.Id)) reasons.Add("dekanlığa iletilen bildirim");
             if (reasons.Count == 0) continue;
-            table.Rows.Add(new[] { s.User.FullName, s.Department.Name, $"{N(st.Absences)} / {st.AbsenceLimit}", N(st.Leave.Remaining), atDean.Contains(s.Id) ? "Var" : "Yok", string.Join(", ", reasons) });
+            table.Rows.Add(new[] { s.User.FullName, s.Department.Name, $"{st.Absences} / {st.AbsenceLimit}", st.Leave.Remaining.ToString(), atDean.Contains(s.Id) ? "Var" : "Yok", string.Join(", ", reasons) });
         }
         table.Note = "Sistem yalnızca listeler; ilişik kesme kararı öğrencinin Katılım durumu sayfasından Fakülte Yönetimi'nce kaydedilir.";
         return table;
     }
 
     private static List<int> Ids(ReportData data) => data.Students.Select(s => s.Id).ToList();
-    private static string N(decimal value) => value.ToString("0.#");
 }

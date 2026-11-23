@@ -36,8 +36,8 @@ public class StaffPlanViewController : Controller
         var data = await new PlanMonthLoader(_db).LoadAsync(student, unit, year, month, DateOnly.FromDateTime(DateTime.Now));
         var rules = data.Rules;
         var status = ApprovalChip.For(plan.Status);   // Bekliyor / Onaylandı / Reddedildi
-        var days = plan.Days.Sum(d => PlanRules.Weight(d.Shift));
-        var hours = plan.Days.Sum(d => PlanRules.Hours(d.Shift, rules));
+        var days = plan.Days.Count;
+        var hours = days * PlanRules.Hours(rules);
         var model = new StaffPlanDetailViewModel
         {
             StudentId = student.Id,
@@ -45,7 +45,7 @@ public class StaffPlanViewController : Controller
             StudentNo = student.User.LoginNo,
             StatusText = status.Label,
             ChipClass = status.ChipClass,
-            Totals = $"{days:0.#} gün · {hours:0.#} saat",
+            Totals = $"{days} gün · {hours:0.#} saat",
             Pattern = PlanPattern.Text(plan.Days.ToList()),
             Sent = plan.CreatedAt.ToLocalTime().ToString("d MMMM yyyy HH:mm"),
             Updated = plan.UpdatedAt.ToLocalTime().ToString("d MMMM yyyy HH:mm"),
@@ -57,7 +57,7 @@ public class StaffPlanViewController : Controller
             Calendar = new StudentPlanViewModel
             {
                 Year = year, Month = month, MonthTitle = new DateOnly(year, month, 1).ToString("MMMM yyyy"), CanEdit = false,
-                WorkHours = rules.ShiftHoursText, MinDays = rules.MinDaysPerWeek, MaxDays = rules.MaxDaysPerWeek,
+                WorkHours = rules.WorkHoursText, MinDays = rules.MinDaysPerWeek, MaxDays = rules.MaxDaysPerWeek,
                 Days = data.Days, Status = plan.Status, StudentNote = plan.StudentNote
             }
         };

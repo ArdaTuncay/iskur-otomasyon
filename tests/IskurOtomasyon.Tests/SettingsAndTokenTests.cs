@@ -14,7 +14,7 @@ public class SettingsAndTokenTests
     {
         TermId = 1, TermStart = ActiveTerm.StartDate, TermEnd = ActiveTerm.EndDate, MinDays = 1, MaxDays = 3,
         WorkStart = new TimeOnly(9, 0), WorkEnd = new TimeOnly(16, 0), QrSeconds = 30, LateTolerance = 15,
-        HalfDaySplit = new TimeOnly(12, 30), PlanOpenDay = 15, PlanCloseDay = 25,
+        PlanOpenDay = 15, PlanCloseDay = 25,
         LeaveAllowance = 10, LeaveAllowanceShort = 6, LeaveLongMonths = 4, LeaveWarning = 2, AbsenceLimit = 5, AbsenceWarning = 4, DailyWage = 1375
     };
 
@@ -62,14 +62,6 @@ public class SettingsAndTokenTests
         var form = ValidForm();
         form.QrSeconds = 20;
         Assert.NotNull(SettingsRules.Validate(form, ActiveTerm, Today));
-    }
-
-    [Fact]
-    public void Half_day_split_must_be_inside_work_hours()
-    {
-        var form = ValidForm();
-        form.HalfDaySplit = new TimeOnly(16, 30);
-        Assert.Equal("Yarım gün ayrımı çalışma başlangıç ve bitiş saatinin arasında olmalı.", SettingsRules.Validate(form, ActiveTerm, Today));
     }
 
     [Fact]

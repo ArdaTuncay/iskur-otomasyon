@@ -98,12 +98,12 @@ public class StudentQrController : Controller
             var lessonsToday = await _db.Lessons
                 .Where(l => l.StudentId == student.Id && l.Term.IsActive && l.DayOfWeek == now.DayOfWeek)
                 .ToListAsync();
-            isLate = PlanRules.IsLate(scan.PlanDay!.Shift, time, scan.Rules!);   // vardiya başlangıcı + tolerans
+            isLate = PlanRules.IsLate(time, scan.Rules!);   // çalışma başlangıcı + tolerans
             hasLessonConflict = scan.Rules!.IsDuringLesson(lessonsToday, time);
 
             _db.Attendances.Add(new Attendance
             {
-                PlanDayId = scan.PlanDay.Id,
+                PlanDayId = scan.PlanDay!.Id,
                 CheckInAt = DateTime.UtcNow,
                 IsLate = isLate,
                 HasLessonConflict = hasLessonConflict
@@ -111,9 +111,9 @@ public class StudentQrController : Controller
         }
         else
         {
-            // Çıkışta vardiyanın saati yazılır (tam gün 7, yarım gün 3,5): ayarlar sonradan değişse de kayıt bozulmaz
+            // Çıkışta günün saati yazılır (09:00–16:00 = 7): ayarlar sonradan değişse de kayıt bozulmaz
             scan.Attendance!.CheckOutAt = DateTime.UtcNow;
-            scan.Attendance.Hours = PlanRules.Hours(scan.PlanDay!.Shift, scan.Rules!);
+            scan.Attendance.Hours = PlanRules.Hours(scan.Rules!);
         }
 
         try

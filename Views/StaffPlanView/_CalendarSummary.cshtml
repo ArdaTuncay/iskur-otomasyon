@@ -1,15 +1,14 @@
 @model StudentPlanViewModel
 @{
     var leading = Model.Days.Count > 0 ? ((int)Model.Days[0].Date.DayOfWeek + 6) % 7 : 0;   // ilk iş gününden önceki boş hücreler
-    string Short(WorkShift s) => s == WorkShift.Full ? "Tam" : s == WorkShift.Morning ? "ÖÖ" : "ÖS";
 }
-@* Çalışma tablosu için sade, salt okunur takvim (31 Ekim, kullanıcı isteği): yalnız çalışma günleri yeşil ve vardiyası yazılı
-   (Tam / ÖÖ / ÖS), diğer bütün günler gri. Durum yazıları (Geçti, Uygun) ve hafta toplamı yok. Tarih, vardiya ve varsa tatil
-   adı hücrenin üzerine gelince yazar. Öğrencinin plan girdiği takvim (_PlanCalendar) ayrıdır. İzinli gün (19 Kasım) açık
-   renkli, kesik çerçeveli ve "İzin" yazar. *@
+@* Çalışma tablosu için sade, salt okunur takvim (31 Ekim, kullanıcı isteği): yalnız çalışma günleri yeşil ve "Çalışma"
+   yazılı, diğer bütün günler gri. Durum yazıları (Geçti, Uygun) ve hafta toplamı yok. Tarih ve varsa tatil adı hücrenin
+   üzerine gelince yazar. Öğrencinin plan girdiği takvim (_PlanCalendar) ayrıdır. İzinli gün (19 Kasım) açık renkli, kesik
+   çerçeveli ve "İzin" yazar. Her gün tam gündür (yarım gün 23 Kasım'da kalktı). *@
 <div class="plan-summary">
     <div class="plan-legend" aria-label="Renklerin anlamı">
-        <span><i class="plan-legend__dot plan-summary__dot"></i>Çalışma günü: Tam = tam gün, ÖÖ = öğleden önce, ÖS = öğleden sonra</span>
+        <span><i class="plan-legend__dot plan-summary__dot"></i>Çalışma günü (tam gün)</span>
         <span><i class="plan-legend__dot plan-cell--gray"></i>Çalışılmayan gün</span>
         @if (Model.Days.Any(d => d.IsLeave))
         {
@@ -28,14 +27,14 @@
         @foreach (var day in Model.Days)
         {
             var title = day.Date.ToString("d MMMM dddd")
-                + (day.Shift != null ? " · " + IskurOtomasyon.Rules.PlanRules.ShiftName(day.Shift.Value) : "")
+                + (day.IsChosen ? " · çalışma günü" : "")
                 + (day.HolidayName != null ? " · " + day.HolidayName : "")
                 + (day.IsLeave ? " · izinli" : "");
-            <div class="plan-summary__day @(day.Shift != null ? "is-work" : "") @(day.IsLeave ? "is-leave" : "")" title="@title">
+            <div class="plan-summary__day @(day.IsChosen ? "is-work" : "") @(day.IsLeave ? "is-leave" : "")" title="@title">
                 <span class="plan-summary__num">@day.Date.Day</span>
-                @if (day.Shift != null)
+                @if (day.IsChosen)
                 {
-                    <span class="plan-summary__shift">@(day.IsLeave ? "İzin" : Short(day.Shift.Value))</span>
+                    <span class="plan-summary__shift">@(day.IsLeave ? "İzin" : "Çalışma")</span>
                 }
             </div>
         }

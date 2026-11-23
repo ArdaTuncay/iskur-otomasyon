@@ -31,7 +31,7 @@ public class AbsenceRulesTests
             new List<DateOnly> { onLeave },
             Today);
 
-        Assert.Equal(1m, count);   // sadece -5. gün; bugün henüz devamsızlık sayılmaz
+        Assert.Equal(1, count);   // sadece -5. gün; bugün henüz devamsızlık sayılmaz
     }
 
     [Fact]
@@ -40,15 +40,7 @@ public class AbsenceRulesTests
         // Plan 10 Ekim'de onaylandı: 8 Ekim sayılmaz, 12 Ekim sayılır
         var decided = new DateTime(2026, 10, 10, 9, 0, 0, DateTimeKind.Utc);
         var days = new List<PlanDay> { Approved(new DateOnly(2026, 10, 8), decided), Approved(new DateOnly(2026, 10, 12), decided) };
-        Assert.Equal(1m, AbsenceRules.CountAbsences(days, new(), new(), Today));
-    }
-
-    [Fact]
-    public void Half_day_absence_counts_as_half()
-    {
-        var day = Approved(Today.AddDays(-1));
-        day.Shift = WorkShift.Afternoon;
-        Assert.Equal(0.5m, AbsenceRules.CountAbsences(new() { day }, new(), new(), Today));
+        Assert.Equal(1, AbsenceRules.CountAbsences(days, new(), new(), Today));
     }
 
     [Theory]

@@ -6,11 +6,11 @@
         <span class="selection-progress__count">@Model.Title</span>
         <span class="chip @(Model.IsLeave ? "chip--muted" : "chip--success")">@(Model.IsLeave ? "İzinli" : "Çalışma günü")</span>
     </div>
-    <span class="selection-progress__hint">@Model.ShiftText</span>
-    <span class="selection-progress__hint">İzin hakkı: kalan @Model.Leave.Remaining.ToString("0.#") / @Model.Leave.Allowance gün</span>
+    <span class="selection-progress__hint">@Model.HoursText</span>
+    <span class="selection-progress__hint">İzin hakkı: kalan @Model.Leave.Remaining / @Model.Leave.Allowance gün</span>
     @if (!Model.IsLeave && Model.Blocked == null)
     {
-        <span class="selection-progress__hint">Bu günden @Model.Days.ToString("0.#") gün düşer. İzin onay beklemez.</span>
+        <span class="selection-progress__hint">İzin hakkınızdan 1 gün düşer. İzin onay beklemez.</span>
     }
     @if (Model.Blocked != null)
     {

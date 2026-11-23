@@ -4,7 +4,7 @@ using IskurOtomasyon.Rules;
 namespace IskurOtomasyon.Data;
 
 // 104–120 numaralı örnek öğrencilerin planları ve girişleri (SampleStudentsSeeder çağırır; tarihler kurulum gününe göre).
-// Her öğrenci haftada iki gün çalışır: dört gün düzeninden biri sırayla, her üçüncü öğrencinin ikinci günü öğleden sonra.
+// Her öğrenci haftada iki tam gün çalışır: dört gün düzeninden biri sırayla.
 // Geçen ayın (dönemin içinde kalan günleri) ve bu ayın planı onaylı, bugünden önceki günler giriş-çıkışlı. Sunumda gösterilecek
 // durumlar aşağıdaki listelerde: plan girmeyen, gelecek ayın bekleyen ve reddedilen planı, devamsız ve geç gelen öğrenci.
 public static class SampleWorkPlans
@@ -32,35 +32,32 @@ public static class SampleWorkPlans
             var no = student.User.LoginNo;
             var unit = db.UnitAssignments.Local.First(a => a.Student == student).Unit;
             var pattern = Patterns[i % Patterns.Length];
-            var secondShift = i % 3 == 1 ? WorkShift.Afternoon : WorkShift.Full;   // 105, 108, 111...; devamsız 116 tam gün
 
             var approved = new List<PlanDay>();   // geçen ayın ve bu ayın onaylı günleri (girişler bunlara yazılır)
             approved.AddRange(AddPlan(db, student, thisMonth.AddMonths(-1), ApprovalStatus.Approved,
-                PatternDays(thisMonth.AddMonths(-1), pattern, secondShift, unit, term, holidays), staff));
+                PatternDays(thisMonth.AddMonths(-1), pattern, unit, term, holidays), staff));
             if (!NoPlanThisMonth.Contains(no))
             {
                 approved.AddRange(AddPlan(db, student, thisMonth, ApprovalStatus.Approved,
-                    PatternDays(thisMonth, pattern, secondShift, unit, term, holidays), staff));
+                    PatternDays(thisMonth, pattern, unit, term, holidays), staff));
             }
             if (NextMonthPending.Contains(no) || no == NextMonthRejected)
             {
                 var status = no == NextMonthRejected ? ApprovalStatus.Rejected : ApprovalStatus.Pending;
-                AddPlan(db, student, thisMonth.AddMonths(1), status, PatternDays(thisMonth.AddMonths(1), pattern, secondShift, unit, term, holidays), staff);
+                AddPlan(db, student, thisMonth.AddMonths(1), status, PatternDays(thisMonth.AddMonths(1), pattern, unit, term, holidays), staff);
             }
             AddAttendance(approved.Where(d => d.WorkDate < today).ToList(), no, rules);
         }
     }
 
     // Ayın düzene uyan iş günleri; dönem dışı ve tatil günleri atlanır (tatil planda seçilemez)
-    private static List<PlanDay> PatternDays(DateOnly month, (DayOfWeek First, DayOfWeek Second) pattern, WorkShift secondShift,
-        Unit unit, Term term, List<Holiday> holidays)
+    private static List<PlanDay> PatternDays(DateOnly month, (DayOfWeek First, DayOfWeek Second) pattern, Unit unit, Term term, List<Holiday> holidays)
     {
         var days = new List<PlanDay>();
         foreach (var date in PlanRules.WorkDaysOfMonth(month.Year, month.Month))
         {
             if (date < term.StartDate || date > term.EndDate || WorkDayRules.FindHoliday(date, holidays) != null) continue;
-            if (date.DayOfWeek == pattern.First) days.Add(new PlanDay { WorkDate = date, Shift = WorkShift.Full, Unit = unit });
-            if (date.DayOfWeek == pattern.Second) days.Add(new PlanDay { WorkDate = date, Shift = secondShift, Unit = unit });
+            if (date.DayOfWeek == pattern.First || date.DayOfWeek == pattern.Second) days.Add(new PlanDay { WorkDate = date, Unit = unit });
         }
         return days;
     }
@@ -91,29 +88,23 @@ public static class SampleWorkPlans
         return days;
     }
 
-    // Bugünden önceki onaylı günlere giriş (vardiya başlangıcından 5 dk önce) ve çıkış (bitişten 2 dk sonra). Devamsız öğrencinin
-    // en son günleri toplam 4 gün olana kadar (yarım gün 0,5) boş kalır: devamsızlık uyarısı (eşik 4) görünsün. Devamsızlık
+    // Bugünden önceki onaylı günlere giriş (başlangıçtan 5 dk önce) ve çıkış (bitişten 2 dk sonra). Devamsız öğrencinin
+    // en son 4 günü boş kalır: devamsızlık uyarısı (eşik 4) görünsün. Devamsızlık
     // tabloda tutulmaz, hesaplanır. Geç gelenin son gününde giriş 25 dk geç (tolerans 15 dk).
     private static void AddAttendance(List<PlanDay> pastDays, string no, WorkDayRules rules)
     {
         var newestFirst = pastDays.OrderByDescending(d => d.WorkDate).ToList();
-        var missed = 0m;
         for (var k = 0; k < newestFirst.Count; k++)
         {
             var day = newestFirst[k];
-            if (no == Absentee && missed < 4)
-            {
-                missed += PlanRules.Weight(day.Shift);
-                continue;
-            }
-            var (start, end) = PlanRules.Times(day.Shift, rules);
-            var checkIn = LateComers.Contains(no) && k == 0 ? start.AddMinutes(25) : start.AddMinutes(-5);
+            if (no == Absentee && k < 4) continue;
+            var checkIn = LateComers.Contains(no) && k == 0 ? rules.WorkStart.AddMinutes(25) : rules.WorkStart.AddMinutes(-5);
             day.Attendance = new Attendance
             {
                 CheckInAt = Utc(day.WorkDate, checkIn),
-                CheckOutAt = Utc(day.WorkDate, end.AddMinutes(2)),
-                Hours = PlanRules.Hours(day.Shift, rules),
-                IsLate = PlanRules.IsLate(day.Shift, checkIn, rules)
+                CheckOutAt = Utc(day.WorkDate, rules.WorkEnd.AddMinutes(2)),
+                Hours = PlanRules.Hours(rules),
+                IsLate = PlanRules.IsLate(checkIn, rules)
             };
         }
     }

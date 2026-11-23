@@ -43,13 +43,11 @@ public static class LeaveData
 
         var activeLeaves = await Active(db).Where(l => l.StudentId == studentId).ToListAsync();
         var leave = activeLeaves.FirstOrDefault(l => l.Date == date);
-        var (start, end) = PlanRules.Times(planDay.Shift, rules);
         var card = new LeaveDayCard
         {
             Date = date,
             Title = date.ToString("d MMMM dddd"),
-            ShiftText = $"{PlanRules.ShiftName(planDay.Shift)} · {start:HH:mm}–{end:HH:mm}",
-            Days = PlanRules.Weight(planDay.Shift),
+            HoursText = $"Tam gün · {rules.WorkStart:HH:mm}–{rules.WorkEnd:HH:mm}",
             IsLeave = leave != null,
             Leave = await SummaryAsync(db, studentId, rules)
         };
@@ -74,7 +72,6 @@ public static class LeaveData
             var row = new LeaveRow
             {
                 DateText = leave.Date.ToString("d MMMM yyyy dddd"),
-                Days = $"{leave.Days:0.#} gün",
                 TakenText = $"Alındı {leave.CreatedAt.ToLocalTime():d MMM yyyy}",
                 StatusLabel = "İzinli",
                 ChipClass = "chip--success"

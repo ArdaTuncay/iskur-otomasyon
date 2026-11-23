@@ -43,7 +43,6 @@ public class StudentController : Controller
             .Where(d => d.MonthlyPlan.StudentId == student.Id && d.WorkDate >= monday && d.WorkDate <= monday.AddDays(6))
             .ToListAsync();
         var todayDay = weekDays.FirstOrDefault(d => d.WorkDate == today && d.MonthlyPlan.Status == ApprovalStatus.Approved);
-        var (start, end) = PlanRules.Times(todayDay?.Shift ?? WorkShift.Full, rules);
 
         var model = new StudentHomeViewModel
         {
@@ -55,9 +54,9 @@ public class StudentController : Controller
             Today = today,
             IsWorkDayToday = todayDay != null,
             TodayStatus = GetCheckStatus(todayDay?.Attendance),
-            WorkHours = $"{start:HH:mm} – {end:HH:mm}",
+            WorkHours = $"{rules.WorkStart:HH:mm} – {rules.WorkEnd:HH:mm}",
             WeekDays = GetWeekDays(monday, weekDays, lessons, rules),
-            SelectedDays = weekDays.Sum(d => PlanRules.Weight(d.Shift)),
+            SelectedDays = weekDays.Count,
             MaxDays = rules.MaxDaysPerWeek,
             WorkedHoursThisMonth = await AttendanceHistory.GetWorkedHoursThisMonthAsync(_db, student.Id),
             RecentActivities = await AttendanceHistory.GetRecentActivitiesAsync(_db, student.Id)
@@ -90,7 +89,7 @@ public class StudentController : Controller
             else if (planDay != null) status = WeekDayStatus.Pending;
             else if (rules.HasLessonConflict(lessonsOfTheDay)) status = WeekDayStatus.Busy;
 
-            days.Add(new WeekDayItem { Date = date, Status = status, IsHalfDay = planDay != null && planDay.Shift != WorkShift.Full });
+            days.Add(new WeekDayItem { Date = date, Status = status });
         }
         return days;
     }

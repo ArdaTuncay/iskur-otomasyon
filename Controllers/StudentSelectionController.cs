@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace IskurOtomasyon.Controllers;
 
 // Öğrencinin aylık çalışma planı (Günlerim, /Student/Selection). Takvimde ayın iş günleri renkli görünür; öğrenci her gün
-// için tam gün ya da yarım gün seçer ve planı onaya gönderir. Kurallar sunucuda yeniden kontrol edilir (PlanRules).
+// için çalışacağı günleri işaretler (her gün tam gün) ve planı onaya gönderir. Kurallar sunucuda yeniden kontrol edilir (PlanRules).
 // Düzenleme: sonraki ayın planı plan girme döneminde (Ayarlar, varsayılan her ayın 15–25'i); bu ayın planı yalnız hiç planı
 // olmayan öğrenci için (ay ortasında katılan), kalan günlere. Reddedilen plan her zaman düzeltilip yeniden gönderilir.
 [Authorize(Roles = "Student")]
@@ -51,7 +51,7 @@ public class StudentSelectionController : Controller
             IsNextMonth = isNext,
             CanEdit = PlanRules.CanEdit(data.Plan?.Status, isNext, today, rules),
             WindowText = $"Gelecek ayın planı her ayın {rules.PlanOpenDay}. ile {rules.PlanCloseDay}. günleri arasında girilir ve düzeltilir. Reddedilen plan her zaman düzeltilip yeniden gönderilebilir.",
-            WorkHours = rules.ShiftHoursText,
+            WorkHours = rules.WorkHoursText,
             MinDays = rules.MinDaysPerWeek,
             MaxDays = rules.MaxDaysPerWeek,
             Days = data.Days,
@@ -73,10 +73,10 @@ public class StudentSelectionController : Controller
         return View(model);
     }
 
-    // Planı Onaya Gönder. days: "yyyy-MM-dd" -> "Full" / "Morning" / "Afternoon" (boşsa o gün plana girmez)
+    // Planı Onaya Gönder. days: işaretlenen tarihler (işaretlenmeyen gün plana girmez)
     [HttpPost("")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Submit(int year, int month, Dictionary<string, string>? days, string? note)
+    public async Task<IActionResult> Submit(int year, int month, List<DateOnly>? days, string? note)
     {
         var student = await GetStudentAsync();
         if (student == null) return Forbid();
@@ -97,10 +97,10 @@ public class StudentSelectionController : Controller
         var data = await new PlanMonthLoader(_db).LoadAsync(student, unit, year, month, today);
         var error = PlanRules.CanEdit(data.Plan?.Status, isNext, today, data.Rules) ? null : "Bu ayın planı şu an değiştirilemez.";
         PlanRules.ApplyChoices(data.Days, days);
-        error ??= PlanRules.Validate(data.Days, note, data.OtherMonthWeights, data.Rules);
+        error ??= PlanRules.Validate(data.Days, note, data.OtherMonthDays, data.Rules);
         if (error == null)   // İŞKUR boyunca en fazla 140 gün (19 Kasım): bu ayın eski planı yerine formdaki günler sayılır
         {
-            var chosen = data.Days.Where(d => d.Shift != null).Sum(d => PlanRules.Weight(d.Shift!.Value));
+            var chosen = data.Days.Count(d => d.IsChosen);
             error = ProgramDayRules.Check(await ProgramDays.CountAsync(_db, student.Id, today, data.Plan?.Id), chosen);
         }
         if (error == null && data.Plan != null && await _db.Attendances.AnyAsync(a => a.PlanDay.MonthlyPlanId == data.Plan.Id))
@@ -114,8 +114,8 @@ public class StudentSelectionController : Controller
         }
 
         var plan = PlanWriter.Save(_db, student, data, year, month, note);
-        var weight = data.Days.Where(d => d.Shift != null).Sum(d => PlanRules.Weight(d.Shift!.Value));
-        Audit.Add(_db, student.UserId, "Plan gönderildi", $"{student.User.FullName} {plan.Month:00}/{plan.Year} planını onaya gönderdi ({weight:0.#} gün)", student);
+        var count = data.Days.Count(d => d.IsChosen);
+        Audit.Add(_db, student.UserId, "Plan gönderildi", $"{student.User.FullName} {plan.Month:00}/{plan.Year} planını onaya gönderdi ({count} gün)", student);
         await _db.SaveChangesAsync();
         await transaction.CommitAsync();
 

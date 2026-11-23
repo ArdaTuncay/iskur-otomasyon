@@ -14,7 +14,6 @@ public class ReportFilter
 
     // Gereksinim §10'un diğer filtreleri (31 Ekim; ReportExtraFilters uygular)
     public int? Weekday { get; set; }              // çalışma günü: 1 Pazartesi … 5 Cuma (DayOfWeek sayısı)
-    public WorkShift? Shift { get; set; }          // çalışma saati: tam gün, öğleden önce, öğleden sonra
     public int? Attendance { get; set; }           // devam: 1 devamsızlığı olan, 2 devamsızlığı olmayan, 3 geç girişi olan
     public int? Leave { get; set; }                // izin: 1 aralıkta izinli günü olan, 2 olmayan
     public int? Warning { get; set; }              // sınırlar: 1 izin hakkına yaklaşan/aşan, 2 devamsızlık sınırına yaklaşan/aşan

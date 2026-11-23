@@ -26,9 +26,8 @@ public class PastRecordsTests
     }
 
     [Fact]
-    public void Shift_hours_text_uses_settings()
+    public void Work_hours_text_uses_settings()
     {
-        Assert.Equal("Tam gün 09:00–16:00 · öğleden önce 09:00–12:30 · öğleden sonra 12:30–16:00",
-            WorkDayRulesTests.DefaultRules().ShiftHoursText);
+        Assert.Equal("Çalışma saati 09:00–16:00 (tam gün)", WorkDayRulesTests.DefaultRules().WorkHoursText);
     }
 }

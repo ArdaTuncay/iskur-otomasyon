@@ -36,7 +36,7 @@ public class AppDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        // Her plan gününe en fazla bir devam kaydı: aynı öğrenci aynı aralıkta (gün ya da yarım gün) ikinci kez giriş
+        // Her plan gününe en fazla bir devam kaydı: aynı öğrenci aynı gün ikinci kez giriş
         // yapamaz. İlişki aşağıdaki "zincirleme silme kapalı" döngüsünden önce tanımlanır ki o kural buna da uygulansın.
         modelBuilder.Entity<Attendance>()
             .HasOne(a => a.PlanDay)

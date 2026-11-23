@@ -6,7 +6,7 @@ namespace IskurOtomasyon.Data;
 
 // İlk kurulum verisi: ayarlar, bölümler, birimler, aktif dönem ve resmî tatilleri, ilk personel hesabı. Uygulama her açılışta çağırır,
 // ama sadece eksik olanı ekler (eksik ayar anahtarları, bölüm yoksa temel veri, personel yoksa ilk personel), yani veri
-// çiftlenmez. Yeni sürümde gelen ayar anahtarları da (örn. yarım gün saati) mevcut veritabanlarına böylece eklenir.
+// çiftlenmez. Yeni sürümde gelen ayar anahtarları da (örn. kısa dönem izin hakkı) mevcut veritabanlarına böylece eklenir.
 // Personelin numarası, adı ve şifresi koddan değil yapılandırmadan gelir (appsettings.{Ortam}.json > "Setup").
 public static class SetupSeeder
 {
@@ -39,13 +39,13 @@ public static class SetupSeeder
     // QR yenileme 30 sn (gereksinim dokümanı §6; Ayarlar'dan 15/30/60). Plan girme günleri: sonraki ayın planı
     // her ayın 15'i ile 25'i arasında girilir ve düzeltilir (Ayarlar'dan değişir). İzin hakkı 10 gün, 4 aydan kısa katılım döneminde 6 gün (19 Kasım; 2 gün kala uyarı),
     // devamsızlık sınırı 5 gün (4. günde uyarı); ikisi de katılım dönemi başına (kullanıcı kararı, 20 Ekim).
-    // Günlük ücret 1375 TL: 7 saatlik tam gün; yarım gün 687,50 TL (ödeme listesi, kullanıcı kararı 4 Kasım).
+    // Günlük ücret 1375 TL: 7 saatlik tam gün (ödeme listesi, kullanıcı kararı 4 Kasım; yarım gün 23 Kasım'da kalktı).
     private static void AddMissingSettings(AppDbContext db)
     {
         var settings = new (string Key, string Value)[]
         {
             (SettingKeys.MinDaysPerWeek, "1"), (SettingKeys.MaxDaysPerWeek, "3"),
-            (SettingKeys.WorkStart, "09:00"), (SettingKeys.WorkEnd, "16:00"), (SettingKeys.HalfDaySplit, "12:30"),
+            (SettingKeys.WorkStart, "09:00"), (SettingKeys.WorkEnd, "16:00"),
             (SettingKeys.PlanOpenDay, "15"), (SettingKeys.PlanCloseDay, "25"),
             (SettingKeys.QrRefreshSeconds, "30"), (SettingKeys.LateToleranceMinutes, "15"),
             (SettingKeys.LeaveAllowanceDays, "10"), (SettingKeys.LeaveAllowanceShortDays, "6"), (SettingKeys.LeaveLongPeriodMonths, "4"),

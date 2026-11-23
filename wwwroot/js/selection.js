@@ -1,30 +1,26 @@
-// Çalışma Planı: bir günün vardiyası değişince toplam gün sayısını (yarım gün 0,5) ve seçili hücreyi anında günceller;
-// seçilen vardiya dersle çakışıyorsa açıklama alanını zorunlu yapar. Sadece ekranı hızlandırır, asıl kontrol sunucudadır.
+// Çalışma Planı: bir gün işaretlenince toplam gün sayısını ve seçili hücreyi anında günceller; işaretlenen gün dersle
+// çakışıyorsa açıklama alanını zorunlu yapar. Sadece ekranı hızlandırır, asıl kontrol sunucudadır.
 (function () {
     var form = document.getElementById('planForm');
     if (!form) return;
-    var selects = form.querySelectorAll('select[name^="days["]');
+    var boxes = form.querySelectorAll('input[name="days"]');
     var total = document.getElementById('planTotal');
     var note = document.getElementById('note');
-    var conflictOf = { Full: 'full', Morning: 'morning', Afternoon: 'afternoon' };
     // Değiştirilemeyen seçili günler (ör. personel düzenlemesinde geçmiş günler) toplama sabit olarak eklenir
-    var fixedSum = 0;
-    form.querySelectorAll('.plan-cell__shift[data-weight]').forEach(function (shift) { fixedSum += parseFloat(shift.dataset.weight); });
+    var fixedCount = form.querySelectorAll('.plan-cell__shift').length;
 
     function update() {
-        var sum = fixedSum;
+        var count = fixedCount;
         var needsNote = false;
-        selects.forEach(function (select) {
-            var value = select.value;
-            select.closest('.plan-cell').classList.toggle('is-chosen', value !== '');
-            if (value === 'Full') sum += 1;
-            else if (value !== '') sum += 0.5;
-            if (value !== '' && (select.dataset.conflict || '').indexOf(conflictOf[value]) !== -1) needsNote = true;
+        boxes.forEach(function (box) {
+            box.closest('.plan-cell').classList.toggle('is-chosen', box.checked);
+            if (box.checked) count += 1;
+            if (box.checked && box.dataset.conflict === 'true') needsNote = true;
         });
-        total.textContent = sum.toString().replace('.', ',');
+        total.textContent = count;
         if (note) note.required = needsNote;
     }
 
-    selects.forEach(function (select) { select.addEventListener('change', update); });
+    boxes.forEach(function (box) { box.addEventListener('change', update); });
     update();
 })();

@@ -41,7 +41,6 @@ public class AttendanceDayRow
 {
     public int PlanDayId { get; set; }
     public string DateText { get; set; } = "";          // "20 Ekim Salı"
-    public string Shift { get; set; } = "";             // "Tam gün" / "Öğleden önce" / "Öğleden sonra"
     public string CheckIn { get; set; } = "—";
     public string CheckOut { get; set; } = "—";
     public string Status { get; set; } = "";            // Tamamladı, Çıkış yok, Gelmedi, İzinli, Tatil, Bekleniyor

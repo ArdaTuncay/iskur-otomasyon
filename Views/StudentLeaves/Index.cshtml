@@ -4,7 +4,7 @@
     ViewData["Title"] = "İzinlerim";
     var leave = Model.Leave;
     var remainingChip = leave.IsExceeded ? "chip--error" : leave.IsNear ? "chip--warning" : "chip--success";
-    var remainingText = leave.Remaining.ToString("0.#") + " gün" + (leave.IsExceeded ? " · hak aşıldı" : leave.IsNear ? " · hakkınız azaldı" : "");
+    var remainingText = leave.Remaining + " gün" + (leave.IsExceeded ? " · hak aşıldı" : leave.IsNear ? " · hakkınız azaldı" : "");
 }
 
 @* 19 Kasım toplantısı: İzin / Mazeret talep formu kalktı. İzin, Çalışma Planı'nda onaylı bir güne dokunup alınır ve onay
@@ -16,7 +16,7 @@
 
 <section class="card profile-list">
     <div class="profile-row"><span class="profile-row__label">İzin hakkı</span><span class="profile-row__value">@leave.Allowance gün</span></div>
-    <div class="profile-row"><span class="profile-row__label">Kullanılan</span><span class="profile-row__value">@leave.Used.ToString("0.#") gün</span></div>
+    <div class="profile-row"><span class="profile-row__label">Kullanılan</span><span class="profile-row__value">@leave.Used gün</span></div>
     <div class="profile-row"><span class="profile-row__label">Kalan</span><span class="chip chip--compact @remainingChip">@remainingText</span></div>
 </section>
 
@@ -33,7 +33,7 @@
         <div class="request-row">
             <div class="request-row__text">
                 <span class="request-row__type">@row.DateText</span>
-                <span class="request-row__date">@row.Days · @row.TakenText</span>
+                <span class="request-row__date">@row.TakenText</span>
             </div>
             <span class="chip @row.ChipClass">@row.StatusLabel</span>
         </div>

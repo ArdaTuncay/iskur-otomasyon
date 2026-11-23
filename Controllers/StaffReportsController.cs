@@ -55,7 +55,7 @@ public class StaffReportsController : Controller
     {
         var model = await new ReportLoader(_db).LoadAsync(term);
         var columns = new[] { "Öğrenci", "Çalışılan gün", "Toplam saat", "Geç giriş", "Devamsızlık" };
-        var rows = model.Rows.Select(r => new[] { r.Name, r.WorkedDays.ToString(), r.Hours.ToString("0.#"), r.LateCount.ToString(), r.Absences.ToString("0.#") }).ToList();
+        var rows = model.Rows.Select(r => new[] { r.Name, r.WorkedDays.ToString(), r.Hours.ToString("0.#"), r.LateCount.ToString(), r.Absences.ToString() }).ToList();
         return (columns, rows);
     }
 

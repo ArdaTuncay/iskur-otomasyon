@@ -3,7 +3,7 @@ using IskurOtomasyon.Models;
 namespace IskurOtomasyon.Rules;
 
 // İzin kuralları (19 Kasım toplantısı). İzin tek türdür, onaylı plandaki bir çalışma günü için alınır; gerekçe ve onay yoktur,
-// hemen haktan düşer (tam gün 1, yarım gün 0,5). Bugün ve sonraki günler için alınır, gün gelmeden geri alınabilir
+// hemen haktan 1 gün düşer. Bugün ve sonraki günler için alınır, gün gelmeden geri alınabilir
 // (kullanıcı kararları, 23 Kasım). Hak katılım dönemi başınadır; geri alınan izin haktan düşmez. Sigorta için ayda en az
 // 1 gün çalışılır: ayın izinsiz kalan son çalışma günü için izin alınamaz (sınav döneminde de).
 public static class LeaveRules
@@ -18,8 +18,7 @@ public static class LeaveRules
         if (activeLeaves.Any(l => l.Date == date)) return "Bu gün için zaten izin aldınız.";
         if (WorkDayRules.FindHoliday(date, holidays) != null) return "Bu gün tatil; izin almanıza gerek yok.";
         if (planDay.Attendance != null) return "Giriş yaptığınız gün için izin alınamaz.";
-        var weight = PlanRules.Weight(planDay.Shift);
-        if (summary.Remaining < weight) return $"İzin hakkınız yetmiyor: kalan {summary.Remaining:0.#} gün, bu gün {weight:0.#} gün.";
+        if (summary.Remaining < 1) return "İzin hakkınız kalmadı.";
         if (WorkingDaysLeft(monthDays, holidays, activeLeaves, date, today) == 0) return "Ayın son çalışma gününe izin alınamaz: sigorta için her ay en az 1 gün çalışılır.";
         return null;
     }
@@ -67,7 +66,7 @@ public static class LeaveRules
     public static LeaveSummary Summarize(List<Leave> periodLeaves, int allowance, WorkDayRules rules)
     {
         var summary = new LeaveSummary { Allowance = allowance };
-        summary.Used = periodLeaves.Where(l => l.CancelledAt == null).Sum(l => l.Days);
+        summary.Used = periodLeaves.Count(l => l.CancelledAt == null);
         summary.Remaining = summary.Allowance - summary.Used;
         summary.IsExceeded = summary.Remaining < 0;
         summary.IsNear = !summary.IsExceeded && summary.Remaining <= rules.LeaveWarningDays;
@@ -79,8 +78,8 @@ public static class LeaveRules
 public class LeaveSummary
 {
     public int Allowance { get; set; }
-    public decimal Used { get; set; }          // geri alınmamış izinler
-    public decimal Remaining { get; set; }
+    public int Used { get; set; }              // geri alınmamış izinler (her biri 1 gün)
+    public int Remaining { get; set; }
     public bool IsNear { get; set; }           // kalan hak uyarı eşiğinde ya da altında
     public bool IsExceeded { get; set; }       // hak aşıldı (ör. hak sonradan azaldıysa)
 }

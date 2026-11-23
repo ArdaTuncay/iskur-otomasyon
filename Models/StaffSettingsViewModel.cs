@@ -29,7 +29,6 @@ public class SettingsForm
     public TimeOnly? WorkEnd { get; set; }
     public int QrSeconds { get; set; }
     public int LateTolerance { get; set; }
-    public TimeOnly? HalfDaySplit { get; set; }     // öğleden önce / öğleden sonra ayrımı (12:30)
     public int PlanOpenDay { get; set; }            // sonraki ayın planı ayın bu gününden...
     public int PlanCloseDay { get; set; }           // ...bu gününe kadar girilir
 

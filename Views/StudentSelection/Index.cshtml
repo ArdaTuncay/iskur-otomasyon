@@ -34,7 +34,7 @@
         @* 19 Kasım: İŞKUR boyunca en fazla 140 iş günü; gerçekleşen ve planlı günler (önceki yıllar dahil) sayılır *@
         <span class="selection-progress__hint">İŞKUR boyunca çalışma günü: @Model.ProgramDaysLeft (gerçekleşen ve planlı günler sayılır)</span>
     }
-    <span class="selection-progress__hint">Haftada en az @Model.MinDays, en fazla @Model.MaxDays gün; yarım gün 0,5 sayılır. Sınav haftalarında en az gün aranmaz.</span>
+    <span class="selection-progress__hint">Haftada en az @Model.MinDays, en fazla @Model.MaxDays gün; her gün tam gündür. Sınav haftalarında en az gün aranmaz.</span>
     @if (Model.IsPastMonth)
     {
         <a asp-controller="StudentAttendance" asp-action="Index" asp-route-month="@(new DateOnly(Model.Year, Model.Month, 1).ToString("yyyy-MM"))" class="selection-link">Bu ayın devam kayıtları</a>

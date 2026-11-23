@@ -74,8 +74,8 @@ public class StaffAttendanceController : Controller
         // Saatler yerel girilir, UTC saklanır (QR kayıtları gibi). Saat ve geç giriş QR'daki kuralla yeniden hesaplanır.
         attendance.CheckInAt = ToUtc(planDay.WorkDate, form.CheckIn!.Value);
         attendance.CheckOutAt = form.CheckOut == null ? null : ToUtc(planDay.WorkDate, form.CheckOut.Value);
-        attendance.Hours = form.CheckOut == null ? null : PlanRules.Hours(planDay.Shift, rules);
-        attendance.IsLate = PlanRules.IsLate(planDay.Shift, form.CheckIn.Value, rules);
+        attendance.Hours = form.CheckOut == null ? null : PlanRules.Hours(rules);
+        attendance.IsLate = PlanRules.IsLate(form.CheckIn.Value, rules);
         correction.Attendance = attendance;
         correction.NewCheckInAt = attendance.CheckInAt;
         correction.NewCheckOutAt = attendance.CheckOutAt;
@@ -110,7 +110,7 @@ public class StaffAttendanceController : Controller
         form.Months = await AttendanceDays.MonthsAsync(_db, student.Id);
         form.Month = AttendanceDays.ParseMonth(month, form.Months);
         form.Days = await AttendanceDays.LoadAsync(_db, student.Id, form.Month);
-        if (selected != null) form.SelectedDay = $"{selected.WorkDate:d MMMM dddd} · {PlanRules.ShiftName(selected.Shift)}";
+        if (selected != null) form.SelectedDay = selected.WorkDate.ToString("d MMMM dddd");
 
         var corrections = await _db.AttendanceCorrections.Include(c => c.CorrectedByUser).Include(c => c.Attendance.PlanDay)
             .Where(c => c.Attendance.PlanDay.MonthlyPlan.StudentId == student.Id)

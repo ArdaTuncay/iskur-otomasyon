@@ -71,12 +71,11 @@ public class ReportData
         var stats = new StudentStats { Absences = AbsenceRules.CountAbsences(days, Holidays, leaveDates, DateOnly.FromDateTime(DateTime.Now)) };
         foreach (var day in days)
         {
-            var weight = PlanRules.Weight(day.Shift);
-            stats.Planned += weight;
-            if (day.Attendance?.CheckOutAt != null) stats.Actual += weight;
+            stats.Planned++;
+            if (day.Attendance?.CheckOutAt != null) stats.Actual++;
             stats.Hours += day.Attendance?.Hours ?? 0;
             if (day.Attendance?.IsLate == true) stats.Late++;
-            if (day.Attendance == null && leaveDates.Contains(day.WorkDate)) stats.LeaveDays += weight;
+            if (day.Attendance == null && leaveDates.Contains(day.WorkDate)) stats.LeaveDays++;
         }
         return stats;
     }
@@ -85,13 +84,13 @@ public class ReportData
     public string Advisor(int studentId) => Advisors.GetValueOrDefault(studentId, "Atanmadı");
 }
 
-// Bir öğrencinin rapor aralığındaki sayıları (gün: tam 1, yarım 0,5)
+// Bir öğrencinin rapor aralığındaki sayıları (gün sayıları; saat devam kayıtlarından)
 public class StudentStats
 {
-    public decimal Planned { get; set; }
-    public decimal Actual { get; set; }
+    public int Planned { get; set; }
+    public int Actual { get; set; }
     public decimal Hours { get; set; }
     public int Late { get; set; }
-    public decimal Absences { get; set; }
-    public decimal LeaveDays { get; set; }   // giriş yok, izinli gün
+    public int Absences { get; set; }
+    public int LeaveDays { get; set; }   // giriş yok, izinli gün
 }

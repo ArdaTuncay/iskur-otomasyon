@@ -73,7 +73,7 @@
                             <td>@row.Department</td>
                             <td>@row.Unit</td>
                             <td><span class="chip chip--compact @row.ChipClass">@row.StatusText</span></td>
-                            <td>@(hasPlan ? row.DayCount.ToString("0.#") : "—")</td>
+                            <td>@(hasPlan ? row.DayCount.ToString() : "—")</td>
                             <td>@(hasPlan ? row.Hours.ToString("0.#") : "—")</td>
                             <td>
                                 @if (!hasPlan)

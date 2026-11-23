@@ -4,19 +4,20 @@ using IskurOtomasyon.Rules;
 namespace IskurOtomasyon.Tests;
 
 // İzin kuralları (LeaveRules, 19 Kasım toplantısı): izin onaylı plandaki bir gün için, bugün ve sonrası; onay yok, hemen
-// haktan düşer (tam gün 1, yarım gün 0,5); gün gelmeden geri alınabilir, geri alınan izin düşmez. Varsayılan hak 10 gün.
+// haktan 1 gün düşer; gün gelmeden geri alınabilir, geri alınan izin düşmez. Varsayılan hak 10 gün.
 public class LeaveRulesTests
 {
     private static readonly DateOnly Today = new(2026, 10, 13);   // Salı
 
-    private static PlanDay Day(DateOnly date, WorkShift shift = WorkShift.Full) => new() { WorkDate = date, Shift = shift };
+    private static PlanDay Day(DateOnly date) => new() { WorkDate = date };
 
     // Ayın başka bir planlı günü (izinsiz): "ayın son çalışma günü" kuralına takılmasın diye
     private static readonly List<PlanDay> OtherDays = new() { Day(Today.AddDays(7)) };
 
-    private static LeaveSummary Summary(decimal used = 0)
+    // used: daha önce alınmış (geri alınmamış) izin sayısı
+    private static LeaveSummary Summary(int used = 0)
     {
-        var leaves = used == 0 ? new List<Leave>() : new List<Leave> { new() { Date = Today.AddDays(-7), Days = used } };
+        var leaves = Enumerable.Range(1, used).Select(i => new Leave { Date = Today.AddDays(-i) }).ToList();
         return LeaveRules.Summarize(leaves, 10, WorkDayRulesTests.DefaultRules());
     }
 
@@ -33,7 +34,7 @@ public class LeaveRulesTests
     public void Same_day_holiday_and_attended_day_are_rejected()
     {
         var date = Today.AddDays(1);
-        var taken = new List<Leave> { new() { Date = date, Days = 1 } };
+        var taken = new List<Leave> { new() { Date = date } };
         Assert.Equal("Bu gün için zaten izin aldınız.", LeaveRules.CanTake(Day(date), OtherDays, new(), taken, Summary(), Today));
 
         var holiday = new List<Holiday> { new() { StartDate = date, EndDate = date } };
@@ -47,8 +48,8 @@ public class LeaveRulesTests
     [Fact]
     public void Remaining_allowance_must_cover_the_day()
     {
-        Assert.NotNull(LeaveRules.CanTake(Day(Today), OtherDays, new(), new(), Summary(used: 9.5m), Today));                       // tam gün, kalan 0,5
-        Assert.Null(LeaveRules.CanTake(Day(Today, WorkShift.Morning), OtherDays, new(), new(), Summary(used: 9.5m), Today));       // yarım gün sığar
+        Assert.Null(LeaveRules.CanTake(Day(Today), OtherDays, new(), new(), Summary(used: 9), Today));                              // kalan 1
+        Assert.Equal("İzin hakkınız kalmadı.", LeaveRules.CanTake(Day(Today), OtherDays, new(), new(), Summary(used: 10), Today));   // kalan 0
     }
 
     // Sigorta için ayda en az 1 gün (19 Kasım): ayın izinsiz kalan son çalışma günü için izin alınamaz
@@ -61,7 +62,7 @@ public class LeaveRulesTests
         Assert.Equal(error, LeaveRules.CanTake(Day(date), new() { Day(date) }, new(), new(), Summary(), Today));
         Assert.Null(LeaveRules.CanTake(Day(date), new() { Day(date), Day(other) }, new(), new(), Summary(), Today));
 
-        var otherOnLeave = new List<Leave> { new() { Date = other, Days = 1 } };
+        var otherOnLeave = new List<Leave> { new() { Date = other } };
         Assert.Equal(error, LeaveRules.CanTake(Day(date), new() { Day(date), Day(other) }, new(), otherOnLeave, Summary(), Today));
         var otherHoliday = new List<Holiday> { new() { StartDate = other, EndDate = other } };
         Assert.Equal(error, LeaveRules.CanTake(Day(date), new() { Day(date), Day(other) }, otherHoliday, new(), Summary(), Today));
@@ -83,16 +84,16 @@ public class LeaveRulesTests
     }
 
     [Fact]
-    public void Cancelled_leave_does_not_count_and_half_day_counts_half()
+    public void Cancelled_leave_does_not_count()
     {
         var leaves = new List<Leave>
         {
-            new() { Date = Today, Days = 1 },
-            new() { Date = Today.AddDays(1), Days = 0.5m },
-            new() { Date = Today.AddDays(2), Days = 1, CancelledAt = DateTime.UtcNow }
+            new() { Date = Today },
+            new() { Date = Today.AddDays(1) },
+            new() { Date = Today.AddDays(2), CancelledAt = DateTime.UtcNow }
         };
         var summary = LeaveRules.Summarize(leaves, 10, WorkDayRulesTests.DefaultRules());
-        Assert.Equal((10, 1.5m, 8.5m), (summary.Allowance, summary.Used, summary.Remaining));
+        Assert.Equal((10, 2, 8), (summary.Allowance, summary.Used, summary.Remaining));
         Assert.False(summary.IsNear);
         Assert.False(summary.IsExceeded);
     }

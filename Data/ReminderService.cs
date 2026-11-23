@@ -68,11 +68,10 @@ public class ReminderService : BackgroundService
             foreach (var planDay in planDays)
             {
                 var student = planDay.MonthlyPlan.Student;
-                var (start, end) = PlanRules.Times(planDay.Shift, rules);   // yarım günde vardiyanın saatleri
                 await mail.SendAsync(student.User.Email, "Yarın çalışma günün var",
                     $"Merhaba {student.User.FirstName},\n\n" +
                     $"Yarın ({tomorrow:d MMMM dddd}) {planDay.Unit.Name} biriminde çalışma günün var. " +
-                    $"Çalışma saati {start:HH:mm}–{end:HH:mm}. Giriş ve çıkışta birimdeki QR kodu okutmayı unutma." +
+                    $"Çalışma saati {rules.WorkStart:HH:mm}–{rules.WorkEnd:HH:mm}. Giriş ve çıkışta birimdeki QR kodu okutmayı unutma." +
                     "\n\nİŞKUR Öğrenci Çalışma Takip Sistemi");
             }
         }

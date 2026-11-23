@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace IskurOtomasyon.Data;
 
 // Raporlar sayfasının hesapları. Mevcut kurallar yeniden kullanılır: devamsızlık (AbsenceRules), onaylı ve yer tutan plan
-// günleri (PlanDayQueries). Saat, devam kaydına çıkışta yazılan vardiya saatlerinin toplamıdır (yarım gün 3,5).
+// günleri (PlanDayQueries). Saat, devam kaydına çıkışta yazılan günlük saatlerin toplamıdır (tam gün 7).
 // Varsayılan aralık bu ayın 1'inden bugüne; Ayarlar'daki arşivden bir dönem verilirse o dönemin tarihleri.
 public class ReportLoader
 {

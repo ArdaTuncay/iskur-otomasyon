@@ -1,5 +1,4 @@
 using IskurOtomasyon.Models;
-using IskurOtomasyon.Rules;
 
 namespace IskurOtomasyon.Data;
 
@@ -21,19 +20,16 @@ public static class PlanWriter
         plan.RejectReason = null;
 
         db.PlanDays.RemoveRange(plan.Days);
-        foreach (var day in data.Days.Where(d => d.Shift != null))
+        foreach (var day in data.Days.Where(d => d.IsChosen))
         {
-            plan.Days.Add(new PlanDay
-            {
-                WorkDate = day.Date, Shift = day.Shift!.Value, UnitId = data.Unit.Id, HasLessonConflict = PlanRules.IsConflicting(day)
-            });
+            plan.Days.Add(new PlanDay { WorkDate = day.Date, UnitId = data.Unit.Id, HasLessonConflict = day.HasConflict });
         }
         return plan;
     }
 
     // Fakülte Yönetimi düzenlemesi (gereksinim §2.1): yalnız yarından sonraki günler değişir; geçmiş günler ve girişleri,
-    // planın durumu ve kararı olduğu gibi kalır. Çıkarılan gün silinir, vardiyası değişen güncellenir, yeni gün eklenir.
-    // Dönen liste işlem kaydına yazılır ("+12 Kasım Tam gün", "−14 Kasım", "18 Kasım → Öğleden sonra").
+    // planın durumu ve kararı olduğu gibi kalır. Çıkarılan gün silinir, yeni gün eklenir.
+    // Dönen liste işlem kaydına yazılır ("+12 Kasım", "−14 Kasım").
     public static List<string> UpdateFutureDays(AppDbContext db, MonthlyPlan plan, PlanMonthLoader.MonthData data, DateOnly today)
     {
         var changes = new List<string>();
@@ -41,25 +37,15 @@ public static class PlanWriter
         {
             var existing = plan.Days.FirstOrDefault(p => p.WorkDate == day.Date);
             var name = day.Date.ToString("d MMMM");
-            if (day.Shift == null)
+            if (!day.IsChosen && existing != null)
             {
-                if (existing == null) continue;
                 db.PlanDays.Remove(existing);
                 changes.Add($"−{name}");
             }
-            else if (existing == null)
+            else if (day.IsChosen && existing == null)
             {
-                plan.Days.Add(new PlanDay
-                {
-                    WorkDate = day.Date, Shift = day.Shift.Value, UnitId = data.Unit.Id, HasLessonConflict = PlanRules.IsConflicting(day)
-                });
-                changes.Add($"+{name} {PlanRules.ShiftName(day.Shift.Value)}");
-            }
-            else if (existing.Shift != day.Shift)
-            {
-                existing.Shift = day.Shift.Value;
-                existing.HasLessonConflict = PlanRules.IsConflicting(day);
-                changes.Add($"{name} → {PlanRules.ShiftName(day.Shift.Value)}");
+                plan.Days.Add(new PlanDay { WorkDate = day.Date, UnitId = data.Unit.Id, HasLessonConflict = day.HasConflict });
+                changes.Add($"+{name}");
             }
         }
         if (changes.Count > 0) plan.UpdatedAt = DateTime.UtcNow;

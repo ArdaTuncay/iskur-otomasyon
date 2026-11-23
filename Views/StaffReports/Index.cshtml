@@ -37,7 +37,7 @@
     </div>
     <div class="card stat-box">
         <span class="stat-box__label">Devamsızlık</span>
-        <span class="stat-box__value stat-box__value--sm stat-box__value--error">@Model.AbsenceCount.ToString("0.#")</span>
+        <span class="stat-box__value stat-box__value--sm stat-box__value--error">@Model.AbsenceCount</span>
     </div>
 </div>
 
@@ -55,7 +55,7 @@
                     }
                     @foreach (var row in Model.Rows.Take(maxRows))
                     {
-                        <tr><td class="data-table__strong">@row.Name</td><td>@row.WorkedDays</td><td>@row.Hours.ToString("0.#")</td><td>@row.LateCount</td><td>@row.Absences.ToString("0.#")</td></tr>
+                        <tr><td class="data-table__strong">@row.Name</td><td>@row.WorkedDays</td><td>@row.Hours.ToString("0.#")</td><td>@row.LateCount</td><td>@row.Absences</td></tr>
                     }
                 </tbody>
             </table>

@@ -34,7 +34,7 @@ public class StudentProfileController : Controller
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
         var term = await _db.Terms.FirstOrDefaultAsync(t => t.IsActive);
 
-        // Bu haftanın onaylı plan günleri: "Salı · Perşembe (½)"; ½ yarım gün
+        // Bu haftanın onaylı plan günleri: "Salı · Perşembe"
         var monday = WorkDayRules.StartOfWeek(DateOnly.FromDateTime(DateTime.Now));
         var weekApproved = await PlanDayQueries.ApprovedThisWeekAsync(_db, monday);
         var daysText = StudentDetailLoader.WorkDaysText(weekApproved, student.Id);

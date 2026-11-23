@@ -2,45 +2,20 @@ using IskurOtomasyon.Models;
 
 namespace IskurOtomasyon.Rules;
 
-// Aylık çalışma planının kuralları (takvim durumu, vardiya saatleri, haftalık sınır, plan girme dönemi).
+// Aylık çalışma planının kuralları (günlük saat, geç giriş, haftalık sınır, plan girme dönemi). Her gün tam gündür.
 // Sayılar Settings'ten gelir (WorkDayRules okur). Kayıt öncesi kontrol sunucuda burada yapılır; ekran sadece kolaylıktır.
 public static class PlanRules
 {
-    // Haftalık sınırda tam gün 1, yarım gün 0,5 sayılır (kullanıcı kararı)
-    public static decimal Weight(WorkShift shift) => shift == WorkShift.Full ? 1m : 0.5m;
-
-    public static string ShiftName(WorkShift shift)
+    // Günlük çalışma saati: 09:00–16:00 = 7 saat (Ayarlar'dan). Yarım gün yok, her gün tam gündür (toplantı kararı, 23 Kasım).
+    public static decimal Hours(WorkDayRules rules)
     {
-        if (shift == WorkShift.Morning) return "Öğleden önce";
-        if (shift == WorkShift.Afternoon) return "Öğleden sonra";
-        return "Tam gün";
+        return (decimal)(rules.WorkEnd - rules.WorkStart).TotalHours;
     }
 
-    // Vardiyanın saatleri: tam gün 09:00–16:00, öğleden önce 09:00–12:30, öğleden sonra 12:30–16:00 (Ayarlar'dan)
-    public static (TimeOnly Start, TimeOnly End) Times(WorkShift shift, WorkDayRules rules)
+    // Geç giriş: çalışma başlangıcına tolerans eklenir (09:00 + 15 dk)
+    public static bool IsLate(TimeOnly checkInTime, WorkDayRules rules)
     {
-        if (shift == WorkShift.Morning) return (rules.WorkStart, rules.HalfDaySplit);
-        if (shift == WorkShift.Afternoon) return (rules.HalfDaySplit, rules.WorkEnd);
-        return (rules.WorkStart, rules.WorkEnd);
-    }
-
-    public static decimal Hours(WorkShift shift, WorkDayRules rules)
-    {
-        var (start, end) = Times(shift, rules);
-        return (decimal)(end - start).TotalHours;
-    }
-
-    // Geç giriş: vardiya başlangıcına tolerans eklenir (09:00 + 15 dk; öğleden sonra 12:30 + 15 dk)
-    public static bool IsLate(WorkShift shift, TimeOnly checkInTime, WorkDayRules rules)
-    {
-        return checkInTime > Times(shift, rules).Start.AddMinutes(rules.LateToleranceMinutes);
-    }
-
-    // Vardiyanın saatleri o günün bir dersiyle bir dakika bile çakışıyor mu
-    public static bool HasLessonConflict(WorkShift shift, IEnumerable<Lesson> lessonsOfTheDay, WorkDayRules rules)
-    {
-        var (start, end) = Times(shift, rules);
-        return lessonsOfTheDay.Any(l => l.StartTime < end && l.EndTime > start);
+        return checkInTime > rules.WorkStart.AddMinutes(rules.LateToleranceMinutes);
     }
 
     // Plan girme dönemi: bugün ayın PlanOpenDay–PlanCloseDay günleri arasındaysa sonraki ayın planı girilip düzeltilir
@@ -57,18 +32,12 @@ public static class PlanRules
         return isNextMonth ? IsWindowOpen(today, rules) : currentStatus == null;
     }
 
-    // Formdaki seçimler ("yyyy-MM-dd" -> "Full" / "Morning" / "Afternoon") takvim günlerine yazılır; geçmiş ve bugünkü
-    // günler plana giremez, boş ya da tanınmayan değer "seçilmedi" sayılır
-    public static void ApplyChoices(List<PlanCalendarDay> days, Dictionary<string, string>? form)
+    // Formda işaretlenen tarihler takvim günlerine yazılır; geçmiş ve bugünkü günler plana giremez
+    public static void ApplyChoices(List<PlanCalendarDay> days, List<DateOnly>? chosen)
     {
         foreach (var day in days)
         {
-            day.Shift = null;
-            if (day.Status == PlanDayStatus.Past || form == null) continue;
-            if (form.TryGetValue(day.Date.ToString("yyyy-MM-dd"), out var value) && Enum.TryParse<WorkShift>(value, out var shift))
-            {
-                day.Shift = shift;
-            }
+            day.IsChosen = day.Status != PlanDayStatus.Past && chosen != null && chosen.Contains(day.Date);
         }
     }
 
@@ -92,12 +61,12 @@ public static class PlanRules
         return midterm || final;
     }
 
-    // Kayıttan önceki kontrol. days: takvimdeki günler (durumu ve seçim dolu); fixedWeights: aynı haftaya düşen, bu formda
-    // değişmeyen günlerin ağırlığı (komşu ayın günleri; personel düzenlemesinde geçmiş günler) haftalık sınırda sayılır.
+    // Kayıttan önceki kontrol. days: takvimdeki günler (durumu ve seçim dolu); fixedDays: aynı haftaya düşen, bu formda
+    // değişmeyen günler (komşu ayın günleri; personel düzenlemesinde geçmiş günler) haftalık sınırda sayılır.
     // allowEmpty: personel düzenlemesinde geçmiş günler kaldıysa ileri günlerin hepsi çıkarılabilir.
-    public static string? Validate(List<PlanCalendarDay> days, string? note, Dictionary<DateOnly, decimal> fixedWeights, WorkDayRules rules, bool allowEmpty = false)
+    public static string? Validate(List<PlanCalendarDay> days, string? note, List<DateOnly> fixedDays, WorkDayRules rules, bool allowEmpty = false)
     {
-        var chosen = days.Where(d => d.Shift != null).ToList();
+        var chosen = days.Where(d => d.IsChosen).ToList();
         if (chosen.Count == 0 && !allowEmpty) return "En az bir çalışma günü seçin: sigorta için her ay en az 1 gün çalışılır.";   // sınav döneminde de (19 Kasım)
 
         foreach (var day in chosen)
@@ -109,38 +78,29 @@ public static class PlanRules
             if (day.Status == PlanDayStatus.QuotaFull) return $"{name}: birim kontenjanı doldu.";
         }
 
-        if (chosen.Any(IsConflicting) && string.IsNullOrWhiteSpace(note))
+        if (chosen.Any(d => d.HasConflict) && string.IsNullOrWhiteSpace(note))
         {
             return "Dersinizin olduğu bir gün seçtiniz; neden seçtiğinizi açıklama alanına yazın.";
         }
         if (note != null && note.Trim().Length > 500) return "Açıklama en fazla 500 karakter olabilir.";
 
-        return ValidateWeeks(days, fixedWeights, rules);
-    }
-
-    // Seçilen vardiya dersle çakışıyor mu (sarı gün)
-    public static bool IsConflicting(PlanCalendarDay day)
-    {
-        if (day.Shift == WorkShift.Morning) return day.MorningConflict;
-        if (day.Shift == WorkShift.Afternoon) return day.AfternoonConflict;
-        return day.Shift == WorkShift.Full && day.FullConflict;
+        return ValidateWeeks(days, fixedDays, rules);
     }
 
     // Her hafta (Pzt–Cum) en fazla MaxDays; en az MinDays yalnız ayın içinde tam kalan, sınav günü olmayan ve en az bir
     // seçilebilir günü olan haftalarda aranır (ay başı/sonu yarım haftalar, sınav ve tamamen tatil haftaları hariç)
-    private static string? ValidateWeeks(List<PlanCalendarDay> days, Dictionary<DateOnly, decimal> fixedWeights, WorkDayRules rules)
+    private static string? ValidateWeeks(List<PlanCalendarDay> days, List<DateOnly> fixedDays, WorkDayRules rules)
     {
         foreach (var week in days.GroupBy(d => WorkDayRules.StartOfWeek(d.Date)))
         {
-            var weight = week.Where(d => d.Shift != null).Sum(d => Weight(d.Shift!.Value));
-            var other = fixedWeights.Where(o => WorkDayRules.StartOfWeek(o.Key) == week.Key).Sum(o => o.Value);
+            var count = week.Count(d => d.IsChosen) + fixedDays.Count(d => WorkDayRules.StartOfWeek(d) == week.Key);
             var title = DateText.WeekTitle(week.Key);
-            if (weight + other > rules.MaxDaysPerWeek) return $"{title}: haftada en fazla {rules.MaxDaysPerWeek} gün çalışılabilir.";
+            if (count > rules.MaxDaysPerWeek) return $"{title}: haftada en fazla {rules.MaxDaysPerWeek} gün çalışılabilir.";
 
             var isFullWeek = week.Count() == 5;
             var hasExam = week.Any(d => d.IsExamDay);
             var hasSelectable = week.Any(d => d.Status == PlanDayStatus.Open || d.Status == PlanDayStatus.LessonDay);
-            if (isFullWeek && !hasExam && hasSelectable && weight + other < rules.MinDaysPerWeek)
+            if (isFullWeek && !hasExam && hasSelectable && count < rules.MinDaysPerWeek)
             {
                 return $"{title}: haftada en az {rules.MinDaysPerWeek} gün çalışılmalı.";
             }

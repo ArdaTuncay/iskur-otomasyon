@@ -68,13 +68,13 @@ Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, İzinler, Pro
 3. **Çalışma planı** (Günlerim):
    - "Bu ay", "Gelecek ay" ve "Geçmiş" arasında geçilir. Gelecek ayın planı her ayın 15'i–25'i arasında girilir ve düzeltilir.
    - "Geçmiş" sekmesi önceki ayların planlarını (geçmiş yıllar dahil) listeler; bir aya dokununca o ayın takvimi değiştirilemez biçimde açılır.
-   - Her gün için açılır listeden Tam gün, Öğleden önce ya da Öğleden sonra seçilir. Haftada en az 1, en fazla 3 gün; yarım gün 0,5 sayılır.
+   - Çalışacağınız günün kutusunu işaretleyin (her gün tam gün, 09:00–16:00). Haftada en az 1, en fazla 3 gün.
    - Kırmızı günler (tatil, kontenjanı dolu) seçilemez. Sarı (dersli) bir gün seçtiyseniz nedenini açıklama alanına yazın.
    - İŞKUR boyunca en fazla 140 gün çalışılır (sabit İŞKUR kuralı); kartta kalan gün yazar (gerçekleşen ve planlı günler, önceki yıllar dahil). Sınırı aşan plan gönderilemez.
    - "Planı Onaya Gönder" ile plan onaya gider. Reddedilirse gerekçe sayfada görünür; planı düzeltip yeniden gönderin. Reddedilen plan plan girme günlerinin dışında da düzeltilebilir.
 4. **QR ile giriş/çıkış:** alt menüde **QR** → **Kamerayı Aç**'a basın, birimdeki ekranda gösterilen kodun fotoğrafını çekin ve açılan özette işlemi onaylayın (telefonun kendi kamera uygulamasıyla okutmak da olur). İlk okutma giriş, sonraki çıkıştır; kod 30 saniyede bir yenilenir. Yalnız onaylı plan gününüzde ve çalışma saatlerinde çalışır.
 5. **İzin:**
-   - Günlerim'de onaylı planınızın bugünkü ya da sonraki bir çalışma gününe dokunun; takvimin altında o günün kartı açılır → **İzin al**. İzin onay beklemez, hemen hakkınızdan düşer (tam gün 1, yarım gün 0,5).
+   - Günlerim'de onaylı planınızın bugünkü ya da sonraki bir çalışma gününe dokunun; takvimin altında o günün kartı açılır → **İzin al**. İzin onay beklemez, hemen hakkınızdan 1 gün düşer.
    - İzinli gün takvimde gri ve kesik çerçeveli "İzinli" yazar. Gün gelmeden aynı güne dokunup **İzni geri al** diyebilirsiniz.
    - Kalan hakkınız yetmiyorsa, gün geçmişse, o gün giriş yaptıysanız ya da ayın izinsiz kalan son çalışma günüyse (sigorta için ayda en az 1 gün çalışılır) izin alınamaz; kart nedenini yazar.
    - **İzinler** sekmesi: izin hakkı (hak, kullanılan, kalan) ve bütün izinleriniz, geri alınanlar dahil.
@@ -109,21 +109,21 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
    - "Aylık planlar" sekmesinde plan onaylanır ya da reddedilir; **ret gerekçesi zorunlu**.
    - Bugün verilen kararlar "Geri al" ile geri alınabilir.
 7. **Aylık planlar:** seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır: durum, gün ve saat ve "Çalışma tablosunu göster" düğmesi.
-   - **Çalışma tablosunu göster:** öğrencinin o ayki takvimini açar: çalışma günleri yeşil ve vardiyası yazılı (Tam / ÖÖ öğleden önce / ÖS öğleden sonra), diğer günler gri. Takvim salt okunurdur; üstünde planlanan gün ve saat, gönderim ve son değişiklik tarihi, karar veren ve tarihi, varsa ret gerekçesi ve öğrencinin açıklaması yazar.
+   - **Çalışma tablosunu göster:** öğrencinin o ayki takvimini açar: çalışma günleri yeşil ve "Çalışma" yazılı, diğer günler gri. Takvim salt okunurdur; üstünde planlanan gün ve saat, gönderim ve son değişiklik tarihi, karar veren ve tarihi, varsa ret gerekçesi ve öğrencinin açıklaması yazar.
    - Ay, yıl, bölüm, plan durumu ve öğrenci ile süzülür. "Plan yok" o ay plan girmemiş aktif öğrencileri gösterir.
-   - Çalışma tablosundaki "Haftalık düzen" satırında yarım gün "öö" (öğleden önce) ya da "ös" (öğleden sonra) yazılır; dersli gün sayısı da belirtilir. Onay ve ret Onaylar'dadır.
+   - Çalışma tablosundaki "Haftalık düzen" satırında çalışılan hafta günleri ve dersli gün sayısı yazılır. Onay ve ret Onaylar'dadır.
    - **Düzenle:** bekleyen ya da onaylı planın yalnız yarından sonraki günlerini değiştirir. Öğrencinin takvimi açılır; haftalık sınır, tatil ve kontenjan kuralları geçerlidir, plan girme tarihleri aranmaz. "Değişiklik nedeni" zorunludur; değişen günler ve neden öğrencinin işlem kaydına yazılır. Planın durumu değişmez.
 8. **Bildirimler:** birim yetkililerinin dekanlığa ilettiği devamsızlık bildirimleri. Sonuç notuyla "Kapat".
 9. **QR Ekranı:** birimi seçip ekranı birimde gösterin; "Tam ekran göster" ile ekranı kaplar. Çalışma saati dışında "Kod kapalı" yazar.
 10. **Raporlar:** bu ayın özeti, puantaj ve doluluk. "CSV indir" CSV, "Excel olarak indir" Excel dosyası (.xlsx) verir, "PDF olarak indir" yazdırma penceresini açar. Filtreli raporlar ve Aylık planlar'da da "CSV indir"in yanında "Excel indir" vardır.
 11. **Filtreli raporlar:** rapor ve filtreleri seçip "Göster" ya da "CSV indir".
-    - Filtreler: yıl, ay, bölüm, sorumlu personel, öğrenci, program durumu (aktif, pasif, programa bu aralıkta başlayan ya da ayrılan), çalışma günü, çalışma saati (tam/yarım gün), devam durumu, izin durumu, izin hakkı ve devamsızlık sınırına yaklaşanlar. Çalışma günü ya da saati seçilirse yalnız o günler sayılır.
+    - Filtreler: yıl, ay, bölüm, sorumlu personel, öğrenci, program durumu (aktif, pasif, programa bu aralıkta başlayan ya da ayrılan), çalışma günü, devam durumu, izin durumu, izin hakkı ve devamsızlık sınırına yaklaşanlar. Çalışma günü seçilirse yalnız o günler sayılır.
     - Ay sonu dökümü burada alınır: ekranda T.C./IBAN maskeli, CSV'de tam.
-    - Ödeme listesi de buradadır: ad soyad, telefon, IBAN, çalışma saati ve ödenecek tutar. Tutar = çalışma saati ÷ 7 × Ayarlar'daki günlük ücret (tam gün 1375 TL, yarım gün 687,50 TL); çalışma saati olmayan öğrenci listede yer almaz.
+    - Ödeme listesi de buradadır: ad soyad, telefon, IBAN, çalışma saati ve ödenecek tutar. Tutar = gerçekleşen gün × Ayarlar'daki günlük ücret (1375 TL); gerçekleşen günü olmayan öğrenci listede yer almaz.
     - Bu iki raporun indirilmesi işlem kaydına yazılır.
 12. **Ayarlar:**
     - aktif dönem ve tarihleri, vize/final tarihleri,
-    - haftalık gün sınırları, çalışma saatleri, yarım gün ayrımı, plan girme günleri, günlük ücret (tam gün, ödeme listesi için, varsayılan 1375 TL), İŞKUR boyunca en fazla gün (140; yalnız gösterilir, değiştirilemez),
+    - haftalık gün sınırları, çalışma saatleri, plan girme günleri, günlük ücret (ödeme listesi için, varsayılan 1375 TL), İŞKUR boyunca en fazla gün (140; yalnız gösterilir, değiştirilemez),
     - QR yenileme süresi, geç giriş toleransı,
     - izin hakkı (uzun dönem 10 gün, kısa dönem 6 gün, sınır 4 ay: katılım dönemi bu süreden kısaysa kısa dönem hakkı geçerli) ve devamsızlık sınırı (uyarı eşikleriyle),
     - tatil ve muafiyet günleri, bildirim anahtarları.

@@ -55,7 +55,7 @@ else
 <section class="card home-card home-week">
     <div class="home-card__head">
         <h2 class="card-title">Bu haftanın çalışma günleri</h2>
-        <span>@Model.SelectedDays.ToString("0.#") / @Model.MaxDays gün</span>
+        <span>@Model.SelectedDays / @Model.MaxDays gün</span>
     </div>
     <div class="week">
         @foreach (var day in Model.WeekDays)
@@ -79,7 +79,7 @@ else
             }
             <div class="day-chip @dayClass">
                 <span class="day-chip__name">@day.Date.ToString("ddd")</span>
-                <span class="day-chip__label">@dayLabel@(day.IsHalfDay ? " · ½" : "")</span>
+                <span class="day-chip__label">@dayLabel</span>
             </div>
         }
     </div>
@@ -93,7 +93,7 @@ else
     </div>
     <div class="card stat-card">
         <span class="stat-card__label">Bu hafta kalan hak</span>
-        <span class="stat-card__value">@Model.RemainingDays.ToString("0.#") gün</span>
+        <span class="stat-card__value">@Model.RemainingDays gün</span>
     </div>
 </div>
 

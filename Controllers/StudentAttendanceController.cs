@@ -42,7 +42,7 @@ public class StudentAttendanceController : Controller
         {
             // Katılım dönemi: devamsızlık sınırı ve uyarı (Genel Bakış ve Öğrenciler ile aynı hesap)
             var standing = (await StudentStandings.LoadAsync(_db, new List<int> { student.Id }, rules))[student.Id];
-            model.Absences = $"{standing.Absences:0.#} / {standing.AbsenceLimit} gün";
+            model.Absences = $"{standing.Absences} / {standing.AbsenceLimit} gün";
             model.Warning = standing.Warning;
             model.WarningChip = standing.ChipClass;
         }
@@ -50,7 +50,7 @@ public class StudentAttendanceController : Controller
         return View(model);
     }
 
-    // Seçilen ayın ya da katılım döneminin onaylı plan günleri: planlanan (vardiya saati) ve gerçekleşen (çıkışı yapılmış,
+    // Seçilen ayın ya da katılım döneminin onaylı plan günleri: planlanan (gün × günlük saat) ve gerçekleşen (çıkışı yapılmış,
     // kaydın saati). Ay seçildiyse o ayın devamsızlığı da burada sayılır (AbsenceRules, Genel Bakış ile aynı kural).
     private async Task FillTotalsAsync(StudentAttendanceViewModel model, int studentId, WorkDayRules rules)
     {
@@ -67,19 +67,13 @@ public class StudentAttendanceController : Controller
         {
             var holidays = await _db.Holidays.ToListAsync();
             var leaveDates = await LeaveData.Active(_db).Where(l => l.StudentId == studentId).Select(l => l.Date).ToListAsync();
-            model.Absences = $"{AbsenceRules.CountAbsences(days, holidays, leaveDates, DateOnly.FromDateTime(DateTime.Now)):0.#} gün";
+            model.Absences = $"{AbsenceRules.CountAbsences(days, holidays, leaveDates, DateOnly.FromDateTime(DateTime.Now))} gün";
         }
 
-        decimal plannedDays = 0, plannedHours = 0, actualDays = 0, actualHours = 0;
-        foreach (var day in days)
-        {
-            plannedDays += PlanRules.Weight(day.Shift);
-            plannedHours += PlanRules.Hours(day.Shift, rules);
-            if (day.Attendance?.CheckOutAt == null) continue;
-            actualDays += PlanRules.Weight(day.Shift);
-            actualHours += day.Attendance.Hours ?? 0;
-        }
-        model.Planned = $"{plannedDays:0.#} gün · {plannedHours:0.#} saat";
-        model.Actual = $"{actualDays:0.#} gün · {actualHours:0.#} saat";
+        var plannedHours = days.Count * PlanRules.Hours(rules);
+        var worked = days.Where(d => d.Attendance?.CheckOutAt != null).ToList();
+        var actualHours = worked.Sum(d => d.Attendance!.Hours ?? 0);
+        model.Planned = $"{days.Count} gün · {plannedHours:0.#} saat";
+        model.Actual = $"{worked.Count} gün · {actualHours:0.#} saat";
     }
 }

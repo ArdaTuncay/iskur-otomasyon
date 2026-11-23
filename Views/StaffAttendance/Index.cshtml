@@ -37,7 +37,7 @@
                 <input id="reason" type="text" name="Reason" maxlength="500" value="@Model.Reason" placeholder="Örn. QR okutulamadı, birim sorumlusu onayladı" required />
             </div>
         </div>
-        <p class="settings-muted">Çıkış girilirse vardiyanın saati yazılır (tam gün 7, yarım gün 3,5); geç giriş yeniden hesaplanır.</p>
+        <p class="settings-muted">Çıkış girilirse günün saati yazılır (09:00–16:00, 7 saat); geç giriş yeniden hesaplanır.</p>
         @if (Model.Error != null)
         {
             <div class="form-message form-message--error" role="alert">@Model.Error</div>
@@ -71,13 +71,12 @@
     {
         <div class="table-scroll">
             <table class="data-table">
-                <thead><tr><th>Tarih</th><th>Vardiya</th><th>Giriş</th><th>Çıkış</th><th>Durum</th>@if (Model.CanCorrect) { <th></th> }</tr></thead>
+                <thead><tr><th>Tarih</th><th>Giriş</th><th>Çıkış</th><th>Durum</th>@if (Model.CanCorrect) { <th></th> }</tr></thead>
                 <tbody>
                     @foreach (var day in Model.Days)
                     {
                         <tr>
                             <td class="data-table__strong">@day.DateText</td>
-                            <td>@day.Shift</td>
                             <td>@day.CheckIn</td>
                             <td>@day.CheckOut</td>
                             <td><span class="chip chip--compact @day.ChipClass">@day.Status@(day.IsCorrected ? " · düzeltildi" : "")</span></td>

@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 namespace IskurOtomasyon.Controllers;
 
 // Öğrencinin Ders Programı sayfası (/Student/Schedule): aktif dönemdeki dersleri gün gün gösterir.
-// "Yoğun gün" kuralı WorkDayRules.HasLessonConflict'tir (Ana Sayfa ve Öğrenciler ile aynı; plandaki vardiya çakışması PlanRules.HasLessonConflict).
+// "Yoğun gün" kuralı WorkDayRules.HasLessonConflict'tir (Ana Sayfa, Öğrenciler ve Çalışma Planı takvimi aynı kuralı kullanır).
 // "Ders programını yükle" CSV dosyasıyla aktif dönemin derslerini baştan yazar (okuma kuralları ScheduleCsv'de).
 [Authorize(Roles = "Student")]
 [Route("Student/Schedule")]

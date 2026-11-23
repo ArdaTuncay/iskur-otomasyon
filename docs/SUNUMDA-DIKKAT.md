@@ -73,7 +73,7 @@ Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Göst
   - Aylık planlar: 102 Mert (dersli gün açıklamalı), 104, 109, 112, 117.
   - İzin onay beklemez (19 Kasım): öğrenci Günlerim'de onaylı güne dokunup "İzin al" der. Örnek izinli gün: genelde 104 Ali (İzinler sayfası).
 - **Geçmiş aylar (öğrenci):** 104–120'nin geçen ay planı onaylı. Örneğin 104 Ali ile giriş → Günlerim → **Geçmiş** → geçen ay → "Bu ayın devam kayıtları".
-- **Planı düzenle (Fakülte Yönetimi):** Aylık planlar → bu ay → 104 Ali → **Düzenle** → yarından sonraki bir günün vardiyasını değiştir → neden yaz → **Değişikliği kaydet**. Haftaya 4. gün eklenirse sunucu reddeder (kural gösterimi). Değişiklik Ayarlar > İşlem kayıtları'nda görünür.
+- **Planı düzenle (Fakülte Yönetimi):** Aylık planlar → bu ay → 104 Ali → **Düzenle** → yarından sonraki bir günü kaldır ya da ekle (onay kutusu) → neden yaz → **Değişikliği kaydet**. Haftaya 4. gün eklenirse sunucu reddeder (kural gösterimi). Değişiklik Ayarlar > İşlem kayıtları'nda görünür.
 - **§10 filtreleri:** Filtreli raporlar → Devam: "Devamsızlığı olan" ya da Sınırlar: "Devamsızlık sınırına yaklaşan/aşan" → 116 Kerem. Çalışma günü "Salı" seçilince yalnız Salı günleri sayılır.
 
 ## Hocanın sorabileceği sorular
@@ -99,7 +99,7 @@ Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Göst
   - Değer sunucunun gizli anahtarıyla imzalı ve 30 saniyelik pencereye bağlı; süre dolunca reddedilir.
   - Aynı aralıkta tek giriş ve tek çıkış yapılabilir.
 - **Ödeme tutarı nasıl hesaplanıyor?**
-  - Günlük ücret: tam gün (7 saat) 1375 TL, Ayarlar'dan değişir. Tutar saate göre orantılı: gerçekleşen saat ÷ 7 × 1375 (yarım gün 687,50 TL).
+  - Günlük ücret: 1375 TL, Ayarlar'dan değişir. Her gün tam gün (yarım gün 23 Kasım'da kalktı): tutar = gerçekleşen gün × 1375.
   - Kural netleşince yalnız tek bir yöntem değişir (`WorkReports.Payment`).
 - **T.C. ve IBAN neden şifrelenmiyor?**
   - Erişim sınırlı ve her görüntüleme kayıtlı; listelerde maskeli.

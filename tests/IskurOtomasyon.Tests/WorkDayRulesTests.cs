@@ -15,7 +15,6 @@ public class WorkDayRulesTests
             [SettingKeys.MaxDaysPerWeek] = "3",
             [SettingKeys.WorkStart] = "09:00",
             [SettingKeys.WorkEnd] = "16:00",
-            [SettingKeys.HalfDaySplit] = "12:30",
             [SettingKeys.PlanOpenDay] = "15",
             [SettingKeys.PlanCloseDay] = "25",
             [SettingKeys.QrRefreshSeconds] = "30",

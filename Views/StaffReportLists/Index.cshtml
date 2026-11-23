@@ -66,12 +66,6 @@
             <option value="@d" selected="@(f.Weekday == d)">@(new DateOnly(2026, 10, 18 + d).ToString("dddd"))</option>
         }
     </select>
-    <select name="shift" aria-label="Çalışma saati" class="filter-bar__education">
-        <option value="">Tüm vardiyalar</option>
-        <option value="Full" selected="@(f.Shift == WorkShift.Full)">Tam gün</option>
-        <option value="Morning" selected="@(f.Shift == WorkShift.Morning)">Öğleden önce</option>
-        <option value="Afternoon" selected="@(f.Shift == WorkShift.Afternoon)">Öğleden sonra</option>
-    </select>
     <select name="attendance" aria-label="Devam durumu" class="filter-bar__unit">
         <option value="">Devam: hepsi</option>
         <option value="1" selected="@(f.Attendance == 1)">Devamsızlığı olan</option>

@@ -6,22 +6,22 @@ namespace IskurOtomasyon.Tests;
 // Çalışma tablosundaki haftalık düzen metni (PlanPattern).
 public class PlanPatternTests
 {
-    private static PlanDay Day(int day, WorkShift shift, bool lesson = false) =>
-        new() { WorkDate = new DateOnly(2026, 11, day), Shift = shift, HasLessonConflict = lesson };
+    private static PlanDay Day(int day, bool lesson = false) =>
+        new() { WorkDate = new DateOnly(2026, 11, day), HasLessonConflict = lesson };
 
     [Fact]
-    public void Full_days_list_weekdays_once()
+    public void Weekdays_are_listed_once()
     {
-        var days = new List<PlanDay> { Day(3, WorkShift.Full), Day(5, WorkShift.Full), Day(10, WorkShift.Full), Day(12, WorkShift.Full) };
-        Assert.Equal("Sal, Per · tam gün", PlanPattern.Text(days));   // 3 ve 10 Kasım Salı, 5 ve 12 Kasım Perşembe
+        var days = new List<PlanDay> { Day(3), Day(5), Day(10), Day(12) };
+        Assert.Equal("Sal, Per", PlanPattern.Text(days));   // 3 ve 10 Kasım Salı, 5 ve 12 Kasım Perşembe
     }
 
     [Fact]
-    public void Half_days_and_lesson_days_are_written()
+    public void Lesson_days_are_counted()
     {
-        // 2 Kasım Pazartesi sabahı (dersli), Salı tam gün, Perşembe öğleden sonra
-        var days = new List<PlanDay> { Day(2, WorkShift.Morning, lesson: true), Day(3, WorkShift.Full), Day(5, WorkShift.Afternoon) };
-        Assert.Equal("Pzt (öö), Sal, Per (ös) · 1 dersli gün", PlanPattern.Text(days));
+        // 2 Kasım Pazartesi dersli, Salı ve Perşembe
+        var days = new List<PlanDay> { Day(2, lesson: true), Day(3), Day(5) };
+        Assert.Equal("Pzt, Sal, Per · 1 dersli gün", PlanPattern.Text(days));
     }
 
     [Fact]

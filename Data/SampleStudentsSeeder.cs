@@ -106,7 +106,7 @@ public static class SampleStudentsSeeder
             .FirstOrDefault();
         if (candidate == null) return;
         var first = candidate.OrderBy(d => d.WorkDate).First();
-        db.Leaves.Add(new Leave { Student = candidate.Key, Date = first.WorkDate, Days = PlanRules.Weight(first.Shift) });
+        db.Leaves.Add(new Leave { Student = candidate.Key, Date = first.WorkDate });
     }
 
     private static Student NewStudent(AppDbContext db, string password, Term term, string loginNo, string name,

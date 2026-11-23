@@ -38,14 +38,14 @@ public class StudentPlanHistoryController : Controller
         foreach (var plan in plans)
         {
             var status = ApprovalChip.For(plan.Status);   // Bekliyor / Onaylandı / Reddedildi
-            var days = plan.Days.Sum(d => PlanRules.Weight(d.Shift));
-            var hours = plan.Days.Sum(d => PlanRules.Hours(d.Shift, rules));
+            var days = plan.Days.Count;
+            var hours = days * PlanRules.Hours(rules);
             rows.Add(new PlanHistoryRow
             {
                 Year = plan.Year,
                 Month = plan.Month,
                 Title = new DateOnly(plan.Year, plan.Month, 1).ToString("MMMM yyyy"),
-                Summary = $"{days:0.#} gün · {hours:0.#} saat",
+                Summary = $"{days} gün · {hours:0.#} saat",
                 StatusLabel = status.Label,
                 ChipClass = status.ChipClass
             });
@@ -75,7 +75,7 @@ public class StudentPlanHistoryController : Controller
             MonthTitle = new DateOnly(year, month, 1).ToString("MMMM yyyy"),
             IsPastMonth = true,
             CanEdit = false,
-            WorkHours = rules.ShiftHoursText,
+            WorkHours = rules.WorkHoursText,
             MinDays = rules.MinDaysPerWeek,
             MaxDays = rules.MaxDaysPerWeek,
             Days = data.Days,

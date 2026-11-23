@@ -15,11 +15,11 @@ public class Attendance
     public DateTime CheckInAt { get; set; }
     public DateTime? CheckOutAt { get; set; }
 
-    // Çıkışta yazılır: vardiyanın saati (tam gün 7, yarım gün 3,5); ayarlar sonradan değişse de eski kayıt bozulmaz
+    // Çıkışta yazılır: günün saati (tam gün 7); ayarlar sonradan değişse de eski kayıt bozulmaz
     [Precision(3, 1)]
     public decimal? Hours { get; set; }
 
-    // Kayıt anında hesaplanıp saklanır: vardiya başlangıcı + tolerans sonrası giriş, giriş anı bir dersin saatinde
+    // Kayıt anında hesaplanıp saklanır: çalışma başlangıcı + tolerans sonrası giriş, giriş anı bir dersin saatinde
     public bool IsLate { get; set; }
     public bool HasLessonConflict { get; set; }
 }

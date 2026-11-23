@@ -70,8 +70,6 @@ public class StaffSettingsController : Controller
             $"QR yenileme süresi {form.QrSeconds} saniye olarak değiştirildi");
         Change(settings, SettingKeys.LateToleranceMinutes, form.LateTolerance.ToString(),
             $"Geç giriş toleransı {form.LateTolerance} dakika olarak değiştirildi");
-        Change(settings, SettingKeys.HalfDaySplit, form.HalfDaySplit!.Value.ToString("HH:mm"),
-            $"Yarım gün ayrımı {form.HalfDaySplit:HH:mm} olarak değiştirildi");
         Change(settings, SettingKeys.PlanOpenDay, form.PlanOpenDay.ToString(),
             $"Plan girme başlangıcı ayın {form.PlanOpenDay}. günü olarak değiştirildi");
         Change(settings, SettingKeys.PlanCloseDay, form.PlanCloseDay.ToString(),

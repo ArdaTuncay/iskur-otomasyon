@@ -3,8 +3,8 @@
     var leading = Model.Days.Count > 0 ? ((int)Model.Days[0].Date.DayOfWeek + 6) % 7 : 0;   // ilk iş gününden önceki boş hücreler
 }
 @* Aylık plan takvimi: renk açıklaması ve ızgara. Öğrencinin Çalışma Planı (ve Geçmiş) ile Fakülte Yönetimi'nin plan düzenleme
-   sayfası kullanır. Model.CanEdit ise uygun ve dersli günlerde vardiya seçimi açılır; diğer seçili günler yazı olarak görünür
-   (data-weight: selection.js toplamı bu günleri de sayar). Renk + metin birlikte: yeşil uygun/seçili, kırmızı tatil/kontenjan
+   sayfası kullanır. Model.CanEdit ise uygun ve dersli günlerde onay kutusu çıkar (her gün tam gün, 23 Kasım); diğer seçili
+   günler "Çalışma" yazısıyla görünür (selection.js toplamı bu günleri de sayar). Renk + metin birlikte: yeşil uygun/seçili, kırmızı tatil/kontenjan
    dolu, sarı dersli (seçilirse açıklama gerekir), gri dönem dışı/geçmiş. İzinli gün gri ve kesik çerçeveli "İzinli" yazar
    (19 Kasım). Model.CanPickLeaveDay ise onaylı planın bugünkü ve sonraki günlerine dokunulur: gün kartı açılır. *@
 <div class="plan-legend" aria-label="Renklerin anlamı">
@@ -39,12 +39,24 @@
             else if (day.Status == PlanDayStatus.Past) { color = "plan-cell--gray"; label = "Geçti"; }
             if (day.IsLeave) { color = "plan-cell--gray"; label = "İzinli"; }
             if (day.IsExamDay) { label += " · Sınav"; }
-            var pickable = Model.CanPickLeaveDay && day.Shift != null && day.Date >= Model.Today;
+            var pickable = Model.CanPickLeaveDay && day.IsChosen && day.Date >= Model.Today;
             var picked = Model.DayCard?.Date == day.Date;
             var editable = Model.CanEdit && !day.IsLeave && (day.Status == PlanDayStatus.Open || day.Status == PlanDayStatus.LessonDay);
             var title = day.Date.ToString("d MMMM dddd") + (day.HolidayName != null ? " · " + day.HolidayName : "") + (day.LessonText != "" ? " · Ders: " + day.LessonText : "");
 
-            <div class="plan-cell @color @(day.Shift != null ? "is-chosen" : "") @(day.IsLeave ? "is-leave" : "") @(picked ? "is-picked" : "")" title="@title">
+            var cellClass = $"plan-cell {color} {(day.IsChosen ? "is-chosen" : "")} {(day.IsLeave ? "is-leave" : "")} {(picked ? "is-picked" : "")}";
+            @* Seçilebilen gün etiket olur: hücrenin herhangi bir yerine dokunmak kutuyu işaretler *@
+            if (editable)
+            {
+                <label class="@cellClass plan-cell--editable" title="@title">
+                    <span class="plan-cell__day">@day.Date.Day</span>
+                    <span class="plan-cell__label">@label</span>
+                    <input type="checkbox" class="plan-cell__check" name="days" value="@day.Date.ToString("yyyy-MM-dd")" checked="@day.IsChosen"
+                           data-conflict="@(day.HasConflict ? "true" : "false")" aria-label="@day.Date.ToString("d MMMM dddd"): çalışılacak gün" />
+                </label>
+                continue;
+            }
+            <div class="@cellClass" title="@title">
                 @if (pickable)
                 {
                     @* Hücrenin tamamını kaplayan bağlantı: gün kartını açar *@
@@ -53,22 +65,12 @@
                 }
                 <span class="plan-cell__day">@day.Date.Day</span>
                 <span class="plan-cell__label">@label</span>
-                @if (editable)
+                @if (day.IsChosen)
                 {
-                    <select name="days[@day.Date.ToString("yyyy-MM-dd")]" aria-label="@day.Date.ToString("d MMMM dddd")"
-                            data-conflict="@(day.FullConflict ? "full " : "")@(day.MorningConflict ? "morning " : "")@(day.AfternoonConflict ? "afternoon" : "")">
-                        <option value="">—</option>
-                        <option value="Full" selected="@(day.Shift == WorkShift.Full)">Tam</option>
-                        <option value="Morning" selected="@(day.Shift == WorkShift.Morning)">Ö. önce</option>
-                        <option value="Afternoon" selected="@(day.Shift == WorkShift.Afternoon)">Ö. sonra</option>
-                    </select>
-                }
-                else if (day.Shift != null)
-                {
-                    <span class="plan-cell__shift" data-weight="@(day.Shift == WorkShift.Full ? "1" : "0.5")">@(day.Shift == WorkShift.Full ? "Tam" : day.Shift == WorkShift.Morning ? "Ö. önce" : "Ö. sonra")</span>
+                    <span class="plan-cell__shift">Çalışma</span>
                 }
             </div>
         }
     </div>
-    <span class="selection-progress__hint">Seçilen: <strong id="planTotal">@Model.SelectedWeight.ToString("0.#")</strong> gün · Tam: 09:00–16:00, Ö. önce: öğleden önce, Ö. sonra: öğleden sonra</span>
+    <span class="selection-progress__hint">Seçilen: <strong id="planTotal">@Model.SelectedCount</strong> gün · her gün tam gün</span>
 </section>

@@ -29,14 +29,14 @@
     </div>
     <div class="card stat-box">
         <span class="stat-box__label">Kullanılan</span>
-        <span class="stat-box__value stat-box__value--sm">@leave.Used.ToString("0.#")</span>
+        <span class="stat-box__value stat-box__value--sm">@leave.Used</span>
     </div>
     <div class="card stat-box">
         <span class="stat-box__label">Kalan</span>
-        <span class="stat-box__value stat-box__value--sm stat-box__value--primary">@leave.Remaining.ToString("0.#")</span>
+        <span class="stat-box__value stat-box__value--sm stat-box__value--primary">@leave.Remaining</span>
     </div>
 </div>
-<p class="settings-muted">Gün olarak, bu katılım dönemi için. İzinli gün tam günse 1, yarım günse 0,5 gün düşer; geri alınan izin düşmez.</p>
+<p class="settings-muted">Gün olarak, bu katılım dönemi için. Her izinli gün haktan 1 gün düşer; geri alınan izin düşmez.</p>
 
 <section class="card dashboard-list">
     <h2 class="dashboard-title">İzinli günler</h2>
@@ -48,13 +48,12 @@
     {
         <div class="table-scroll">
             <table class="data-table">
-                <thead><tr><th>Tarih</th><th>Süre</th><th>Alındı</th><th>Durum</th></tr></thead>
+                <thead><tr><th>Tarih</th><th>Alındı</th><th>Durum</th></tr></thead>
                 <tbody>
                     @foreach (var row in Model.Rows)
                     {
                         <tr>
                             <td class="data-table__strong">@row.DateText</td>
-                            <td>@row.Days</td>
                             <td>@row.TakenText</td>
                             <td><span class="chip chip--compact @row.ChipClass">@row.StatusLabel</span></td>
                         </tr>

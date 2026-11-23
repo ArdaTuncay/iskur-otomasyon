@@ -41,7 +41,7 @@ public class DashboardLoader
             {
                 StudentName = student.User.FullName,
                 Department = student.Department.Name,
-                Unit = planDay.Unit.Name + (planDay.Shift == WorkShift.Full ? "" : $" ({PlanRules.ShiftName(planDay.Shift).ToLower()})"),
+                Unit = planDay.Unit.Name,
                 Status = "Bekleniyor",
                 ChipClass = "chip--warning",
                 SortOrder = 0
@@ -105,7 +105,7 @@ public class DashboardLoader
                 StudentId = student.Id,
                 StudentName = student.User.FullName,
                 Text = standing.Warning,
-                Detail = $"Devamsızlık {standing.Absences:0.#} / {standing.AbsenceLimit} · izin kalan {standing.Leave.Remaining:0.#} gün",
+                Detail = $"Devamsızlık {standing.Absences} / {standing.AbsenceLimit} · izin kalan {standing.Leave.Remaining} gün",
                 ChipClass = standing.ChipClass,
                 IsSevere = standing.IsSevere
             });

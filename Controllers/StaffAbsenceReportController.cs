@@ -71,7 +71,7 @@ public class StaffAbsenceReportController : Controller
         var standing = (await StudentStandings.LoadAsync(_db, new List<int> { student.Id }, rules))[student.Id];
         form.StudentId = student.Id;
         form.StudentName = student.User.FullName;
-        form.Absences = $"{standing.Absences:0.#} / {standing.AbsenceLimit} gün";
+        form.Absences = $"{standing.Absences} / {standing.AbsenceLimit} gün";
         return form;
     }
 }

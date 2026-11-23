@@ -42,7 +42,6 @@ public static class AttendanceDays
             {
                 PlanDayId = day.Id,
                 DateText = day.WorkDate.ToString("d MMMM dddd"),
-                Shift = PlanRules.ShiftName(day.Shift),
                 IsCorrected = correctedIds.Contains(day.Id)
             };
             var attendance = day.Attendance;

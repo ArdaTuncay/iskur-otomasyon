@@ -13,7 +13,7 @@ Gereksinimlere (`docs/GEREKSINIMLER.md` §9) göre şemanın son hâli. SQL Serv
   1. Atama ve katılım tabloları başlangıç–bitiş tarihlidir; değişince eski satır kapanır, yenisi açılır, eski satır silinmez.
   2. Düzeltme ve değerlendirmeler kendi tablolarında satır satır birikir (`AttendanceCorrections`, `TaskUpdates`).
   3. Diğer bütün değişiklikler `AuditLogs`'a, ilgili öğrenciye bağlı olarak yazılır.
-- Hesaplanabilen bilgi saklanmaz: devamsızlık, kalan izin hakkı, aktif/pasif durumu ve raporlar sorguyla üretilir. İstisna olarak, sonradan değişmemesi gereken değerler kayıt anında yazılır: `PlanDays.UnitId`, `Attendances.Hours`, `Leaves.Days`.
+- Hesaplanabilen bilgi saklanmaz: devamsızlık, kalan izin hakkı, aktif/pasif durumu ve raporlar sorguyla üretilir. İstisna olarak, sonradan değişmemesi gereken değerler kayıt anında yazılır: `PlanDays.UnitId`, `Attendances.Hours`.
 - "…ByUserId" alanları işlemi yapan kullanıcıyı tutar (FK → `Users`). Boşsa işlemi sistem yapmıştır (kurulum, geçiş).
 
 ## 2. İlişki diyagramı
@@ -120,7 +120,6 @@ erDiagram
         int MonthlyPlanId FK
         int UnitId FK
         date WorkDate
-        int Shift
     }
     Attendances {
         int Id PK
@@ -139,7 +138,6 @@ erDiagram
         int Id PK
         int StudentId FK
         date Date
-        decimal Days
         datetime CancelledAt
     }
     StudentTasks {
@@ -333,9 +331,8 @@ Anahtar–değer ayarları (Ayarlar sayfası): `Key` nvarchar(50) PK, `Value` nv
 
 | Anahtar | Varsayılan | Not |
 |---|---|---|
-| MinDaysPerWeek, MaxDaysPerWeek | 1, 3 | Yarım gün 0,5 sayılır |
+| MinDaysPerWeek, MaxDaysPerWeek | 1, 3 | Her gün tam gün, 1 sayılır |
 | WorkStart, WorkEnd | 09:00, 16:00 | |
-| HalfDaySplit | 12:30 | Öğleden önce / öğleden sonra ayrımı |
 | PlanOpenDay, PlanCloseDay | 15, 25 | Sonraki ayın planı her ayın bu günleri arasında girilir ve düzeltilir |
 | QrRefreshSeconds | 30 | 15/30/60 seçilebilir |
 | LateToleranceMinutes | 15 | |
@@ -373,14 +370,13 @@ Kurallar:
 - Taslak durumu yoktur, plan "Onaya Gönder" ile kaydedilir.
 
 #### PlanDays
-Plandaki her çalışma günü.
+Plandaki her çalışma günü. Her gün tam gündür (09:00–16:00); vardiya sütunu (`Shift`: tam gün / öğleden önce / öğleden sonra) 23 Kasım'da `TamGun` migration'ıyla kalktı.
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|
 | Id | int | Hayır | PK |
 | MonthlyPlanId | int | Hayır | FK → MonthlyPlans |
 | WorkDate | date | Hayır | Gerçek tarih |
-| Shift | int (WorkShift) | Hayır | Tam gün / Öğleden önce / Öğleden sonra |
 | UnitId | int | Hayır | FK → Units. Plan anındaki birim: kontenjan sayımı ve QR'daki birim kontrolü buna bakar, öğrencinin birimi sonradan değişse de geçmiş bozulmaz |
 | HasLessonConflict | bit | Hayır | Plan anında dersle çakışıyor muydu (sarı gün) |
 
@@ -398,13 +394,13 @@ QR ile giriş ve çıkış kaydı. Her plan gününe en fazla bir kayıt.
 | PlanDayId | int | Hayır | FK → PlanDays, benzersiz |
 | CheckInAt | datetime2 | Hayır | Giriş anı |
 | CheckOutAt | datetime2 | Evet | Çıkış anı |
-| IsLate | bit | Hayır | Vardiya başlangıcı + tolerans sonrası giriş |
+| IsLate | bit | Hayır | Çalışma başlangıcı + tolerans sonrası giriş |
 | HasLessonConflict | bit | Hayır | Giriş anı bir dersin saatine denk geldi |
-| Hours | decimal(3,1) | Evet | Çıkışta yazılır: 7 ya da 3,5 |
+| Hours | decimal(3,1) | Evet | Çıkışta yazılır: günün saati (7). 23 Kasım'dan önceki yarım gün kayıtlarında 3,5 |
 
 Kurallar:
 - Öğrenci, tarih ve birim ayrıca tutulmaz, plan gününden okunur. Devam kaydı plana doğrudan bağlıdır, böylece planlanan ile gerçekleşen karşılaştırılabilir (doküman §6).
-- `PlanDayId` benzersiz olduğu için aynı öğrenci aynı aralıkta (gün ya da yarım gün) ikinci kayıt oluşturamaz.
+- `PlanDayId` benzersiz olduğu için aynı öğrenci aynı gün ikinci kayıt oluşturamaz.
 
 #### AttendanceCorrections
 Yetkilinin devam kaydında yaptığı düzeltmeler (doküman §6: neden ve işlemi yapan kullanıcı).
@@ -425,14 +421,13 @@ Yetkilinin devam kaydında yaptığı düzeltmeler (doküman §6: neden ve işle
 ### 3.4 İzin
 
 #### Leaves
-Öğrencinin izinli günleri (19 Kasım toplantısı). İzin tek türdür ve onaylı plandaki bir gün için alınır; onay yoktur. 23 Kasım'a kadar bunun yerine `AbsenceRequests` (İzin / Mazeret / Sağlık raporu talepleri, gerekçe, belge, onay) vardı; `IzinGunleri` migration'ı onu kaldırdı (veri gerçek değildi, dönüştürülmedi).
+Öğrencinin izinli günleri (19 Kasım toplantısı). İzin tek türdür ve onaylı plandaki bir gün için alınır; onay yoktur. 23 Kasım'a kadar bunun yerine `AbsenceRequests` (İzin / Mazeret / Sağlık raporu talepleri, gerekçe, belge, onay) vardı; `IzinGunleri` migration'ı onu kaldırdı (veri gerçek değildi, dönüştürülmedi). Her izin haktan 1 gün düşer; süre sütunu (`Days`) yarım günle birlikte `TamGun` migration'ıyla kalktı.
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|
 | Id | int | Hayır | PK |
 | StudentId | int | Hayır | FK → Students |
 | Date | date | Hayır | İzinli gün (gerçek tarih) |
-| Days | decimal(3,1) | Hayır | Haktan düşen: plan günü tam günse 1, yarım günse 0,5. İzin alındığında plandan yazılır |
 | CreatedAt | datetime2 | Hayır | İznin alındığı an |
 | CancelledAt | datetime2 | Evet | Geri alındıysa an (silinmez; haktan düşmez) |
 
@@ -531,7 +526,6 @@ Birim yetkilisinin ve dekanlığın "Bildirimler" listesi bu tablodur; ayrı bir
 | EducationType | First (1), Second (2) | Students |
 | ApprovalStatus | Pending, Approved, Rejected | MonthlyPlans |
 | HolidayKind | OfficialHoliday, Exemption | Holidays |
-| WorkShift | Full, Morning, Afternoon | PlanDays |
 | ProgramEndKind | Completed, Left, Dismissed | ProgramPeriods |
 | ReportStatus | AtDepartmentHead, AtDean, Closed | AbsenceReports |
 
@@ -547,7 +541,7 @@ Birim yetkilisinin ve dekanlığın "Bildirimler" listesi bu tablodur; ayrı bir
 | Danışman atamaları | AdvisorAssignments |
 | İŞKUR programı ve katılım dönemleri | ProgramPeriods (akademik dönem: Terms) |
 | Aylık çalışma planları | MonthlyPlans |
-| Çalışma günü ve saatleri | PlanDays (Shift) + Settings (saatler) |
+| Çalışma günü ve saatleri | PlanDays + Settings (saatler) |
 | Karekod devam kayıtları | Attendances, AttendanceCorrections |
 | İzin talepleri ve izin hareketleri | Leaves (19 Kasım: talep yok; her satır bir izinli gün, hareket = `Days`) |
 | Görevler ve danışman değerlendirmeleri | StudentTasks, TaskUpdates, StudentNotes |
@@ -582,5 +576,6 @@ Birim yetkilisinin ve dekanlığın "Bildirimler" listesi bu tablodur; ayrı bir
 | `LeaveAllowance` | Talebin gerekçesi ve süresi; `AttendanceCorrections` |
 | `AdvisorTasks` | `StudentTasks`, `TaskUpdates`, `StudentNotes`, `AbsenceReports` |
 | `IzinGunleri` | 19 Kasım: `AbsenceRequests` kalkar, yerine `Leaves` (izinli gün; tek tür, onaysız, geri alınabilir) |
+| `TamGun` | 23 Kasım: yarım gün kalkar; `PlanDays.Shift` ve `Leaves.Days` silinir, `HalfDaySplit` ve `ProgramMaxDays` ayar satırları silinir |
 
 Kararların nedenleri `docs/PLAN.md` > Kararlar'dadır.

@@ -119,7 +119,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
   2. Zeynep'in satırında **Çalışma tablosunu göster** → takvim → **Onaylara dön** → **Onayla**.
   3. Başka bir planda gerekçe kutusu boşken **Reddet**'e bas: plan reddedilmez, üstte "Planı reddederken gerekçe yazın." uyarısı çıkar.
   4. **Öğrenciler** → 104 Ali → detay panelinde **İzinler** → örnek izinli gün "İzinli" çipiyle. Onaylar'da izin sekmesi yok: izin onay beklemez.
-  5. **Aylık planlar** → bu ay → 104 Ali satırında **Düzenle** → yarından sonraki bir günün vardiyasını değiştir → nedeni yaz → **Değişikliği kaydet**.
+  5. **Aylık planlar** → bu ay → 104 Ali satırında **Düzenle** → yarından sonraki bir günü kaldır ya da ekle (onay kutusu) → nedeni yaz → **Değişikliği kaydet**.
 - **Görmelisin:** onaylanan satırda "Onaylandı" çipi; 104'ün İzinler sayfasında hak, kullanılan ve kalan; düzenleme Ayarlar > İşlem kayıtları'nda. Planı düzenlerken izinli günde seçim kutusu çıkmaz (izinli gün değiştirilemez).
 - **Söyle:** "Onay ay bazında; ret gerekçesiz yapılamaz. Fakülte Yönetimi yalnız ileri günleri değiştirebilir ve nedeni kayda geçer."
 
@@ -142,7 +142,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
   - Ekranda T.C. ve IBAN maskeli, Excel'de tam (iki raporda da).
   - Ödeme listesi sütunları: T.C. kimlik no, Ad soyad, Telefon, IBAN, Çalışma saati, Ödenecek tutar. Örnek: 49 saat → 9.625,00 TL; 14 saat → 2.750,00 TL.
   - İşlem kayıtlarında "… CSV olarak indirildi" (Excel ile indirildiyse "… Excel olarak indirildi").
-- **Söyle:** "Ücret Ayarlar'da günlük: tam gün 1375 TL, yarım gün 687,50 TL; tutar çalışılan saate göre. Kişisel veri dışa aktarımı kayda geçiyor."
+- **Söyle:** "Ücret Ayarlar'da günlük, 1375 TL; tutar gerçekleşen gün × günlük ücret, her gün tam gün. Kişisel veri dışa aktarımı kayda geçiyor."
 
 ## [ ] Adım 12: Karekodla devam (telefon, hotspot gerekli; hafta içi 08:30–16:30)
 

@@ -35,8 +35,8 @@ public class StudentDetailLoader
             Unit = unitName,
             WorkDays = WorkDaysText(weekApproved, student.Id),
             WorkedHours = await AttendanceHistory.GetWorkedHoursThisMonthAsync(_db, student.Id),
-            Absences = $"{standing.Absences:0.#} / {standing.AbsenceLimit} gün",
-            Leave = $"kalan {standing.Leave.Remaining:0.#} / {standing.Leave.Allowance} gün",
+            Absences = $"{standing.Absences} / {standing.AbsenceLimit} gün",
+            Leave = $"kalan {standing.Leave.Remaining} / {standing.Leave.Allowance} gün",
             ProgramDays = await ProgramDays.RemainingTextAsync(_db, student.Id, today),
             Warning = standing.Warning,
             Advisors = await AdvisorHistory.LoadAsync(_db, student.Id),
@@ -75,11 +75,11 @@ public class StudentDetailLoader
         return $"Pasif · {ProgramPeriodRules.EndKindName(period.EndKind)} ({period.EndDate.Value:d MMM yyyy})";
     }
 
-    // Bu haftanın onaylı plan günleri: "Salı · Perşembe (½)", yoksa "—"; ½ yarım gün (liste satırları da kullanır)
+    // Bu haftanın onaylı plan günleri: "Salı · Perşembe", yoksa "—" (liste satırları da kullanır)
     public static string WorkDaysText(List<PlanDay> weekApproved, int studentId)
     {
         var names = weekApproved.Where(d => d.MonthlyPlan.StudentId == studentId)
-            .Select(d => d.WorkDate.ToString("dddd") + (d.Shift == WorkShift.Full ? "" : " (½)")).ToList();
+            .Select(d => d.WorkDate.ToString("dddd")).ToList();
         return names.Count > 0 ? string.Join(" · ", names) : "—";
     }
 }

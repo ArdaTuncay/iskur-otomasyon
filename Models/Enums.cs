@@ -31,14 +31,6 @@ public enum HolidayKind
     Exemption          // Muafiyet
 }
 
-// Plan gününün vardiyası. Haftalık gün sınırında tam gün 1, yarım gün 0,5 sayılır.
-public enum WorkShift
-{
-    Full,        // Tam gün (09:00–16:00)
-    Morning,     // Öğleden önce (09:00–12:30)
-    Afternoon    // Öğleden sonra (12:30–16:00)
-}
-
 // Öğrencinin programa katılımının nasıl bittiği
 public enum ProgramEndKind
 {

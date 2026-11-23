@@ -60,10 +60,10 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 
 **Aylık plan**
 - Her ay ayrı plan; plan girme ve düzeltme tarihleri Ayarlar'dan.
-- Haftada en az 1, en fazla 3 gün (sınırlar Ayarlar'dan); yarım gün 0,5 sayılır. Sınav döneminde (Ayarlar'da tanımlı) haftalık en az gün kuralı aranmaz; ayda en az 1 gün (sigorta, 19 Kasım) her zaman aranır.
-- Tam gün 09:00–16:00 (7 saat). Yarım gün: öğleden önce 09:00–12:30, öğleden sonra 12:30–16:00 (3,5 saat). Saatler Ayarlar'dan.
+- Haftada en az 1, en fazla 3 gün (sınırlar Ayarlar'dan). Sınav döneminde (Ayarlar'da tanımlı) haftalık en az gün kuralı aranmaz; ayda en az 1 gün (sigorta, 19 Kasım) her zaman aranır.
+- Her gün tam gün: 09:00–16:00 (7 saat; saatler Ayarlar'dan). Yarım gün yok (toplantı kararı, 23 Kasım; gereksinim §4.1 madde 7 kalktı). Takvimde gün onay kutusuyla seçilir.
 - Resmî tatil seçilemez. Birimin günlük kontenjanı dolan gün seçilemez (gönderilmiş ve onaylı planlar sayılır).
-- İŞKUR boyunca en fazla 140 iş günü (19 Kasım; sabit, Ayarlar'da yalnız gösterilir): önceki yıllar dahil sistemdeki planlar sayılır (elle giriş yok); geçmiş gün girişi varsa, bugünkü ve ileri gün (bekleyen ya da onaylı plan) izinli değilse sayılır, yarım gün 0,5. Sınırı aşan plan gönderilemez, personel de aşacak şekilde düzenleyemez. Kalan gün öğrencinin Çalışma Planı'nda ve personelin öğrenci detayında görünür.
+- İŞKUR boyunca en fazla 140 iş günü (19 Kasım; sabit, Ayarlar'da yalnız gösterilir): önceki yıllar dahil sistemdeki planlar sayılır (elle giriş yok); geçmiş gün girişi varsa, bugünkü ve ileri gün (bekleyen ya da onaylı plan) izinli değilse sayılır. Sınırı aşan plan gönderilemez, personel de aşacak şekilde düzenleyemez. Kalan gün öğrencinin Çalışma Planı'nda ve personelin öğrenci detayında görünür.
 - Dersi çalışma saatiyle çakışan gün kilitli değildir: sarı görünür, öğrenci not yazmadan seçemez. Dersler öğrencinin yüklediği ders programından gelir.
 - Takvim renkleri: yeşil uygun/seçili, kırmızı tatil/uygun değil, sarı dersli/not gerekli, gri dönem dışı ya da geçmiş (bu plan için belirlenmeyen gün). Rengin yanında metin ya da simge de olur.
 - Onay ay bazındadır: Fakülte Yönetimi planın tamamını onaylar ya da gerekçeyle reddeder, öğrenci düzeltip yeniden gönderir. Reddedilen plan plan girme tarihlerinin dışında da düzeltilip gönderilebilir. Planın durumu ve değişiklik tarihleri saklanır.
@@ -73,11 +73,11 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 
 **Devam (QR)**
 - Birimdeki ekranda 30 sn'de yenilenen QR (Ayarlar'dan 15/30/60); kod yalnızca çalışma günü ve saatinde üretilir.
-- Sunucu öğrenciyi, tarihi, saati, onaylı planı ve kodun süresini kontrol eder. Aynı aralıkta (gün ya da yarım gün) tek giriş, tek çıkış.
+- Sunucu öğrenciyi, tarihi, saati, onaylı planı ve kodun süresini kontrol eder. Aynı gün tek giriş, tek çıkış.
 - Yetkilinin yaptığı düzeltme, nedeni ve düzelten kullanıcıyla saklanır.
 
 **İzin ve devamsızlık**
-- Tek tür: İzin (19 Kasım; mazeret ve sağlık raporu kalktı). Gerekçe ve onay yok. Öğrenci Çalışma Planı'nda onaylı planının bugünkü ya da sonraki bir gününe dokunup "İzin al" der; izin hemen haktan düşer (tam gün 1, yarım gün 0,5). Gün gelmeden "İzni geri al" yapılabilir; geri alınan izin silinmez, haktan düşmez. Kalan hakkı yetmeyen gün için izin alınamaz. Sigorta için ayda en az 1 gün çalışılır: ayın izinsiz kalan son çalışma günü için izin alınamaz (geçmiş gün ancak giriş yapılmışsa çalışılmış sayılır). İzinli gün personel planı düzenlerken değiştirilemez.
+- Tek tür: İzin (19 Kasım; mazeret ve sağlık raporu kalktı). Gerekçe ve onay yok. Öğrenci Çalışma Planı'nda onaylı planının bugünkü ya da sonraki bir gününe dokunup "İzin al" der; izin hemen haktan 1 gün düşer. Gün gelmeden "İzni geri al" yapılabilir; geri alınan izin silinmez, haktan düşmez. Kalan hakkı yetmeyen gün için izin alınamaz. Sigorta için ayda en az 1 gün çalışılır: ayın izinsiz kalan son çalışma günü için izin alınamaz (geçmiş gün ancak giriş yapılmışsa çalışılmış sayılır). İzinli gün personel planı düzenlerken değiştirilemez.
 - İzin hakkı katılım dönemi başına ve dönemin uzunluğuna göre (19 Kasım): dönem 4 aydan kısaysa 6, 4 ay ya da daha uzunsa 10 gün (üç değer de Ayarlar'da). Uzunluk katılım döneminin başlangıç–bitişinden; açık dönemde bitiş, başladığı akademik dönemin sonudur. Geçen yıl çalışıp yeniden gelen öğrenciye 140 günden kalan kadar kısa bir dönem açılırsa hak 6 gün olur.
 - Devamsızlık tabloda tutulmaz, hesaplanır: onaylı planlı gün, giriş yok, tatil ya da onaylı izin değil.
 - İzin hakkına ya da devamsızlık sınırına yaklaşan/aşan öğrenci uyarıyla gösterilir (eşikler Ayarlar'da). Sistem yalnızca uyarır; ilişik kesme kararını Fakülte Yönetimi verir ve kaydeder.
@@ -89,7 +89,7 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 **Raporlar**
 - Filtreler (yıl, ay, bölüm, sorumlu personel, öğrenci, durum) ekrana ve CSV'ye aynı uygulanır.
 - Ay sonu dökümü: T.C., ad soyad, IBAN, bölüm, birim, ay/yıl, planlanan gün, gerçekleşen gün, toplam saat, izinli gün.
-- Ödeme listesi (yalnız Fakülte Yönetimi): T.C., ad soyad, telefon, IBAN, çalışma saati, ödenecek tutar (T.C. 19 Kasım'da geri geldi; ekranda maskeli, CSV/Excel'de tam). Ücret Ayarlar'da günlük (tam gün, 7 saat; varsayılan 1375 TL); tutar = gerçekleşen saat ÷ 7 × günlük ücret (yarım gün 687,50 TL).
+- Ödeme listesi (yalnız Fakülte Yönetimi): T.C., ad soyad, telefon, IBAN, çalışma saati, ödenecek tutar (T.C. 19 Kasım'da geri geldi; ekranda maskeli, CSV/Excel'de tam). Ücret Ayarlar'da günlük (varsayılan 1375 TL); tutar = gerçekleşen gün × günlük ücret.
 
 ## Komutlar
 Proje kökünde çalıştır (proje adı `IskurOtomasyon`, .NET 10).

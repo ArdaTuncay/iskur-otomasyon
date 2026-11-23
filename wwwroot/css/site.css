@@ -1181,8 +1181,10 @@ a.profile-link:not([href]) { cursor: default; }
 .plan-cell__day { font-size: 15px; font-weight: 700; }
 .plan-cell__label { font-weight: 600; line-height: 1.2; }
 .plan-cell__shift { font-weight: 700; }
-/* Dar hücrede tarayıcının ok simgesi yazıyı kırpıyordu ("Tan"): ok kaldırıldı, seçim ortada ve tam genişlikte */
-.plan-cell select { width: 100%; height: 28px; padding: 0; border: 1px solid var(--color-control-border); border-radius: 8px; background: var(--color-surface); font-size: 11px; -webkit-appearance: none; appearance: none; text-align: center; text-align-last: center; }
+/* Seçilebilen gün (23 Kasım: yarım gün kalktı, açılır liste yerine onay kutusu): hücrenin tamamı dokunulabilir */
+.plan-cell--editable { cursor: pointer; }
+.plan-cell--editable:has(.plan-cell__check:focus-visible) { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.plan-cell__check { width: 22px; height: 22px; margin: auto 0 0; accent-color: var(--color-primary); cursor: pointer; }
 .plan-cell--green { background: var(--color-success-bg); color: var(--color-success-text); }
 .plan-cell--yellow { background: var(--color-warning-bg); color: var(--color-warning-text); }
 .plan-cell--red { background: var(--color-error-bg); color: var(--color-error-text); }

@@ -36,16 +36,8 @@ public class ReportExtraFiltersTests : IDisposable
         var tuesday = await Load(new ReportFilter { Year = 2026, Month = 10, Weekday = 2, Student = "Elif" });
         var thursday = await Load(new ReportFilter { Year = 2026, Month = 10, Weekday = 4, Student = "Elif" });
 
-        Assert.Equal(1m, tuesday.Stats(tuesday.Students.Single().Id).Planned);   // yalnız 20 Ekim Salı
+        Assert.Equal(1, tuesday.Stats(tuesday.Students.Single().Id).Planned);   // yalnız 20 Ekim Salı
         Assert.Empty(thursday.Students);
-    }
-
-    [Fact]
-    public async Task Shift_keeps_students_with_that_shift()
-    {
-        var afternoon = await Load(new ReportFilter { Year = 2026, Month = 10, Shift = WorkShift.Afternoon });
-        Assert.NotEmpty(afternoon.Students);
-        Assert.All(afternoon.Days, d => Assert.Equal(WorkShift.Afternoon, d.Shift));
     }
 
     [Fact]

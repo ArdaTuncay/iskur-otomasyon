@@ -41,17 +41,17 @@ public class StaffPlanEditController : Controller
             Calendar = new StudentPlanViewModel
             {
                 Year = year, Month = month, MonthTitle = new DateOnly(year, month, 1).ToString("MMMM yyyy"),
-                CanEdit = true, WorkHours = rules.ShiftHoursText, MinDays = rules.MinDaysPerWeek, MaxDays = rules.MaxDaysPerWeek,
+                CanEdit = true, WorkHours = rules.WorkHoursText, MinDays = rules.MinDaysPerWeek, MaxDays = rules.MaxDaysPerWeek,
                 Days = data.Days, Status = plan.Status, StudentNote = plan.StudentNote
             }
         };
         return View(model);
     }
 
-    // days: "yyyy-MM-dd" -> "Full" / "Morning" / "Afternoon" (yalnız yarından sonraki günler formda); reason: değişiklik nedeni
+    // days: işaretlenen tarihler (yalnız yarından sonraki günler formda); reason: değişiklik nedeni
     [HttpPost("")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Index(int studentId, int year, int month, Dictionary<string, string>? days, string? reason)
+    public async Task<IActionResult> Index(int studentId, int year, int month, List<DateOnly>? days, string? reason)
     {
         // Öğrencinin gönderimiyle aynı: birim satırı kilitlenir, kontenjan aynı anda iki kişiye verilmez
         await using var transaction = await _db.Database.BeginTransactionAsync();
@@ -63,26 +63,25 @@ public class StaffPlanEditController : Controller
         var today = Today();
         var data = await new PlanMonthLoader(_db).LoadAsync(student, unit, year, month, today);
         // Geçmiş ve bugünkü günler değişmez; haftalık sınırda komşu ayın günleri gibi sabit sayılır
-        var fixedWeights = new Dictionary<DateOnly, decimal>(data.OtherMonthWeights);
-        foreach (var day in plan.Days.Where(d => d.WorkDate <= today)) fixedWeights[day.WorkDate] = PlanRules.Weight(day.Shift);
+        var fixedDays = data.OtherMonthDays.Concat(plan.Days.Where(d => d.WorkDate <= today).Select(d => d.WorkDate)).ToList();
         PlanRules.ApplyChoices(data.Days, days);
         // İzinli günler değiştirilemez (önce öğrenci izni geri almalı): takvimde seçim kutusu yok, plandaki hâliyle kalır
         var leaveDates = await LeaveData.Active(_db).Where(l => l.StudentId == studentId && l.Date.Year == year && l.Date.Month == month).Select(l => l.Date).ToListAsync();
-        foreach (var day in data.Days.Where(d => d.Date > today && leaveDates.Contains(d.Date))) day.Shift = plan.Days.FirstOrDefault(p => p.WorkDate == day.Date)?.Shift;
+        foreach (var day in data.Days.Where(d => d.Date > today && leaveDates.Contains(d.Date))) day.IsChosen = plan.Days.Any(p => p.WorkDate == day.Date);
         // Sigorta için ayda en az 1 gün (19 Kasım): geçmiş ve ileri günlerden izinli olmayan en az biri kalmalı
         var working = plan.Days.Count(d => d.WorkDate <= today && !leaveDates.Contains(d.WorkDate))
-            + data.Days.Count(d => d.Date > today && d.Shift != null && !leaveDates.Contains(d.Date));
+            + data.Days.Count(d => d.Date > today && d.IsChosen && !leaveDates.Contains(d.Date));
 
         string? error = null;
         if (string.IsNullOrWhiteSpace(reason)) error = "Değişiklik nedenini yazın.";
         else if (reason.Trim().Length > 500) error = "Neden en fazla 500 karakter olabilir.";
         var hasPastDays = plan.Days.Any(d => d.WorkDate <= today);
-        error ??= PlanRules.Validate(data.Days, reason, fixedWeights, data.Rules, allowEmpty: hasPastDays);
+        error ??= PlanRules.Validate(data.Days, reason, fixedDays, data.Rules, allowEmpty: hasPastDays);
         if (error == null && working == 0) error = "Ayda izinli olmayan en az 1 çalışma günü kalmalı (sigorta).";
         if (error == null)   // 140 gün (19 Kasım): bu planın geçmiş/bugünkü günleri olduğu gibi, ileri günleri formdaki hâliyle sayılır
         {
             var thisPlan = ProgramDayRules.Count(plan.Days.Where(d => d.WorkDate <= today), leaveDates, today)
-                + data.Days.Where(d => d.Date > today && d.Shift != null && !leaveDates.Contains(d.Date)).Sum(d => PlanRules.Weight(d.Shift!.Value));
+                + data.Days.Count(d => d.Date > today && d.IsChosen && !leaveDates.Contains(d.Date));
             error = ProgramDayRules.Check(await ProgramDays.CountAsync(_db, studentId, today, plan.Id), thisPlan);
         }
         var changes = error == null ? PlanWriter.UpdateFutureDays(_db, plan, data, today) : new List<string>();

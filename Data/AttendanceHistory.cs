@@ -15,7 +15,7 @@ public static class AttendanceHistory
         return GetWorkedHoursAsync(db, studentId, monthStart, monthStart.AddMonths(1).AddDays(-1));
     }
 
-    // İki tarih arasında (ikisi de dahil) çıkışı yapılmış her günün saati toplanır (tam gün 7, yarım gün 3,5;
+    // İki tarih arasında (ikisi de dahil) çıkışı yapılmış her günün saati toplanır (tam gün 7;
     // saat çıkışta kayda yazılır). Raporlar da bunu kullanır.
     public static Task<decimal> GetWorkedHoursAsync(AppDbContext db, int studentId, DateOnly from, DateOnly to)
     {

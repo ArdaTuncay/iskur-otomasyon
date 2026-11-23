@@ -15,7 +15,7 @@ public class ApprovalRowLoader
         _db = db;
     }
 
-    // Aylık plan satırları, her plan bir satır: "Kasım 2026 planı · 12 gün (2 yarım) · 77 saat". Notta dersli günler ve
+    // Aylık plan satırları, her plan bir satır: "Kasım 2026 planı · 12 gün · 84 saat". Notta dersli günler ve
     // öğrencinin açıklaması, birim ve kontenjanı aşan günler yer alır. Ayı geçmiş bekleyen plan onaylanamaz, reddedilir.
     public async Task<List<ApprovalRow>> GetPlanRowsAsync(WorkDayRules rules, DateTime startOfToday)
     {
@@ -38,12 +38,10 @@ public class ApprovalRowLoader
         foreach (var plan in plans.OrderBy(p => p.Student.User.FullName, TurkishText.Comparer))
         {
             var days = plan.Days.OrderBy(d => d.WorkDate).ToList();
-            var weight = days.Sum(d => PlanRules.Weight(d.Shift));
-            var hours = days.Sum(d => PlanRules.Hours(d.Shift, rules));
-            var halfCount = days.Count(d => d.Shift != WorkShift.Full);
+            var hours = days.Count * PlanRules.Hours(rules);
             var monthTitle = new DateOnly(plan.Year, plan.Month, 1).ToString("MMMM yyyy");
 
-            var conflicts = days.Where(d => d.HasLessonConflict).Select(d => $"{d.WorkDate:d MMMM} ({PlanRules.ShiftName(d.Shift).ToLower()})").ToList();
+            var conflicts = days.Where(d => d.HasLessonConflict).Select(d => d.WorkDate.ToString("d MMMM")).ToList();
             var note = conflicts.Count == 0 ? "Ders çakışması yok" : "Dersli gün: " + string.Join(", ", conflicts);
             if (plan.StudentNote != null) note += " · Öğrenci açıklaması: " + plan.StudentNote;
             var unit = days.FirstOrDefault()?.Unit;
@@ -60,7 +58,7 @@ public class ApprovalRowLoader
                 Ids = new List<int> { plan.Id },
                 StudentName = plan.Student.User.FullName,
                 Department = plan.Student.Department.Name,
-                Title = $"{monthTitle} planı · {weight:0.#} gün" + (halfCount > 0 ? $" ({halfCount} yarım)" : "") + $" · {hours:0.#} saat",
+                Title = $"{monthTitle} planı · {days.Count} gün · {hours:0.#} saat",
                 Note = note,
                 Status = plan.Status,
                 CanUndo = days.All(d => d.Attendance == null),   // girişi olan planın kararı geri alınamaz

@@ -13,8 +13,8 @@ public static class ReportExtraFilters
     {
         var filter = data.Filter;
 
-        // Çalışma günü ve saati: günler daralır, o gün/vardiyada planı olmayan öğrenci listeden çıkar
-        if (filter.Weekday != null || filter.Shift != null)
+        // Çalışma günü: günler daralır, o gün planı olmayan öğrenci listeden çıkar
+        if (filter.Weekday != null)
         {
             var days = data.Days.Where(d => MatchesDay(d, filter)).ToList();
             var withDay = days.Select(d => d.MonthlyPlan.StudentId).ToHashSet();
@@ -51,8 +51,7 @@ public static class ReportExtraFilters
 
     public static bool MatchesDay(PlanDay day, ReportFilter filter)
     {
-        if (filter.Weekday != null && (int)day.WorkDate.DayOfWeek != filter.Weekday) return false;
-        return filter.Shift == null || day.Shift == filter.Shift;
+        return filter.Weekday == null || (int)day.WorkDate.DayOfWeek == filter.Weekday;
     }
 
     // 1 devamsızlığı olan, 2 devamsızlığı olmayan, 3 geç girişi olan

@@ -33,8 +33,8 @@ public class ReportDataTests : IDisposable
         var elif = data.Students.Single(s => s.User.LoginNo == "101");
         var stats = data.Stats(elif.Id);
 
-        Assert.Equal((4m, 2m, 14m), (stats.Planned, stats.Actual, stats.Hours));
-        Assert.Equal(0m, data.Stats(data.Students.Single(s => s.User.LoginNo == "102").Id).Planned);   // Mert'in planı Kasım'da ve bekliyor
+        Assert.Equal((4, 2, 14m), (stats.Planned, stats.Actual, stats.Hours));
+        Assert.Equal(0, data.Stats(data.Students.Single(s => s.User.LoginNo == "102").Id).Planned);   // Mert'in planı Kasım'da ve bekliyor
     }
 
     [Fact]
@@ -58,10 +58,10 @@ public class ReportDataTests : IDisposable
         Assert.Equal(new[] { "10/2026", "4", "2", "14" }, csv[5..9]);
     }
 
-    // Ödeme listesi: 6 sütun, ekranda T.C. ve IBAN maskeli, CSV'de tam, tutar = saat ÷ 7 × günlük ücret (varsayılan 1375 TL; 14 saat = 2 tam gün = 2750 TL); Ekim'de
-    // saati olmayan öğrenci (Mert, Zeynep, planı olmayan 107 ve 114) listede yok
+    // Ödeme listesi: 6 sütun, ekranda T.C. ve IBAN maskeli, CSV'de tam, tutar = gerçekleşen gün × günlük ücret (varsayılan 1375 TL; 2 gün,
+    // 14 saat = 2750 TL); Ekim'de gerçekleşen günü olmayan öğrenci (Mert, Zeynep, planı olmayan 107 ve 114) listede yok
     [Fact]
-    public async Task Payment_list_is_hours_times_wage_for_students_who_worked()
+    public async Task Payment_list_is_worked_days_times_wage_for_students_who_worked()
     {
         var data = await ReportData.LoadAsync(_db, _db.Students, new ReportFilter { Year = 2026, Month = 10 });
         var screen = WorkReports.Payment(data, fullPersonalData: false);

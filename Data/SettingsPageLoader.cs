@@ -39,7 +39,6 @@ public class SettingsPageLoader
                 WorkEnd = rules.WorkEnd,
                 QrSeconds = rules.QrRefreshSeconds,
                 LateTolerance = rules.LateToleranceMinutes,
-                HalfDaySplit = rules.HalfDaySplit,
                 PlanOpenDay = rules.PlanOpenDay,
                 PlanCloseDay = rules.PlanCloseDay,
                 LeaveAllowance = rules.LeaveAllowanceDays,

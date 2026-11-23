@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 namespace IskurOtomasyon.Tests;
 
 // Aylık planlar listesi (PlanListLoader): örnek veride (kurulum günü Salı 20 Ekim 2026; 20 öğrenci) Elif'in Ekim planı onaylı,
-// 4 tam gün (16, 19, 20, 21 Ekim); Mert'in Kasım planı bekliyor, 6,5 gün (Salı tam, Perşembe öğleden sonra, ilk Pazartesi sabahı
+// 4 tam gün (16, 19, 20, 21 Ekim); Mert'in Kasım planı bekliyor, 9 gün (her Salı ve Perşembe, ilk Pazartesi
 // dersli); Zeynep, 107 ve 114'ün Ekim planı yok. Planı olmayan aktif öğrenci "Plan yok" satırıyla görünür; danışman yalnız kendi
 // öğrencilerini görür. LocalDB'de geçici veritabanı.
 [Trait("Category", "Veritabani")]
@@ -41,7 +41,7 @@ public class PlanListLoaderTests : IDisposable
         var elif = model.Rows.Single(r => r.StudentNo == "101");
 
         Assert.Equal("20 öğrenci · 16 onaylı · 4 plan yok", model.Summary);
-        Assert.Equal((ApprovalStatus.Approved, 4m, 28m), (elif.Status!.Value, elif.DayCount, elif.Hours));
+        Assert.Equal((ApprovalStatus.Approved, 4, 28m), (elif.Status!.Value, elif.DayCount, elif.Hours));
         var noPlan = model.Rows.Where(r => r.Status == null).Select(r => r.StudentNo).OrderBy(n => n);
         Assert.Equal(new[] { "102", "103", "107", "114" }, noPlan);
         Assert.All(model.Rows.Where(r => r.Status == null), r => Assert.Equal("Plan yok", r.StatusText));
@@ -55,7 +55,7 @@ public class PlanListLoaderTests : IDisposable
 
         Assert.Equal("20 öğrenci · 5 bekliyor · 1 reddedildi · 14 plan yok", model.Summary);
         Assert.Equal(new[] { "102", "104", "109", "112", "117" }, model.Rows.Select(r => r.StudentNo).OrderBy(n => n));
-        Assert.Equal(("102", 6.5m, 45.5m), (mert.StudentNo, mert.DayCount, mert.Hours));
+        Assert.Equal(("102", 9, 63m), (mert.StudentNo, mert.DayCount, mert.Hours));   // her Salı ve Perşembe + ilk Pazartesi, 9 × 7 saat
     }
 
     // Birim filtresi tablodaki birime göre süzer; CSV'de her öğrenci tek satır, ayın her iş günü bir sütun (Ekim 2026: 22 iş günü)
@@ -72,8 +72,8 @@ public class PlanListLoaderTests : IDisposable
         Assert.Equal(model.Rows.Count, rows.Count);
         Assert.Equal(7 + 22, columns.Length);
         Assert.Equal(columns.Length, elif.Length);
-        Assert.Equal(4, elif.Skip(7).Count(c => c == "Tam gün"));
-        Assert.Equal("Tam gün", elif[7 + 11]);   // 16 Ekim, ayın 12. iş günü
+        Assert.Equal(4, elif.Skip(7).Count(c => c == "Çalışma"));
+        Assert.Equal("Çalışma", elif[7 + 11]);   // 16 Ekim, ayın 12. iş günü
     }
 
     [Fact]

@@ -56,9 +56,8 @@ public class StudentLeavesController : Controller
         error ??= LeaveRules.CanTake(planDay, monthDays, holidays, activeLeaves, summary, today);
         if (error != null) return Back(date, today, error, null);
 
-        var days = PlanRules.Weight(planDay!.Shift);
-        _db.Leaves.Add(new Leave { StudentId = student.Id, Date = date, Days = days });
-        Audit.Add(_db, student.UserId, "İzin alındı", $"{student.User.FullName} {date:d MMMM yyyy} için izin aldı ({days:0.#} gün)", student);
+        _db.Leaves.Add(new Leave { StudentId = student.Id, Date = date });
+        Audit.Add(_db, student.UserId, "İzin alındı", $"{student.User.FullName} {date:d MMMM yyyy} için izin aldı", student);
         try
         {
             await _db.SaveChangesAsync();
@@ -67,7 +66,7 @@ public class StudentLeavesController : Controller
         {
             return Back(date, today, "Bu gün için zaten izin aldınız.", null);
         }
-        return Back(date, today, null, $"{date:d MMMM} için izniniz kaydedildi; izin hakkınızdan {days:0.#} gün düştü.");
+        return Back(date, today, null, $"{date:d MMMM} için izniniz kaydedildi; izin hakkınızdan 1 gün düştü.");
     }
 
     // "İzni geri al": yalnız gün gelmeden. İzin silinmez, geri alındı olarak işaretlenir.

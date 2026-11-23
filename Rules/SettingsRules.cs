@@ -35,10 +35,6 @@ public static class SettingsRules
         if (!ToleranceOptions.Contains(form.LateTolerance)) return "Geç giriş toleransı 5, 15 ya da 30 dakika olabilir.";
         if (form.TermStart == null || form.TermEnd == null) return "Dönem başlangıç ve bitiş tarihini girin.";
         if (form.TermStart >= form.TermEnd) return "Dönem başlangıcı bitişten önce olmalı.";
-        if (form.HalfDaySplit == null || form.HalfDaySplit <= form.WorkStart || form.HalfDaySplit >= form.WorkEnd)
-        {
-            return "Yarım gün ayrımı çalışma başlangıç ve bitiş saatinin arasında olmalı.";
-        }
         if (form.PlanOpenDay < 1 || form.PlanCloseDay > LastPlanDay || form.PlanOpenDay > form.PlanCloseDay)
         {
             return $"Plan girme günleri 1 ile {LastPlanDay} arasında olmalı, başlangıç bitişten sonra olamaz.";
