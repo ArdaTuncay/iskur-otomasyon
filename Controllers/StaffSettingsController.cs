@@ -77,7 +77,11 @@ public class StaffSettingsController : Controller
         Change(settings, SettingKeys.PlanCloseDay, form.PlanCloseDay.ToString(),
             $"Plan girme bitişi ayın {form.PlanCloseDay}. günü olarak değiştirildi");
         Change(settings, SettingKeys.LeaveAllowanceDays, form.LeaveAllowance.ToString(),
-            $"İzin hakkı {TurkishText.FromTo(current.LeaveAllowanceDays, form.LeaveAllowance)} değiştirildi");
+            $"İzin hakkı (uzun dönem) {TurkishText.FromTo(current.LeaveAllowanceDays, form.LeaveAllowance)} değiştirildi");
+        Change(settings, SettingKeys.LeaveAllowanceShortDays, form.LeaveAllowanceShort.ToString(),
+            $"İzin hakkı (kısa dönem) {TurkishText.FromTo(current.LeaveAllowanceShortDays, form.LeaveAllowanceShort)} değiştirildi");
+        Change(settings, SettingKeys.LeaveLongPeriodMonths, form.LeaveLongMonths.ToString(),
+            $"Uzun dönem sınırı {form.LeaveLongMonths} ay olarak değiştirildi");
         Change(settings, SettingKeys.LeaveWarningDays, form.LeaveWarning.ToString(),
             $"İzin uyarısı kalan {form.LeaveWarning} gün olarak değiştirildi");
         Change(settings, SettingKeys.AbsenceLimitDays, form.AbsenceLimit.ToString(),

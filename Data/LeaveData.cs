@@ -15,10 +15,8 @@ public static class LeaveData
     }
 
     // İzin hakkı katılım dönemi başınadır: öğrencinin en son dönemi içindeki izinler (geri alınanlar dahil)
-    public static async Task<List<Leave>> PeriodLeavesAsync(AppDbContext db, int studentId)
+    public static async Task<List<Leave>> PeriodLeavesAsync(AppDbContext db, int studentId, ProgramPeriod? period)
     {
-        var period = await db.ProgramPeriods.Where(p => p.StudentId == studentId)
-            .OrderByDescending(p => p.StartDate).FirstOrDefaultAsync();
         var query = db.Leaves.Where(l => l.StudentId == studentId);
         if (period != null)
         {
@@ -30,7 +28,10 @@ public static class LeaveData
 
     public static async Task<LeaveSummary> SummaryAsync(AppDbContext db, int studentId, WorkDayRules rules)
     {
-        return LeaveRules.Summarize(await PeriodLeavesAsync(db, studentId), rules);
+        var period = await db.ProgramPeriods.Where(p => p.StudentId == studentId)
+            .OrderByDescending(p => p.StartDate).FirstOrDefaultAsync();
+        var allowance = LeaveRules.Allowance(period, await db.Terms.ToListAsync(), rules);   // 6 ya da 10 gün
+        return LeaveRules.Summarize(await PeriodLeavesAsync(db, studentId, period), allowance, rules);
     }
 
     // Çalışma Planı'ndaki gün kartı: gün onaylı planda değilse null. Blocked, düğmenin neden pasif olduğunu yazar.

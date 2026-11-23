@@ -7,10 +7,21 @@
 }
 <section class="card settings-card">
     <h2 class="dashboard-title">İzin ve devamsızlık</h2>
+    @* 19 Kasım: izin hakkı katılım döneminin uzunluğuna göre; dönem sınırdan kısaysa kısa dönem hakkı *@
     <div class="settings-pair">
         <div class="settings-field">
-            <label for="leaveAllowance">İzin hakkı (gün)</label>
+            <label for="leaveAllowance">İzin hakkı: uzun dönem (gün)</label>
             <input id="leaveAllowance" type="number" min="1" max="@SettingsRules.MaxLimitDays" name="Form.LeaveAllowance" value="@form.LeaveAllowance" />
+        </div>
+        <div class="settings-field">
+            <label for="leaveAllowanceShort">İzin hakkı: kısa dönem (gün)</label>
+            <input id="leaveAllowanceShort" type="number" min="1" max="@SettingsRules.MaxLimitDays" name="Form.LeaveAllowanceShort" value="@form.LeaveAllowanceShort" />
+        </div>
+    </div>
+    <div class="settings-pair settings-line">
+        <div class="settings-field">
+            <label for="leaveLongMonths">Uzun dönem: en az (ay)</label>
+            <input id="leaveLongMonths" type="number" min="1" max="12" name="Form.LeaveLongMonths" value="@form.LeaveLongMonths" />
         </div>
         <div class="settings-field">
             <label for="leaveWarning">Uyarı: kalan hak (gün)</label>
@@ -27,5 +38,5 @@
             <input id="absenceWarning" type="number" min="1" max="@SettingsRules.MaxLimitDays" name="Form.AbsenceWarning" value="@form.AbsenceWarning" />
         </div>
     </div>
-    <p class="settings-muted">İkisi de katılım dönemi başınadır. Öğrenci kalan hakkından fazla izin alamaz. Devamsızlıkta sistem yalnızca uyarır; kararı Fakülte Yönetimi verir.</p>
+    <p class="settings-muted">İkisi de katılım dönemi başınadır. Katılım dönemi (başlangıç–bitiş; bitiş yoksa akademik dönemin sonu) sınırdan kısaysa kısa dönem hakkı geçerlidir. Öğrenci kalan hakkından fazla izin alamaz. Devamsızlıkta sistem yalnızca uyarır; kararı Fakülte Yönetimi verir.</p>
 </section>

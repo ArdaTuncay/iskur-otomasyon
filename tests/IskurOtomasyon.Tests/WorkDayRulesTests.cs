@@ -21,6 +21,8 @@ public class WorkDayRulesTests
             [SettingKeys.QrRefreshSeconds] = "30",
             [SettingKeys.LateToleranceMinutes] = "15",
             [SettingKeys.LeaveAllowanceDays] = "10",
+            [SettingKeys.LeaveAllowanceShortDays] = "6",
+            [SettingKeys.LeaveLongPeriodMonths] = "4",
             [SettingKeys.LeaveWarningDays] = "2",
             [SettingKeys.AbsenceLimitDays] = "5",
             [SettingKeys.AbsenceWarningDays] = "4",

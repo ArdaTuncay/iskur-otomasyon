@@ -18,9 +18,10 @@ Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde s
 - Ayın son kalan çalışma günü için izin alınamaz.
 - **Yapıldı:** plan en az 1 gün olmadan gönderilemez (zaten vardı; mesajına neden eklendi, sınav döneminde de geçerli). İzin alırken ayda izinsiz başka çalışma günü kalmıyorsa izin alınamaz (`LeaveRules.WorkingDaysLeft`): plandaki, tatil ve izinli olmayan günler sayılır; geçmiş gün ancak giriş yapılmışsa sayılır. Fakülte Yönetimi planı düzenlerken de ayın bütün günleri izinli kalamaz.
 
-## 4. İzin hakkı programın süresine göre
+## 4. İzin hakkı programın süresine göre ✔ (23 Kasım)
 - Toplam çalışma süresi **4 aydan az** ise izin hakkı **6 gün**.
 - **4 ay ve fazlası** ise **10 gün**.
+- **Yapıldı:** süre öğrencinin en son katılım döneminin başlangıç–bitişinden (bitiş günü dahil); açık dönemde bitiş, başladığı akademik dönemin sonu. 6, 10 ve 4 ay Ayarlar > İzin ve devamsızlık'ta (`LeaveRules.Allowance`).
 
 ## 5. İŞKUR boyunca en fazla 140 iş günü
 - Öğrencinin tüm İŞKUR süresi boyunca çalışabileceği en fazla gün sayısı **140 iş günü**.
@@ -56,7 +57,7 @@ Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde s
 2. ~~**İzin geri alma:**~~ **Cevap: gün gelmeden geri alınır; izin bugün ve sonraki günler için alınır; yarım gün planlı günde 0,5 düşer.** Öğrenci aldığı izni iptal edebilecek mi? Yarım gün izin olacak mı? İzin en geç kaç gün önceden (ya da aynı gün) alınabilir?
 3. ~~**Eski izin kayıtları:**~~ **Cevap: türler koddan da kalktı, her şey İzin; eski veri gerçek olmadığı için dönüştürülmedi.** Var olan mazeret ve sağlık raporu kayıtları "İzin" olarak mı görünecek? Sağlık raporu bundan sonra da haktan düşecek mi? (Şu anda düşmüyor.)
 4. ~~**Ayda en az 1 gün:**~~ **Cevap: sınav döneminde de geçerli.** Sınav döneminde de geçerli mi? Şu anda sınav döneminde en az gün kuralı aranmıyor.
-5. **6/10 gün:** "Toplam çalışma süresi" katılım döneminin başlangıç–bitiş tarihleri arasından mı hesaplanacak? Her yıl (dönem) için ayrı mı hesaplanacak?
+5. ~~**6/10 gün:**~~ **Cevap: katılım döneminden, her dönem ayrı; geçen yıl çalışıp yeniden gelen öğrencinin 140 günden kalan hakkı azsa kısa dönem açılır ve 6 gün olur.** "Toplam çalışma süresi" katılım döneminin başlangıç–bitiş tarihleri arasından mı hesaplanacak? Her yıl (dönem) için ayrı mı hesaplanacak?
 6. **140 gün:** Planlanan günler mi sayılacak, gerçekleşen günler mi? Yarım gün 0,5 mi sayılacak? Sınıra ulaşınca plan girişi engellenecek mi, yoksa sadece uyarı mı verilecek? Sistemden önceki yılların günleri elle mi girilecek?
 7. ~~**Birim Yetkilisi:**~~ **Cevap: yalnız ad.** Yalnızca adı mı değişiyor, yoksa yetki kapsamı da değişiyor mu? Şu anda bölüm başkanı kendi **bölümünün** öğrencilerini görüyor. Birim yetkilisi kendi **biriminin** öğrencilerini mi görecek?
 8. ~~**Sorumlu Personel:**~~ **Cevap: yalnız ad, işlevler aynı.** Görevler, notlar ve devamsızlık bildirimi aynı kalıyor mu, yoksa sadece ad mı değişiyor?

@@ -17,7 +17,7 @@ public class LeaveRulesTests
     private static LeaveSummary Summary(decimal used = 0)
     {
         var leaves = used == 0 ? new List<Leave>() : new List<Leave> { new() { Date = Today.AddDays(-7), Days = used } };
-        return LeaveRules.Summarize(leaves, WorkDayRulesTests.DefaultRules());
+        return LeaveRules.Summarize(leaves, 10, WorkDayRulesTests.DefaultRules());
     }
 
     [Fact]
@@ -91,10 +91,32 @@ public class LeaveRulesTests
             new() { Date = Today.AddDays(1), Days = 0.5m },
             new() { Date = Today.AddDays(2), Days = 1, CancelledAt = DateTime.UtcNow }
         };
-        var summary = LeaveRules.Summarize(leaves, WorkDayRulesTests.DefaultRules());
+        var summary = LeaveRules.Summarize(leaves, 10, WorkDayRulesTests.DefaultRules());
         Assert.Equal((10, 1.5m, 8.5m), (summary.Allowance, summary.Used, summary.Remaining));
         Assert.False(summary.IsNear);
         Assert.False(summary.IsExceeded);
+    }
+
+    // 19 Kasım, madde 4: katılım dönemi 4 aydan kısaysa 6, 4 ay ya da daha uzunsa 10 gün; açık dönemin bitişi akademik dönemin sonu
+    [Theory]
+    [InlineData("2026-09-21", "2027-01-31", 10)]   // güz dönemi boyunca
+    [InlineData("2026-09-01", "2026-12-31", 10)]   // tam 4 ay
+    [InlineData("2026-09-01", "2026-12-30", 6)]    // 4 aydan bir gün kısa
+    [InlineData("2026-11-23", "2027-01-31", 6)]    // geç başlayan (ör. 140 günden azı kalan) öğrenci
+    public void Allowance_depends_on_the_participation_period_length(string start, string end, int expected)
+    {
+        var period = new ProgramPeriod { StartDate = DateOnly.Parse(start), EndDate = DateOnly.Parse(end) };
+        Assert.Equal(expected, LeaveRules.Allowance(period, new(), WorkDayRulesTests.DefaultRules()));
+    }
+
+    [Fact]
+    public void Open_period_ends_with_its_term_and_missing_period_gets_the_long_allowance()
+    {
+        var rules = WorkDayRulesTests.DefaultRules();
+        var terms = new List<Term> { new() { StartDate = new(2026, 9, 21), EndDate = new(2027, 1, 31), IsActive = true } };
+        Assert.Equal(10, LeaveRules.Allowance(new ProgramPeriod { StartDate = new(2026, 9, 21) }, terms, rules));
+        Assert.Equal(6, LeaveRules.Allowance(new ProgramPeriod { StartDate = new(2026, 12, 1) }, terms, rules));
+        Assert.Equal(10, LeaveRules.Allowance(null, terms, rules));
     }
 
     [Fact]

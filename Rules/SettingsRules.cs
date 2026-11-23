@@ -47,7 +47,9 @@ public static class SettingsRules
         {
             return $"İzin hakkı ve devamsızlık sınırı 1 ile {MaxLimitDays} gün arasında olmalı.";
         }
-        if (form.LeaveWarning < 0 || form.LeaveWarning >= form.LeaveAllowance) return "İzin uyarısı (kalan gün) izin hakkından küçük olmalı.";
+        if (form.LeaveAllowanceShort < 1 || form.LeaveAllowanceShort > form.LeaveAllowance) return "Kısa dönem izin hakkı 1 ile uzun dönem hakkı arasında olmalı.";
+        if (form.LeaveLongMonths < 1 || form.LeaveLongMonths > 12) return "Uzun dönem sınırı 1 ile 12 ay arasında olmalı.";
+        if (form.LeaveWarning < 0 || form.LeaveWarning >= form.LeaveAllowanceShort) return "İzin uyarısı (kalan gün) iki izin hakkından da küçük olmalı.";
         if (form.AbsenceWarning < 1 || form.AbsenceWarning > form.AbsenceLimit) return "Devamsızlık uyarısı 1 ile devamsızlık sınırı arasında olmalı.";
         if (form.DailyWage < 1 || form.DailyWage > MaxDailyWage) return $"Günlük ücret 1 ile {MaxDailyWage} TL arasında olmalı.";
         return ValidateExam("Vize", form.MidtermStart, form.MidtermEnd, form) ?? ValidateExam("Final", form.FinalStart, form.FinalEnd, form);

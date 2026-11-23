@@ -17,6 +17,7 @@ public static class StudentStandings
             .Where(d => studentIds.Contains(d.MonthlyPlan.StudentId) && d.WorkDate < today)
             .ToListAsync();
         var leaves = await db.Leaves.Where(l => studentIds.Contains(l.StudentId)).ToListAsync();
+        var terms = await db.Terms.ToListAsync();
 
         var result = new Dictionary<int, StudentStanding>();
         foreach (var id in studentIds)
@@ -31,7 +32,8 @@ public static class StudentStandings
             var leaveDates = periodLeaves.Where(l => l.CancelledAt == null).Select(l => l.Date).ToList();
 
             var absences = AbsenceRules.CountAbsences(days, holidays, leaveDates, today);
-            result[id] = AbsenceRules.Standing(absences, LeaveRules.Summarize(periodLeaves, rules), rules);
+            var allowance = LeaveRules.Allowance(period, terms, rules);   // dönemin uzunluğuna göre 6 ya da 10 gün
+            result[id] = AbsenceRules.Standing(absences, LeaveRules.Summarize(periodLeaves, allowance, rules), rules);
         }
         return result;
     }

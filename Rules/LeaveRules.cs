@@ -48,10 +48,25 @@ public static class LeaveRules
         return null;
     }
 
-    // periodLeaves: öğrencinin bu katılım dönemindeki izinleri (geri alınanlar dahil; onlar sayılmaz)
-    public static LeaveSummary Summarize(List<Leave> periodLeaves, WorkDayRules rules)
+    // İzin hakkı katılım döneminin uzunluğuna göre (19 Kasım, madde 4): dönem 4 aydan (Ayarlar) kısaysa 6, değilse 10 gün.
+    // Açık dönemin bitişi başladığı akademik dönemin sonudur (yoksa aktif dönemin). Dönem yoksa (eski kayıt) uzun dönem hakkı.
+    // Örnek: 21 Eylül–31 Ocak 10 gün; geçen yıl çalışıp 140 günden azı kalan öğrenciye açılan 2 aylık dönem 6 gün.
+    public static int Allowance(ProgramPeriod? period, List<Term> terms, WorkDayRules rules)
     {
-        var summary = new LeaveSummary { Allowance = rules.LeaveAllowanceDays };
+        if (period == null) return rules.LeaveAllowanceDays;
+        var end = period.EndDate
+            ?? terms.FirstOrDefault(t => t.StartDate <= period.StartDate && period.StartDate <= t.EndDate)?.EndDate
+            ?? terms.FirstOrDefault(t => t.IsActive)?.EndDate;
+        if (end == null) return rules.LeaveAllowanceDays;
+        // Bitiş günü dahil: 1 Eylül–31 Aralık tam 4 aydır
+        var isShort = end.Value.AddDays(1) < period.StartDate.AddMonths(rules.LeaveLongPeriodMonths);
+        return isShort ? rules.LeaveAllowanceShortDays : rules.LeaveAllowanceDays;
+    }
+
+    // periodLeaves: öğrencinin bu katılım dönemindeki izinleri (geri alınanlar dahil; onlar sayılmaz); allowance: Allowance'tan
+    public static LeaveSummary Summarize(List<Leave> periodLeaves, int allowance, WorkDayRules rules)
+    {
+        var summary = new LeaveSummary { Allowance = allowance };
         summary.Used = periodLeaves.Where(l => l.CancelledAt == null).Sum(l => l.Days);
         summary.Remaining = summary.Allowance - summary.Used;
         summary.IsExceeded = summary.Remaining < 0;

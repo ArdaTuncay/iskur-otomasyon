@@ -15,7 +15,9 @@ public class WorkDayRules
     public int PlanCloseDay { get; }           // ...bu gününe kadar (ikisi de dahil) girilir ve düzeltilir
     public int QrRefreshSeconds { get; }
     public int LateToleranceMinutes { get; }
-    public int LeaveAllowanceDays { get; }
+    public int LeaveAllowanceDays { get; }        // katılım dönemi LeaveLongPeriodMonths ay ya da daha uzunsa (10)
+    public int LeaveAllowanceShortDays { get; }   // daha kısaysa (6)
+    public int LeaveLongPeriodMonths { get; }     // 4
     public int LeaveWarningDays { get; }
     public int AbsenceLimitDays { get; }
     public int AbsenceWarningDays { get; }
@@ -38,6 +40,8 @@ public class WorkDayRules
         QrRefreshSeconds = int.Parse(GetValue(settings, SettingKeys.QrRefreshSeconds));
         LateToleranceMinutes = int.Parse(GetValue(settings, SettingKeys.LateToleranceMinutes));
         LeaveAllowanceDays = int.Parse(GetValue(settings, SettingKeys.LeaveAllowanceDays));
+        LeaveAllowanceShortDays = int.Parse(GetValue(settings, SettingKeys.LeaveAllowanceShortDays));
+        LeaveLongPeriodMonths = int.Parse(GetValue(settings, SettingKeys.LeaveLongPeriodMonths));
         LeaveWarningDays = int.Parse(GetValue(settings, SettingKeys.LeaveWarningDays));
         AbsenceLimitDays = int.Parse(GetValue(settings, SettingKeys.AbsenceLimitDays));
         AbsenceWarningDays = int.Parse(GetValue(settings, SettingKeys.AbsenceWarningDays));

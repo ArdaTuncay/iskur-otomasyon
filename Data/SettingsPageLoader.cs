@@ -43,6 +43,8 @@ public class SettingsPageLoader
                 PlanOpenDay = rules.PlanOpenDay,
                 PlanCloseDay = rules.PlanCloseDay,
                 LeaveAllowance = rules.LeaveAllowanceDays,
+                LeaveAllowanceShort = rules.LeaveAllowanceShortDays,
+                LeaveLongMonths = rules.LeaveLongPeriodMonths,
                 LeaveWarning = rules.LeaveWarningDays,
                 AbsenceLimit = rules.AbsenceLimitDays,
                 AbsenceWarning = rules.AbsenceWarningDays,
