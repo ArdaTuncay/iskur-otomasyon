@@ -5,6 +5,7 @@ Selçuk Üniversitesi Teknoloji Fakültesi'nde İŞKUR programındaki öğrencil
 
 - Gereksinimler `docs/GEREKSINIMLER.md`'de (20 Ekim 2026'da geldi, proje buna göre değiştirildi). Vize teslim esasları: `docs/VIZE-ESASLARI.md`.
 - İlk sürüm (iki rol, haftalık gün seçimi) `v1-haftalik` git etiketinde durur.
+- 19 Kasım toplantısı değişiklikleri `docs/YENILIKLER.md`'de. OBİS/okul API'sine geçmeden önceki son hâl (yerel şifre, geçici şifre, kayıt formu; 1–8. maddeler uygulanmış) `v2-yerel-sifre` etiketinde durur. API işi bozulursa `git checkout v2-yerel-sifre` ile o hâle dönülür.
 - Kaynaklar çelişirse öncelik: bu dosya ve `docs/PLAN.md` > Kararlar → `docs/GEREKSINIMLER.md` → `design/README.md`. `design/README.md`'deki bazı ekran kuralları (haftalık seçim, dersli günün kilitlenmesi) ilk sürüme aittir.
 
 ## Teknoloji
