@@ -11,6 +11,7 @@ public class StudentPlanViewModel
     public bool CanEdit { get; set; }                // sonraki ay ve plan girme dönemi açık
     public string WindowText { get; set; } = "";     // "Plan girme dönemi: her ayın 15–25'i"
     public string WorkHours { get; set; } = "";      // "09:00–16:00 · yarım gün 09:00–12:30 / 12:30–16:00"
+    public string ProgramDaysLeft { get; set; } = ""; // İŞKUR boyunca 140 gün: "kalan 120 / 140 gün" (19 Kasım)
     public int MinDays { get; set; }
     public int MaxDays { get; set; }
 

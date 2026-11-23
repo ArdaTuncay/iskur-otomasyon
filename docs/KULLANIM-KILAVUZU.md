@@ -70,6 +70,7 @@ Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, İzinler, Pro
    - "Geçmiş" sekmesi önceki ayların planlarını (geçmiş yıllar dahil) listeler; bir aya dokununca o ayın takvimi değiştirilemez biçimde açılır.
    - Her gün için açılır listeden Tam gün, Öğleden önce ya da Öğleden sonra seçilir. Haftada en az 1, en fazla 3 gün; yarım gün 0,5 sayılır.
    - Kırmızı günler (tatil, kontenjanı dolu) seçilemez. Sarı (dersli) bir gün seçtiyseniz nedenini açıklama alanına yazın.
+   - İŞKUR boyunca en fazla 140 gün çalışılır; kartta kalan gün yazar (gerçekleşen ve planlı günler, önceki yıllar dahil). Sınırı aşan plan gönderilemez.
    - "Planı Onaya Gönder" ile plan onaya gider. Reddedilirse gerekçe sayfada görünür; planı düzeltip yeniden gönderin. Reddedilen plan plan girme günlerinin dışında da düzeltilebilir.
 4. **QR ile giriş/çıkış:** alt menüde **QR** → **Kamerayı Aç**'a basın, birimdeki ekranda gösterilen kodun fotoğrafını çekin ve açılan özette işlemi onaylayın (telefonun kendi kamera uygulamasıyla okutmak da olur). İlk okutma giriş, sonraki çıkıştır; kod 30 saniyede bir yenilenir. Yalnız onaylı plan gününüzde ve çalışma saatlerinde çalışır.
 5. **İzin:**

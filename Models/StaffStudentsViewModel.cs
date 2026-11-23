@@ -52,6 +52,7 @@ public class StudentDetail
     public decimal WorkedHours { get; set; }
     public string Absences { get; set; } = "";                 // "2 / 5 gün" (katılım dönemi, yarım gün 0,5)
     public string Leave { get; set; } = "";                    // "kalan 8 / 10 gün"
+    public string ProgramDays { get; set; } = "";              // İŞKUR boyunca 140 gün: "kalan 120 / 140 gün" (19 Kasım)
     public string? Warning { get; set; }                       // "Devamsızlığa yaklaştı" vb., yoksa boş
     public List<DensityDay> Week { get; set; } = new();
     public string Advisor { get; set; } = "";                  // güncel danışman ya da "Atanmadı"

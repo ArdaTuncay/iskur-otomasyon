@@ -79,6 +79,12 @@ public class StaffPlanEditController : Controller
         var hasPastDays = plan.Days.Any(d => d.WorkDate <= today);
         error ??= PlanRules.Validate(data.Days, reason, fixedWeights, data.Rules, allowEmpty: hasPastDays);
         if (error == null && working == 0) error = "Ayda izinli olmayan en az 1 çalışma günü kalmalı (sigorta).";
+        if (error == null)   // 140 gün (19 Kasım): bu planın geçmiş/bugünkü günleri olduğu gibi, ileri günleri formdaki hâliyle sayılır
+        {
+            var thisPlan = ProgramDayRules.Count(plan.Days.Where(d => d.WorkDate <= today), leaveDates, today)
+                + data.Days.Where(d => d.Date > today && d.Shift != null && !leaveDates.Contains(d.Date)).Sum(d => PlanRules.Weight(d.Shift!.Value));
+            error = ProgramDayRules.Check(await ProgramDays.CountAsync(_db, studentId, today, plan.Id), thisPlan);
+        }
         var changes = error == null ? PlanWriter.UpdateFutureDays(_db, plan, data, today) : new List<string>();
         if (error == null && changes.Count == 0) error = "Planda değişiklik yapılmadı.";
         if (error != null)
@@ -101,7 +107,7 @@ public class StaffPlanEditController : Controller
     {
         var visible = await StudentScope.ForAsync(_db, User);
         var student = await visible.Include(s => s.User).FirstOrDefaultAsync(s => s.Id == studentId);
-        var plan = await _db.MonthlyPlans.Include(p => p.Days).ThenInclude(d => d.Unit)
+        var plan = await _db.MonthlyPlans.Include(p => p.Days).ThenInclude(d => d.Unit).Include(p => p.Days).ThenInclude(d => d.Attendance)
             .FirstOrDefaultAsync(p => p.StudentId == studentId && p.Year == year && p.Month == month);
         if (student == null || plan == null || plan.Days.Count == 0) return null;
         if (plan.Status == ApprovalStatus.Rejected) return null;   // reddedilen planı öğrenci düzeltir

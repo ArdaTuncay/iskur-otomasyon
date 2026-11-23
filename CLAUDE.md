@@ -62,6 +62,7 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 - Haftada en az 1, en fazla 3 gün (sınırlar Ayarlar'dan); yarım gün 0,5 sayılır. Sınav döneminde (Ayarlar'da tanımlı) haftalık en az gün kuralı aranmaz; ayda en az 1 gün (sigorta, 19 Kasım) her zaman aranır.
 - Tam gün 09:00–16:00 (7 saat). Yarım gün: öğleden önce 09:00–12:30, öğleden sonra 12:30–16:00 (3,5 saat). Saatler Ayarlar'dan.
 - Resmî tatil seçilemez. Birimin günlük kontenjanı dolan gün seçilemez (gönderilmiş ve onaylı planlar sayılır).
+- İŞKUR boyunca en fazla 140 iş günü (19 Kasım): önceki yıllar dahil sistemdeki planlar sayılır (elle giriş yok); geçmiş gün girişi varsa, bugünkü ve ileri gün (bekleyen ya da onaylı plan) izinli değilse sayılır, yarım gün 0,5. Sınırı aşan plan gönderilemez, personel de aşacak şekilde düzenleyemez. Kalan gün öğrencinin Çalışma Planı'nda ve personelin öğrenci detayında görünür.
 - Dersi çalışma saatiyle çakışan gün kilitli değildir: sarı görünür, öğrenci not yazmadan seçemez. Dersler öğrencinin yüklediği ders programından gelir.
 - Takvim renkleri: yeşil uygun/seçili, kırmızı tatil/uygun değil, sarı dersli/not gerekli, gri dönem dışı ya da geçmiş (bu plan için belirlenmeyen gün). Rengin yanında metin ya da simge de olur.
 - Onay ay bazındadır: Fakülte Yönetimi planın tamamını onaylar ya da gerekçeyle reddeder, öğrenci düzeltip yeniden gönderir. Reddedilen plan plan girme tarihlerinin dışında da düzeltilip gönderilebilir. Planın durumu ve değişiklik tarihleri saklanır.

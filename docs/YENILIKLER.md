@@ -23,9 +23,10 @@ Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde s
 - **4 ay ve fazlası** ise **10 gün**.
 - **Yapıldı:** süre öğrencinin en son katılım döneminin başlangıç–bitişinden (bitiş günü dahil); açık dönemde bitiş, başladığı akademik dönemin sonu. 6, 10 ve 4 ay Ayarlar > İzin ve devamsızlık'ta (`LeaveRules.Allowance`).
 
-## 5. İŞKUR boyunca en fazla 140 iş günü
+## 5. İŞKUR boyunca en fazla 140 iş günü ✔ (23 Kasım)
 - Öğrencinin tüm İŞKUR süresi boyunca çalışabileceği en fazla gün sayısı **140 iş günü**.
 - Önceki yılların verisi saklanmalı. Örnek: ilk yılında 100 gün çalışan öğrenci ikinci yılına başlarken 40 günü kalmış görünür.
+- **Yapıldı:** gerçekleşen (girişi olan geçmiş gün) + planlı (bugünkü ve ileri, izinli değil) günler, yarım gün 0,5, bütün yıllar; aşan plan gönderilemez, personel de aşacak şekilde düzenleyemez. Kalan gün Çalışma Planı'nda ve öğrenci detayında (`ProgramDayRules`).
 
 ## 6. Öğrenciler listesinde toplu birim atama ✔ (23 Kasım)
 - Listede öğrenciler seçilebilecek: önce üstteki **Seç** düğmesine basılır, sonra birkaç öğrenci işaretlenir.
@@ -58,7 +59,7 @@ Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde s
 3. ~~**Eski izin kayıtları:**~~ **Cevap: türler koddan da kalktı, her şey İzin; eski veri gerçek olmadığı için dönüştürülmedi.** Var olan mazeret ve sağlık raporu kayıtları "İzin" olarak mı görünecek? Sağlık raporu bundan sonra da haktan düşecek mi? (Şu anda düşmüyor.)
 4. ~~**Ayda en az 1 gün:**~~ **Cevap: sınav döneminde de geçerli.** Sınav döneminde de geçerli mi? Şu anda sınav döneminde en az gün kuralı aranmıyor.
 5. ~~**6/10 gün:**~~ **Cevap: katılım döneminden, her dönem ayrı; geçen yıl çalışıp yeniden gelen öğrencinin 140 günden kalan hakkı azsa kısa dönem açılır ve 6 gün olur.** "Toplam çalışma süresi" katılım döneminin başlangıç–bitiş tarihleri arasından mı hesaplanacak? Her yıl (dönem) için ayrı mı hesaplanacak?
-6. **140 gün:** Planlanan günler mi sayılacak, gerçekleşen günler mi? Yarım gün 0,5 mi sayılacak? Sınıra ulaşınca plan girişi engellenecek mi, yoksa sadece uyarı mı verilecek? Sistemden önceki yılların günleri elle mi girilecek?
+6. ~~**140 gün:**~~ **Cevap: gerçekleşen + planlı, yarım gün 0,5, sınırda plan engellenir; yalnız sistemdeki kayıtlar (elle giriş yok).** Planlanan günler mi sayılacak, gerçekleşen günler mi? Yarım gün 0,5 mi sayılacak? Sınıra ulaşınca plan girişi engellenecek mi, yoksa sadece uyarı mı verilecek? Sistemden önceki yılların günleri elle mi girilecek?
 7. ~~**Birim Yetkilisi:**~~ **Cevap: yalnız ad.** Yalnızca adı mı değişiyor, yoksa yetki kapsamı da değişiyor mu? Şu anda bölüm başkanı kendi **bölümünün** öğrencilerini görüyor. Birim yetkilisi kendi **biriminin** öğrencilerini mi görecek?
 8. ~~**Sorumlu Personel:**~~ **Cevap: yalnız ad, işlevler aynı.** Görevler, notlar ve devamsızlık bildirimi aynı kalıyor mu, yoksa sadece ad mı değişiyor?
 9. **Okul API'si:** Adresi, erişim yöntemi (anahtar ya da token) ve belgeleri ne zaman gelecek? Öğrenci için hangi alanlar dönüyor (ad, e-posta, bölüm, öğrenim türü, telefon, T.C., kayıt yılı)? Hoca için hangileri (ad, e-posta, birim)?
