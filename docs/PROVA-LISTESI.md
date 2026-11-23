@@ -138,8 +138,8 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
   3. İstersen aynı raporu **Excel indir** ile: sütunlar yazıya göre geniş açılır.
   4. **Ayarlar** → İşlem kayıtları.
 - **Görmelisin:**
-  - Ekranda T.C. ve IBAN maskeli, Excel'de tam (ödeme listesinde yalnız IBAN).
-  - Ödeme listesi sütunları (T.C. yok): Ad soyad, Telefon, IBAN, Çalışma saati, Ödenecek tutar. Örnek: 49 saat → 9.625,00 TL; 14 saat → 2.750,00 TL.
+  - Ekranda T.C. ve IBAN maskeli, Excel'de tam (iki raporda da).
+  - Ödeme listesi sütunları: T.C. kimlik no, Ad soyad, Telefon, IBAN, Çalışma saati, Ödenecek tutar. Örnek: 49 saat → 9.625,00 TL; 14 saat → 2.750,00 TL.
   - İşlem kayıtlarında "… CSV olarak indirildi" (Excel ile indirildiyse "… Excel olarak indirildi").
 - **Söyle:** "Ücret Ayarlar'da günlük: tam gün 1375 TL, yarım gün 687,50 TL; tutar çalışılan saate göre. Kişisel veri dışa aktarımı kayda geçiyor."
 

@@ -27,8 +27,9 @@ Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde s
 - Listede öğrenciler seçilebilecek: önce üstteki **Seç** düğmesine basılır, sonra birkaç öğrenci işaretlenir.
 - Seçilen öğrencilerin hepsine tek seferde birim atanır.
 
-## 7. Ödeme listesi Excel'inde T.C. olacak
+## 7. Ödeme listesi Excel'inde T.C. olacak ✔ (23 Kasım)
 - Ödeme listesinin Excel çıktısına T.C. kimlik no sütunu eklenecek.
+- **Yapıldı:** ilk sütun T.C. kimlik no; ay sonu dökümündeki gibi ekranda maskeli, CSV ve Excel'de tam (kullanıcı kararı, 23 Kasım).
 
 ## 8. Rol adları değişiyor
 - **Bölüm Başkanı → Birim Yetkilisi**
@@ -62,6 +63,6 @@ Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde s
 
 ## Eski kararlarla çelişenler (uygulanınca güncellenecek)
 - `CLAUDE.md` ve `docs/PLAN.md`: izin türleri, Fakülte Yönetimi onayı ve sabit 10 günlük izin hakkı.
-- 5 Kasım kararı "ödeme listesinde T.C. yok" ifadesi Madde 7 ile değişiyor (ekranda da T.C. olacak mı, yoksa yalnız Excel'de mi?).
+- ~~5 Kasım kararı "ödeme listesinde T.C. yok" ifadesi Madde 7 ile değişiyor.~~ Güncellendi (23 Kasım): ekranda maskeli, CSV/Excel'de tam.
 - Rol adları: arayüz metinleri, belgeler (`docs/`, `vizesunum/`) ve kullanım kılavuzu.
 - `CLAUDE.md` > Kayıt ve atama: geçici şifrenin ekranda bir kez gösterilmesi ve öğrencinin ilk girişte kayıt formunu doldurmak zorunda olması Madde 9 ile değişiyor. Bölümün Fakülte Yönetimi tarafından seçilmesi de değişebilir (API'den gelebilir).

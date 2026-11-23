@@ -51,14 +51,13 @@ public class StaffReportListsController : Controller
         return File(XlsxFile.ToBytes(title, table.Columns, table.Rows), XlsxFile.ContentType, fileName + ".xlsx");
     }
 
-    // Ekrandakiyle aynı filtre ve rapor. Ay sonu dökümünde T.C. ve IBAN, ödeme listesinde IBAN tam yazılır; dışa aktarma işlem kaydına girer.
+    // Ekrandakiyle aynı filtre ve rapor. Ay sonu dökümünde ve ödeme listesinde T.C. ve IBAN tam yazılır; dışa aktarma işlem kaydına girer.
     private async Task<(string Title, ReportTable Table, string FileName)> ExportAsync(ReportFilter filter, string format)
     {
         var (title, table) = await BuildAsync(filter, fullPersonalData: true);
         if (ReportCatalog.HasPersonalData(filter.Report))
         {
-            var fields = filter.Report == ReportCatalog.Payment ? "IBAN tam" : "T.C. ve IBAN tam";   // ödeme listesinde T.C. yok
-            Audit.Add(_db, CurrentUser.Id(User), "Kişisel veri dışa aktarıldı", $"{title} {format} olarak indirildi ({filter.Month:00}/{filter.Year}, {table.Rows.Count} öğrenci; {fields})");
+            Audit.Add(_db, CurrentUser.Id(User), "Kişisel veri dışa aktarıldı", $"{title} {format} olarak indirildi ({filter.Month:00}/{filter.Year}, {table.Rows.Count} öğrenci; T.C. ve IBAN tam)");
             await _db.SaveChangesAsync();
         }
         var fileName = $"{filter.Report}-{filter.Year}{(filter.Month == null ? "" : "-" + filter.Month.Value.ToString("00"))}";
