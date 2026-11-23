@@ -1,0 +1,39 @@
+@model StaffStudentsViewModel
+@* Arama ve filtreler: tek GET formu, "Ara" ile sunucuda süzülür. Seçimler adreste kaldığı için korunur. *@
+<form method="get" asp-controller="StaffStudents" asp-action="Index" class="filter-bar">
+    <input type="search" name="q" value="@Model.Query" aria-label="Öğrenci ara" placeholder="Ad veya numara ile ara" class="filter-bar__search" />
+    <select name="unitId" aria-label="Birim" class="filter-bar__unit">
+        <option value="">Tüm birimler</option>
+        @foreach (var unit in Model.Units)
+        {
+            <option value="@unit.Id" selected="@(unit.Id == Model.UnitId)">@unit.Name</option>
+        }
+    </select>
+    <select name="departmentId" aria-label="Bölüm" class="filter-bar__department">
+        <option value="">Tüm bölümler</option>
+        @foreach (var department in Model.Departments)
+        {
+            <option value="@department.Id" selected="@(department.Id == Model.DepartmentId)">@department.Name</option>
+        }
+    </select>
+    @* Tasarımda yok (vize isteği): danışmana göre süzme; seçenekler kapsamdaki öğrencilerin güncel danışmanları *@
+    <select name="advisorId" aria-label="Danışman" class="filter-bar__department">
+        <option value="">Tüm danışmanlar</option>
+        @foreach (var advisor in Model.Advisors)
+        {
+            <option value="@advisor.Id" selected="@(advisor.Id == Model.AdvisorId)">@advisor.FullName</option>
+        }
+    </select>
+    <select name="education" aria-label="Öğrenim türü" class="filter-bar__education">
+        <option value="">Tüm öğretimler</option>
+        <option value="1" selected="@(Model.Education == 1)">1. Öğretim</option>
+        <option value="2" selected="@(Model.Education == 2)">2. Öğretim</option>
+    </select>
+    @* Tasarımda yok (kullanıcı onayıyla): dokümandaki "aktif/pasif durumu" filtresi *@
+    <select name="status" aria-label="Durum" class="filter-bar__education">
+        <option value="">Tüm durumlar</option>
+        <option value="1" selected="@(Model.Status == 1)">Aktif</option>
+        <option value="2" selected="@(Model.Status == 2)">Pasif</option>
+    </select>
+    <button type="submit" class="btn">Ara</button>
+</form>

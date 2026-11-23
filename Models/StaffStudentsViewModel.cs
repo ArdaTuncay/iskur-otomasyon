@@ -20,6 +20,8 @@ public class StaffStudentsViewModel
     public int TotalCount { get; set; }
     public StudentDetail? Selected { get; set; }   // sağ panel; sonuç yoksa boş
     public string? SavedMessage { get; set; }      // düzenleme kaydedildikten sonra bir kez gösterilir
+    public string? ErrorMessage { get; set; }      // toplu birim atama yapılamadıysa bir kez gösterilir
+    public bool SelectMode { get; set; }           // "Seç" ile açılan toplu birim atama hâli (yalnız Fakülte Yönetimi)
     public bool CanEdit { get; set; }              // "Yeni öğrenci" ve "Bilgileri düzenle" yalnız Fakülte Yönetimi'nde
     public bool IsAdvisorOfSelected { get; set; }   // seçili öğrencinin güncel danışmanı: devamsızlık bildirebilir
     public bool CanAssignAdvisor { get; set; }     // "Danışman ata" yalnız bölüm başkanında (kendi bölümünün öğrencileri)

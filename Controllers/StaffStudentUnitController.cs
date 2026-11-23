@@ -9,7 +9,7 @@ namespace IskurOtomasyon.Controllers;
 
 // Fakülte Yönetimi'nin öğrenciye birim atadığı form (/Staff/Students/{id}/Unit). Tasarımda yok, danışman formunun
 // düzeniyle yapıldı (kullanıcı onayıyla). Öğrenci birimsiz eklenir, birim buradan atanır ya da değiştirilir.
-// Birim geçmişi tutulur (UnitAssignments): eski atama bugün kapanır, yenisi bugün başlar. Birim değişirse yeni planlar yeni
+// Birim geçmişi tutulur (UnitAssigner): eski atama bugün kapanır, yenisi bugün başlar. Birim değişirse yeni planlar yeni
 // birime yazılır; gönderilmiş planların günleri ve girişler plan anındaki birimde kalır.
 [Authorize(Roles = "Staff")]
 [Route("Staff/Students/{id:int}/Unit")]
@@ -40,23 +40,18 @@ public class StaffStudentUnitController : Controller
         if (student == null) return NotFound();
 
         var unit = await _db.Units.FirstOrDefaultAsync(u => u.Id == form.UnitId);
-        var current = await CurrentAssignmentAsync(id);
-        if (unit == null) form.Error = "Birimi seçin.";
-        else if (current?.UnitId == unit.Id) form.Error = "Öğrenci zaten bu birimde.";
-        if (form.Error != null) return View("Form", await FillAsync(form, student));
-
-        // Önce eski atama kapanır, sonra yenisi açılır: "tek güncel birim" indeksi ikisini aynı anda açık görmesin
-        var today = DateOnly.FromDateTime(DateTime.Now);
-        await using var transaction = await _db.Database.BeginTransactionAsync();
-        if (current != null)
+        if (unit == null)
         {
-            current.EndDate = today;
-            await _db.SaveChangesAsync();
+            form.Error = "Birimi seçin.";
+            return View("Form", await FillAsync(form, student));
         }
-        _db.UnitAssignments.Add(new UnitAssignment { StudentId = id, UnitId = unit!.Id, StartDate = today, AssignedByUserId = CurrentUser.Id(User) });
-        var previous = current == null ? "" : $" (önceki: {current.Unit.Name})";
-        Audit.Add(_db, CurrentUser.Id(User), "Birim atandı", $"{TurkishText.Genitive(student.User.FullName)} birimi {unit.Name} oldu{previous}", student);
-        await _db.SaveChangesAsync();
+
+        await using var transaction = await _db.Database.BeginTransactionAsync();
+        if (!await UnitAssigner.AssignAsync(_db, student, unit, CurrentUser.Id(User)))
+        {
+            form.Error = "Öğrenci zaten bu birimde.";
+            return View("Form", await FillAsync(form, student));
+        }
         await transaction.CommitAsync();
 
         TempData["StudentSaved"] = "Birim kaydedildi.";

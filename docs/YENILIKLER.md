@@ -24,9 +24,10 @@ Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde s
 - Öğrencinin tüm İŞKUR süresi boyunca çalışabileceği en fazla gün sayısı **140 iş günü**.
 - Önceki yılların verisi saklanmalı. Örnek: ilk yılında 100 gün çalışan öğrenci ikinci yılına başlarken 40 günü kalmış görünür.
 
-## 6. Öğrenciler listesinde toplu birim atama
+## 6. Öğrenciler listesinde toplu birim atama ✔ (23 Kasım)
 - Listede öğrenciler seçilebilecek: önce üstteki **Seç** düğmesine basılır, sonra birkaç öğrenci işaretlenir.
 - Seçilen öğrencilerin hepsine tek seferde birim atanır.
+- **Yapıldı:** "Seç" → onay kutuları ve "Tümünü seç" → birim seç → "Birim ata". Pasif öğrenci de seçilebilir; zaten o birimde olan atlanır (kullanıcı kararları, 23 Kasım).
 
 ## 7. Ödeme listesi Excel'inde T.C. olacak ✔ (23 Kasım)
 - Ödeme listesinin Excel çıktısına T.C. kimlik no sütunu eklenecek.

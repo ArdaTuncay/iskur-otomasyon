@@ -92,6 +92,7 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
 2. **Öğrenciler:**
    - "Yeni öğrenci" ile numara, ad, e-posta, bölüm ve öğrenim türü girilir. Geçici şifre **bir kez** gösterilir; öğrenciye iletin.
    - Arama ve filtrelerle öğrenci bulunur. Ada tıklayınca detay paneli açılır.
+   - **Toplu birim atama:** başlıktaki **Seç** → öğrencileri işaretleyin (ya da "Tümünü seç") → birimi seçin → **Birim ata**. Zaten o birimde olanlar atlanır; geçmiş saklanır. **Vazgeç** ile listeye dönülür.
    - Detay panelindeki bağlantılar:
      - **Birim ata / değiştir:** geçmiş saklanır.
      - **Bilgileri düzenle.**

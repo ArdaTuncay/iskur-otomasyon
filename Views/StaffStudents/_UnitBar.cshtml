@@ -1,0 +1,15 @@
+@model StaffStudentsViewModel
+@* Toplu birim atama çubuğu (19 Kasım, madde 6; yerleşim kullanıcı onaylı). Tablodaki kutular form="unitBulkForm" ile bu forma
+   bağlıdır. Sayı ve "Tümünü seç" students.js'te; birim ve öğrenci seçimi sunucuda da kontrol edilir. *@
+<form id="unitBulkForm" method="post" asp-controller="StaffStudentUnitBulk" asp-action="Index" class="card filter-bar unit-bulk">
+    <input type="hidden" name="back" value="@ViewData["ListUrl"]" />
+    <span class="unit-bulk__count" id="pickCount" aria-live="polite">0 öğrenci seçildi</span>
+    <select name="unitId" aria-label="Atanacak birim" class="filter-bar__unit" required>
+        <option value="">Birim seçin</option>
+        @foreach (var unit in Model.Units)
+        {
+            <option value="@unit.Id">@unit.Name</option>
+        }
+    </select>
+    <button type="submit" class="btn" id="pickSubmit">Birim ata</button>
+</form>

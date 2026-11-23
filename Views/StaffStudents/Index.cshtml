@@ -2,6 +2,12 @@
 @{
     Layout = "_StaffLayout";
     ViewData["Title"] = "Öğrenciler";
+    // Filtreli liste adresi: seçim kapalıyken "Vazgeç" ve toplu atamadan dönüş, select=true ile "Seç" düğmesi
+    var filters = new RouteValueDictionary { ["q"] = Model.Query, ["unitId"] = Model.UnitId, ["departmentId"] = Model.DepartmentId,
+        ["advisorId"] = Model.AdvisorId, ["education"] = Model.Education, ["status"] = Model.Status };
+    ViewData["ListUrl"] = Url.Action("Index", "StaffStudents", filters);
+    filters["select"] = "true";
+    var selectUrl = Url.Action("Index", "StaffStudents", filters);
 }
 
 <div class="students-page">
@@ -11,9 +17,17 @@
             <h1 class="page-title">Öğrenciler</h1>
             <p>Birim, bölüm ve çalışma günü bilgileri</p>
         </div>
-        @if (Model.CanEdit)
+        @* "Seç" (19 Kasım, madde 6): toplu birim atama için seçim hâli; aynı filtrelerle açılır *@
+        @if (Model.SelectMode)
         {
-            <a class="btn btn--outline units-header__add" asp-controller="StaffStudentForm" asp-action="New">Yeni öğrenci</a>
+            <a class="btn btn--outline units-header__add" href="@ViewData["ListUrl"]">Vazgeç</a>
+        }
+        else if (Model.CanEdit)
+        {
+            <div class="units-header__actions">
+                <a class="btn btn--outline units-header__add" href="@selectUrl">Seç</a>
+                <a class="btn btn--outline units-header__add" asp-controller="StaffStudentForm" asp-action="New">Yeni öğrenci</a>
+            </div>
         }
     </header>
 
@@ -21,58 +35,46 @@
     {
         <div class="form-message form-message--success" role="status">@Model.SavedMessage</div>
     }
+    @if (Model.ErrorMessage != null)
+    {
+        <div class="form-message form-message--error" role="alert">@Model.ErrorMessage</div>
+    }
 
-    @* Arama ve filtreler: tek GET formu, "Ara" ile sunucuda süzülür. Seçimler adreste kaldığı için korunur. *@
-    <form method="get" asp-controller="StaffStudents" asp-action="Index" class="filter-bar">
-        <input type="search" name="q" value="@Model.Query" aria-label="Öğrenci ara" placeholder="Ad veya numara ile ara" class="filter-bar__search" />
-        <select name="unitId" aria-label="Birim" class="filter-bar__unit">
-            <option value="">Tüm birimler</option>
-            @foreach (var unit in Model.Units)
-            {
-                <option value="@unit.Id" selected="@(unit.Id == Model.UnitId)">@unit.Name</option>
-            }
-        </select>
-        <select name="departmentId" aria-label="Bölüm" class="filter-bar__department">
-            <option value="">Tüm bölümler</option>
-            @foreach (var department in Model.Departments)
-            {
-                <option value="@department.Id" selected="@(department.Id == Model.DepartmentId)">@department.Name</option>
-            }
-        </select>
-        @* Tasarımda yok (vize isteği): danışmana göre süzme; seçenekler kapsamdaki öğrencilerin güncel danışmanları *@
-        <select name="advisorId" aria-label="Danışman" class="filter-bar__department">
-            <option value="">Tüm danışmanlar</option>
-            @foreach (var advisor in Model.Advisors)
-            {
-                <option value="@advisor.Id" selected="@(advisor.Id == Model.AdvisorId)">@advisor.FullName</option>
-            }
-        </select>
-        <select name="education" aria-label="Öğrenim türü" class="filter-bar__education">
-            <option value="">Tüm öğretimler</option>
-            <option value="1" selected="@(Model.Education == 1)">1. Öğretim</option>
-            <option value="2" selected="@(Model.Education == 2)">2. Öğretim</option>
-        </select>
-        @* Tasarımda yok (kullanıcı onayıyla): dokümandaki "aktif/pasif durumu" filtresi *@
-        <select name="status" aria-label="Durum" class="filter-bar__education">
-            <option value="">Tüm durumlar</option>
-            <option value="1" selected="@(Model.Status == 1)">Aktif</option>
-            <option value="2" selected="@(Model.Status == 2)">Pasif</option>
-        </select>
-        <button type="submit" class="btn">Ara</button>
-    </form>
+    <partial name="_Filters" model="Model" />
+
+    @if (Model.SelectMode)
+    {
+        <partial name="_UnitBar" model="Model" />
+    }
 
     <div class="dashboard-layout">
         <section class="card students-table">
             <table class="data-table">
-                <thead><tr><th>Öğrenci</th><th>Bölüm</th><th>Birim</th><th>Çalışma günleri</th><th>Durum</th></tr></thead>
+                <thead>
+                    <tr>
+                        @if (Model.SelectMode)
+                        {
+                            <th class="students-table__pick"><input type="checkbox" id="pickAll" class="pick-box" aria-label="Tümünü seç" /></th>
+                        }
+                        <th>Öğrenci</th><th>Bölüm</th><th>Birim</th><th>Çalışma günleri</th><th>Durum</th>
+                    </tr>
+                </thead>
                 <tbody>
                     @if (Model.Rows.Count == 0)
                     {
-                        <tr><td colspan="5" class="students-table__empty">Sonuç bulunamadı</td></tr>
+                        <tr><td colspan="6" class="students-table__empty">Sonuç bulunamadı</td></tr>
                     }
                     @foreach (var row in Model.Rows)
                     {
                         <tr class="@(row.IsSelected ? "is-selected" : null)">
+                            @if (Model.SelectMode)
+                            {
+                                @* Seçim hâlinde ada tıklamak kutuyu işaretler, detay paneli açılmaz *@
+                                <td><input type="checkbox" id="pick-@row.Id" class="pick-box" name="studentIds" value="@row.Id" form="unitBulkForm" /></td>
+                                <td><label for="pick-@row.Id" class="students-table__name students-table__name--pick">@row.Name</label></td>
+                            }
+                            else
+                            {
                             <td>
                                 @* Ada tıklayınca sayfa ?id= ile yenilenir; arama ve filtreler adreste korunur *@
                                 <a asp-controller="StaffStudents" asp-action="Index" asp-route-q="@Model.Query"
@@ -80,6 +82,7 @@
                                    asp-route-education="@Model.Education" asp-route-status="@Model.Status" asp-route-id="@row.Id"
                                    class="students-table__name" aria-current="@(row.IsSelected ? "true" : null)">@row.Name</a>
                             </td>
+                            }
                             <td>@row.Department</td>
                             <td>@row.Unit</td>
                             <td>
@@ -112,3 +115,10 @@
         }
     </div>
 </div>
+
+@section Scripts {
+    @if (Model.SelectMode)
+    {
+        <script src="~/js/students.js" asp-append-version="true"></script>
+    }
+}
