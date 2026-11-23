@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Data;
 
-// İŞKUR boyunca sayılan çalışma günü (140 sınırı, 19 Kasım) için veritabanı okuması; hesap ProgramDayRules'ta.
+// İŞKUR boyunca sayılan çalışma günü (140 sınırı Ayarlar'dan, 19 Kasım) için veritabanı okuması; hesap ProgramDayRules'ta.
 // Çalışma Planı (öğrenci), plan gönderimi, personelin plan düzenlemesi ve öğrenci detay paneli kullanır.
 public static class ProgramDays
 {
@@ -18,9 +18,9 @@ public static class ProgramDays
     }
 
     // Ekrandaki satır: "kalan 120 / 140 gün"
-    public static async Task<string> RemainingTextAsync(AppDbContext db, int studentId, DateOnly today)
+    public static async Task<string> RemainingTextAsync(AppDbContext db, int studentId, DateOnly today, WorkDayRules rules)
     {
         var used = await CountAsync(db, studentId, today);
-        return $"kalan {Math.Max(0, ProgramDayRules.MaxDays - used):0.#} / {ProgramDayRules.MaxDays} gün";
+        return $"kalan {Math.Max(0, rules.ProgramMaxDays - used):0.#} / {rules.ProgramMaxDays} gün";
     }
 }

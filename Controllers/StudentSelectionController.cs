@@ -60,7 +60,7 @@ public class StudentSelectionController : Controller
             StudentNote = data.Plan?.StudentNote,
             Saved = TempData["Saved"] != null,
             ErrorMessage = TempData["Error"] as string,
-            ProgramDaysLeft = await ProgramDays.RemainingTextAsync(_db, student.Id, today),
+            ProgramDaysLeft = await ProgramDays.RemainingTextAsync(_db, student.Id, today, rules),
             CanPickLeaveDay = data.Plan?.Status == ApprovalStatus.Approved,
             Today = today,
             LeaveMessage = TempData["LeaveMessage"] as string,
@@ -98,10 +98,10 @@ public class StudentSelectionController : Controller
         var error = PlanRules.CanEdit(data.Plan?.Status, isNext, today, data.Rules) ? null : "Bu ayın planı şu an değiştirilemez.";
         PlanRules.ApplyChoices(data.Days, days);
         error ??= PlanRules.Validate(data.Days, note, data.OtherMonthWeights, data.Rules);
-        if (error == null)   // İŞKUR boyunca en fazla 140 gün (19 Kasım): bu ayın eski planı yerine formdaki günler sayılır
+        if (error == null)   // İŞKUR boyunca en fazla gün (140, Ayarlar'dan; 19 Kasım): bu ayın eski planı yerine formdaki günler sayılır
         {
             var chosen = data.Days.Where(d => d.Shift != null).Sum(d => PlanRules.Weight(d.Shift!.Value));
-            error = ProgramDayRules.Check(await ProgramDays.CountAsync(_db, student.Id, today, data.Plan?.Id), chosen);
+            error = ProgramDayRules.Check(await ProgramDays.CountAsync(_db, student.Id, today, data.Plan?.Id), chosen, data.Rules.ProgramMaxDays);
         }
         if (error == null && data.Plan != null && await _db.Attendances.AnyAsync(a => a.PlanDay.MonthlyPlanId == data.Plan.Id))
         {

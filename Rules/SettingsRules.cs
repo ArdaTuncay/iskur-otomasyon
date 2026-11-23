@@ -12,6 +12,7 @@ public static class SettingsRules
     public const int LastPlanDay = 28;   // her ayda olan son gün (Şubat), plan girme günleri 1–28 arası
     public const int MaxLimitDays = 60;  // izin hakkı ve devamsızlık sınırı için üst sınır (yazım hatasını yakalamak için)
     public const int MaxDailyWage = 100000;   // günlük ücret üst sınırı, TL (yazım hatasını yakalamak için)
+    public const int MaxProgramDays = 365;    // İŞKUR boyunca en fazla gün için üst sınır (yazım hatasını yakalamak için)
 
     // Aktif dönem seçicide görünen dönemler: şu anki aktif dönem ve bitmemiş dönemler.
     // Bitmiş (aktif olmayan) dönemler "Geçmiş dönemler (arşiv)" listesindedir.
@@ -51,6 +52,7 @@ public static class SettingsRules
         if (form.LeaveLongMonths < 1 || form.LeaveLongMonths > 12) return "Uzun dönem sınırı 1 ile 12 ay arasında olmalı.";
         if (form.LeaveWarning < 0 || form.LeaveWarning >= form.LeaveAllowanceShort) return "İzin uyarısı (kalan gün) iki izin hakkından da küçük olmalı.";
         if (form.AbsenceWarning < 1 || form.AbsenceWarning > form.AbsenceLimit) return "Devamsızlık uyarısı 1 ile devamsızlık sınırı arasında olmalı.";
+        if (form.ProgramMaxDays < 1 || form.ProgramMaxDays > MaxProgramDays) return $"İŞKUR boyunca en fazla gün 1 ile {MaxProgramDays} arasında olmalı.";
         if (form.DailyWage < 1 || form.DailyWage > MaxDailyWage) return $"Günlük ücret 1 ile {MaxDailyWage} TL arasında olmalı.";
         return ValidateExam("Vize", form.MidtermStart, form.MidtermEnd, form) ?? ValidateExam("Final", form.FinalStart, form.FinalEnd, form);
     }

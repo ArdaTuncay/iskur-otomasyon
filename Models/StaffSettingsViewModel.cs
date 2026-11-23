@@ -40,6 +40,7 @@ public class SettingsForm
     public int LeaveWarning { get; set; }           // kalan hak bu sayıya inince uyarı
     public int AbsenceLimit { get; set; }
     public int AbsenceWarning { get; set; }         // devamsızlık bu sayıya ulaşınca uyarı
+    public int ProgramMaxDays { get; set; }         // İŞKUR boyunca en fazla çalışma günü (140)
     public int DailyWage { get; set; }              // tam gün ücreti, TL (ödeme listesindeki tutar için)
 
     // Seçili dönemin sınav tarihleri (boş bırakılabilir; ikisi birlikte girilir)

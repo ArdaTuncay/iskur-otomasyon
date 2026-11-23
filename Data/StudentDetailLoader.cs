@@ -37,7 +37,7 @@ public class StudentDetailLoader
             WorkedHours = await AttendanceHistory.GetWorkedHoursThisMonthAsync(_db, student.Id),
             Absences = $"{standing.Absences:0.#} / {standing.AbsenceLimit} gün",
             Leave = $"kalan {standing.Leave.Remaining:0.#} / {standing.Leave.Allowance} gün",
-            ProgramDays = await ProgramDays.RemainingTextAsync(_db, student.Id, today),
+            ProgramDays = await ProgramDays.RemainingTextAsync(_db, student.Id, today, rules),
             Warning = standing.Warning,
             Advisors = await AdvisorHistory.LoadAsync(_db, student.Id),
             IsActive = lastPeriod != null && lastPeriod.EndDate == null,

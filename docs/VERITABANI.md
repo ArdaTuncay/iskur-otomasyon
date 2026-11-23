@@ -339,10 +339,12 @@ Anahtar–değer ayarları (Ayarlar sayfası): `Key` nvarchar(50) PK, `Value` nv
 | PlanOpenDay, PlanCloseDay | 15, 25 | Sonraki ayın planı her ayın bu günleri arasında girilir ve düzeltilir |
 | QrRefreshSeconds | 30 | 15/30/60 seçilebilir |
 | LateToleranceMinutes | 15 | |
-| LeaveAllowanceDays | 10 | İzin hakkı |
+| LeaveAllowanceDays, LeaveAllowanceShortDays | 10, 6 | İzin hakkı: katılım dönemi uzun dönem sınırından kısaysa kısa dönem hakkı (19 Kasım) |
+| LeaveLongPeriodMonths | 4 | Uzun dönem sınırı, ay |
 | LeaveWarningDays | 2 | Kalan hak bu sayıya inince uyarı |
 | AbsenceLimitDays, AbsenceWarningDays | 5, 4 (katılım dönemi başına) | Devamsızlık sınırı ve uyarı eşiği |
 | DailyWage | 1375 | Günlük ücret, TL (tam gün, 7 saat); ödeme listesindeki tutar = çalışma saati ÷ 7 × ücret. Migration gerekmez: eksik anahtarı açılışta `SetupSeeder` ekler (4 Kasım'a kadar `HourlyWage`, saatlik 100 TL idi) |
+| ProgramMaxDays | 140 | İŞKUR boyunca en fazla çalışma günü (19 Kasım); gerçekleşen ve planlı günler, önceki yıllar dahil |
 | EmailNotifications, WorkDayReminders | true, true | |
 | LastReminderDate | (boş) | Sistem yazar |
 

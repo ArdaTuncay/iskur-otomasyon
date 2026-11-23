@@ -26,6 +26,7 @@ public class WorkDayRulesTests
             [SettingKeys.LeaveWarningDays] = "2",
             [SettingKeys.AbsenceLimitDays] = "5",
             [SettingKeys.AbsenceWarningDays] = "4",
+            [SettingKeys.ProgramMaxDays] = "140",
             [SettingKeys.DailyWage] = "1375",
             [SettingKeys.EmailNotifications] = "true",
             [SettingKeys.WorkDayReminders] = "true"

@@ -13,6 +13,8 @@ public class TextAndCsvTests
     [InlineData(5, 10, "5'ten 10'a")]
     [InlineData(3, 2, "3'ten 2'ye")]
     [InlineData(20, 30, "20'den 30'a")]
+    [InlineData(40, 50, "40'tan 50'ye")]   // izin hakkı ve devamsızlık sınırı 60'a kadar girilebilir
+    [InlineData(60, 70, "60'tan 70'e")]
     public void FromTo_uses_correct_suffixes(int from, int to, string expected)
     {
         Assert.Equal(expected, TurkishText.FromTo(from, to));

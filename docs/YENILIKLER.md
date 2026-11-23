@@ -26,7 +26,7 @@ Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde s
 ## 5. İŞKUR boyunca en fazla 140 iş günü ✔ (23 Kasım)
 - Öğrencinin tüm İŞKUR süresi boyunca çalışabileceği en fazla gün sayısı **140 iş günü**.
 - Önceki yılların verisi saklanmalı. Örnek: ilk yılında 100 gün çalışan öğrenci ikinci yılına başlarken 40 günü kalmış görünür.
-- **Yapıldı:** gerçekleşen (girişi olan geçmiş gün) + planlı (bugünkü ve ileri, izinli değil) günler, yarım gün 0,5, bütün yıllar; aşan plan gönderilemez, personel de aşacak şekilde düzenleyemez. Kalan gün Çalışma Planı'nda ve öğrenci detayında (`ProgramDayRules`).
+- **Yapıldı:** gerçekleşen (girişi olan geçmiş gün) + planlı (bugünkü ve ileri, izinli değil) günler, yarım gün 0,5, bütün yıllar; aşan plan gönderilemez, personel de aşacak şekilde düzenleyemez. Kalan gün Çalışma Planı'nda ve öğrenci detayında (`ProgramDayRules`). Sınır Ayarlar > Çalışma kuralları'nda ("İŞKUR boyunca en fazla gün", varsayılan 140; kullanıcı kararı, 23 Kasım).
 
 ## 6. Öğrenciler listesinde toplu birim atama ✔ (23 Kasım)
 - Listede öğrenciler seçilebilecek: önce üstteki **Seç** düğmesine basılır, sonra birkaç öğrenci işaretlenir.

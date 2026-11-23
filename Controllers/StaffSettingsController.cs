@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Controllers;
 
-// Personel Ayarlar sayfası (/Staff/Settings): aktif dönem, dönem ve sınav tarihleri, çalışma ve plan kuralları, günlük ücret, bildirim anahtarları.
+// Personel Ayarlar sayfası (/Staff/Settings): aktif dönem, dönem ve sınav tarihleri, çalışma ve plan kuralları, İŞKUR boyunca en fazla gün, günlük ücret, bildirim anahtarları.
 // Tatil ekle/sil StaffHolidaysController'dadır. Her değişiklik AuditLogs'a, aynı SaveChanges içinde yazılır.
 [Authorize(Roles = "Staff")]
 [Route("Staff/Settings")]
@@ -88,6 +88,8 @@ public class StaffSettingsController : Controller
             $"Devamsızlık sınırı {TurkishText.FromTo(current.AbsenceLimitDays, form.AbsenceLimit)} değiştirildi");
         Change(settings, SettingKeys.AbsenceWarningDays, form.AbsenceWarning.ToString(),
             $"Devamsızlık uyarısı {form.AbsenceWarning} gün olarak değiştirildi");
+        Change(settings, SettingKeys.ProgramMaxDays, form.ProgramMaxDays.ToString(),
+            $"İŞKUR boyunca en fazla gün {form.ProgramMaxDays} olarak değiştirildi");
         Change(settings, SettingKeys.DailyWage, form.DailyWage.ToString(),
             $"Günlük ücret {form.DailyWage} TL olarak değiştirildi");
         Change(settings, SettingKeys.EmailNotifications, form.EmailNotifications.ToString().ToLower(),

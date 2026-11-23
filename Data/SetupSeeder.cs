@@ -40,6 +40,7 @@ public static class SetupSeeder
     // her ayın 15'i ile 25'i arasında girilir ve düzeltilir (Ayarlar'dan değişir). İzin hakkı 10 gün, 4 aydan kısa katılım döneminde 6 gün (19 Kasım; 2 gün kala uyarı),
     // devamsızlık sınırı 5 gün (4. günde uyarı); ikisi de katılım dönemi başına (kullanıcı kararı, 20 Ekim).
     // Günlük ücret 1375 TL: 7 saatlik tam gün; yarım gün 687,50 TL (ödeme listesi, kullanıcı kararı 4 Kasım).
+    // İŞKUR boyunca en fazla 140 çalışma günü (19 Kasım). Yeni anahtarlar var olan veritabanlarına da açılışta eklenir.
     private static void AddMissingSettings(AppDbContext db)
     {
         var settings = new (string Key, string Value)[]
@@ -51,6 +52,7 @@ public static class SetupSeeder
             (SettingKeys.LeaveAllowanceDays, "10"), (SettingKeys.LeaveAllowanceShortDays, "6"), (SettingKeys.LeaveLongPeriodMonths, "4"),
             (SettingKeys.LeaveWarningDays, "2"),
             (SettingKeys.AbsenceLimitDays, "5"), (SettingKeys.AbsenceWarningDays, "4"), (SettingKeys.DailyWage, "1375"),
+            (SettingKeys.ProgramMaxDays, "140"),
             (SettingKeys.EmailNotifications, "true"), (SettingKeys.WorkDayReminders, "true"),
             (SettingKeys.LastReminderDate, "")
         };

@@ -13,7 +13,7 @@
         (Label: "Bu ay çalışılan", Value: s.WorkedHours.ToString("0.#") + " saat"),
         (Label: "Devamsızlık", Value: s.Absences),
         (Label: "İzin hakkı", Value: s.Leave),
-        (Label: "İŞKUR günü (en fazla 140)", Value: s.ProgramDays)   // 19 Kasım: gerçekleşen ve planlı günler, önceki yıllar dahil
+        (Label: "İŞKUR günü", Value: s.ProgramDays)   // 19 Kasım: "kalan 120 / 140 gün"; gerçekleşen ve planlı günler, önceki yıllar dahil; sınır Ayarlar'dan
     };
     // Tasarımda yok (gereksinim): devamsızlık sınırı / izin hakkı uyarısı; sistem yalnızca uyarır
     if (s.Warning != null) detailRows.Insert(1, (Label: "Uyarı", Value: s.Warning));

@@ -13,11 +13,11 @@ public static class TurkishText
     private static readonly string[] FromSuffix = { "", "den", "den", "ten", "ten", "ten", "dan", "den", "den", "dan" };
     private static readonly string[] ToSuffix = { "", "e", "ye", "e", "e", "e", "ya", "ye", "e", "a" };
 
-    // Sıfırla biten sayılarda onluğun okunuşu belirler: 10 on, 20 yirmi, 30 otuz
-    private static readonly string[] TensFromSuffix = { "", "dan", "den", "dan" };
-    private static readonly string[] TensToSuffix = { "", "a", "ye", "a" };
+    // Sıfırla biten sayılarda onluğun okunuşu belirler: 10 on, 20 yirmi, 30 otuz, 40 kırk, 50 elli, 60 altmış, 70 yetmiş, 80 seksen, 90 doksan
+    private static readonly string[] TensFromSuffix = { "", "dan", "den", "dan", "tan", "den", "tan", "ten", "den", "dan" };
+    private static readonly string[] TensToSuffix = { "", "a", "ye", "a", "a", "ye", "a", "e", "e", "a" };
 
-    // "6'dan 8'e" (1–39 arası sayılar için; kontenjan 1–30)
+    // "6'dan 8'e" (1–99 arası sayılar için; kontenjan 1–30, izin hakkı ve devamsızlık sınırı 1–60)
     public static string FromTo(int from, int to)
     {
         return $"{from}'{Ablative(from)} {to}'{Dative(to)}";

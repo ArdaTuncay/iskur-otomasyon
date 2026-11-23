@@ -30,6 +30,7 @@ public static class SettingKeys
     public const string LeaveWarningDays = "LeaveWarningDays";       // kalan hak bu sayıya inince uyarı (2)
     public const string AbsenceLimitDays = "AbsenceLimitDays";       // katılım dönemi başına devamsızlık sınırı (5)
     public const string AbsenceWarningDays = "AbsenceWarningDays";   // devamsızlık bu sayıya ulaşınca uyarı (4)
+    public const string ProgramMaxDays = "ProgramMaxDays";             // İŞKUR boyunca en fazla çalışma günü (140; 19 Kasım)
     public const string DailyWage = "DailyWage";                     // tam gün (7 saat) ücreti, TL; ödeme listesi saate göre orantılar
     public const string EmailNotifications = "EmailNotifications";   // "true" / "false": e-posta ile bildirim gönder
     public const string WorkDayReminders = "WorkDayReminders";       // "true" / "false": bir gün önce hatırlatma
