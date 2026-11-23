@@ -39,7 +39,7 @@ public static class AbsenceReportRules
 
     public static (string Text, string ChipClass) Status(ReportStatus status)
     {
-        if (status == ReportStatus.AtDepartmentHead) return ("Bölüm başkanında", "chip--warning");
+        if (status == ReportStatus.AtDepartmentHead) return ("Birim yetkilisinde", "chip--warning");
         if (status == ReportStatus.AtDean) return ("Dekanlıkta", "chip--error");
         return ("Kapatıldı", "");
     }

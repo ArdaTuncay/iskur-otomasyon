@@ -40,8 +40,8 @@ public class StaffAdvisorController : Controller
 
         var advisor = await _db.Users.FirstOrDefaultAsync(u => u.Id == form.AdvisorUserId);
         var current = await CurrentAssignmentAsync(id);
-        if (advisor == null || !AdvisorRules.CanAdvise(advisor, student.DepartmentId)) form.Error = "Bölümünüzden bir danışman seçin.";
-        else if (current?.AdvisorUserId == advisor.Id) form.Error = "Bu kişi zaten öğrencinin danışmanı.";
+        if (advisor == null || !AdvisorRules.CanAdvise(advisor, student.DepartmentId)) form.Error = "Bölümünüzden bir sorumlu personel seçin.";
+        else if (current?.AdvisorUserId == advisor.Id) form.Error = "Bu kişi zaten öğrencinin sorumlu personeli.";
         if (form.Error != null) return View("Form", await FillAsync(form, student));
 
         // Önce eski atama kapanır, sonra yenisi açılır: "öğrencinin tek güncel danışmanı" indeksi ikisini aynı anda açık görmesin
@@ -57,11 +57,11 @@ public class StaffAdvisorController : Controller
             StudentId = id, AdvisorUserId = advisor!.Id, StartDate = today, AssignedByUserId = CurrentUser.Id(User)
         });
         var previous = current == null ? "" : $" (önceki: {current.AdvisorUser.FullName})";
-        Audit.Add(_db, CurrentUser.Id(User), "Danışman atandı", $"{TurkishText.Genitive(student.User.FullName)} danışmanı {advisor.FullName} oldu{previous}", student);
+        Audit.Add(_db, CurrentUser.Id(User), "Sorumlu personel atandı", $"{TurkishText.Genitive(student.User.FullName)} sorumlu personeli {advisor.FullName} oldu{previous}", student);
         await _db.SaveChangesAsync();
         await transaction.CommitAsync();
 
-        TempData["StudentSaved"] = "Danışman kaydedildi.";
+        TempData["StudentSaved"] = "Sorumlu personel kaydedildi.";
         return RedirectToAction("Index", "StaffStudents", new { id });
     }
 

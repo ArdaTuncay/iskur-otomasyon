@@ -12,7 +12,7 @@ Web uygulaması (ASP.NET Core MVC, SQL Server, EF Core Code First). Kapsadığı
 - aylık çalışma planı ve onayı,
 - dinamik QR ile devam,
 - izin hakkı ve devamsızlık,
-- danışman atama, görev ve değerlendirme,
+- sorumlu personel atama, görev ve değerlendirme,
 - devamsızlık bildirimi,
 - ilişik kesme karar kaydı,
 - filtreli raporlar ve CSV dışa aktarma.
@@ -26,8 +26,8 @@ Kişi başına tek rol vardır. Rol ve bölüm her istekte veritabanından okunu
 | Rol | Gördüğü öğrenciler | Yapabildikleri |
 |---|---|---|
 | Fakülte Yönetimi (Dekanlık, Fakülte Sekreterliği) | Hepsi | Öğrenci ekler ve düzenler, birim atar. Plan ve izin taleplerini onaylar ya da reddeder; planın ileri günlerini değiştirir. Devam kaydını düzeltir. Ayarları yönetir; personel hesaplarını açar, bölüm ekler ve bölüm adını düzeltir. İlişik kesme kararını kaydeder. Bütün raporları ve ay sonu dökümünü alır. Görev ve notları okur. |
-| Bölüm Başkanı | Yalnız kendi bölümü | Danışman atar ve değiştirir. Devamsızlık bildirimini dekanlığa iletir ya da kapatır. Raporları alır. Görev, not, devam kayıtlarını ve izin taleplerini okur. Kendisi danışmansa danışman yetkileri de vardır. |
-| Danışman | Yalnız güncel olarak kendisine atanmış öğrenciler | Görev atar ve değerlendirir, tarihli not yazar, devamsızlık bildirir. Raporları alır; devam kayıtlarını ve izin taleplerini okur. |
+| Birim Yetkilisi | Yalnız kendi bölümü | Sorumlu personel atar ve değiştirir. Devamsızlık bildirimini dekanlığa iletir ya da kapatır. Raporları alır. Görev, not, devam kayıtlarını ve izin taleplerini okur. Kendisi sorumlu personelse sorumlu personel yetkileri de vardır. |
+| Sorumlu personel | Yalnız güncel olarak kendisine atanmış öğrenciler | Görev atar ve değerlendirir, tarihli not yazar, devamsızlık bildirir. Raporları alır; devam kayıtlarını ve izin taleplerini okur. |
 | Öğrenci | Yalnız kendisi | Kayıt formunu doldurur, profilini düzenler. Aylık plan girer, QR ile giriş/çıkış yapar, izin talep eder. Kendi devam kayıtlarını, görevlerini ve geçmiş ayların planlarını görür. |
 
 Uygulama:
@@ -38,11 +38,11 @@ Uygulama:
 
 ## 3. Öğrenci kayıt ve profil (§3)
 
-- **Kaydı başlatma:** Fakülte Yönetimi öğrenciyi numara, ad, e-posta, bölüm ve öğrenim türüyle ekler. Geçici şifre ekranda bir kez gösterilir, veritabanında hash'lidir. Bölümü Fakülte Yönetimi seçer, çünkü bölüm başkanının hangi öğrencileri göreceğini bölüm belirler.
+- **Kaydı başlatma:** Fakülte Yönetimi öğrenciyi numara, ad, e-posta, bölüm ve öğrenim türüyle ekler. Geçici şifre ekranda bir kez gösterilir, veritabanında hash'lidir. Bölümü Fakülte Yönetimi seçer, çünkü birim yetkilisinin hangi öğrencileri göreceğini bölüm belirler.
 - **İlk giriş:** öğrenci kayıt formunu (T.C., IBAN, telefon, e-posta, kayıt yılı) doldurmadan başka sayfaya geçemez. Bu, global bir filtreyle (`RegistrationRequiredFilter`) sağlanır.
   - Kontroller: T.C. kimlik no algoritması, TR IBAN doğrulaması, telefon biçimi.
   - Benzersizlik: T.C. ve öğrenci numarası tekildir; mükerrer kayıt engellenir.
-- **Birim ve danışman:** birimi Fakülte Yönetimi, danışmanı bölüm başkanı sonradan atar. İkisi de başlangıç–bitiş tarihli geçmişle saklanır (`UnitAssignments`, `AdvisorAssignments`) ve profilde görünür.
+- **Birim ve sorumlu personel:** birimi Fakülte Yönetimi, sorumlu personeli birim yetkilisi sonradan atar. İkisi de başlangıç–bitiş tarihli geçmişle saklanır (`UnitAssignments`, `AdvisorAssignments`) ve profilde görünür.
 - **Profil düzenleme:** öğrenci telefon, e-posta ve IBAN'ı kendisi değiştirir. T.C., ad, numara, bölüm ve kayıt yılı yalnız Fakülte Yönetimi'ndedir.
 - **Aktif/pasif:** programa katılım dönemleri (`ProgramPeriods`) başlangıç, bitiş, bitiş türü (Tamamladı / Ayrıldı / İlişik kesildi) ve gerekçeyle tutulur. Öğrenci silinmez, dönemi kapatılarak pasife alınır. Yeniden katılım yeni bir dönem açar, eski dönemler kalır.
 - **Pasif öğrenci:** giriş yapıp geçmişini görür; plan giremez, QR okutamaz, talep gönderemez.
@@ -64,7 +64,7 @@ Uygulama:
   5. Yarım gün seçeneği vardır (madde 7): tam gün 09:00–16:00 (7 saat), öğleden önce 09:00–12:30, öğleden sonra 12:30–16:00 (3,5 saat). Saatler Ayarlar'dan değişir.
   6. Ayın başında ve sonunda bölünen haftalarda en az gün aranmaz; en fazla günde komşu ayın planı da sayılır.
 - **Onay:** Fakülte Yönetimi planın tamamını onaylar ya da gerekçeyle reddeder. Öğrenci gerekçeyi görür, planı düzeltip yeniden gönderir; reddedilen plan plan girme döneminin dışında da düzeltilebilir. Durum, oluşturma/değişiklik tarihleri, karar veren ve karar tarihi saklanır. Kararlar işlem kaydına da yazılır ve öğrenciye e-posta gider.
-- **Aylık planlar listesi** (sunumdan sonra istendi): seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır (durum, gün, saat, günler). Fakülte Yönetimi hepsini, bölüm başkanı kendi bölümünü, danışman kendi öğrencilerini görür (§2.2, §2.3); bölüm başkanı ve danışman için salt okunurdur. "Çalışma tablosunu göster" öğrencinin takvimini, onay durumunu, karar veren ve tarihini, gönderim ve son değişiklik tarihini gösterir (§4).
+- **Aylık planlar listesi** (sunumdan sonra istendi): seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır (durum, gün, saat, günler). Fakülte Yönetimi hepsini, birim yetkilisi kendi bölümünü, sorumlu personel kendi öğrencilerini görür (§2.2, §2.3); birim yetkilisi ve sorumlu personel için salt okunurdur. "Çalışma tablosunu göster" öğrencinin takvimini, onay durumunu, karar veren ve tarihini, gönderim ve son değişiklik tarihini gösterir (§4).
 - **Fakülte Yönetimi'nin plan değiştirmesi (§2.1 "çalışma günlerini görüntüleme/değiştirebilme"):** Aylık planlar'daki "Düzenle" ile bekleyen ya da onaylı planın yalnız yarından sonraki günleri değişir. Geçmiş günler ve girişleri olduğu gibi kalır, haftalık sınırda sayılır. Öğrencinin kuralları (haftalık sınır, tatil, kontenjan) geçerlidir, plan girme tarihleri aranmaz. Planın durumu ve kararı değişmez; değişiklik nedeni zorunludur ve değişen günlerle birlikte öğrencinin işlem kaydına yazılır.
 - **Öğrencinin geçmiş planları (§2.4, §4 madde 8):** Çalışma Planı'ndaki "Geçmiş" sekmesi bu aydan önceki bütün planları (geçmiş yıllar dahil) listeler; seçilen ayın takvimi salt okunur açılır.
 
@@ -114,7 +114,7 @@ Uygulama:
 ## 7. Raporlar ve filtreler (§7, §10)
 
 - **Filtreli raporlar sayfası:**
-  - Filtreler: yıl, ay, bölüm, danışman, öğrenci, program durumu (aktif/pasif, programa aralıkta başlayan ya da aralıkta ayrılan); görev raporunda ayrıca görev durumu.
+  - Filtreler: yıl, ay, bölüm, sorumlu personel, öğrenci, program durumu (aktif/pasif, programa aralıkta başlayan ya da aralıkta ayrılan); görev raporunda ayrıca görev durumu.
   - §10'un diğer filtreleri: çalışma günü (Pazartesi–Cuma), çalışma saati (tam gün, öğleden önce, öğleden sonra), devam durumu (devamsızlığı olan / olmayan / geç girişi olan), izin durumu (bekleyen / onaylı / reddedilen talebi olan), izin hakkı ve devamsızlık sınırı (yaklaşan ya da aşan). Çalışma günü ya da saati seçilince yalnız o günler sayılır.
   - Filtreler ekrana ve CSV'ye aynı uygulanır.
   - Her rol kendi kapsamını görür.
@@ -124,7 +124,7 @@ Uygulama:
   - planlanan–gerçekleşen günler,
   - toplam çalışma saati,
   - izin ve devamsızlık,
-  - danışman bazında öğrenci ve görev,
+  - sorumlu personel bazında öğrenci ve görev,
   - aktif ve pasif öğrenciler (program başlangıç/bitiş),
   - izin hakkı sınırına yaklaşanlar,
   - ilişik kesme değerlendirmesi gerekenler.
@@ -133,15 +133,15 @@ Uygulama:
 - **Aylık özet:** tasarımdaki Raporlar sayfası (bu ayın sayıları, puantaj, doluluk) ayrıca durur.
 - **CSV biçimi:** noktalı virgül ayırıcı, UTF-8 BOM, formül enjeksiyonuna karşı kaçış. Excel doğrudan açar.
 
-## 8. Görev ve danışman değerlendirmesi (§8)
+## 8. Görev ve sorumlu personel değerlendirmesi (§8)
 
-- **Görev:** danışman öğrenciye başlık, açıklama ve hedef tarihle görev atar; atanma tarihi kaydedilir.
+- **Görev:** sorumlu personel öğrenciye başlık, açıklama ve hedef tarihle görev atar; atanma tarihi kaydedilir.
 - **Değerlendirme:** her görev Tamamlandı ya da Tamamlanmadı olarak işaretlenir, isteğe bağlı not eklenir. Her değerlendirme yeni bir satırdır (`TaskUpdates`); eski değerlendirmeler silinmez, tarihleriyle görünür.
-- **Genel not:** danışman göreve bağlı olmayan tarihli notlar da yazar (`StudentNotes`).
-- **Kim görür:** bölüm başkanı (kendi bölümü) ve Fakülte Yönetimi görev ve notları okur. Öğrenci görevlerini ve durumunu görür, notları görmez.
+- **Genel not:** sorumlu personel göreve bağlı olmayan tarihli notlar da yazar (`StudentNotes`).
+- **Kim görür:** birim yetkilisi (kendi bölümü) ve Fakülte Yönetimi görev ve notları okur. Öğrenci görevlerini ve durumunu görür, notları görmez.
 - **Devamsızlık bildirimi:**
-  1. Danışman tarih aralığı ve açıklamayla bildirir; bölüm başkanına e-posta gider.
-  2. Bölüm başkanı inceler: dekanlığa iletir (Fakülte Yönetimi'ne e-posta gider) ya da sonuç notuyla kapatır.
+  1. Sorumlu personel tarih aralığı ve açıklamayla bildirir; birim yetkilisine e-posta gider.
+  2. Birim yetkilisi inceler: dekanlığa iletir (Fakülte Yönetimi'ne e-posta gider) ya da sonuç notuyla kapatır.
   3. Fakülte Yönetimi kendisine iletilen bildirimi kapatır.
 
   Bildirimler sayfası sistem içi listedir; yol ve notlar saklanır.
@@ -150,7 +150,7 @@ Uygulama:
 
 | Konu | Karar |
 |---|---|
-| Roller | Kişi başına tek rol: Öğrenci, Fakülte Yönetimi, Bölüm Başkanı, Danışman. Bölüm başkanı danışman da olabilir |
+| Roller | Kişi başına tek rol: Öğrenci, Fakülte Yönetimi, Birim Yetkilisi, Sorumlu personel. Birim yetkilisi sorumlu personel da olabilir |
 | Plan onayı | Ay bazında tek onay; ret gerekçesi zorunlu |
 | Yarım gün | 0,5 gün ve 3,5 saat; kontenjanda 1 yer tutar |
 | Dersli gün | Kilitli değil; sarı görünür, not zorunlu |

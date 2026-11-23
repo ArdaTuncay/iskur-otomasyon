@@ -71,7 +71,7 @@ public static class WorkReports
 
     public static ReportTable TotalHours(ReportData data)
     {
-        var table = new ReportTable { Columns = new[] { "Öğrenci", "Bölüm", "Danışman", "Toplam saat" } };
+        var table = new ReportTable { Columns = new[] { "Öğrenci", "Bölüm", "Sorumlu personel", "Toplam saat" } };
         var rows = data.Students.Select(s => (Student: s, Hours: data.Stats(s.Id).Hours)).OrderByDescending(x => x.Hours).ToList();
         foreach (var row in rows)
         {

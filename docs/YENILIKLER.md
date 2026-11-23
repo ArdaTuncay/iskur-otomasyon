@@ -33,9 +33,10 @@ Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde s
 - Ödeme listesinin Excel çıktısına T.C. kimlik no sütunu eklenecek.
 - **Yapıldı:** ilk sütun T.C. kimlik no; ay sonu dökümündeki gibi ekranda maskeli, CSV ve Excel'de tam (kullanıcı kararı, 23 Kasım).
 
-## 8. Rol adları değişiyor
+## 8. Rol adları değişiyor ✔ (23 Kasım)
 - **Bölüm Başkanı → Birim Yetkilisi**
 - **Danışman → Sorumlu Personel**
+- **Yapıldı:** yalnız adlar (kullanıcı kararı, 23 Kasım): arayüz metinleri, e-postalar, rapor sütunları ve belgeler. Koddaki `DepartmentHead`/`Advisor` rol adları, veritabanı ve yetki kapsamı aynı; Birim Yetkilisi yine kendi bölümünü görür. Eski işlem kayıtları eski adlarla kalır. `vizesunum/` teslim edildiği için değişmedi.
 
 ## 9. Kullanıcı bilgileri okul API'sinden gelecek
 - Kullanıcıların bilgileri okulun API'sinden alınacak.
@@ -55,8 +56,8 @@ Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde s
 4. **Ayda en az 1 gün:** Sınav döneminde de geçerli mi? Şu anda sınav döneminde en az gün kuralı aranmıyor.
 5. **6/10 gün:** "Toplam çalışma süresi" katılım döneminin başlangıç–bitiş tarihleri arasından mı hesaplanacak? Her yıl (dönem) için ayrı mı hesaplanacak?
 6. **140 gün:** Planlanan günler mi sayılacak, gerçekleşen günler mi? Yarım gün 0,5 mi sayılacak? Sınıra ulaşınca plan girişi engellenecek mi, yoksa sadece uyarı mı verilecek? Sistemden önceki yılların günleri elle mi girilecek?
-7. **Birim Yetkilisi:** Yalnızca adı mı değişiyor, yoksa yetki kapsamı da değişiyor mu? Şu anda bölüm başkanı kendi **bölümünün** öğrencilerini görüyor. Birim yetkilisi kendi **biriminin** öğrencilerini mi görecek?
-8. **Sorumlu Personel:** Görevler, notlar ve devamsızlık bildirimi aynı kalıyor mu, yoksa sadece ad mı değişiyor?
+7. ~~**Birim Yetkilisi:**~~ **Cevap: yalnız ad.** Yalnızca adı mı değişiyor, yoksa yetki kapsamı da değişiyor mu? Şu anda bölüm başkanı kendi **bölümünün** öğrencilerini görüyor. Birim yetkilisi kendi **biriminin** öğrencilerini mi görecek?
+8. ~~**Sorumlu Personel:**~~ **Cevap: yalnız ad, işlevler aynı.** Görevler, notlar ve devamsızlık bildirimi aynı kalıyor mu, yoksa sadece ad mı değişiyor?
 9. **Okul API'si:** Adresi, erişim yöntemi (anahtar ya da token) ve belgeleri ne zaman gelecek? Öğrenci için hangi alanlar dönüyor (ad, e-posta, bölüm, öğrenim türü, telefon, T.C., kayıt yılı)? Hoca için hangileri (ad, e-posta, birim)?
 10. ~~**Şifre:** Kişi numarasıyla girerken neyle doğrulanacak?~~ **Cevap:** Selçuk OBİS şifresi, üniversite API'si üzerinden. Hâlâ açık: API'nin bir şifre doğrulama ucu var mı, yoksa giriş OBİS'in kendi sayfasına yönlendirilerek mi yapılacak (SSO)? Bu, giriş ekranının bizde kalıp kalmayacağını belirler. Fakülte Yönetimi hesapları da OBİS ile mi girecek?
 11. **API'de olmayan bilgiler:** IBAN okuldan gelmez. Öğrenci IBAN'ı (ve API vermiyorsa telefonu) nerede girecek? İlk girişte yalnızca IBAN soran kısa bir form mu olacak?

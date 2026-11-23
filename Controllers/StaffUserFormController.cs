@@ -107,11 +107,11 @@ public class StaffUserFormController : Controller
         if (existing != null && await _db.AdvisorAssignments.AnyAsync(a => a.AdvisorUserId == existing.Id && a.EndDate == null))
         {
             var stillAdvisor = form.Role != UserRole.Staff && form.DepartmentId == existing.DepartmentId;
-            if (!stillAdvisor) return "Bu kişinin danışmanı olduğu öğrenciler var; önce bu öğrencilere başka danışman atanmalı.";
+            if (!stillAdvisor) return "Bu kişinin sorumlu personeli olduğu öğrenciler var; önce bu öğrencilere başka sorumlu personel atanmalı.";
         }
         if (form.Role == UserRole.Staff) return null;
 
-        if (!await _db.Departments.AnyAsync(d => d.Id == form.DepartmentId)) return "Bölüm başkanı ve danışman için bölümü seçin.";
+        if (!await _db.Departments.AnyAsync(d => d.Id == form.DepartmentId)) return "Birim yetkilisi ve sorumlu personel için bölümü seçin.";
         if (form.Role == UserRole.DepartmentHead)
         {
             var head = await _db.Users.FirstOrDefaultAsync(u => u.Role == UserRole.DepartmentHead && u.DepartmentId == form.DepartmentId && u.Id != ownId);

@@ -30,7 +30,7 @@ public static class StatusReports
         if (data.Filter.Task == 2) tasks = tasks.Where(t => t.CompletedAt != null).ToList();
 
         var today = DateOnly.FromDateTime(DateTime.Now);
-        var table = new ReportTable { Columns = new[] { "Danışman", "Öğrenci", "Görev", "Atandı", "Hedef", "Durum" } };
+        var table = new ReportTable { Columns = new[] { "Sorumlu personel", "Öğrenci", "Görev", "Atandı", "Hedef", "Durum" } };
         foreach (var t in tasks.OrderBy(t => t.AdvisorUser.FullName, TurkishText.Comparer).ThenBy(t => t.Student.User.FullName, TurkishText.Comparer))
         {
             table.Rows.Add(new[] { t.AdvisorUser.FullName, t.Student.User.FullName, t.Title, t.AssignedAt.ToString("d MMM yyyy"), t.DueDate?.ToString("d MMM yyyy") ?? "—", TaskRules.Status(t, today).Text });
@@ -43,7 +43,7 @@ public static class StatusReports
     {
         var ids = Ids(data);
         var periods = await db.ProgramPeriods.Where(p => ids.Contains(p.StudentId)).ToListAsync();
-        var table = new ReportTable { Columns = new[] { "Öğrenci", "No", "Bölüm", "Birim", "Danışman", "Program başlangıcı", "Bitiş", "Durum" } };
+        var table = new ReportTable { Columns = new[] { "Öğrenci", "No", "Bölüm", "Birim", "Sorumlu personel", "Program başlangıcı", "Bitiş", "Durum" } };
         foreach (var s in data.Students)
         {
             var last = periods.Where(p => p.StudentId == s.Id).OrderByDescending(p => p.StartDate).FirstOrDefault();

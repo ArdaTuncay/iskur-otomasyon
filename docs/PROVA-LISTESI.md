@@ -15,14 +15,14 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
   | No | Kim | Giriş sekmesi |
   |---|---|---|
   | 1001 | Fakülte Yönetimi (Demo Personel) | Personel |
-  | 2001 | Ahmet Demir, Bölüm Başkanı (Bilgisayar Müh.) | Personel |
-  | 2002 | Ayşe Şahin, Danışman (Bilgisayar Müh.) | Personel |
-  | 2003–2010 | Diğer bölümlerin başkanları (tek: 2003 Mekatronik, 2005 Elektrik-Elektronik, 2007 Makine, 2009 Metalurji) ve danışmanları (çift: 2004, 2006, 2008, 2010) | Personel |
+  | 2001 | Ahmet Demir, Birim Yetkilisi (Bilgisayar Müh.) | Personel |
+  | 2002 | Ayşe Şahin, Sorumlu Personel (Bilgisayar Müh.) | Personel |
+  | 2003–2010 | Diğer bölümlerin birim yetkilileri (tek: 2003 Mekatronik, 2005 Elektrik-Elektronik, 2007 Makine, 2009 Metalurji) ve sorumlu personeli (çift: 2004, 2006, 2008, 2010) | Personel |
   | 101 | Elif Kaya: bugün çalışma günü var (QR) | Öğrenci |
   | 103 | Zeynep Aydın: bu ay planı yok, bekleyen izin talebi var | Öğrenci |
   | 104 | Ali Yılmaz: geçen ay, bu ay ve gelecek ay planı var | Öğrenci |
   | 116 | Kerem Polat: devamsızlık uyarısı | Öğrenci |
-  | 118 | Yusuf Aydemir: danışmanı yok | Öğrenci |
+  | 118 | Yusuf Aydemir: sorumlu personeli yok | Öğrenci |
   | 121 | Sunumda eklenecek yeni öğrenci | Öğrenci |
 
 - **Uygulama kapanırsa (veriyi silmeden yeniden aç):** proje klasöründeki terminalde
@@ -51,7 +51,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
   - Kartlar: "Bugün çalışacak" en az 1, "Çalışıyor" 0, "Henüz gelmedi" ve "Bekleyen onay" dolu.
   - "Bugünün çalışma listesi"nde Elif Kaya (Öğrenci İşleri); "Uyarılar"da Kerem Polat.
   - Ayarlar'da "Günlük ücret (tam gün, TL)" 1375.
-- **Söyle:** "Her kullanıcı tek rolle girer. Fakülte Yönetimi bütün fakülteyi, bölüm başkanı kendi bölümünü, danışman kendi öğrencilerini görür."
+- **Söyle:** "Her kullanıcı tek rolle girer. Fakülte Yönetimi bütün fakülteyi, birim yetkilisi kendi bölümünü, sorumlu personel kendi öğrencilerini görür."
 
 ## [x] Adım 3: Veritabanına bağlanma (SSMS)
 
@@ -60,15 +60,15 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
   2. Sol tarafta Databases altında **IskurOtomasyon** görünür (geliştirme veritabanı `IskurOtomasyon_Dev` ayrıdır, sunumda kullanılmaz).
   3. File → Open → File → `vizesunum\veritabani\ornek-sorgular.sql`.
   4. Hiçbir şey seçmeden **F5** (Execute). Alttaki Results sekmesinde 7 sorgunun sonuçları sırayla alt alta çıkar.
-- **Görmelisin:** 1. sonuçta 20 öğrenci, bölümleri, birimleri ve danışmanları.
+- **Görmelisin:** 1. sonuçta 20 öğrenci, bölümleri, birimleri ve sorumlu personeli.
 - **Dikkat:** Tek bir sorguyu seçip çalıştırırsan dosyanın başındaki `DECLARE @Yil`, `@Ay` satırlarını da seç; yoksa "must declare the scalar variable" hatası verir. En kolayı bütün dosyayı F5 ile çalıştırmak.
 - **Söyle:** "21 tablo var; birincil ve yabancı anahtarlar tanımlı. Aylık planda öğrenci, yıl ve ay birlikte benzersiz; her ay ayrı satırda, günler gerçek tarihle tutulur." (ER resmi: `vizesunum/diyagramlar/er-iliskiler.png`)
 
 ## [x] Adım 4: Öğrenci listesi ve filtre
 
-- **Yap:** 1001 → **Öğrenciler** → bölüm listesinden **Bilgisayar Mühendisliği**, danışman listesinden **Ayşe Şahin** → **Ara**. Bir öğrencinin adına tıkla. Sonra bir satırda **Çalışma tablosunu göster** → **Öğrencilere dön**.
+- **Yap:** 1001 → **Öğrenciler** → bölüm listesinden **Bilgisayar Mühendisliği**, sorumlu personel listesinden **Ayşe Şahin** → **Ara**. Bir öğrencinin adına tıkla. Sonra bir satırda **Çalışma tablosunu göster** → **Öğrencilere dön**.
 - **Görmelisin:** dört öğrenci kalır. Ada tıklayınca detay paneli açılır; T.C. ve IBAN maskeli (`*******1234`). Çalışma tablosu öğrencinin bu ayki takvimini açar; dönünce filtreler duruyor.
-- **Söyle:** "Bölüm ve danışmana göre süzüyorum; kişisel veriler listede maskeli, tam hâlini görmek işlem kaydına yazılır."
+- **Söyle:** "Bölüm ve sorumlu personele göre süzüyorum; kişisel veriler listede maskeli, tam hâlini görmek işlem kaydına yazılır."
 
 ## [x] Adım 5: Kayıt ekleme ve veritabanında görme
 
@@ -153,13 +153,13 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 - **Görmelisin:** girişin saati Elif'in devam kayıtlarında; aynı kod ikinci kez kabul edilmez; başka birimin kodu reddedilir.
 - **Söyle:** "Kod sunucunun gizli anahtarıyla imzalı ve 30 saniyelik; ekran görüntüsü süre dolunca geçersiz."
 
-## [ ] Adım 13: Bölüm başkanı ve danışman
+## [ ] Adım 13: Birim yetkilisi ve sorumlu personel
 
 - **Yap:**
-  1. Çıkış → Personel → **2001** → Öğrenciler: yalnız Bilgisayar Mühendisliği öğrencileri. **Yusuf Aydemir** → **Danışman ata** → Ayşe Şahin → **Kaydet**.
+  1. Çıkış → Personel → **2001** → Öğrenciler: yalnız Bilgisayar Mühendisliği öğrencileri. **Yusuf Aydemir** → **Sorumlu personel ata** → Ayşe Şahin → **Kaydet**.
   2. Çıkış → Personel → **2002** → Öğrenciler: yalnız kendi öğrencileri (Yusuf da eklendi). Bir öğrenci → **Görevler ve notlar** → **Yeni görev** kısmına görevi ve hedef tarihi yaz → **Görevi ekle**. İstersen **Not ekle** ile tarihli bir değerlendirme notu.
 - **Görmelisin:** her rol yalnız kendi kapsamını görür; menüler Fakülte Yönetimi'ninkinden kısadır.
-- **Söyle:** "Veri kapsamı her sorguda uygulanıyor: bölüm başkanı bölümünü, danışman kendi öğrencilerini görüyor."
+- **Söyle:** "Veri kapsamı her sorguda uygulanıyor: birim yetkilisi bölümünü, sorumlu personel kendi öğrencilerini görüyor."
 
 ## [ ] Adım 14: Kapanış
 

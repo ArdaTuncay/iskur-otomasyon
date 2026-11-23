@@ -66,7 +66,7 @@ Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Göst
 
   - Hata göstermek için geçersiz T.C.: `12345678901`.
   - Yeni öğrencinin plan girebilmesi için önce birim atanmalı (Öğrenciler → Birim ata).
-- **Danışman atama:** 2001 ile giriş → 118 Yusuf Aydemir (danışmansız) → Danışman ata → Ayşe Şahin.
+- **Sorumlu personel atama:** 2001 ile giriş → 118 Yusuf Aydemir (sorumlu personeli olmayan) → Sorumlu personel ata → Ayşe Şahin.
 - **Devamsızlık uyarısı:** 116 Kerem Polat (Genel Bakış → Uyarılar; Öğrenciler'de sarı çip).
 - **Aynı öğrencinin farklı ayları:** 104 Ali Yılmaz'ın geçen ay ve bu ay onaylı planı, gelecek ay bekleyen planı var (`ornek-sorgular.sql`, 3. sorgu).
 - **Bekleyen onaylar:**
@@ -84,7 +84,7 @@ Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Göst
 - **Öğrenci geçmiş yıllarını görebiliyor mu?**
   - Çalışma Planı → Geçmiş (bütün önceki aylar), Devam kayıtlarım'da ay seçici, Taleplerim'de bütün talepler.
 - **§10'daki filtreler nerede?**
-  - Filtreli raporlar'da: yıl, ay, bölüm, danışman, öğrenci, program durumu (başlangıç/bitiş dahil), çalışma günü ve saati, devam, izin, görev durumu, izin hakkı ve devamsızlık sınırı. Ekran ve CSV aynı filtreyi kullanır.
+  - Filtreli raporlar'da: yıl, ay, bölüm, sorumlu personel, öğrenci, program durumu (başlangıç/bitiş dahil), çalışma günü ve saati, devam, izin, görev durumu, izin hakkı ve devamsızlık sınırı. Ekran ve CSV aynı filtreyi kullanır.
 - **Dekanlık ve fakülte sekreterliği neden ayrı rol değil?**
   - Gereksinim §2.1'de yetkileri aynı; tek rol aynı sonucu daha az kodla verir.
   - Ayrı kişiler için ayrı hesap Kullanıcılar ekranından açılır.

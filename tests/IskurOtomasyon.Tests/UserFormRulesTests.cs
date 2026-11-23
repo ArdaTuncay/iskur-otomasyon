@@ -27,8 +27,8 @@ public class UserFormRulesTests
     [Fact]
     public void Department_is_required_for_head_and_advisor()
     {
-        Assert.Equal("Bölüm başkanı ve danışman için bölümü seçin.", UserFormRules.Validate("Ahmet Demir", "2001", null, UserRole.DepartmentHead, 0));
-        Assert.Equal("Bölüm başkanı ve danışman için bölümü seçin.", UserFormRules.Validate("Ayşe Şahin", "2002", null, UserRole.Advisor, 0));
+        Assert.Equal("Birim yetkilisi ve sorumlu personel için bölümü seçin.", UserFormRules.Validate("Ahmet Demir", "2001", null, UserRole.DepartmentHead, 0));
+        Assert.Equal("Birim yetkilisi ve sorumlu personel için bölümü seçin.", UserFormRules.Validate("Ayşe Şahin", "2002", null, UserRole.Advisor, 0));
     }
 
     [Fact]
@@ -42,7 +42,7 @@ public class UserFormRulesTests
     public void Role_names_are_turkish()
     {
         Assert.Equal("Fakülte Yönetimi", UserFormRules.RoleName(UserRole.Staff));
-        Assert.Equal("Bölüm Başkanı", UserFormRules.RoleName(UserRole.DepartmentHead));
-        Assert.Equal("Danışman", UserFormRules.RoleName(UserRole.Advisor));
+        Assert.Equal("Birim Yetkilisi", UserFormRules.RoleName(UserRole.DepartmentHead));
+        Assert.Equal("Sorumlu Personel", UserFormRules.RoleName(UserRole.Advisor));
     }
 }

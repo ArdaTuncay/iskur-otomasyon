@@ -2,13 +2,13 @@
 @using IskurOtomasyon.Rules
 @{
     Layout = "_StaffLayout";
-    ViewData["Title"] = "Danışman ata";
+    ViewData["Title"] = "Sorumlu personel ata";
 }
 
 <header class="units-header">
     <div class="units-header__text">
-        <h1 class="page-title">Danışman ata</h1>
-        <p>@Model.StudentName için danışman öğretim elemanını seçin. Önceki atama silinmez, geçmişte kalır.</p>
+        <h1 class="page-title">Sorumlu personel ata</h1>
+        <p>@Model.StudentName için sorumlu personeli seçin. Önceki atama silinmez, geçmişte kalır.</p>
     </div>
 </header>
 
@@ -16,7 +16,7 @@
 <form asp-controller="StaffAdvisor" asp-action="Index" asp-route-id="@Model.StudentId" method="post" class="card student-form">
     <div class="settings-pair">
         <div class="settings-field student-form__wide">
-            <label for="advisor">Danışman</label>
+            <label for="advisor">Sorumlu personel</label>
             <select id="advisor" name="AdvisorUserId">
                 <option value="0">Seçin</option>
                 @foreach (var user in Model.Options)
@@ -28,13 +28,13 @@
     </div>
     @if (Model.Options.Count == 0)
     {
-        <p class="settings-muted">Bölümünüzde danışman hesabı yok. Fakülte Yönetimi, Kullanıcılar sayfasından danışman ekleyebilir.</p>
+        <p class="settings-muted">Bölümünüzde sorumlu personel hesabı yok. Fakülte Yönetimi, Kullanıcılar sayfasından sorumlu personel ekleyebilir.</p>
     }
 
     @if (Model.Advisors.Count > 0)
     {
         <div class="student-detail__rows">
-            <span class="student-detail__week-title">Danışman geçmişi</span>
+            <span class="student-detail__week-title">Sorumlu personel geçmişi</span>
             @foreach (var advisor in Model.Advisors)
             {
                 <div class="student-detail__row"><span>@advisor.Period</span><strong>@advisor.Name</strong></div>

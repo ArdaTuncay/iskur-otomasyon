@@ -8,7 +8,7 @@
 <header class="units-header">
     <div class="units-header__text">
         <h1 class="page-title">Devamsızlık bildir</h1>
-        <p>@Model.StudentName · bildirim bölüm başkanına düşer ve e-posta ile haber verilir.</p>
+        <p>@Model.StudentName · bildirim birim yetkilisine düşer ve e-posta ile haber verilir.</p>
     </div>
 </header>
 
@@ -37,6 +37,6 @@
     }
     <div class="student-form__actions">
         <a class="btn btn--outline" asp-controller="StaffStudents" asp-action="Index" asp-route-id="@Model.StudentId">Vazgeç</a>
-        <button type="submit" class="btn">Bölüm başkanına bildir</button>
+        <button type="submit" class="btn">Birim yetkilisine bildir</button>
     </div>
 </form>

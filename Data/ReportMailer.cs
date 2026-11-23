@@ -28,7 +28,7 @@ public class ReportMailer
     public async Task ForwardedAsync(AbsenceReport report, string headName)
     {
         var staff = await _db.Users.Where(u => u.Role == UserRole.Staff).ToListAsync();
-        var note = report.ForwardNote == null ? "" : $"\n\nBölüm başkanının notu: {report.ForwardNote}";
+        var note = report.ForwardNote == null ? "" : $"\n\nBirim yetkilisinin notu: {report.ForwardNote}";
         await SendAsync(staff, $"Dekanlığa iletilen devamsızlık bildirimi: {report.Student.User.FullName}",
             $"{headName}, {report.Student.User.FullName} için {DateText.Range(report.StartDate, report.EndDate)} tarihli devamsızlık bildirimini dekanlığa iletti.\n\n{report.Description}{note}\n\nBildirimler sayfasından inceleyebilirsiniz.");
     }

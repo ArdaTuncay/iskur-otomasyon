@@ -25,7 +25,7 @@ public static class UserFormRules
         if (!string.IsNullOrWhiteSpace(email) && !EmailRules.IsValid(email.Trim())) return "E-posta adresi geçersiz.";
 
         if (!PersonnelRoles.Contains(role)) return "Rolü seçin.";
-        if (role != UserRole.Staff && departmentId <= 0) return "Bölüm başkanı ve danışman için bölümü seçin.";
+        if (role != UserRole.Staff && departmentId <= 0) return "Birim yetkilisi ve sorumlu personel için bölümü seçin.";
         return null;
     }
 
@@ -33,8 +33,8 @@ public static class UserFormRules
     public static string RoleName(UserRole role)
     {
         if (role == UserRole.Staff) return "Fakülte Yönetimi";
-        if (role == UserRole.DepartmentHead) return "Bölüm Başkanı";
-        if (role == UserRole.Advisor) return "Danışman";
+        if (role == UserRole.DepartmentHead) return "Birim Yetkilisi";
+        if (role == UserRole.Advisor) return "Sorumlu Personel";
         return "Öğrenci";
     }
 }

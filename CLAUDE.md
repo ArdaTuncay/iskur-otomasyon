@@ -1,7 +1,7 @@
 # İŞKUR Öğrenci Çalışma Takip Otomasyonu
 
 ## Proje
-Selçuk Üniversitesi Teknoloji Fakültesi'nde İŞKUR programındaki öğrencilerin kaydı, aylık çalışma planı, QR ile devam takibi, izin hakkı, danışman/görev takibi ve aylık raporları için web uygulaması. Ders projesi (2026–2027 Güz). Tek geliştirici: Arda Tuncay.
+Selçuk Üniversitesi Teknoloji Fakültesi'nde İŞKUR programındaki öğrencilerin kaydı, aylık çalışma planı, QR ile devam takibi, izin hakkı, sorumlu personel/görev takibi ve aylık raporları için web uygulaması. Ders projesi (2026–2027 Güz). Tek geliştirici: Arda Tuncay.
 
 - Gereksinimler `docs/GEREKSINIMLER.md`'de (20 Ekim 2026'da geldi, proje buna göre değiştirildi). Vize teslim esasları: `docs/VIZE-ESASLARI.md`.
 - İlk sürüm (iki rol, haftalık gün seçimi) `v1-haftalik` git etiketinde durur.
@@ -11,7 +11,7 @@ Selçuk Üniversitesi Teknoloji Fakültesi'nde İŞKUR programındaki öğrencil
 - ASP.NET Core MVC (Razor views), güncel LTS .NET sürümü
 - Entity Framework Core, Code First + migrations
 - SQL Server (geliştirmede LocalDB veya SQL Server Express)
-- Kimlik doğrulama: cookie auth. Dört rol, kişi başına tek rol: `Student` (Öğrenci), `Staff` (Fakülte Yönetimi: Dekanlık ve Fakülte Sekreterliği), `DepartmentHead` (Bölüm Başkanı), `Advisor` (Danışman). `Staff` adı korunur, çünkü mevcut personel ekranları bu rolün ekranlarıdır.
+- Kimlik doğrulama: cookie auth. Dört rol, kişi başına tek rol: `Student` (Öğrenci), `Staff` (Fakülte Yönetimi: Dekanlık ve Fakülte Sekreterliği), `DepartmentHead` (Birim Yetkilisi; eski adı Bölüm Başkanı), `Advisor` (Sorumlu Personel; eski adı Danışman). `Staff` adı korunur, çünkü mevcut personel ekranları bu rolün ekranlarıdır. Rol adları 19 Kasım'da yalnız arayüzde değişti; koddaki `DepartmentHead`/`Advisor` adları ve yorumlardaki "bölüm başkanı"/"danışman" bu rolleri anlatır. Birim Yetkilisi yine kendi **bölümünün** öğrencilerini görür (kullanıcı kararı, 23 Kasım).
 - Ön yüz: Razor + tek `wwwroot/css/site.css` (tasarım değişkenleri CSS variable olarak) + az miktarda vanilla JS. Ağır JS framework kullanma.
 - QR: sunucuda QRCoder (NuGet) ile üretilir; içinde öğrenci sayfasının adresi vardır, öğrenci telefonunun kamerasıyla okutur.
 - Dışa aktarma: CSV (Excel açar), ek paket yok.
@@ -21,7 +21,7 @@ Selçuk Üniversitesi Teknoloji Fakültesi'nde İŞKUR programındaki öğrencil
 - Renk, boşluk, yazı tipi, köşe yuvarlaklığı, metinler ve etiketler (Türkçe) tasarımdaki gibi olacak.
 - `.dc.html` dosyaları özel bir biçim (`<x-dc>`, `<sc-if>`, `<sc-for>`, `{{ }}` delikleri). Çalıştırılmazlar, referanstır: stilleri ve yerleşimi al, Razor'a çevir. `{{ }}` yerleri veritabanından gelecek veridir.
 - Tasarımdaki örnek veriler (isimler, sayılar) uydurmadır, gerçek veri değil.
-- Tasarımı olmayan yeni ekranlar (kayıt formu, aylık plan takvimi, bölüm başkanı ve danışman ekranları, görevler, izin hakkı vb.) mevcut tasarım dilinde yapılır: aynı CSS değişkenleri, bileşenler (kart, çip, segment, stepper, toggle, tablo), düzenler ve metin üslubu. Kodlamadan önce yerleşimini kısaca yaz, onay al.
+- Tasarımı olmayan yeni ekranlar (kayıt formu, aylık plan takvimi, birim yetkilisi ve sorumlu personel ekranları, görevler, izin hakkı vb.) mevcut tasarım dilinde yapılır: aynı CSS değişkenleri, bileşenler (kart, çip, segment, stepper, toggle, tablo), düzenler ve metin üslubu. Kodlamadan önce yerleşimini kısaca yaz, onay al.
 - Gereksinim yüzünden değişen mevcut ekranlarda (ör. Gün Seçimi → aylık takvim) önce neyin değişeceğini yaz, onay al; değişmeyen kısımlar tasarıma birebir kalır.
 - Gereksinimlerde ve tasarımda olmayan bir şey eklemeden önce bana sor.
 - `Kapak.dc.html` ve `Ogrenci-Panel.dc.html` uygulamaya dahil değil (teslim için hazırlanmış kapak ve birleşik prototip).
@@ -45,16 +45,16 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 - Her adımdan sonra `PROJE-REHBERI.md` dosyasını güncelle.
 
 ## Yetki ve kişisel veri
-- Her sayfa rolle (`[Authorize(Roles = ...)]`) **ve** veri kapsamıyla korunur: bölüm başkanı yalnızca kendi bölümünün, danışman yalnızca kendisine atanmış öğrencilerin, öğrenci yalnızca kendi verisini görür. Kapsam filtresi tek küçük sınıftadır (örn. `StudentScope`); öğrenci verisi okuyan her sorgu oradan geçer.
+- Her sayfa rolle (`[Authorize(Roles = ...)]`) **ve** veri kapsamıyla korunur: birim yetkilisi yalnızca kendi bölümünün, sorumlu personel yalnızca kendisine atanmış öğrencilerin, öğrenci yalnızca kendi verisini görür. Kapsam filtresi tek küçük sınıftadır (örn. `StudentScope`); öğrenci verisi okuyan her sorgu oradan geçer.
 - Giriş yapan kullanıcı her zaman cookie'den bulunur, formdan ya da adresten değil.
 - T.C. kimlik no ve IBAN'ın tam hâlini yalnızca öğrencinin kendisi ve `Staff` görür; listelerde maskelidir (`*******1234`). Görüntüleme, değiştirme ve dışa aktarma `AuditLogs`'a yazılır. Veritabanında düz metin durur.
-- Geçmiş korunur: ayrılan öğrenci silinmez, pasife alınır; birim/danışman atamaları, plan değişiklikleri, kararlar ve düzeltmeler geçmişiyle saklanır.
+- Geçmiş korunur: ayrılan öğrenci silinmez, pasife alınır; birim/sorumlu personel atamaları, plan değişiklikleri, kararlar ve düzeltmeler geçmişiyle saklanır.
 
 ## İş kuralları (özet; kararların nedenleri `docs/PLAN.md` > Kararlar'da)
 **Kayıt ve atama**
-- Fakülte Yönetimi öğrenciyi temel bilgileriyle (numara, ad, e-posta, bölüm, öğrenim türü) ekler; geçici şifre ekranda bir kez gösterilir. Bölümü Fakülte Yönetimi seçer, çünkü bölüm başkanının hangi öğrencileri göreceğini bu belirler.
+- Fakülte Yönetimi öğrenciyi temel bilgileriyle (numara, ad, e-posta, bölüm, öğrenim türü) ekler; geçici şifre ekranda bir kez gösterilir. Bölümü Fakülte Yönetimi seçer, çünkü birim yetkilisinin hangi öğrencileri göreceğini bu belirler.
 - Öğrenci ilk girişte kayıt formunu (T.C., IBAN, telefon, kayıt yılı) doldurmadan başka sayfaya geçemez.
-- Birimi Fakülte Yönetimi, danışmanı bölüm başkanı sonradan atar. Bölüm başkanı danışman olarak da atanabilir.
+- Birimi Fakülte Yönetimi, sorumlu personeli birim yetkilisi sonradan atar. Birim yetkilisi sorumlu personel olarak da atanabilir.
 - Öğrencinin programa katılım dönemleri (başlangıç, bitiş) ve aktif/pasif durumu tutulur.
 
 **Aylık plan**
@@ -80,12 +80,12 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 - Devamsızlık tabloda tutulmaz, hesaplanır: onaylı planlı gün, giriş yok, tatil ya da onaylı izin değil.
 - İzin hakkına ya da devamsızlık sınırına yaklaşan/aşan öğrenci uyarıyla gösterilir (eşikler Ayarlar'da). Sistem yalnızca uyarır; ilişik kesme kararını Fakülte Yönetimi verir ve kaydeder.
 
-**Danışman ve görev**
-- Danışman görev atar (açıklama, atanma ve hedef tarih), Tamamlandı/Tamamlanmadı işaretler, tarihli not ekler; eski değerlendirmeler silinmez.
-- Devamsızlık bildirimi: danışman → bölüm başkanı → gerekirse dekanlık. Sistem içi listede görünür, ayrıca e-posta gider.
+**Sorumlu personel ve görev**
+- Sorumlu personel görev atar (açıklama, atanma ve hedef tarih), Tamamlandı/Tamamlanmadı işaretler, tarihli not ekler; eski değerlendirmeler silinmez.
+- Devamsızlık bildirimi: sorumlu personel → birim yetkilisi → gerekirse dekanlık. Sistem içi listede görünür, ayrıca e-posta gider.
 
 **Raporlar**
-- Filtreler (yıl, ay, bölüm, danışman, öğrenci, durum) ekrana ve CSV'ye aynı uygulanır.
+- Filtreler (yıl, ay, bölüm, sorumlu personel, öğrenci, durum) ekrana ve CSV'ye aynı uygulanır.
 - Ay sonu dökümü: T.C., ad soyad, IBAN, bölüm, birim, ay/yıl, planlanan gün, gerçekleşen gün, toplam saat, izinli gün.
 - Ödeme listesi (yalnız Fakülte Yönetimi): T.C., ad soyad, telefon, IBAN, çalışma saati, ödenecek tutar (T.C. 19 Kasım'da geri geldi; ekranda maskeli, CSV/Excel'de tam). Ücret Ayarlar'da günlük (tam gün, 7 saat; varsayılan 1375 TL); tutar = gerçekleşen saat ÷ 7 × günlük ücret (yarım gün 687,50 TL).
 

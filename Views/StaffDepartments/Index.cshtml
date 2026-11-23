@@ -9,7 +9,7 @@
     <header class="units-header">
         <div class="units-header__text">
             <h1 class="page-title">Bölümler</h1>
-            <p>Öğrencinin bölümü, bölüm başkanının hangi öğrencileri göreceğini belirler.</p>
+            <p>Öğrencinin bölümü, birim yetkilisinin hangi öğrencileri göreceğini belirler.</p>
         </div>
         <a class="btn btn--outline units-header__add" asp-controller="StaffDepartments" asp-action="Index" asp-route-add="true" hidden="@Model.FormOpen">Yeni bölüm ekle</a>
     </header>
@@ -46,7 +46,7 @@
 
     <section class="card students-table">
         <table class="data-table">
-            <thead><tr><th>Bölüm</th><th>Bölüm başkanı</th><th>Aktif öğrenci</th><th><span class="visually-hidden">İşlem</span></th></tr></thead>
+            <thead><tr><th>Bölüm</th><th>Birim yetkilisi</th><th>Aktif öğrenci</th><th><span class="visually-hidden">İşlem</span></th></tr></thead>
             <tbody>
                 @foreach (var row in Model.Rows)
                 {
@@ -60,5 +60,5 @@
             </tbody>
         </table>
     </section>
-    <p class="units-hint">Bölüm silinmez, çünkü öğrenciler ve personel bölüme bağlıdır. Bölüm başkanı Kullanıcılar sayfasından atanır.</p>
+    <p class="units-hint">Bölüm silinmez, çünkü öğrenciler ve personel bölüme bağlıdır. Birim yetkilisi Kullanıcılar sayfasından atanır.</p>
 </div>

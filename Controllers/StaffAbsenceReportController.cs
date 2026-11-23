@@ -48,11 +48,11 @@ public class StaffAbsenceReportController : Controller
         };
         _db.AbsenceReports.Add(report);
         var advisor = await _db.Users.FirstAsync(u => u.Id == userId);
-        Audit.Add(_db, userId, "Devamsızlık bildirimi", $"{TurkishText.Genitive(student.User.FullName)} devamsızlığı bölüm başkanına bildirildi", student);
+        Audit.Add(_db, userId, "Devamsızlık bildirimi", $"{TurkishText.Genitive(student.User.FullName)} devamsızlığı birim yetkilisine bildirildi", student);
         await _db.SaveChangesAsync();
         await new ReportMailer(_db, _mail).NewReportAsync(report, student, advisor.FullName);
 
-        TempData["ReportSaved"] = "Bildirim bölüm başkanına gönderildi.";
+        TempData["ReportSaved"] = "Bildirim birim yetkilisine gönderildi.";
         return RedirectToAction("Index", "StaffNotifications");
     }
 

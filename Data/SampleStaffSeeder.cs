@@ -36,7 +36,7 @@ public static class SampleStaffSeeder
         var password = config["Setup:SamplePassword"] ?? "";
         if (PasswordRules.ValidateNew(password, password) != null)
         {
-            logger.LogWarning("Kurulum: örnek bölüm başkanları ve danışmanlar eklenmedi (Setup:SamplePassword en az 4 karakter olmalı).");
+            logger.LogWarning("Kurulum: örnek birim yetkilileri ve sorumlu personel eklenmedi (Setup:SamplePassword en az 4 karakter olmalı).");
             return;
         }
 
@@ -58,7 +58,7 @@ public static class SampleStaffSeeder
             }
         }
         db.SaveChanges();
-        logger.LogInformation("Kurulum: örnek bölüm başkanları (2001–2009, tek) ve danışmanlar (2002–2010, çift) eklendi.");
+        logger.LogInformation("Kurulum: örnek birim yetkilileri (2001–2009, tek) ve sorumlu personel (2002–2010, çift) eklendi.");
     }
 
     // Öğrenci yoksa ya da danışman öğrencinin bölümünden değilse atama yapılmaz (AdvisorRules)

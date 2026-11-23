@@ -59,8 +59,8 @@ public static class AbsenceReportLoader
 
     private static string IntroText(UserRole role)
     {
-        if (role == UserRole.Advisor) return "Bildirdiğiniz devamsızlıklar ve bölüm başkanında / dekanlıkta ne durumda oldukları.";
-        if (role == UserRole.DepartmentHead) return "Danışmanlardan gelen devamsızlık bildirimleri. İnceleyip dekanlığa iletebilir ya da kapatabilirsiniz.";
-        return "Bölüm başkanlarının dekanlığa ilettiği devamsızlık bildirimleri. İlişik kesme kararı öğrencinin Katılım durumu sayfasından kaydedilir.";
+        if (role == UserRole.Advisor) return "Bildirdiğiniz devamsızlıklar ve birim yetkilisinde / dekanlıkta ne durumda oldukları.";
+        if (role == UserRole.DepartmentHead) return "Sorumlu personelden gelen devamsızlık bildirimleri. İnceleyip dekanlığa iletebilir ya da kapatabilirsiniz.";
+        return "Birim yetkililerinin dekanlığa ilettiği devamsızlık bildirimleri. İlişik kesme kararı öğrencinin Katılım durumu sayfasından kaydedilir.";
     }
 }

@@ -43,8 +43,8 @@
             }
         </select>
     }
-    <select name="advisorId" aria-label="Danışman" class="filter-bar__department">
-        <option value="">Tüm danışmanlar</option>
+    <select name="advisorId" aria-label="Sorumlu personel" class="filter-bar__department">
+        <option value="">Tüm sorumlu personel</option>
         @foreach (var advisor in Model.Advisors)
         {
             <option value="@advisor.Id" selected="@(advisor.Id == f.AdvisorId)">@advisor.FullName</option>

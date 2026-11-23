@@ -15,7 +15,7 @@ public static class ReportCatalog
         ("planned-actual", "Planlanan ve gerçekleşen günler"),
         ("total-hours", "Toplam çalışma saati"),
         ("leave-absence", "İzin ve devamsızlık"),
-        ("advisor-tasks", "Danışman bazında öğrenci ve görev"),
+        ("advisor-tasks", "Sorumlu personel bazında öğrenci ve görev"),
         ("active-passive", "Aktif ve pasif öğrenciler"),
         ("leave-near", "İzin hakkı sınırına yaklaşanlar"),
         ("dismissal", "İlişik kesme değerlendirmesi gerekenler"),
