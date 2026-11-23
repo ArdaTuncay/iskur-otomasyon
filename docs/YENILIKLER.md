@@ -1,0 +1,67 @@
+# Yenilikler (19 Kasım 2026 toplantısı)
+
+Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde sırayla, onay alınarak yapılacak.
+
+## 1. IBAN öğrencinin kendisine ait olmalı
+- Kayıt formunda ve IBAN değiştirme ekranında IBAN alanının yanında, IBAN'ın öğrencinin kendi adına olması gerektiği yazacak.
+
+## 2. İzin: tek tür, çalışma tablosundan, otomatik onay
+- Türler kalkıyor (izin / mazeret / sağlık raporu). Hepsinin adı **İzin**.
+- Açıklama ya da gerekçe istenmiyor.
+- Tarih aralığı seçilmiyor. Öğrenci kendi çalışma tablosunda planlı bir çalışma gününe tıklayıp **İzin al** der.
+- Fakülte Yönetimi onayı yok: izin **otomatik onaylanır** ve hemen haktan düşer.
+
+## 3. Ayda en az 1 gün çalışma zorunlu
+- Öğrenci her ay en az 1 gün çalışmalı (sigorta için). Örnek: haziranda 2 haftalık çalışma varsa ikisini de tamamen izinle geçiremez.
+- Ayın son kalan çalışma günü için izin alınamaz.
+
+## 4. İzin hakkı programın süresine göre
+- Toplam çalışma süresi **4 aydan az** ise izin hakkı **6 gün**.
+- **4 ay ve fazlası** ise **10 gün**.
+
+## 5. İŞKUR boyunca en fazla 140 iş günü
+- Öğrencinin tüm İŞKUR süresi boyunca çalışabileceği en fazla gün sayısı **140 iş günü**.
+- Önceki yılların verisi saklanmalı. Örnek: ilk yılında 100 gün çalışan öğrenci ikinci yılına başlarken 40 günü kalmış görünür.
+
+## 6. Öğrenciler listesinde toplu birim atama
+- Listede öğrenciler seçilebilecek: önce üstteki **Seç** düğmesine basılır, sonra birkaç öğrenci işaretlenir.
+- Seçilen öğrencilerin hepsine tek seferde birim atanır.
+
+## 7. Ödeme listesi Excel'inde T.C. olacak
+- Ödeme listesinin Excel çıktısına T.C. kimlik no sütunu eklenecek.
+
+## 8. Rol adları değişiyor
+- **Bölüm Başkanı → Birim Yetkilisi**
+- **Danışman → Sorumlu Personel**
+
+## 9. Kullanıcı bilgileri okul API'sinden gelecek
+- Kullanıcıların bilgileri okulun API'sinden alınacak.
+- **Öğrenci eklerken** yalnızca öğrenci numarası girilir; öğrencinin bilgileri API'den gelir.
+- **Birim yetkilisi eklerken** yalnızca sicil numarası girilir; hocanın bilgileri (e-posta dahil) API'den gelir.
+- **Tek kullanımlık (geçici) şifre kalkacak.** Şu anda eklenen kişiye ekranda bir kez geçici şifre gösteriliyor (`Rules/TemporaryPassword.cs`).
+- **"Kayıt ol" adımı kalkacak.** Kişi öğrenci numarası ya da sicil numarasıyla kaydedilince bilgilerinin hepsi gelir. Şu anda öğrenci ilk girişte kayıt formunu doldurmak zorunda (`StudentRegistrationController`, `RegistrationRequiredFilter`).
+- Herkes sisteme **sicil numarası** (personel) ya da **öğrenci numarası** (öğrenci) ile girecek; bu zorunlu olacak.
+- **Şifre: Selçuk OBİS şifresi.** Kişi numarasını ve OBİS şifresini yazar; şifre üniversitenin API'si üzerinden doğrulanır. Sistem kendi şifresini tutmaz.
+
+---
+
+## Uygulamadan önce netleşmesi gerekenler
+1. **IBAN:** Yalnızca uyarı metni mi olacak, yoksa "IBAN'ın bana ait olduğunu onaylıyorum" kutusu ya da "aynı IBAN iki öğrencide olamaz" kontrolü de eklenecek mi?
+2. **İzin geri alma:** Öğrenci aldığı izni iptal edebilecek mi? Yarım gün izin olacak mı? İzin en geç kaç gün önceden (ya da aynı gün) alınabilir?
+3. **Eski izin kayıtları:** Var olan mazeret ve sağlık raporu kayıtları "İzin" olarak mı görünecek? Sağlık raporu bundan sonra da haktan düşecek mi? (Şu anda düşmüyor.)
+4. **Ayda en az 1 gün:** Sınav döneminde de geçerli mi? Şu anda sınav döneminde en az gün kuralı aranmıyor.
+5. **6/10 gün:** "Toplam çalışma süresi" katılım döneminin başlangıç–bitiş tarihleri arasından mı hesaplanacak? Her yıl (dönem) için ayrı mı hesaplanacak?
+6. **140 gün:** Planlanan günler mi sayılacak, gerçekleşen günler mi? Yarım gün 0,5 mi sayılacak? Sınıra ulaşınca plan girişi engellenecek mi, yoksa sadece uyarı mı verilecek? Sistemden önceki yılların günleri elle mi girilecek?
+7. **Birim Yetkilisi:** Yalnızca adı mı değişiyor, yoksa yetki kapsamı da değişiyor mu? Şu anda bölüm başkanı kendi **bölümünün** öğrencilerini görüyor. Birim yetkilisi kendi **biriminin** öğrencilerini mi görecek?
+8. **Sorumlu Personel:** Görevler, notlar ve devamsızlık bildirimi aynı kalıyor mu, yoksa sadece ad mı değişiyor?
+9. **Okul API'si:** Adresi, erişim yöntemi (anahtar ya da token) ve belgeleri ne zaman gelecek? Öğrenci için hangi alanlar dönüyor (ad, e-posta, bölüm, öğrenim türü, telefon, T.C., kayıt yılı)? Hoca için hangileri (ad, e-posta, birim)?
+10. ~~**Şifre:** Kişi numarasıyla girerken neyle doğrulanacak?~~ **Cevap:** Selçuk OBİS şifresi, üniversite API'si üzerinden. Hâlâ açık: API'nin bir şifre doğrulama ucu var mı, yoksa giriş OBİS'in kendi sayfasına yönlendirilerek mi yapılacak (SSO)? Bu, giriş ekranının bizde kalıp kalmayacağını belirler. Fakülte Yönetimi hesapları da OBİS ile mi girecek?
+11. **API'de olmayan bilgiler:** IBAN okuldan gelmez. Öğrenci IBAN'ı (ve API vermiyorsa telefonu) nerede girecek? İlk girişte yalnızca IBAN soran kısa bir form mu olacak?
+12. **Diğer roller:** Fakülte Yönetimi ve Sorumlu Personel de sicil numarasıyla mı eklenecek? Sorumlu Personeli kim ekleyecek?
+13. **Geliştirme ve sunum:** API'ye erişim yokken ya da API çökerse ne olacak? Geliştirme ve sunum için örnek veri döndüren sahte bir API mi kullanılsın? Bilgiler kaydedilirken API'den bir kez mi alınacak, yoksa her girişte güncellenecek mi?
+
+## Eski kararlarla çelişenler (uygulanınca güncellenecek)
+- `CLAUDE.md` ve `docs/PLAN.md`: izin türleri, Fakülte Yönetimi onayı ve sabit 10 günlük izin hakkı.
+- 5 Kasım kararı "ödeme listesinde T.C. yok" ifadesi Madde 7 ile değişiyor (ekranda da T.C. olacak mı, yoksa yalnız Excel'de mi?).
+- Rol adları: arayüz metinleri, belgeler (`docs/`, `vizesunum/`) ve kullanım kılavuzu.
+- `CLAUDE.md` > Kayıt ve atama: geçici şifrenin ekranda bir kez gösterilmesi ve öğrencinin ilk girişte kayıt formunu doldurmak zorunda olması Madde 9 ile değişiyor. Bölümün Fakülte Yönetimi tarafından seçilmesi de değişebilir (API'den gelebilir).

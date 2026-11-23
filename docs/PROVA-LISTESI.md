@@ -43,7 +43,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 - **Yap:** `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1`. Telefon kullanılacaksa önce hotspot'a bağlan.
 - **Görmelisin:** dört "Kurulum: ..." satırı; "Sunum bilgileri" kutusunda telefon adresi; en sonda `Now listening on: http://0.0.0.0:5166` ve `Hosting environment: Production`. Güvenlik duvarı sorarsa **İzin ver**. Bu terminali kapatma.
 
-## [ ] Adım 2: Personel girişi ve Genel Bakış
+## [x] Adım 2: Personel girişi ve Genel Bakış
 
 - **Yap:** `http://localhost:5166` → **Personel** → 1001 ve şifresi → giriş.
 - **Görmelisin:**
@@ -53,7 +53,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
   - Ayarlar'da "Günlük ücret (tam gün, TL)" 1375.
 - **Söyle:** "Her kullanıcı tek rolle girer. Fakülte Yönetimi bütün fakülteyi, bölüm başkanı kendi bölümünü, danışman kendi öğrencilerini görür."
 
-## [ ] Adım 3: Veritabanına bağlanma (SSMS)
+## [x] Adım 3: Veritabanına bağlanma (SSMS)
 
 - **Yap:**
   1. SQL Server Management Studio'yu aç. Server name: `(localdb)\MSSQLLocalDB`, Authentication: Windows Authentication → Connect.
@@ -64,13 +64,13 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 - **Dikkat:** Tek bir sorguyu seçip çalıştırırsan dosyanın başındaki `DECLARE @Yil`, `@Ay` satırlarını da seç; yoksa "must declare the scalar variable" hatası verir. En kolayı bütün dosyayı F5 ile çalıştırmak.
 - **Söyle:** "21 tablo var; birincil ve yabancı anahtarlar tanımlı. Aylık planda öğrenci, yıl ve ay birlikte benzersiz; her ay ayrı satırda, günler gerçek tarihle tutulur." (ER resmi: `vizesunum/diyagramlar/er-iliskiler.png`)
 
-## [ ] Adım 4: Öğrenci listesi ve filtre
+## [x] Adım 4: Öğrenci listesi ve filtre
 
 - **Yap:** 1001 → **Öğrenciler** → bölüm listesinden **Bilgisayar Mühendisliği**, danışman listesinden **Ayşe Şahin** → **Ara**. Bir öğrencinin adına tıkla. Sonra bir satırda **Çalışma tablosunu göster** → **Öğrencilere dön**.
 - **Görmelisin:** dört öğrenci kalır. Ada tıklayınca detay paneli açılır; T.C. ve IBAN maskeli (`*******1234`). Çalışma tablosu öğrencinin bu ayki takvimini açar; dönünce filtreler duruyor.
 - **Söyle:** "Bölüm ve danışmana göre süzüyorum; kişisel veriler listede maskeli, tam hâlini görmek işlem kaydına yazılır."
 
-## [ ] Adım 5: Kayıt ekleme ve veritabanında görme
+## [x] Adım 5: Kayıt ekleme ve veritabanında görme
 
 - **Yap:**
   1. Öğrenciler → **Yeni öğrenci**. Öğrenci numarası `121`, ad soyad `Deniz Acar`, e-posta `ogrenci121@example.com`, bölüm Bilgisayar Mühendisliği, öğrenim türü 1. Öğretim → **Kaydet**.
@@ -80,7 +80,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 - **Görmelisin:** Deniz Acar listede ve detayda; SSMS 6. sonucun ilk satırında 121 ve son işlem kayıtlarında "öğrenci olarak eklendi".
 - **Söyle:** "Arayüzden eklediğim kayıt veritabanına yazıldı; ekleme işlem kaydında da görünüyor."
 
-## [ ] Adım 6: Güncelleme
+## [x] Adım 6: Güncelleme
 
 - **Yap:**
   1. Deniz Acar'ın detayında **Birim ata** → bir birim seç → **Kaydet**.
