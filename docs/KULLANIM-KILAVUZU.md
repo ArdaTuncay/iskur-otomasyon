@@ -61,7 +61,7 @@ Bütün komutlar proje kökünde (`IskurOtomasyon` klasörü) çalıştırılır
 
 ## 3. Öğrenci
 
-Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, Talepler (İzin / Mazeret), Profil.
+Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, İzinler, Profil.
 
 1. **Kayıt formu (ilk giriş):** T.C. kimlik no, IBAN, cep telefonu, e-posta, üniversiteye kayıt yılı. T.C. ve IBAN'ın kontrol haneleri denetlenir.
 2. **Ders programı** (Profil > Ders programım): ders programını CSV ile yükleyin. Çalışma saatiyle çakışan günler takvimde sarı görünür.
@@ -72,11 +72,11 @@ Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, Talepler (İz
    - Kırmızı günler (tatil, kontenjanı dolu) seçilemez. Sarı (dersli) bir gün seçtiyseniz nedenini açıklama alanına yazın.
    - "Planı Onaya Gönder" ile plan onaya gider. Reddedilirse gerekçe sayfada görünür; planı düzeltip yeniden gönderin. Reddedilen plan plan girme günlerinin dışında da düzeltilebilir.
 4. **QR ile giriş/çıkış:** alt menüde **QR** → **Kamerayı Aç**'a basın, birimdeki ekranda gösterilen kodun fotoğrafını çekin ve açılan özette işlemi onaylayın (telefonun kendi kamera uygulamasıyla okutmak da olur). İlk okutma giriş, sonraki çıkıştır; kod 30 saniyede bir yenilenir. Yalnız onaylı plan gününüzde ve çalışma saatlerinde çalışır.
-5. **İzin / mazeret / sağlık raporu** (Talepler):
-   - Üstte izin hakkı özeti var: hak, kullanılan, bekleyen, kalan, sağlık raporu.
-   - Tür seçilir, tarihler girilir. Gerekçe zorunlu; açıklama ve belge isteğe bağlı.
-   - Mazeret ve rapor en fazla 7 gün geriye bildirilir.
-   - "Taleplerim" listesinde bütün talepleriniz durur: başvuru tarihi, durum (Bekliyor / Onaylandı / Reddedildi), kararı veren ve karar tarihi.
+5. **İzin:**
+   - Günlerim'de onaylı planınızın bugünkü ya da sonraki bir çalışma gününe dokunun; takvimin altında o günün kartı açılır → **İzin al**. İzin onay beklemez, hemen hakkınızdan düşer (tam gün 1, yarım gün 0,5).
+   - İzinli gün takvimde gri ve kesik çerçeveli "İzinli" yazar. Gün gelmeden aynı güne dokunup **İzni geri al** diyebilirsiniz.
+   - Kalan hakkınız yetmiyorsa, gün geçmişse ya da o gün giriş yaptıysanız izin alınamaz; kart nedenini yazar.
+   - **İzinler** sekmesi: izin hakkı (hak, kullanılan, kalan) ve bütün izinleriniz, geri alınanlar dahil.
 6. **Profil:** bilgileriniz, birim ve sorumlu personeliniz. "Bilgilerimi düzenle" ile telefon, e-posta ve IBAN'ı değiştirebilirsiniz. Ayrıca:
    - **Görevlerim:** sorumlu personelinizin verdiği görevler ve durumu.
    - **Devam kayıtlarım:** planlanan ve gerçekleşen gün/saat, devamsızlık ve uyarı, gün gün giriş/çıkış. Üstteki seçiciden bir ay seçilirse o ayın kayıtları görünür (geçmiş yıllar dahil).
@@ -98,7 +98,7 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
      - **Bilgileri düzenle.**
      - **Kişisel bilgileri göster:** T.C./IBAN'ın tam hâli; açılması işlem kaydına yazılır.
      - **Devam kayıtları:** gün gün giriş/çıkış; üstten ay seçilebilir. "Düzelt" ile saat ve neden girilir.
-     - **İzin talepleri:** izin hakkı özeti ve bütün talepler, kararlarıyla (salt okunur; karar Onaylar'da).
+     - **İzinler:** izin hakkı özeti ve öğrencinin bütün izinleri (salt okunur; izin onay beklemez).
      - **Görevler ve notlar:** salt okunur.
      - **Programdan çıkar / yeniden başlat:** bitiş türü Tamamladı, Ayrıldı ya da İlişik kesildi. İlişik kesmede karar gerekçesi zorunludur.
 3. **Kullanıcılar:** birim yetkilisi ve sorumlu personel hesabı açılır. Her bölümün tek birim yetkilisi olur.
@@ -106,7 +106,6 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
 5. **Bölümler:** "Yeni bölüm ekle" ve "Düzenle" ile bölüm eklenir ve adı düzeltilir. Bölüm silinmez; birim yetkilisi Kullanıcılar'dan atanır.
 6. **Onaylar:**
    - "Aylık planlar" sekmesinde plan onaylanır ya da reddedilir; **ret gerekçesi zorunlu**.
-   - "İzin / Mazeret" sekmesinde talepler karara bağlanır. Hakkı aşan talepte sarı uyarı çıkar, onay yine sizdedir.
    - Bugün verilen kararlar "Geri al" ile geri alınabilir.
 7. **Aylık planlar:** seçilen ayda bütün öğrencilerin planı, öğrenci başına bir satır: durum, gün ve saat ve "Çalışma tablosunu göster" düğmesi.
    - **Çalışma tablosunu göster:** öğrencinin o ayki takvimini açar: çalışma günleri yeşil ve vardiyası yazılı (Tam / ÖÖ öğleden önce / ÖS öğleden sonra), diğer günler gri. Takvim salt okunurdur; üstünde planlanan gün ve saat, gönderim ve son değişiklik tarihi, karar veren ve tarihi, varsa ret gerekçesi ve öğrencinin açıklaması yazar.
@@ -149,7 +148,7 @@ Yan menü: Öğrenciler, Aylık planlar, Bildirimler, Filtreli raporlar. Yalnız
    - Her görevin altında durum (Tamamlandı / Tamamlanmadı) ve değerlendirme notu yazılır. Her değerlendirme tarihiyle saklanır, silinmez.
    - "Değerlendirme notları": öğrenci hakkında tarihli not. Öğrenci notları görmez.
 2. **Devamsızlık bildir** (detay paneli): tarih aralığı ve açıklama. Bildirim birim yetkilisine düşer; durumunu Bildirimler'den izlersiniz.
-3. **Devam kayıtları ve İzin talepleri** (detay paneli): öğrencinin gün gün giriş/çıkışı, izin hakkı ve talepleri (salt okunur).
+3. **Devam kayıtları ve İzinler** (detay paneli): öğrencinin gün gün giriş/çıkışı, izin hakkı ve izinleri (salt okunur).
 4. **Filtreli raporlar:** "Sorumlu personel bazında öğrenci ve görev" raporunda Görev durumu = Tamamlanmayan seçerek açık görevleri listeleyin.
 
 ## 7. Yedekleme ve geri yükleme

@@ -28,7 +28,7 @@ public class AbsenceRulesTests
         var count = AbsenceRules.CountAbsences(
             days,
             new List<Holiday> { new() { StartDate = holiday, EndDate = holiday } },
-            new List<AbsenceRequest> { new() { StartDate = onLeave, EndDate = onLeave } },
+            new List<DateOnly> { onLeave },
             Today);
 
         Assert.Equal(1m, count);   // sadece -5. gün; bugün henüz devamsızlık sayılmaz

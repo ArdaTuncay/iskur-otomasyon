@@ -3,7 +3,7 @@
     Layout = "_StaffLayout";
     ViewData["Title"] = "Planı düzenle";
     var plan = Model.Calendar;
-    var status = IskurOtomasyon.Rules.LeaveRules.StatusChip(plan.Status ?? ApprovalStatus.Pending);
+    var status = IskurOtomasyon.Rules.ApprovalChip.For(plan.Status ?? ApprovalStatus.Pending);
 }
 
 @* Tasarımda yok (gereksinim §2.1, 31 Ekim): Aylık planlar sayfasının başlığı, öğrencinin takvimi (_PlanCalendar) ve

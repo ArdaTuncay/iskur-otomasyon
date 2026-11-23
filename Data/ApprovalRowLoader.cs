@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace IskurOtomasyon.Data;
 
 // Onaylar sayfasındaki satırları veritabanından okuyup hazırlar (controller 150 satırı geçmesin diye ayrıldı).
-// İki liste de aynı kuralı izler: bekleyen kayıtlar + bugün karar verilenler (aylık planlar ve izin/mazeret talepleri).
+// Bekleyen planlar + bugün karar verilenler. İzin talepleri 19 Kasım'da kalktı (izin otomatik onaylanır).
 public class ApprovalRowLoader
 {
     private readonly AppDbContext _db;
@@ -65,65 +65,11 @@ public class ApprovalRowLoader
                 Status = plan.Status,
                 CanUndo = days.All(d => d.Attendance == null),   // girişi olan planın kararı geri alınamaz
                 IsExpired = plan.Status == ApprovalStatus.Pending && days.Count > 0 && days.Max(d => d.WorkDate) < today,
-                NeedsReason = true,
                 StudentId = plan.StudentId,
                 PlanYear = plan.Year,
                 PlanMonth = plan.Month
             });
         }
         return rows;
-    }
-
-    // İzin / mazeret satırları, her talep bir satır
-    public async Task<List<ApprovalRow>> GetRequestRowsAsync(DateTime startOfToday)
-    {
-        var requests = await _db.AbsenceRequests
-            .Include(r => r.Student.User)
-            .Include(r => r.Student.Department)
-            .Where(r => r.Status == ApprovalStatus.Pending || r.DecidedAt >= startOfToday)
-            .OrderBy(r => r.StartDate)
-            .ToListAsync();
-        await LeaveData.RefreshPendingAsync(_db, requests);   // bekleyen talebin süresi güncel plandan
-
-        var today = DateOnly.FromDateTime(DateTime.Now);
-        var rules = new WorkDayRules(await _db.Settings.ToListAsync());
-        var rows = new List<ApprovalRow>();
-        foreach (var request in requests)
-        {
-            var title = $"{DateText.Range(request.StartDate, request.EndDate)} · {request.DurationDays:0.#} gün";
-            if (request.StartDate == today && request.EndDate == today) title += " (bugün)";
-            var note = "Gerekçe: " + request.Reason;
-            if (request.Description != null) note += " · Açıklama: " + request.Description;
-
-            rows.Add(new ApprovalRow
-            {
-                Ids = new List<int> { request.Id },
-                StudentName = request.Student.User.FullName,
-                Department = request.Student.Department.Name,
-                TypeLabel = LeaveRules.TypeName(request.Type),
-                RequestType = request.Type,
-                Title = title,
-                Note = note,
-                LeaveWarning = await LeaveWarningAsync(request, rules),
-                HasAttachment = request.AttachmentPath != null,
-                Status = request.Status,
-                CanUndo = true
-            });
-        }
-        return rows;
-    }
-
-    // Talep haktan 0 gün düşüyorsa nedeni; değilse bekleyen izin/mazeret onaylanırsa kalan hak ne olur: aşıyorsa ya da
-    // uyarı eşiğine iniyorsa yazılır (sadece uyarı)
-    private async Task<string?> LeaveWarningAsync(AbsenceRequest request, WorkDayRules rules)
-    {
-        var zeroNote = LeaveRules.ZeroDurationNote(request.Type, request.Status, request.DurationDays);
-        if (zeroNote != null) return zeroNote;
-        if (request.Status != ApprovalStatus.Pending || request.Type == RequestType.HealthReport) return null;
-        var summary = await LeaveData.SummaryAsync(_db, request.StudentId, rules);
-        var after = summary.Remaining - request.DurationDays;
-        if (after < 0) return $"İzin hakkını aşıyor: kalan {summary.Remaining:0.#} gün, bu talep {request.DurationDays:0.#} gün.";
-        if (after <= rules.LeaveWarningDays) return $"Onaylanırsa kalan izin hakkı {after:0.#} gün olur.";
-        return null;
     }
 }

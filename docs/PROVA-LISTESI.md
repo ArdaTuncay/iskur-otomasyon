@@ -19,8 +19,8 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
   | 2002 | Ayşe Şahin, Sorumlu Personel (Bilgisayar Müh.) | Personel |
   | 2003–2010 | Diğer bölümlerin birim yetkilileri (tek: 2003 Mekatronik, 2005 Elektrik-Elektronik, 2007 Makine, 2009 Metalurji) ve sorumlu personeli (çift: 2004, 2006, 2008, 2010) | Personel |
   | 101 | Elif Kaya: bugün çalışma günü var (QR) | Öğrenci |
-  | 103 | Zeynep Aydın: bu ay planı yok, bekleyen izin talebi var | Öğrenci |
-  | 104 | Ali Yılmaz: geçen ay, bu ay ve gelecek ay planı var | Öğrenci |
+  | 103 | Zeynep Aydın: bu ay planı yok | Öğrenci |
+  | 104 | Ali Yılmaz: geçen ay, bu ay ve gelecek ay planı var; genelde bu ayki ileri bir günü izinli (örnek izin, 104–120'den ayda iki ileri günü olan ilk öğrenci) | Öğrenci |
   | 116 | Kerem Polat: devamsızlık uyarısı | Öğrenci |
   | 118 | Yusuf Aydemir: sorumlu personeli yok | Öğrenci |
   | 121 | Sunumda eklenecek yeni öğrenci | Öğrenci |
@@ -102,12 +102,13 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 
 - **Yap:**
   1. Çıkış → Öğrenci → **103** (Zeynep) → alt menüde **Günlerim** → **Bu ay**.
-  2. 9–13, 16–20 ve 23–27 Kasım haftalarının her birinde 1–3 gün seç (listeden "Tam", "Ö. önce" ya da "Ö. sonra"); birini "Ö. sonra" yap. Sarı (dersli) gün seçersen alttaki açıklama zorunlu. **İzin için:** Zeynep'in bekleyen izin talebi kurulumdan sonraki haftanın Pazartesi–Salı'sıdır; o hafta bu iki günden en az birini seç. Seçmezsen izin haktan 0 gün düşer (kural gereği: plansız gün düşmez) ve Adım 9'da "Kullanılan" artmaz.
+  2. 9–13, 16–20 ve 23–27 Kasım haftalarının her birinde 1–3 gün seç (listeden "Tam", "Ö. önce" ya da "Ö. sonra"); birini "Ö. sonra" yap. Sarı (dersli) gün seçersen alttaki açıklama zorunlu.
   3. **Planı Onaya Gönder**. Sayfayı yenile.
   4. Kural denemesi: bir haftada 4 gün seçip göndermeyi dene.
   5. SSMS'te F5 → **7. sonuç** (bekleyen planlar). 4. sorgudaki `'101'`'i `'103'` yapıp yeniden F5 → planın günleri gerçek tarihlerle.
   6. İsteğe bağlı: 104 (Ali) ile giriş → Günlerim → **Geçmiş** → geçen ay → "Bu ayın devam kayıtları".
-- **Görmelisin:** plan "Onay bekliyor", seçilen günler duruyor; 4 gün seçince sunucu reddeder; SSMS'te Zeynep'in planı ve günleri.
+  7. **İzin:** 101 (Elif) ile giriş → Günlerim → **Bu ay** → yarından sonraki planlı güne dokun → kartta **İzin al** → gün "İzinli" olur, kalan hak düşer. Aynı güne dokun → **İzni geri al**. Alt menüde **İzinler**: ikisi de listede (biri "Geri alındı").
+- **Görmelisin:** plan "Onay bekliyor", seçilen günler duruyor; 4 gün seçince sunucu reddeder; SSMS'te Zeynep'in planı ve günleri. İzin onay beklemeden kaydedilir; bugünkü izin geri alınamaz, ileri gününki alınır.
 - **Söyle:** "Plan veritabanına kaydedildi ve tekrar açıldığında aynen görünüyor. Her ay ayrı plan; geçmiş aylar da korunuyor."
 - **Not:** Plan girme günleri 15–25. Gelecek ayın planını göstermek istersen Ayarlar'da "Plan girme başlangıcı" 1, "bitişi" 28 → **Ayarları kaydet**.
 
@@ -117,9 +118,9 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
   1. Çıkış → Personel → 1001 → **Onaylar** → Aylık planlar sekmesi.
   2. Zeynep'in satırında **Çalışma tablosunu göster** → takvim → **Onaylara dön** → **Onayla**.
   3. Başka bir planda gerekçe kutusu boşken **Reddet**'e bas: plan reddedilmez, üstte "Planı reddederken gerekçe yazın." uyarısı çıkar.
-  4. **İzin / Mazeret** sekmesi → Zeynep'in izin talebi → **Onayla**.
+  4. **Öğrenciler** → 104 Ali → detay panelinde **İzinler** → örnek izinli gün "İzinli" çipiyle. Onaylar'da izin sekmesi yok: izin onay beklemez.
   5. **Aylık planlar** → bu ay → 104 Ali satırında **Düzenle** → yarından sonraki bir günün vardiyasını değiştir → nedeni yaz → **Değişikliği kaydet**.
-- **Görmelisin:** onaylanan satırda "Onaylandı" çipi; Zeynep'in Taleplerim'inde karar veren ve tarih; düzenleme Ayarlar > İşlem kayıtları'nda. İzin satırındaki süre Adım 8'de seçilen Pazartesi/Salı kadardır (1 ya da 2 gün, yarım gün 0,5); onaydan sonra Zeynep'in İzin / Mazeret sayfasında "Kullanılan" bu kadar artar, "Kalan" o kadar azalır. Süre 0 görünüyorsa satırın altında "planlı çalışma günü yok" notu çıkar.
+- **Görmelisin:** onaylanan satırda "Onaylandı" çipi; 104'ün İzinler sayfasında hak, kullanılan ve kalan; düzenleme Ayarlar > İşlem kayıtları'nda. Planı düzenlerken izinli günde seçim kutusu çıkmaz (izinli gün değiştirilemez).
 - **Söyle:** "Onay ay bazında; ret gerekçesiz yapılamaz. Fakülte Yönetimi yalnız ileri günleri değiştirebilir ve nedeni kayda geçer."
 
 ## [ ] Adım 10: Ay/yıl filtresi ve raporlar

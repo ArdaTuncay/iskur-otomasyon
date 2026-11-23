@@ -17,7 +17,7 @@ public class AppDbContext : DbContext
     public DbSet<Student> Students => Set<Student>();
     public DbSet<Lesson> Lessons => Set<Lesson>();
     public DbSet<Attendance> Attendances => Set<Attendance>();
-    public DbSet<AbsenceRequest> AbsenceRequests => Set<AbsenceRequest>();
+    public DbSet<Leave> Leaves => Set<Leave>();
     public DbSet<Holiday> Holidays => Set<Holiday>();
     public DbSet<Setting> Settings => Set<Setting>();
     public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
@@ -87,5 +87,11 @@ public class AppDbContext : DbContext
             .HasIndex(a => a.StudentId, "IX_UnitAssignments_Current")
             .IsUnique()
             .HasFilter("[EndDate] IS NULL");
+
+        // Bir günde en fazla bir geçerli izin (geri alınmamış); geri alınanlar geçmişte çoğalabilir
+        modelBuilder.Entity<Leave>()
+            .HasIndex(l => new { l.StudentId, l.Date }, "IX_Leaves_Active")
+            .IsUnique()
+            .HasFilter("[CancelledAt] IS NULL");
     }
 }

@@ -38,7 +38,7 @@ public class ReportLoader
         var approved = await PlanDayQueries.Approved(_db).Include(d => d.MonthlyPlan).Include(d => d.Attendance)
             .Where(d => d.WorkDate >= from && d.WorkDate <= to).ToListAsync();
         var holidays = await _db.Holidays.ToListAsync();
-        var approvedRequests = await _db.AbsenceRequests.Where(r => r.Status == ApprovalStatus.Approved).ToListAsync();
+        var leaves = await LeaveData.Active(_db).ToListAsync();
         var students = await _db.Students.Include(s => s.User).ToListAsync();
 
         foreach (var student in students.OrderBy(s => s.User.FullName, TurkishText.Comparer))
@@ -46,7 +46,7 @@ public class ReportLoader
             var own = approved.Where(d => d.MonthlyPlan.StudentId == student.Id).ToList();
             var attended = own.Where(d => d.Attendance != null).Select(d => d.Attendance!).ToList();
             var hours = attended.Where(a => a.CheckOutAt != null).Sum(a => a.Hours ?? 0);
-            var absences = AbsenceRules.CountAbsences(own, holidays, approvedRequests.Where(r => r.StudentId == student.Id).ToList(), today);
+            var absences = AbsenceRules.CountAbsences(own, holidays, leaves.Where(l => l.StudentId == student.Id).Select(l => l.Date).ToList(), today);
 
             var lateCount = attended.Count(a => a.IsLate);
             var workedDays = attended.Count(a => a.CheckOutAt != null);   // tamamlanmış (çıkışı yapılmış) gün

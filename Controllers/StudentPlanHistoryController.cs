@@ -37,7 +37,7 @@ public class StudentPlanHistoryController : Controller
         var rows = new List<PlanHistoryRow>();
         foreach (var plan in plans)
         {
-            var status = LeaveRules.StatusChip(plan.Status);   // Bekliyor / Onaylandı / Reddedildi (talep çipleriyle aynı)
+            var status = ApprovalChip.For(plan.Status);   // Bekliyor / Onaylandı / Reddedildi
             var days = plan.Days.Sum(d => PlanRules.Weight(d.Shift));
             var hours = plan.Days.Sum(d => PlanRules.Hours(d.Shift, rules));
             rows.Add(new PlanHistoryRow

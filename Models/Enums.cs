@@ -16,20 +16,12 @@ public enum EducationType
     Second = 2
 }
 
-// Gün seçimi ve izin/mazeret talebi aynı üç durumu kullanır
+// Aylık planın onay durumu
 public enum ApprovalStatus
 {
     Pending,
     Approved,
     Rejected
-}
-
-// İzin/mazeret talebinin türü
-public enum RequestType
-{
-    Leave,   // İzin: önceden planlanan
-    Excuse,       // Mazeret: beklenmedik, tek gün
-    HealthReport  // Sağlık raporu: tarih aralığı, izin hakkından düşmez
 }
 
 // Özel günün türü: resmi tatil ya da muafiyet

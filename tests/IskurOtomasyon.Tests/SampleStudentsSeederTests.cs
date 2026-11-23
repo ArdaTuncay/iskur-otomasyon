@@ -54,8 +54,11 @@ public class SampleStudentsSeederTests : IDisposable
         Assert.Equal((2026, 11), (mertPlan.Year, mertPlan.Month));
         Assert.Equal(new DateOnly(2026, 11, 2), mertPlan.Days.Single(d => d.HasLessonConflict).WorkDate);
         Assert.Null(PlanRules.Validate(November(mertPlan), mertPlan.StudentNote, new(), WorkDayRulesTests.DefaultRules()));   // kurallara uyar
-        // Zeynep: gelecek Pazartesi'den izin talebi
-        Assert.Equal(new DateOnly(2026, 10, 26), _db.AbsenceRequests.Single().StartDate);
+        // Örnek izin: 104–120'den birinin Ekim'deki ilk gelecek günü; o ay ondan sonra da planlı günü var (ay izinle bitmez)
+        var leave = _db.Leaves.Include(l => l.Student.User).Single();
+        Assert.True(int.Parse(leave.Student.User.LoginNo) >= 104);
+        Assert.True(leave.Date > Tuesday && leave.Date.Month == 10);
+        Assert.Contains(_db.PlanDays.Where(d => d.MonthlyPlan.StudentId == leave.StudentId).ToList(), d => d.WorkDate > leave.Date && d.WorkDate.Month == 10);
     }
 
     // Kurulum haftanın hangi günü yapılırsa yapılsın Elif'in planında bugün vardır ve hiçbir haftada 3 günden fazla yoktur

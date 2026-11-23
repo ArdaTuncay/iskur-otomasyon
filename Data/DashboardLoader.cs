@@ -22,7 +22,7 @@ public class DashboardLoader
         var today = DateOnly.FromDateTime(DateTime.Now);
         var model = new StaffDashboardViewModel { Today = today };
 
-        // Bugün onaylı plan günü olanlar (girişleriyle birlikte) ve bugüne denk gelen mazeretler
+        // Bugün onaylı plan günü olanlar (girişleriyle birlikte) ve bugün izinli olanlar
         var planDays = await PlanDayQueries.Approved(_db)
             .Include(d => d.MonthlyPlan.Student.User)
             .Include(d => d.MonthlyPlan.Student.Department)
@@ -30,10 +30,7 @@ public class DashboardLoader
             .Include(d => d.Attendance)
             .Where(d => d.WorkDate == today)
             .ToListAsync();
-        var excuses = await _db.AbsenceRequests
-            .Where(r => r.Type != RequestType.Leave && r.StartDate <= today && today <= r.EndDate)
-            .Where(r => r.Status == ApprovalStatus.Pending || r.Status == ApprovalStatus.Approved)
-            .ToListAsync();
+        var onLeave = await LeaveData.Active(_db).Where(l => l.Date == today).Select(l => l.StudentId).ToListAsync();
 
         var rows = new List<DashboardRow>();
         foreach (var planDay in planDays)
@@ -50,10 +47,11 @@ public class DashboardLoader
                 SortOrder = 0
             };
 
-            if (attendance == null && excuses.Any(e => e.StudentId == student.Id))
+            if (attendance == null && onLeave.Contains(student.Id))
             {
-                row.Status = "Mazeret bildirdi";
-                row.ChipClass = "chip--error";
+                row.Status = "İzinli";
+                row.ChipClass = "";      // nötr gri çip; "Henüz gelmedi" sayısına girmez
+                row.SortOrder = 3;
             }
             else if (attendance != null)
             {
@@ -74,24 +72,18 @@ public class DashboardLoader
         model.ExpectedCount = rows.Count;
         model.WorkingCount = rows.Count(r => r.SortOrder == 1);
         model.NotArrivedCount = rows.Count(r => r.SortOrder == 0);
-        // Sadece bugün onaylı çalışma günü olan öğrencilerin mazeretleri; diğerleri Onaylar sayfasında kalır
-        model.ExcuseCount = excuses.Count(e => planDays.Any(d => d.MonthlyPlan.StudentId == e.StudentId));
+        model.LeaveTodayCount = rows.Count(r => r.SortOrder == 3);
         model.TotalQuota = await _db.Units.SumAsync(u => u.DailyQuota);
 
-        // Önce gelmeyenler, sonra çalışanlar, en son tamamlayanlar; ilk 20 satır
+        // Önce gelmeyenler, sonra çalışanlar, tamamlayanlar, en son izinliler; ilk 20 satır
         model.TotalRowCount = rows.Count;
         model.Rows = rows.OrderBy(r => r.SortOrder).ThenBy(r => r.StudentName).Take(MaxRows).ToList();
 
         // Bekleyen onaylar: Onaylar sayfasıyla aynı satırlar
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
         var startOfToday = DateTime.Today.ToUniversalTime();
-        var approvals = new ApprovalRowLoader(_db);
-        var planRows = await approvals.GetPlanRowsAsync(rules, startOfToday);
-        var requestRows = await approvals.GetRequestRowsAsync(startOfToday);
+        var planRows = await new ApprovalRowLoader(_db).GetPlanRowsAsync(rules, startOfToday);
         model.PendingPlanCount = planRows.Count(r => r.Status == ApprovalStatus.Pending);
-        model.PendingLeaveCount = requestRows.Count(r => r.Status == ApprovalStatus.Pending && r.RequestType == RequestType.Leave);
-        model.PendingExcuseCount = requestRows.Count(r => r.Status == ApprovalStatus.Pending && r.RequestType == RequestType.Excuse);
-        model.PendingHealthCount = requestRows.Count(r => r.Status == ApprovalStatus.Pending && r.RequestType == RequestType.HealthReport);
         model.Warnings = await LoadWarningsAsync(rules);
         return model;
     }

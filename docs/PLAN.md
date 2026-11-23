@@ -85,7 +85,7 @@ Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtrele
 | İlk kayıt | Fakülte Yönetimi numara, ad, e-postayla ekler (geçici şifre); öğrenci ilk girişte T.C., IBAN, telefon ve kayıt yılını tamamlar | Programdan onay alan öğrencilerin listesi dekanlıkta; dışarıdan kayıt olmaz |
 | Plan onayı | Ay bazında tek onay, gerekçeli ret, düzeltip yeniden gönderme; plan tarihleri Ayarlar'da | Doküman planın onay durumunu istiyor; gün gün onay çok satır demek |
 | Yarım gün | 0,5 gün ve 3,5 saat (09:00–12:30 / 12:30–16:00); haftalık sınırda 0,5 sayılır | Haftalık sınır iş yükünü ölçer |
-| İzin hakkı | İzin aralığındaki planlı çalışma günleri düşer (yarım gün 0,5); tatil ve plansız gün düşmez; sağlık raporu düşmez, ayrı gösterilir; hak (10) ve uyarı eşiği Ayarlar'da | Öğrenci yalnızca çalışacağı günler için izin kullanmış olur |
+| İzin hakkı | İzin aralığındaki planlı çalışma günleri düşer (yarım gün 0,5); tatil ve plansız gün düşmez; sağlık raporu düşmez, ayrı gösterilir; hak (10) ve uyarı eşiği Ayarlar'da (19 Kasım: izin artık tek tür ve tek gün, aşağıda) | Öğrenci yalnızca çalışacağı günler için izin kullanmış olur |
 | T.C. ve IBAN | Tam hâli öğrenci ve Fakülte Yönetimi görür; listelerde maskeli; erişim kaydı; veritabanında düz metin | Doküman erişim kontrolü ve kayıt istiyor; şifreleme anahtar yönetimi ve tekrar kontrolü sorunu getirir |
 | Dersli gün | Kilit kalkar: sarı görünür, not zorunlu | Doküman (§4.1, madde 5) boş günü olmayan öğrenciye not yazarak seçme hakkı veriyor |
 | Sınav dönemi | Ayarlar'da tanımlanır; o haftalarda en az gün kuralı aranmaz | Doküman §4.1, madde 6 |
@@ -104,6 +104,8 @@ Dokümandaki 11 rapor (§7), yıl/ay/bölüm/danışman/öğrenci/durum filtrele
 | §10 filtreleri (31 Ekim) | Filtreli raporlar'da öğrenci listesini daraltan seçimler; çalışma günü ve saati seçilince yalnız o günler sayılır; izin/devamsızlık uyarısı güncel katılım dönemine göre | Gereksinim §10 bu filtreleri istiyor ve "rapor ve dışa aktarma ile birlikte çalışmalı" diyor; ekran ve CSV aynı veriden |
 | Öğrencinin geçmiş kayıtları (31 Ekim) | Çalışma Planı'na "Geçmiş" sekmesi (salt okunur takvim), Devam kayıtlarım'a ay seçici; Taleplerim'de bütün talepler | Gereksinim §2.4 "kendisine ait geçmiş ay ve yılların kayıtlarını inceleme" |
 | Reddedilen planın düzeltilmesi (31 Ekim) | Plan girme günlerinin dışında da düzeltilip yeniden gönderilir (bu ay ve gelecek ay) | Ret ayın 25'inden sonra gelirse öğrenci bir sonraki döneme kadar bekletilmesin (kullanıcı kararı) |
+| Rol adları (19 Kasım, 23 Kasım'da uygulandı) | Bölüm Başkanı → Birim Yetkilisi, Danışman → Sorumlu Personel; yalnız arayüz ve belgeler. Koddaki `DepartmentHead`/`Advisor`, veritabanı ve yetki kapsamı aynı; Birim Yetkilisi yine kendi bölümünü görür | Toplantı kararı; kullanıcı yalnız ad değişikliğini seçti, kapsam değişikliği hocaya sorulacak |
+| İzin (19 Kasım, 23 Kasım'da uygulandı) | Tek tür, gerekçesiz, onaysız; öğrenci onaylı planındaki bugünkü ya da sonraki bir güne dokunup alır, hemen haktan düşer (tam 1, yarım 0,5). Gün gelmeden geri alınır, geri alınan silinmez. Kalan hakkı yetmeyen gün için izin alınamaz. Mazeret, sağlık raporu, belge ve Onaylar'daki izin sekmesi kalktı; `AbsenceRequests` yerine `Leaves` | Toplantı kararı; ayrıntılar kullanıcı kararı. Onay olmadığı için hak aşımı engellenir; eski veri gerçek olmadığı için dönüştürülmedi |
 
 İlk sürümden değişmeden kalan kararlar: devamsızlık tabloda tutulmaz, hesaplanır; kontenjana bekleyen ve onaylı kayıtlar sayılır; QR değeri imzalı ve zamanlıdır (tablo yok); şifre en az 4 karakter.
 

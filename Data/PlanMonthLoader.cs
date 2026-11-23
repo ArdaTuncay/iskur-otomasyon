@@ -38,6 +38,8 @@ public class PlanMonthLoader
         var terms = await _db.Terms.ToListAsync();
         var holidays = await _db.Holidays.ToListAsync();
         var lessons = await _db.Lessons.Where(l => l.StudentId == student.Id).ToListAsync();
+        var leaveDates = await LeaveData.Active(_db)
+            .Where(l => l.StudentId == student.Id && l.Date >= first && l.Date <= last).Select(l => l.Date).ToListAsync();
 
         // Aynı birimde diğer öğrencilerin yer tutan (bekleyen + onaylı) günleri: tarih -> öğrenci sayısı
         var othersByDate = await PlanDayQueries.Holding(_db)
@@ -59,6 +61,7 @@ public class PlanMonthLoader
                 Shift = own?.Shift,
                 HolidayName = holiday?.Name,
                 IsExamDay = PlanRules.IsExamDay(date, term),
+                IsLeave = leaveDates.Contains(date),
                 FullConflict = PlanRules.HasLessonConflict(WorkShift.Full, lessonsOfDay, rules),
                 MorningConflict = PlanRules.HasLessonConflict(WorkShift.Morning, lessonsOfDay, rules),
                 AfternoonConflict = PlanRules.HasLessonConflict(WorkShift.Afternoon, lessonsOfDay, rules),

@@ -61,6 +61,24 @@
     }
 </form>
 
+@* İzin (19 Kasım): onaylı planın bugünkü ve sonraki günlerine dokunulur; seçilen günün kartı burada açılır *@
+@if (Model.LeaveMessage != null)
+{
+    <div class="form-message form-message--success" role="status">@Model.LeaveMessage</div>
+}
+@if (Model.LeaveError != null)
+{
+    <div class="form-message form-message--error" role="alert">@Model.LeaveError</div>
+}
+@if (Model.DayCard != null)
+{
+    <partial name="_LeaveDayCard" model="Model.DayCard" />
+}
+else if (Model.CanPickLeaveDay && !Model.IsPastMonth)
+{
+    <p class="selection-progress__hint">İzin almak için takvimde bugünkü ya da sonraki bir çalışma gününüze dokunun.</p>
+}
+
 @section BottomBar {
     <div class="student-bottombar">
         @if (Model.Saved)

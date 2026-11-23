@@ -34,7 +34,7 @@ public class StudentListRow
     public string Department { get; set; } = "";
     public string Unit { get; set; } = "";
     public bool HasPlanThisMonth { get; set; }     // "Çalışma günleri" sütununda "Çalışma tablosunu göster" düğmesi; yoksa "—"
-    public string Status { get; set; } = "";       // "Aktif", "İzin talebi", "Mazeret var"
+    public string Status { get; set; } = "";       // "Aktif", "Bugün izinli", "İzin var", uyarı ya da "Pasif"
     public string ChipClass { get; set; } = "";
     public bool IsSelected { get; set; }
 }

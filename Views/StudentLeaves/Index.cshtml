@@ -1,0 +1,41 @@
+@model StudentLeavesViewModel
+@{
+    Layout = "_StudentLayout";
+    ViewData["Title"] = "İzinlerim";
+    var leave = Model.Leave;
+    var remainingChip = leave.IsExceeded ? "chip--error" : leave.IsNear ? "chip--warning" : "chip--success";
+    var remainingText = leave.Remaining.ToString("0.#") + " gün" + (leave.IsExceeded ? " · hak aşıldı" : leave.IsNear ? " · hakkınız azaldı" : "");
+}
+
+@* 19 Kasım toplantısı: İzin / Mazeret talep formu kalktı. İzin, Çalışma Planı'nda onaylı bir güne dokunup alınır ve onay
+   beklemez. Bu sayfa eski talep sayfasının bileşenleriyle izin hakkını ve izinleri gösterir. *@
+<div class="qr-header">
+    <h1 class="page-title">İzinlerim</h1>
+    <p>İzin almak için Çalışma Planı'nda onaylı bir çalışma gününe dokunun. İzin onay beklemez.</p>
+</div>
+
+<section class="card profile-list">
+    <div class="profile-row"><span class="profile-row__label">İzin hakkı</span><span class="profile-row__value">@leave.Allowance gün</span></div>
+    <div class="profile-row"><span class="profile-row__label">Kullanılan</span><span class="profile-row__value">@leave.Used.ToString("0.#") gün</span></div>
+    <div class="profile-row"><span class="profile-row__label">Kalan</span><span class="chip chip--compact @remainingChip">@remainingText</span></div>
+</section>
+
+<a asp-controller="StudentSelection" asp-action="Index" asp-route-month="current" class="btn btn--block">Çalışma Planı'na git</a>
+
+<section class="card home-card activity">
+    <h2 class="card-title">İzinli günlerim</h2>
+    @if (Model.Rows.Count == 0)
+    {
+        <p class="activity-empty">Henüz izin almadınız.</p>
+    }
+    @foreach (var row in Model.Rows)
+    {
+        <div class="request-row">
+            <div class="request-row__text">
+                <span class="request-row__type">@row.DateText</span>
+                <span class="request-row__date">@row.Days · @row.TakenText</span>
+            </div>
+            <span class="chip @row.ChipClass">@row.StatusLabel</span>
+        </div>
+    }
+</section>

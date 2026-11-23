@@ -22,9 +22,10 @@ public class StudentSelectionController : Controller
         _db = db;
     }
 
-    // month: "current" (bu ay) ya da "next" (gelecek ay); boşsa plan girme dönemindeyse gelecek ay, değilse bu ay
+    // month: "current" (bu ay) ya da "next" (gelecek ay); boşsa plan girme dönemindeyse gelecek ay, değilse bu ay.
+    // day: onaylı planda dokunulan gün (19 Kasım): takvimin altında "İzin al" / "İzni geri al" kartı açılır.
     [HttpGet("")]
-    public async Task<IActionResult> Index(string? month)
+    public async Task<IActionResult> Index(string? month, DateOnly? day)
     {
         var student = await GetStudentAsync();
         if (student == null) return Forbid();
@@ -58,8 +59,16 @@ public class StudentSelectionController : Controller
             RejectReason = data.Plan?.RejectReason,
             StudentNote = data.Plan?.StudentNote,
             Saved = TempData["Saved"] != null,
-            ErrorMessage = TempData["Error"] as string
+            ErrorMessage = TempData["Error"] as string,
+            CanPickLeaveDay = data.Plan?.Status == ApprovalStatus.Approved,
+            Today = today,
+            LeaveMessage = TempData["LeaveMessage"] as string,
+            LeaveError = TempData["LeaveError"] as string
         };
+        if (model.CanPickLeaveDay && day != null && day.Value.Year == target.Year && day.Value.Month == target.Month)
+        {
+            model.DayCard = await LeaveData.DayCardAsync(_db, student.Id, day.Value, rules, today);
+        }
         return View(model);
     }
 

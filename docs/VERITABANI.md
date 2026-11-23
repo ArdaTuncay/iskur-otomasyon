@@ -2,7 +2,7 @@
 
 Gereksinimlere (`docs/GEREKSINIMLER.md` §9) göre şemanın son hâli. SQL Server, EF Core Code First. Şema bu belgeyle ve `vizesunum/veritabani/sema.sql` ile aynıdır (kaynak: `Models/`, `Data/AppDbContext.cs`, `Migrations/`).
 
-**Özet:** 21 tablo, 35 yabancı anahtar, 14 benzersiz indeks, 8 migration.
+**Özet:** 21 tablo, 34 yabancı anahtar, 15 benzersiz indeks, 9 migration.
 
 ## 1. Genel kurallar
 
@@ -38,7 +38,7 @@ erDiagram
     Units ||--o{ PlanDays : "çalışılan birim"
     PlanDays ||--o| Attendances : "devam kaydı"
     Attendances ||--o{ AttendanceCorrections : "düzeltme"
-    Students ||--o{ AbsenceRequests : "izin talebi"
+    Students ||--o{ Leaves : "izinli gün"
     Students ||--o{ StudentTasks : "görev"
     StudentTasks ||--o{ TaskUpdates : "değerlendirme"
     Students ||--o{ StudentNotes : "danışman notu"
@@ -135,13 +135,12 @@ erDiagram
         int CorrectedByUserId FK
         string Reason
     }
-    AbsenceRequests {
+    Leaves {
         int Id PK
         int StudentId FK
-        int Type
-        date StartDate
-        date EndDate
-        int Status
+        date Date
+        decimal Days
+        datetime CancelledAt
     }
     StudentTasks {
         int Id PK
@@ -424,29 +423,23 @@ Yetkilinin devam kaydında yaptığı düzeltmeler (doküman §6: neden ve işle
 
 ### 3.4 İzin
 
-#### AbsenceRequests
-İzin, mazeret ve sağlık raporu talepleri.
+#### Leaves
+Öğrencinin izinli günleri (19 Kasım toplantısı). İzin tek türdür ve onaylı plandaki bir gün için alınır; onay yoktur. 23 Kasım'a kadar bunun yerine `AbsenceRequests` (İzin / Mazeret / Sağlık raporu talepleri, gerekçe, belge, onay) vardı; `IzinGunleri` migration'ı onu kaldırdı (veri gerçek değildi, dönüştürülmedi).
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|
 | Id | int | Hayır | PK |
 | StudentId | int | Hayır | FK → Students |
-| Type | int (RequestType) | Hayır | İzin / Mazeret / Sağlık raporu |
-| StartDate, EndDate | date | Hayır | |
-| Reason | nvarchar(200) | Hayır | İzin gerekçesi |
-| Description | nvarchar(500) | Evet | İsteğe bağlı açıklama |
-| AttachmentPath | nvarchar(260) | Evet | Belge (`App_Data` içinde, wwwroot dışında) |
-| DurationDays | decimal(4,1) | Hayır | Aralıktaki planlı çalışma günleri (yarım gün 0,5). Gönderimde hesaplanır, onayda yeniden hesaplanıp sabitlenir |
-| Status | int (ApprovalStatus) | Hayır | Bekliyor / Onaylandı / Reddedildi |
-| CreatedAt | datetime2 | Hayır | Başvuru tarihi |
-| DecidedByUserId | int | Evet | FK → Users: onaylayan |
-| DecidedAt | datetime2 | Evet | Onay tarihi |
+| Date | date | Hayır | İzinli gün (gerçek tarih) |
+| Days | decimal(3,1) | Hayır | Haktan düşen: plan günü tam günse 1, yarım günse 0,5. İzin alındığında plandan yazılır |
+| CreatedAt | datetime2 | Hayır | İznin alındığı an |
+| CancelledAt | datetime2 | Evet | Geri alındıysa an (silinmez; haktan düşmez) |
+
+Benzersizlik: `IX_Leaves_Active` (StudentId, Date), filtre `[CancelledAt] IS NULL`: bir günde tek geçerli izin; geri alınanlar geçmişte kalır.
 
 İzin hakkı sorguyla hesaplanır (tablo yok):
-- **Kullanılan:** onaylı İzin ve Mazeret taleplerinin `DurationDays` toplamı.
-- **Bekleyen:** bekleyen taleplerin toplamı.
-- **Kalan:** `LeaveAllowanceDays` − kullanılan.
-- Sağlık raporu toplamı ayrı gösterilir, haktan düşmez. Saat karşılığı = gün × günlük çalışma saati.
+- **Kullanılan:** katılım dönemindeki geri alınmamış izinlerin `Days` toplamı.
+- **Kalan:** `LeaveAllowanceDays` − kullanılan. Kalan hak yetmeyen gün için izin alınamaz.
 
 ### 3.5 Danışman ve görev
 
@@ -535,8 +528,7 @@ Bölüm başkanının ve dekanlığın "Bildirimler" listesi bu tablodur; ayrı 
 |---|---|---|
 | UserRole | Student (0), Staff (1), DepartmentHead (2), Advisor (3) | Users.Role |
 | EducationType | First (1), Second (2) | Students |
-| ApprovalStatus | Pending, Approved, Rejected | MonthlyPlans, AbsenceRequests |
-| RequestType | Leave, Excuse, HealthReport | AbsenceRequests |
+| ApprovalStatus | Pending, Approved, Rejected | MonthlyPlans |
 | HolidayKind | OfficialHoliday, Exemption | Holidays |
 | WorkShift | Full, Morning, Afternoon | PlanDays |
 | ProgramEndKind | Completed, Left, Dismissed | ProgramPeriods |
@@ -556,7 +548,7 @@ Bölüm başkanının ve dekanlığın "Bildirimler" listesi bu tablodur; ayrı 
 | Aylık çalışma planları | MonthlyPlans |
 | Çalışma günü ve saatleri | PlanDays (Shift) + Settings (saatler) |
 | Karekod devam kayıtları | Attendances, AttendanceCorrections |
-| İzin talepleri ve izin hareketleri | AbsenceRequests (hareket = onaylı talebin `DurationDays`'i) |
+| İzin talepleri ve izin hareketleri | Leaves (19 Kasım: talep yok; her satır bir izinli gün, hareket = `Days`) |
 | Görevler ve danışman değerlendirmeleri | StudentTasks, TaskUpdates, StudentNotes |
 | Aylık ve yıllık raporlar için ilişkiler | MonthlyPlans (Year, Month) → PlanDays → Attendances; raporlar saklanmaz, sorguyla üretilir |
 | İşlem ve değişiklik geçmişi | AuditLogs + tarihli atama ve düzeltme tabloları |
@@ -576,7 +568,7 @@ Bölüm başkanının ve dekanlığın "Bildirimler" listesi bu tablodur; ayrı 
 
 ## 6. Migration'lar
 
-Şema sekiz migration'la kurulur (`dotnet ef database update`, boş veritabanında sırayla uygulanır). Elle SQL ile şema değiştirilmez.
+Şema dokuz migration'la kurulur (`dotnet ef database update`, boş veritabanında sırayla uygulanır). Elle SQL ile şema değiştirilmez.
 
 | Migration | İçerik |
 |---|---|
@@ -588,5 +580,6 @@ Bölüm başkanının ve dekanlığın "Bildirimler" listesi bu tablodur; ayrı 
 | `PlanSwitch` | Devam kaydı plan gününe bağlanır; haftalık gün seçimi tablosu kalkar |
 | `LeaveAllowance` | Talebin gerekçesi ve süresi; `AttendanceCorrections` |
 | `AdvisorTasks` | `StudentTasks`, `TaskUpdates`, `StudentNotes`, `AbsenceReports` |
+| `IzinGunleri` | 19 Kasım: `AbsenceRequests` kalkar, yerine `Leaves` (izinli gün; tek tür, onaysız, geri alınabilir) |
 
 Kararların nedenleri `docs/PLAN.md` > Kararlar'dadır.

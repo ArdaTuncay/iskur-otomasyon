@@ -19,6 +19,13 @@ public class StudentPlanViewModel
     public string? RejectReason { get; set; }
     public string? StudentNote { get; set; }
 
+    // Onaylı planda izin (19 Kasım): günlere dokunulur, seçilen günün kartı takvimin altında açılır
+    public bool CanPickLeaveDay { get; set; }
+    public DateOnly Today { get; set; }
+    public LeaveDayCard? DayCard { get; set; }
+    public string? LeaveMessage { get; set; }
+    public string? LeaveError { get; set; }
+
     public bool Saved { get; set; }
     public string? ErrorMessage { get; set; }
 
@@ -45,6 +52,7 @@ public class PlanCalendarDay
     public WorkShift? Shift { get; set; }
     public string? HolidayName { get; set; }
     public bool IsExamDay { get; set; }
+    public bool IsLeave { get; set; }              // öğrenci bu gün izinli (19 Kasım; takvimde "İzinli")
 
     // Hangi vardiyalar dersle çakışıyor (sarı gün; seçilirse açıklama gerekir)
     public bool FullConflict { get; set; }

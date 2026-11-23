@@ -35,7 +35,7 @@ public class StaffPlanViewController : Controller
         var unit = plan.Days.OrderBy(d => d.WorkDate).Last().Unit;
         var data = await new PlanMonthLoader(_db).LoadAsync(student, unit, year, month, DateOnly.FromDateTime(DateTime.Now));
         var rules = data.Rules;
-        var status = LeaveRules.StatusChip(plan.Status);   // Bekliyor / Onaylandı / Reddedildi (talep çipleriyle aynı)
+        var status = ApprovalChip.For(plan.Status);   // Bekliyor / Onaylandı / Reddedildi
         var days = plan.Days.Sum(d => PlanRules.Weight(d.Shift));
         var hours = plan.Days.Sum(d => PlanRules.Hours(d.Shift, rules));
         var model = new StaffPlanDetailViewModel

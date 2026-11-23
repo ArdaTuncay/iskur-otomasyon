@@ -48,16 +48,14 @@ public class StudentListLoader
         var results = await students.OrderBy(s => s.Id).ToListAsync();
         model.TotalCount = results.Count;
 
-        // Bu haftanın onaylı günleri ve süren/gelecek izin-mazeret talepleri (durum çipi için)
+        // Bu haftanın onaylı günleri ve bugünkü/gelecek izinler (durum çipi için)
         var today = DateOnly.FromDateTime(DateTime.Now);
         var monday = WorkDayRules.StartOfWeek(today);
         var weekApproved = await PlanDayQueries.ApprovedThisWeekAsync(_db, monday);
         var planned = await _db.MonthlyPlans.Where(p => p.Year == today.Year && p.Month == today.Month && p.Days.Any())
             .Select(p => p.StudentId).ToListAsync();   // bu ay planı olanlar (5 Kasım, kullanıcı isteği)
         var unitNames = await CurrentUnit.NamesAsync(_db);
-        var openRequests = await _db.AbsenceRequests
-            .Where(r => (r.Status == ApprovalStatus.Pending || r.Status == ApprovalStatus.Approved) && r.EndDate >= today)
-            .ToListAsync();
+        var comingLeaves = await LeaveData.Active(_db).Where(l => l.Date >= today).ToListAsync();
         var activeIds = await _db.ProgramPeriods.Where(p => p.EndDate == null).Select(p => p.StudentId).ToListAsync();
         var shown = results.Take(StaffStudentsViewModel.MaxRows).ToList();
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
@@ -89,19 +87,14 @@ public class StudentListLoader
                 row.Status = standings[student.Id].Warning!;
                 row.ChipClass = standings[student.Id].ChipClass;
             }
-            else if (openRequests.Any(r => r.StudentId == student.Id && r.Type == RequestType.Leave))
+            else if (comingLeaves.Any(l => l.StudentId == student.Id && l.Date == today))
             {
-                row.Status = "İzin talebi";
+                row.Status = "Bugün izinli";
                 row.ChipClass = "chip--warning";
             }
-            else if (openRequests.Any(r => r.StudentId == student.Id && r.Type == RequestType.Excuse))
+            else if (comingLeaves.Any(l => l.StudentId == student.Id))
             {
-                row.Status = "Mazeret var";
-                row.ChipClass = "chip--warning";
-            }
-            else if (openRequests.Any(r => r.StudentId == student.Id && r.Type == RequestType.HealthReport))
-            {
-                row.Status = "Raporlu";
+                row.Status = "İzin var";   // ileri tarihli izin (19 Kasım: tasarımdaki "İzin talebi" / "Mazeret var" yerine)
                 row.ChipClass = "chip--warning";
             }
             model.Rows.Add(row);

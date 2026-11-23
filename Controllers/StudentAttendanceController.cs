@@ -66,8 +66,8 @@ public class StudentAttendanceController : Controller
         if (model.Month != null)
         {
             var holidays = await _db.Holidays.ToListAsync();
-            var requests = await _db.AbsenceRequests.Where(r => r.StudentId == studentId && r.Status == ApprovalStatus.Approved).ToListAsync();
-            model.Absences = $"{AbsenceRules.CountAbsences(days, holidays, requests, DateOnly.FromDateTime(DateTime.Now)):0.#} gün";
+            var leaveDates = await LeaveData.Active(_db).Where(l => l.StudentId == studentId).Select(l => l.Date).ToListAsync();
+            model.Absences = $"{AbsenceRules.CountAbsences(days, holidays, leaveDates, DateOnly.FromDateTime(DateTime.Now)):0.#} gün";
         }
 
         decimal plannedDays = 0, plannedHours = 0, actualDays = 0, actualHours = 0;

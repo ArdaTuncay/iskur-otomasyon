@@ -1175,7 +1175,7 @@ a.profile-link:not([href]) { cursor: default; }
 .plan-calendar { display: flex; flex-direction: column; gap: 12px; padding: 12px; }
 .plan-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 .plan-grid__head { font-size: 12px; font-weight: 600; text-align: center; color: var(--color-text-muted); }
-.plan-cell { display: flex; flex-direction: column; gap: 4px; min-height: 76px; padding: 6px 4px; border: 1px solid transparent; border-radius: var(--radius-control, 10px); font-size: 11px; }
+.plan-cell { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 76px; padding: 6px 4px; border: 1px solid transparent; border-radius: var(--radius-control, 10px); font-size: 11px; }
 .plan-cell__day { font-size: 15px; font-weight: 700; }
 .plan-cell__label { font-weight: 600; line-height: 1.2; }
 .plan-cell__shift { font-weight: 700; }
@@ -1186,6 +1186,12 @@ a.profile-link:not([href]) { cursor: default; }
 .plan-cell--red { background: var(--color-error-bg); color: var(--color-error-text); }
 .plan-cell--gray { background: var(--color-muted-bg); color: var(--color-text-muted); }
 .plan-cell.is-chosen { border: 2px solid var(--color-primary); }
+/* İzin (19 Kasım): izinli gün kesik çerçeve; onaylı güne dokunma bağlantısı hücrenin tamamını kaplar; seçilen gün koyu halkalı */
+.plan-cell.is-leave { border-style: dashed; }
+.plan-cell.is-picked { box-shadow: 0 0 0 3px var(--color-navy); }
+.plan-cell__pick { position: absolute; inset: 0; border-radius: inherit; }
+.plan-cell__pick:focus-visible { outline: 3px solid var(--color-navy); outline-offset: 2px; }
+.plan-legend__dot--leave { border: 2px dashed var(--color-primary); }
 .approval-reason { height: 40px; min-width: 160px; padding: 0 10px; border: 1px solid var(--color-control-border); border-radius: var(--radius-control); font: inherit; font-size: 13px; }   /* Onaylar: plan ret gerekçesi */
 
 /* ==========================================================================
@@ -1206,6 +1212,7 @@ a.profile-link:not([href]) { cursor: default; }
 .plan-summary__head { font-size: 12px; font-weight: 600; text-align: center; color: var(--color-text-muted); }
 .plan-summary__day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 60px; border-radius: 8px; background: var(--color-muted-bg); color: var(--color-text-muted); font-size: 15px; }
 .plan-summary__day.is-work { background: var(--color-primary); color: #fff; }
+.plan-summary__day.is-leave { background: var(--color-success-bg); color: var(--color-success-text); border: 2px dashed var(--color-primary); }
 .plan-summary__num { font-weight: 700; }
 .plan-summary__shift { font-size: 12px; font-weight: 700; }
 .plan-summary__dot { background: var(--color-primary); border-color: var(--color-primary); }

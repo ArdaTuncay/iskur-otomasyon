@@ -3,12 +3,12 @@ using IskurOtomasyon.Models;
 namespace IskurOtomasyon.Rules;
 
 // Devamsızlık kuralı. Devamsızlık tabloda tutulmaz, her seferinde bu kuralla hesaplanır.
-// Devamsız gün: onaylı planın bugünden önceki günü; o gün giriş kaydı yok, tatil/muafiyet değil, o günü kapsayan onaylı
-// bir izin, mazeret ya da sağlık raporu yok. Yarım gün 0,5 sayılır. Plan ay ortasında onaylandıysa onaydan önceki günler
+// Devamsız gün: onaylı planın bugünden önceki günü; o gün giriş kaydı yok, tatil/muafiyet değil, izinli gün değil
+// (leaveDates: öğrencinin geri alınmamış izinlerinin tarihleri). Yarım gün 0,5 sayılır. Plan ay ortasında onaylandıysa onaydan önceki günler
 // devamsızlık sayılmaz. approvedDays'in MonthlyPlan ve Attendance bilgileri yüklenmiş olmalı.
 public static class AbsenceRules
 {
-    public static decimal CountAbsences(List<PlanDay> approvedDays, List<Holiday> holidays, List<AbsenceRequest> approvedRequests, DateOnly today)
+    public static decimal CountAbsences(List<PlanDay> approvedDays, List<Holiday> holidays, List<DateOnly> leaveDates, DateOnly today)
     {
         decimal count = 0;
         foreach (var planDay in approvedDays)
@@ -18,7 +18,7 @@ public static class AbsenceRules
             if (planDay.Attendance != null) continue;
             if (planDay.MonthlyPlan.DecidedAt != null && day < DateOnly.FromDateTime(planDay.MonthlyPlan.DecidedAt.Value.ToLocalTime())) continue;
             if (WorkDayRules.FindHoliday(day, holidays) != null) continue;
-            if (approvedRequests.Any(r => r.StartDate <= day && day <= r.EndDate)) continue;
+            if (leaveDates.Contains(day)) continue;
             count += PlanRules.Weight(planDay.Shift);
         }
         return count;

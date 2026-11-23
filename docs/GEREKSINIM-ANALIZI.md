@@ -25,10 +25,10 @@ Kişi başına tek rol vardır. Rol ve bölüm her istekte veritabanından okunu
 
 | Rol | Gördüğü öğrenciler | Yapabildikleri |
 |---|---|---|
-| Fakülte Yönetimi (Dekanlık, Fakülte Sekreterliği) | Hepsi | Öğrenci ekler ve düzenler, birim atar. Plan ve izin taleplerini onaylar ya da reddeder; planın ileri günlerini değiştirir. Devam kaydını düzeltir. Ayarları yönetir; personel hesaplarını açar, bölüm ekler ve bölüm adını düzeltir. İlişik kesme kararını kaydeder. Bütün raporları ve ay sonu dökümünü alır. Görev ve notları okur. |
-| Birim Yetkilisi | Yalnız kendi bölümü | Sorumlu personel atar ve değiştirir. Devamsızlık bildirimini dekanlığa iletir ya da kapatır. Raporları alır. Görev, not, devam kayıtlarını ve izin taleplerini okur. Kendisi sorumlu personelse sorumlu personel yetkileri de vardır. |
-| Sorumlu personel | Yalnız güncel olarak kendisine atanmış öğrenciler | Görev atar ve değerlendirir, tarihli not yazar, devamsızlık bildirir. Raporları alır; devam kayıtlarını ve izin taleplerini okur. |
-| Öğrenci | Yalnız kendisi | Kayıt formunu doldurur, profilini düzenler. Aylık plan girer, QR ile giriş/çıkış yapar, izin talep eder. Kendi devam kayıtlarını, görevlerini ve geçmiş ayların planlarını görür. |
+| Fakülte Yönetimi (Dekanlık, Fakülte Sekreterliği) | Hepsi | Öğrenci ekler ve düzenler, birim atar. Aylık planları onaylar ya da reddeder (izin onay beklemez, 19 Kasım); planın ileri günlerini değiştirir. Devam kaydını düzeltir. Ayarları yönetir; personel hesaplarını açar, bölüm ekler ve bölüm adını düzeltir. İlişik kesme kararını kaydeder. Bütün raporları ve ay sonu dökümünü alır. Görev ve notları okur. |
+| Birim Yetkilisi | Yalnız kendi bölümü | Sorumlu personel atar ve değiştirir. Devamsızlık bildirimini dekanlığa iletir ya da kapatır. Raporları alır. Görev, not, devam kayıtlarını ve izinleri okur. Kendisi sorumlu personelse sorumlu personel yetkileri de vardır. |
+| Sorumlu personel | Yalnız güncel olarak kendisine atanmış öğrenciler | Görev atar ve değerlendirir, tarihli not yazar, devamsızlık bildirir. Raporları alır; devam kayıtlarını ve izinleri okur. |
+| Öğrenci | Yalnız kendisi | Kayıt formunu doldurur, profilini düzenler. Aylık plan girer, QR ile giriş/çıkış yapar, takviminden izin alır. Kendi devam kayıtlarını, görevlerini ve geçmiş ayların planlarını görür. |
 
 Uygulama:
 
@@ -45,7 +45,7 @@ Uygulama:
 - **Birim ve sorumlu personel:** birimi Fakülte Yönetimi, sorumlu personeli birim yetkilisi sonradan atar. İkisi de başlangıç–bitiş tarihli geçmişle saklanır (`UnitAssignments`, `AdvisorAssignments`) ve profilde görünür.
 - **Profil düzenleme:** öğrenci telefon, e-posta ve IBAN'ı kendisi değiştirir. T.C., ad, numara, bölüm ve kayıt yılı yalnız Fakülte Yönetimi'ndedir.
 - **Aktif/pasif:** programa katılım dönemleri (`ProgramPeriods`) başlangıç, bitiş, bitiş türü (Tamamladı / Ayrıldı / İlişik kesildi) ve gerekçeyle tutulur. Öğrenci silinmez, dönemi kapatılarak pasife alınır. Yeniden katılım yeni bir dönem açar, eski dönemler kalır.
-- **Pasif öğrenci:** giriş yapıp geçmişini görür; plan giremez, QR okutamaz, talep gönderemez.
+- **Pasif öğrenci:** giriş yapıp geçmişini görür; plan giremez, QR okutamaz, izin alamaz.
 
 ## 4. Aylık çalışma planı (§4)
 
@@ -70,23 +70,21 @@ Uygulama:
 
 ## 5. İzin ve devamsızlık (§5)
 
-- **Talep formu:**
-  - Tür: İzin, Mazeret ya da Sağlık raporu.
-  - Tarihler: izin ve raporda başlangıç–bitiş, mazerette tek gün.
-  - Gerekçe zorunlu; açıklama ve belge (PDF/JPG/PNG, 5 MB) isteğe bağlı.
-  - Sistemin doldurduğu alanlar: başvuru tarihi ve süre karşılığı. Süre, aralıktaki planlı çalışma günleridir; yarım gün 0,5, saat karşılığı gün × vardiya saatidir.
-  - Personelin doldurduğu alanlar: onay durumu (Bekliyor / Onaylandı / Reddedildi), onaylayan ve onay tarihi. Son durum öğrencinin "Taleplerim" listesinde görünür: başvuru tarihi, durum, kararı veren ve karar tarihi; liste geçmiş yıllar dahil bütün talepleri gösterir.
-  - Çakışan bekleyen ya da onaylı talep varsa yeni talep reddedilir.
+- **İzin alma (19 Kasım toplantısı; önceki talep formunun yerine):**
+  - Tek tür: İzin (mazeret ve sağlık raporu kalktı). Gerekçe, açıklama, belge ve onay yok.
+  - Öğrenci Çalışma Planı'nda onaylı planının bugünkü ya da sonraki bir çalışma gününe dokunur, açılan kartta "İzin al" der. İzin hemen kaydedilir ve haktan düşer: tam gün 1, yarım gün 0,5 (plan gününden).
+  - Alınamaz: geçmiş gün, aynı güne ikinci izin, tatil, giriş yapılmış gün, kalan hakkı yetmeyen gün.
+  - Gün gelmeden "İzni geri al" yapılabilir; geri alınan izin silinmez, haktan düşmez.
+  - Öğrencinin İzinler sayfası geçmiş yıllar dahil bütün izinleri gösterir: tarih, gün, alındığı ve geri alındığı tarih.
 - **İzin hakkı (§5.1):** katılım dönemi başına, Ayarlar'da bir parametredir (varsayılan 10 gün).
-  - Formda ayrı ayrı gösterilir: hak, kullanılan (onaylı izin + mazeret), onay bekleyen, kalan, sağlık raporu (haktan düşmez).
-  - Kalan hak uyarı eşiğine (2 gün) inince ya da aşılınca öğrenciye, Onaylar sayfasına, Genel Bakış'a ve Öğrenciler listesine belirgin uyarı düşer.
-  - Hak aşılsa da talep gönderilebilir; kararı Fakülte Yönetimi verir.
-- **Görüntüleme (§2.1–2.3):** öğrencinin izin hakkı özeti ve geçmiş kararlar dahil bütün talepleri Öğrenciler > İzin talepleri sayfasındadır. Üç personel rolü kendi kapsamıyla açar; sayfa salt okunurdur, belgeyi yalnız Fakülte Yönetimi açar.
+  - Ayrı ayrı gösterilir: hak, kullanılan, kalan.
+  - Kalan hak uyarı eşiğine (2 gün) inince öğrenciye, Genel Bakış'a ve Öğrenciler listesine belirgin uyarı düşer. Kalan hakkı yetmeyen gün için izin alınamaz.
+- **Görüntüleme (§2.1–2.3):** öğrencinin izin hakkı özeti ve bütün izinleri (geri alınanlar dahil) Öğrenciler > İzinler sayfasındadır. Üç personel rolü kendi kapsamıyla açar; sayfa salt okunurdur.
 - **Devamsızlık:** tabloda tutulmaz, hesaplanır. Devamsız gün şu koşulların hepsini taşıyan gündür:
   - onaylı planın bugünden önceki bir günüdür,
   - o gün giriş yoktur,
   - tatil değildir,
-  - onaylı bir talep o günü kapsamaz,
+  - öğrenci o gün izinli değildir,
   - plan onayından sonradır.
 
   Yarım gün 0,5 sayılır. Sınır (5 gün) ve uyarı eşiği (4 gün) Ayarlar'dadır ve katılım dönemi başına uygulanır.
@@ -155,7 +153,7 @@ Uygulama:
 | Yarım gün | 0,5 gün ve 3,5 saat; kontenjanda 1 yer tutar |
 | Dersli gün | Kilitli değil; sarı görünür, not zorunlu |
 | Takvim renkleri | Gereksinimdeki dört renk kullanılır. Gri, bu plan için durumu belirlenmeyen gündür: dönem dışı ve geçmiş günler. Uygun ama seçilmemiş gün gereksinimdeki gibi yeşildir ("Uygun"), seçilen gün yeşil ve vardiyasıyla görünür |
-| İzin hakkı | Katılım dönemi başına 10 gün; mazeret düşer, sağlık raporu düşmez |
+| İzin hakkı | Katılım dönemi başına 10 gün; tek tür izin, onaysız, haktan hemen düşer (19 Kasım) |
 | Devamsızlık sınırı | Katılım dönemi başına 5 gün; uyarı 4. günde |
 | Kişisel veri | T.C. ve IBAN'ın tam hâlini yalnız öğrencinin kendisi ve Fakülte Yönetimi görür; listelerde maskeli. Veritabanında düz metin, erişim kayıtlı |
 | Bildirim | Sistem içi liste ve e-posta; SMS yok |

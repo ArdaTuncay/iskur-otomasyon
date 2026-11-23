@@ -71,7 +71,7 @@ Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Göst
 - **Aynı öğrencinin farklı ayları:** 104 Ali Yılmaz'ın geçen ay ve bu ay onaylı planı, gelecek ay bekleyen planı var (`ornek-sorgular.sql`, 3. sorgu).
 - **Bekleyen onaylar:**
   - Aylık planlar: 102 Mert (dersli gün açıklamalı), 104, 109, 112, 117.
-  - İzin talebi: 103 Zeynep. Onaylandıktan sonra Zeynep'in Taleplerim listesinde kararı veren ve tarih görünür.
+  - İzin onay beklemez (19 Kasım): öğrenci Günlerim'de onaylı güne dokunup "İzin al" der. Örnek izinli gün: genelde 104 Ali (İzinler sayfası).
 - **Geçmiş aylar (öğrenci):** 104–120'nin geçen ay planı onaylı. Örneğin 104 Ali ile giriş → Günlerim → **Geçmiş** → geçen ay → "Bu ayın devam kayıtları".
 - **Planı düzenle (Fakülte Yönetimi):** Aylık planlar → bu ay → 104 Ali → **Düzenle** → yarından sonraki bir günün vardiyasını değiştir → neden yaz → **Değişikliği kaydet**. Haftaya 4. gün eklenirse sunucu reddeder (kural gösterimi). Değişiklik Ayarlar > İşlem kayıtları'nda görünür.
 - **§10 filtreleri:** Filtreli raporlar → Devam: "Devamsızlığı olan" ya da Sınırlar: "Devamsızlık sınırına yaklaşan/aşan" → 116 Kerem. Çalışma günü "Salı" seçilince yalnız Salı günleri sayılır.
@@ -82,7 +82,7 @@ Sunumu yapan için hatırlatma notları; hocaya verilecek belge değildir. Göst
   - Evet (gereksinim §2.1): Aylık planlar → Düzenle. Yalnız yarından sonraki günler; geçmiş günlere girişler ve ödeme bağlı olduğu için değişmez.
   - Plan onaylıysa onaylı kalır, onay tarihi değişmez (değişseydi önceki günlerin devamsızlık hesabı değişirdi). Neden zorunlu, işlem kaydına yazılır.
 - **Öğrenci geçmiş yıllarını görebiliyor mu?**
-  - Çalışma Planı → Geçmiş (bütün önceki aylar), Devam kayıtlarım'da ay seçici, Taleplerim'de bütün talepler.
+  - Çalışma Planı → Geçmiş (bütün önceki aylar), Devam kayıtlarım'da ay seçici, İzinler'de bütün izinler (geri alınanlar dahil).
 - **§10'daki filtreler nerede?**
   - Filtreli raporlar'da: yıl, ay, bölüm, sorumlu personel, öğrenci, program durumu (başlangıç/bitiş dahil), çalışma günü ve saati, devam, izin, görev durumu, izin hakkı ve devamsızlık sınırı. Ekran ve CSV aynı filtreyi kullanır.
 - **Dekanlık ve fakülte sekreterliği neden ayrı rol değil?**

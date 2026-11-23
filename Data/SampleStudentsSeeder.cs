@@ -2,13 +2,14 @@ using System.Globalization;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace IskurOtomasyon.Data;
 
 // Demo için 20 örnek öğrenci (101–120, liste SampleRoster'da; uydurma isimler). Hepsinin kayıt formu dolu, şifreleri aynı
 // (Setup:SamplePassword). Sadece Setup:SampleStudents açıksa ve hiç öğrenci yokken eklenir. Tarihler kurulum gününe göre:
 // Elif'in bu ayın onaylı planında bugün çalışma günü var (QR demosu), Mert'in gelecek ayın planı onay bekliyor (Onaylar),
-// Zeynep gelecek haftaya izin istemiş, bu ay planı yok. Planlar ve girişler SamplePlans'ta (Elif, Mert) ve SampleWorkPlans'ta
+// Zeynep'in bu ay planı yok; 104–120'den biri gelecek bir gününe izin almış. Planlar ve girişler SamplePlans'ta (Elif, Mert) ve SampleWorkPlans'ta
 // (104–120). Kurulum günü uygun değilse uyarı log'a yazılır.
 public static class SampleStudentsSeeder
 {
@@ -34,6 +35,8 @@ public static class SampleStudentsSeeder
         {
             AddWarningsForDay(db, term, today, warnings);
             AddStudents(db, password, term, staff, today);
+            db.SaveChanges();
+            AddSampleLeave(db, today);
             db.SaveChanges();
             logger.LogInformation("Kurulum: {Count} örnek öğrenci eklendi (101–120).", SampleRoster.Students.Length);
         }
@@ -87,13 +90,23 @@ public static class SampleStudentsSeeder
         // 104–120 geçen ay ve bu ay onaylı planlar ve demo durumları (SampleWorkPlans). Zeynep'in planı yok: sunumda plan girer.
         SamplePlans.Add(db, elif, mert, staff, today);
         SampleWorkPlans.Add(db, students.Skip(3).ToList(), term, staff, today);
+    }
 
-        var nextMonday = WorkDayRules.StartOfWeek(today).AddDays(7);
-        // Zeynep: gelecek haftanın Pazartesi–Salı'sı için bekleyen izin talebi
-        db.AbsenceRequests.Add(new AbsenceRequest
-        {
-            Student = zeynep, Type = RequestType.Leave, StartDate = nextMonday, EndDate = nextMonday.AddDays(1), Reason = "Ailevi nedenler"
-        });
+    // Örnek izin (19 Kasım: izin onay beklemez): bu ayın onaylı planında bugünden sonra en az iki günü olan ilk örnek öğrenci
+    // (104–120) ilk gelecek gününe izin almış görünür; ikinci gün çalışma günü kalır. Böyle bir öğrenci yoksa izin eklenmez.
+    private static void AddSampleLeave(AppDbContext db, DateOnly today)
+    {
+        var futureDays = PlanDayQueries.Approved(db).Include(d => d.MonthlyPlan.Student.User)
+            .Where(d => d.WorkDate > today && d.WorkDate.Year == today.Year && d.WorkDate.Month == today.Month)
+            .ToList();
+        var candidate = futureDays.Where(d => int.Parse(d.MonthlyPlan.Student.User.LoginNo) >= 104)
+            .GroupBy(d => d.MonthlyPlan.Student)
+            .Where(g => g.Count() >= 2)
+            .OrderBy(g => g.Key.User.LoginNo)
+            .FirstOrDefault();
+        if (candidate == null) return;
+        var first = candidate.OrderBy(d => d.WorkDate).First();
+        db.Leaves.Add(new Leave { Student = candidate.Key, Date = first.WorkDate, Days = PlanRules.Weight(first.Shift) });
     }
 
     private static Student NewStudent(AppDbContext db, string password, Term term, string loginNo, string name,

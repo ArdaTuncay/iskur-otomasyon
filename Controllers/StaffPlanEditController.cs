@@ -66,6 +66,9 @@ public class StaffPlanEditController : Controller
         var fixedWeights = new Dictionary<DateOnly, decimal>(data.OtherMonthWeights);
         foreach (var day in plan.Days.Where(d => d.WorkDate <= today)) fixedWeights[day.WorkDate] = PlanRules.Weight(day.Shift);
         PlanRules.ApplyChoices(data.Days, days);
+        // İzinli günler değiştirilemez (önce öğrenci izni geri almalı): takvimde seçim kutusu yok, plandaki hâliyle kalır
+        var leaveDates = await LeaveData.Active(_db).Where(l => l.StudentId == studentId && l.Date > today).Select(l => l.Date).ToListAsync();
+        foreach (var day in data.Days.Where(d => leaveDates.Contains(d.Date))) day.Shift = plan.Days.FirstOrDefault(p => p.WorkDate == day.Date)?.Shift;
 
         string? error = null;
         if (string.IsNullOrWhiteSpace(reason)) error = "Değişiklik nedenini yazın.";

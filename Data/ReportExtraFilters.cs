@@ -29,16 +29,16 @@ public static class ReportExtraFilters
 
         var ids = data.Students.Select(s => s.Id).ToList();
 
-        // İzin durumu: rapor aralığıyla kesişen, seçilen durumda talebi olan öğrenciler
+        // İzin durumu: rapor aralığında izinli günü olan (1) ya da olmayan (2) öğrenciler; geri alınan izin sayılmaz
         if (filter.Leave != null)
         {
-            var status = filter.Leave == 1 ? ApprovalStatus.Pending : filter.Leave == 2 ? ApprovalStatus.Approved : ApprovalStatus.Rejected;
             var from = filter.From();
             var to = filter.To();
-            var withRequest = await db.AbsenceRequests
-                .Where(r => ids.Contains(r.StudentId) && r.Status == status && r.StartDate <= to && r.EndDate >= from)
-                .Select(r => r.StudentId).ToListAsync();
-            data.Narrow(data.Students.Where(s => withRequest.Contains(s.Id)).ToList(), data.Days);
+            var withLeave = await LeaveData.Active(db)
+                .Where(l => ids.Contains(l.StudentId) && l.Date >= from && l.Date <= to)
+                .Select(l => l.StudentId).ToListAsync();
+            var wanted = data.Students.Where(s => withLeave.Contains(s.Id) == (filter.Leave == 1)).ToList();
+            data.Narrow(wanted, data.Days);
         }
 
         // İzin hakkı ve devamsızlık sınırı: güncel katılım dönemindeki uyarı (Genel Bakış ile aynı hesap)

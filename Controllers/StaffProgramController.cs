@@ -9,7 +9,7 @@ namespace IskurOtomasyon.Controllers;
 
 // Fakülte Yönetimi'nin öğrencinin programa katılımını bitirdiği ya da yeniden başlattığı form (/Staff/Students/{id}/Program).
 // Tasarımda yok, öğrenci formunun düzeniyle yapıldı (kullanıcı onayıyla). Kayıtlar silinmez: bitişte açık dönem kapanır,
-// yeniden katılımda yeni dönem açılır. Pasif öğrenci giriş yapabilir ama plan giremez, QR okutamaz, talep gönderemez.
+// yeniden katılımda yeni dönem açılır. Pasif öğrenci giriş yapabilir ama plan giremez, QR okutamaz, izin alamaz.
 [Authorize(Roles = "Staff")]
 [Route("Staff/Students/{id:int}/Program")]
 public class StaffProgramController : Controller

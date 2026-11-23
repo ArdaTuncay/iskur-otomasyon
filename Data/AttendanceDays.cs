@@ -7,7 +7,7 @@ namespace IskurOtomasyon.Data;
 // Öğrencinin onaylı plan günleri (bugüne kadar, en yeni önce) ve her günün devam durumu. Ay verilmezse güncel katılım
 // dönemindeki son 40 gün; ay verilirse o ayın günleri (geçmiş yıllar dahil, gereksinim §2.4 ve §6.5).
 // Fakülte Yönetimi'nin düzeltme sayfası ve öğrencinin "Devam kayıtlarım" sayfası kullanır. Durumlar AbsenceRules ile aynı:
-// giriş yoksa tatil, onaylı talep ya da plan onayından önceki gün devamsızlık değildir.
+// giriş yoksa tatil, izinli gün ya da plan onayından önceki gün devamsızlık değildir.
 public static class AttendanceDays
 {
     private const int MaxDays = 40;
@@ -30,8 +30,7 @@ public static class AttendanceDays
             .Where(d => d.MonthlyPlan.StudentId == studentId && d.WorkDate >= from && d.WorkDate <= to)
             .OrderByDescending(d => d.WorkDate).Take(MaxDays).ToListAsync();
         var holidays = await db.Holidays.ToListAsync();
-        var approvedRequests = await db.AbsenceRequests
-            .Where(r => r.StudentId == studentId && r.Status == ApprovalStatus.Approved).ToListAsync();
+        var leaveDates = await LeaveData.Active(db).Where(l => l.StudentId == studentId).Select(l => l.Date).ToListAsync();
         var correctedIds = await db.AttendanceCorrections
             .Where(c => c.Attendance.PlanDay.MonthlyPlan.StudentId == studentId)
             .Select(c => c.Attendance.PlanDayId).ToListAsync();
@@ -55,7 +54,7 @@ public static class AttendanceDays
                 else Set(row, "Çıkış yok", "chip--warning");
             }
             else if (WorkDayRules.FindHoliday(day.WorkDate, holidays) != null) row.Status = "Tatil";
-            else if (approvedRequests.Any(r => r.StartDate <= day.WorkDate && day.WorkDate <= r.EndDate)) Set(row, "İzinli", "chip--success");
+            else if (leaveDates.Contains(day.WorkDate)) Set(row, "İzinli", "chip--success");
             else if (day.WorkDate == today) Set(row, "Bekleniyor", "chip--warning");
             else if (day.MonthlyPlan.DecidedAt != null && day.WorkDate < DateOnly.FromDateTime(day.MonthlyPlan.DecidedAt.Value.ToLocalTime())) row.Status = "Plan onayından önce";
             else Set(row, "Gelmedi", "chip--error");

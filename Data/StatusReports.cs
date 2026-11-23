@@ -11,11 +11,11 @@ public static class StatusReports
     public static async Task<ReportTable> LeaveAbsenceAsync(AppDbContext db, ReportData data)
     {
         var standings = await StudentStandings.LoadAsync(db, Ids(data), data.Rules);
-        var table = new ReportTable { Columns = new[] { "Öğrenci", "Bölüm", "İzin hakkı", "Kullanılan", "Bekleyen", "Kalan", "Sağlık raporu", "Devamsızlık (dönem)", "Uyarı" } };
+        var table = new ReportTable { Columns = new[] { "Öğrenci", "Bölüm", "İzin hakkı", "Kullanılan", "Kalan", "Devamsızlık (dönem)", "Uyarı" } };
         foreach (var s in data.Students)
         {
             var st = standings[s.Id];
-            table.Rows.Add(new[] { s.User.FullName, s.Department.Name, st.Leave.Allowance.ToString(), N(st.Leave.Used), N(st.Leave.Pending), N(st.Leave.Remaining), N(st.Leave.HealthReport), $"{N(st.Absences)} / {st.AbsenceLimit}", st.Warning ?? "—" });
+            table.Rows.Add(new[] { s.User.FullName, s.Department.Name, st.Leave.Allowance.ToString(), N(st.Leave.Used), N(st.Leave.Remaining), $"{N(st.Absences)} / {st.AbsenceLimit}", st.Warning ?? "—" });
         }
         table.Note = "Katılım dönemi başına; yıl ve ay filtresi bu raporu etkilemez.";
         return table;
@@ -56,12 +56,12 @@ public static class StatusReports
     public static async Task<ReportTable> LeaveNearAsync(AppDbContext db, ReportData data)
     {
         var standings = await StudentStandings.LoadAsync(db, Ids(data), data.Rules);
-        var table = new ReportTable { Columns = new[] { "Öğrenci", "Bölüm", "İzin hakkı", "Kullanılan", "Bekleyen", "Kalan", "Durum" } };
+        var table = new ReportTable { Columns = new[] { "Öğrenci", "Bölüm", "İzin hakkı", "Kullanılan", "Kalan", "Durum" } };
         foreach (var s in data.Students)
         {
             var leave = standings[s.Id].Leave;
             if (!leave.IsNear && !leave.IsExceeded) continue;
-            table.Rows.Add(new[] { s.User.FullName, s.Department.Name, leave.Allowance.ToString(), N(leave.Used), N(leave.Pending), N(leave.Remaining), leave.IsExceeded ? "Hak aşıldı" : "Hakkı azaldı" });
+            table.Rows.Add(new[] { s.User.FullName, s.Department.Name, leave.Allowance.ToString(), N(leave.Used), N(leave.Remaining), leave.IsExceeded ? "Hak aşıldı" : "Hakkı azaldı" });
         }
         table.Note = $"Kalan hakkı {data.Rules.LeaveWarningDays} gün ya da daha az olanlar (Ayarlar).";
         return table;

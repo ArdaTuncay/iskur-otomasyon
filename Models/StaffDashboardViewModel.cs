@@ -9,16 +9,11 @@ public class StaffDashboardViewModel
     public int ExpectedCount { get; set; }     // bugün çalışacak (onaylı seçim)
     public int TotalQuota { get; set; }        // tüm birimlerin günlük kontenjan toplamı
     public int WorkingCount { get; set; }      // girişi var, çıkışı yok
-    public int NotArrivedCount { get; set; }   // onaylı ama girişi yok
-    public int ExcuseCount { get; set; }       // bugün çalışacak öğrencilerin bugüne denk gelen (bekleyen/onaylı) mazeretleri
+    public int NotArrivedCount { get; set; }   // onaylı ama girişi yok, izinli değil
+    public int LeaveTodayCount { get; set; }   // bugün planlı ama izinli (Henüz gelmedi'ye girmez)
 
-    // Bekleyen onaylar (Onaylar sayfasındaki bekleyen satırlar)
-    public int PendingPlanCount { get; set; }   // bekleyen aylık plan
-    public int PendingLeaveCount { get; set; }
-    public int PendingExcuseCount { get; set; }
-    public int PendingHealthCount { get; set; }
-    public int PendingRequestCount => PendingLeaveCount + PendingExcuseCount + PendingHealthCount;
-    public int PendingTotal => PendingPlanCount + PendingRequestCount;
+    // Bekleyen onaylar (Onaylar sayfasındaki bekleyen planlar; izin onay beklemez, 19 Kasım)
+    public int PendingPlanCount { get; set; }
 
     // Bugünün çalışma listesi (en fazla 20 satır gösterilir)
     public List<DashboardRow> Rows { get; set; } = new();
@@ -46,5 +41,5 @@ public class DashboardRow
     public string CheckInText { get; set; } = "—";
     public string Status { get; set; } = "";
     public string ChipClass { get; set; } = "";
-    public int SortOrder { get; set; }          // 0 gelmedi, 1 çalışıyor, 2 tamamladı
+    public int SortOrder { get; set; }          // 0 gelmedi, 1 çalışıyor, 2 tamamladı, 3 izinli
 }

@@ -1,12 +1,13 @@
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace IskurOtomasyon.Tests;
 
 // Gereksinim §10 filtreleri (ReportExtraFilters): örnek veride (kurulum günü Salı 20 Ekim 2026) Elif'in Ekim planı 16 (Cuma),
-// 19 (Pzt), 20 (Salı), 21 (Çarşamba) Ekim; 116 Kerem son 4 planlı gününe gelmedi; 103 Zeynep'in 26–27 Ekim izni bekliyor.
+// 19 (Pzt), 20 (Salı), 21 (Çarşamba) Ekim; 116 Kerem son 4 planlı gününe gelmedi.
 // Herkesin katılım dönemi 21 Eylül'de başladı. LocalDB'de geçici veritabanı.
 [Trait("Category", "Veritabani")]
 public class ReportExtraFiltersTests : IDisposable
@@ -59,7 +60,7 @@ public class ReportExtraFiltersTests : IDisposable
 }
 
 // Devam, izin ve uyarı filtreleri: devamsızlık gerçek bugüne göre hesaplandığı için örnek veri bugüne göre kurulur
-// (sunum kurulumu gibi). 116 Kerem son 4 planlı gününe gelmedi (uyarı eşiği 4); 103 Zeynep'in gelecek Pazartesi–Salı izni bekliyor.
+// (sunum kurulumu gibi). 116 Kerem son 4 planlı gününe gelmedi (uyarı eşiği 4); 104–120'den birinin bu ay bir izinli günü var.
 [Trait("Category", "Veritabani")]
 public class ReportStatusFiltersTests : IDisposable
 {
@@ -93,10 +94,16 @@ public class ReportStatusFiltersTests : IDisposable
     }
 
     [Fact]
-    public async Task Leave_filter_finds_the_pending_request_in_its_month()
+    public async Task Leave_filter_finds_the_student_with_a_leave_day_in_its_month()
     {
-        var nextMonday = IskurOtomasyon.Rules.WorkDayRules.StartOfWeek(Today).AddDays(7);
-        Assert.Equal(new[] { "103" }, await Numbers(new ReportFilter { Year = nextMonday.Year, Month = nextMonday.Month, Leave = 1 }));
-        Assert.Empty(await Numbers(new ReportFilter { Year = nextMonday.Year, Month = nextMonday.Month, Leave = 3 }));
+        // Ayın son günlerinde kurulursa ayda iki gelecek günü olan öğrenci kalmayabilir; o zaman örnek izin yoktur
+        var leave = _db.Leaves.Include(l => l.Student.User).SingleOrDefault();
+        if (leave == null) return;
+        var number = leave.Student.User.LoginNo;
+        var month = leave.Date;
+        var before = leave.Date.AddMonths(-1);
+        Assert.Equal(new[] { number }, await Numbers(new ReportFilter { Year = month.Year, Month = month.Month, Leave = 1 }));
+        Assert.DoesNotContain(number, await Numbers(new ReportFilter { Year = month.Year, Month = month.Month, Leave = 2 }));
+        Assert.Empty(await Numbers(new ReportFilter { Year = before.Year, Month = before.Month, Leave = 1 }));   // önceki ayda izin yok
     }
 }

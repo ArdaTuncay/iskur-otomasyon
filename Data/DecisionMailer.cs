@@ -18,37 +18,22 @@ public class DecisionMailer
         _mail = mail;
     }
 
-    public async Task SendAsync(string kind, List<int> ids, string decision)
+    public async Task SendAsync(List<int> planIds, string decision)
     {
         if (decision != "approve" && decision != "reject") return;
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
         if (!rules.EmailNotifications) return;
 
         var result = decision == "approve" ? "onaylandı" : "reddedildi";
-        if (kind == "plan")
+        var plans = await _db.MonthlyPlans.Include(p => p.Student).ThenInclude(st => st.User)
+            .Where(p => planIds.Contains(p.Id)).ToListAsync();
+        foreach (var plan in plans)
         {
-            var plans = await _db.MonthlyPlans.Include(p => p.Student).ThenInclude(st => st.User)
-                .Where(p => ids.Contains(p.Id)).ToListAsync();
-            foreach (var plan in plans)
-            {
-                if (!plan.Student.NotifyDecision) continue;
-                var month = new DateOnly(plan.Year, plan.Month, 1).ToString("MMMM yyyy");
-                var reason = plan.RejectReason == null ? "" : $" Gerekçe: {plan.RejectReason}. Planını düzeltip yeniden gönderebilirsin.";
-                await _mail.SendAsync(plan.Student.User.Email, $"{month} çalışma planın {result}",
-                    $"Merhaba {plan.Student.User.FirstName},\n\n{month} çalışma planın {result}.{reason}{Signature}");
-            }
-        }
-        else
-        {
-            var requests = await _db.AbsenceRequests.Include(r => r.Student).ThenInclude(st => st.User)
-                .Where(r => ids.Contains(r.Id)).ToListAsync();
-            foreach (var request in requests)
-            {
-                if (!request.Student.NotifyDecision) continue;
-                var dates = DateText.Range(request.StartDate, request.EndDate);
-                await _mail.SendAsync(request.Student.User.Email, $"{LeaveRules.TypeName(request.Type)} talebin {result}",
-                    $"Merhaba {request.Student.User.FirstName},\n\n{dates} tarihli {LeaveRules.TypeNameLower(request.Type)} talebin {result}.{Signature}");
-            }
+            if (!plan.Student.NotifyDecision) continue;
+            var month = new DateOnly(plan.Year, plan.Month, 1).ToString("MMMM yyyy");
+            var reason = plan.RejectReason == null ? "" : $" Gerekçe: {plan.RejectReason}. Planını düzeltip yeniden gönderebilirsin.";
+            await _mail.SendAsync(plan.Student.User.Email, $"{month} çalışma planın {result}",
+                $"Merhaba {plan.Student.User.FirstName},\n\n{month} çalışma planın {result}.{reason}{Signature}");
         }
     }
 }

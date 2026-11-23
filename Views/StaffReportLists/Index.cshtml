@@ -80,9 +80,8 @@
     </select>
     <select name="leave" aria-label="İzin durumu" class="filter-bar__unit">
         <option value="">İzin: hepsi</option>
-        <option value="1" selected="@(f.Leave == 1)">Bekleyen talebi olan</option>
-        <option value="2" selected="@(f.Leave == 2)">Onaylı talebi olan</option>
-        <option value="3" selected="@(f.Leave == 3)">Reddedilen talebi olan</option>
+        <option value="1" selected="@(f.Leave == 1)">İzinli günü olan</option>
+        <option value="2" selected="@(f.Leave == 2)">İzinli günü olmayan</option>
     </select>
     <select name="warning" aria-label="İzin hakkı ve devamsızlık sınırı" class="filter-bar__unit">
         <option value="">Sınırlar: hepsi</option>

@@ -1,0 +1,23 @@
+@model LeaveDayCard
+@* Onaylı planda dokunulan günün kartı (19 Kasım toplantısı; yerleşim kullanıcı onaylı, 23 Kasım). İzin onay beklemez:
+   "İzin al" hemen kaydedilir ve haktan düşer; gün gelmeden "İzni geri al" yapılabilir. Kurallar sunucuda (LeaveRules). *@
+<section class="card request-card" id="dayCard">
+    <div class="selection-progress__row">
+        <span class="selection-progress__count">@Model.Title</span>
+        <span class="chip @(Model.IsLeave ? "chip--muted" : "chip--success")">@(Model.IsLeave ? "İzinli" : "Çalışma günü")</span>
+    </div>
+    <span class="selection-progress__hint">@Model.ShiftText</span>
+    <span class="selection-progress__hint">İzin hakkı: kalan @Model.Leave.Remaining.ToString("0.#") / @Model.Leave.Allowance gün</span>
+    @if (!Model.IsLeave && Model.Blocked == null)
+    {
+        <span class="selection-progress__hint">Bu günden @Model.Days.ToString("0.#") gün düşer. İzin onay beklemez.</span>
+    }
+    @if (Model.Blocked != null)
+    {
+        <span class="selection-progress__hint">@Model.Blocked</span>
+    }
+    <form method="post" asp-controller="StudentLeaves" asp-action="@(Model.IsLeave ? "Cancel" : "Take")">
+        <input type="hidden" name="date" value="@Model.Date.ToString("yyyy-MM-dd")" />
+        <button type="submit" class="btn btn--block @(Model.IsLeave ? "btn--outline" : "")" disabled="@(Model.Blocked != null)">@(Model.IsLeave ? "İzni geri al" : "İzin al")</button>
+    </form>
+</section>

@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace IskurOtomasyon.Data;
 
 // Filtreli raporların ortak verisi: filtrelere uyan öğrenciler (kapsam StudentScope'tan) ve tarih aralığındaki onaylı plan
-// günleri, girişler, tatiller, onaylı talepler. Bir kez okunur; her rapor buradan hesaplar (WorkReports, StatusReports).
+// günleri, girişler, tatiller, izinli günler. Bir kez okunur; her rapor buradan hesaplar (WorkReports, StatusReports).
 public class ReportData
 {
     public ReportFilter Filter { get; private set; } = new();
@@ -14,7 +14,7 @@ public class ReportData
     public Dictionary<int, string> Advisors { get; private set; } = new();   // öğrenci → güncel danışman adı
     public List<PlanDay> Days { get; private set; } = new();
     public List<Holiday> Holidays { get; private set; } = new();
-    public List<AbsenceRequest> ApprovedRequests { get; private set; } = new();
+    public List<Leave> Leaves { get; private set; } = new();   // geri alınmamış izinler
     public WorkDayRules Rules { get; private set; } = null!;
 
     public static async Task<ReportData> LoadAsync(AppDbContext db, IQueryable<Student> visible, ReportFilter filter)
@@ -49,8 +49,7 @@ public class ReportData
             .Where(d => ids.Contains(d.MonthlyPlan.StudentId) && d.WorkDate >= from && d.WorkDate <= to)
             .ToListAsync();
         data.Holidays = await db.Holidays.ToListAsync();
-        data.ApprovedRequests = await db.AbsenceRequests
-            .Where(r => ids.Contains(r.StudentId) && r.Status == ApprovalStatus.Approved).ToListAsync();
+        data.Leaves = await LeaveData.Active(db).Where(l => ids.Contains(l.StudentId)).ToListAsync();
         data.Rules = new WorkDayRules(await db.Settings.ToListAsync());
         await ReportExtraFilters.ApplyAsync(db, data);   // çalışma günü/saati, devam, izin, uyarı filtreleri
         return data;
@@ -68,8 +67,8 @@ public class ReportData
     public StudentStats Stats(int studentId, int? month = null)
     {
         var days = Days.Where(d => d.MonthlyPlan.StudentId == studentId && (month == null || d.WorkDate.Month == month)).ToList();
-        var requests = ApprovedRequests.Where(r => r.StudentId == studentId).ToList();
-        var stats = new StudentStats { Absences = AbsenceRules.CountAbsences(days, Holidays, requests, DateOnly.FromDateTime(DateTime.Now)) };
+        var leaveDates = Leaves.Where(l => l.StudentId == studentId).Select(l => l.Date).ToList();
+        var stats = new StudentStats { Absences = AbsenceRules.CountAbsences(days, Holidays, leaveDates, DateOnly.FromDateTime(DateTime.Now)) };
         foreach (var day in days)
         {
             var weight = PlanRules.Weight(day.Shift);
@@ -77,8 +76,7 @@ public class ReportData
             if (day.Attendance?.CheckOutAt != null) stats.Actual += weight;
             stats.Hours += day.Attendance?.Hours ?? 0;
             if (day.Attendance?.IsLate == true) stats.Late++;
-            var onLeave = requests.Any(r => r.StartDate <= day.WorkDate && day.WorkDate <= r.EndDate);
-            if (day.Attendance == null && onLeave) stats.LeaveDays += weight;
+            if (day.Attendance == null && leaveDates.Contains(day.WorkDate)) stats.LeaveDays += weight;
         }
         return stats;
     }
@@ -95,5 +93,5 @@ public class StudentStats
     public decimal Hours { get; set; }
     public int Late { get; set; }
     public decimal Absences { get; set; }
-    public decimal LeaveDays { get; set; }   // giriş yok, onaylı izin/mazeret/rapor kapsıyor
+    public decimal LeaveDays { get; set; }   // giriş yok, izinli gün
 }

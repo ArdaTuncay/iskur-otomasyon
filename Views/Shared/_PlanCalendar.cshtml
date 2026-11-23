@@ -5,12 +5,17 @@
 @* Aylık plan takvimi: renk açıklaması ve ızgara. Öğrencinin Çalışma Planı (ve Geçmiş) ile Fakülte Yönetimi'nin plan düzenleme
    sayfası kullanır. Model.CanEdit ise uygun ve dersli günlerde vardiya seçimi açılır; diğer seçili günler yazı olarak görünür
    (data-weight: selection.js toplamı bu günleri de sayar). Renk + metin birlikte: yeşil uygun/seçili, kırmızı tatil/kontenjan
-   dolu, sarı dersli (seçilirse açıklama gerekir), gri dönem dışı/geçmiş. *@
+   dolu, sarı dersli (seçilirse açıklama gerekir), gri dönem dışı/geçmiş. İzinli gün gri ve kesik çerçeveli "İzinli" yazar
+   (19 Kasım). Model.CanPickLeaveDay ise onaylı planın bugünkü ve sonraki günlerine dokunulur: gün kartı açılır. *@
 <div class="plan-legend" aria-label="Renklerin anlamı">
     <span><i class="plan-legend__dot plan-cell--green"></i>Uygun / seçili</span>
     <span><i class="plan-legend__dot plan-cell--yellow"></i>Dersli (açıklama gerekir)</span>
     <span><i class="plan-legend__dot plan-cell--red"></i>Tatil / kontenjan dolu</span>
     <span><i class="plan-legend__dot plan-cell--gray"></i>Dönem dışı / geçmiş</span>
+    @if (Model.Days.Any(d => d.IsLeave))
+    {
+        <span><i class="plan-legend__dot plan-cell--gray plan-legend__dot--leave"></i>İzinli</span>
+    }
 </div>
 
 <section class="card plan-calendar">
@@ -32,11 +37,20 @@
             else if (day.Status == PlanDayStatus.QuotaFull) { color = "plan-cell--red"; label = "Dolu"; }
             else if (day.Status == PlanDayStatus.OutOfTerm) { color = "plan-cell--gray"; label = "Dönem dışı"; }
             else if (day.Status == PlanDayStatus.Past) { color = "plan-cell--gray"; label = "Geçti"; }
+            if (day.IsLeave) { color = "plan-cell--gray"; label = "İzinli"; }
             if (day.IsExamDay) { label += " · Sınav"; }
-            var editable = Model.CanEdit && (day.Status == PlanDayStatus.Open || day.Status == PlanDayStatus.LessonDay);
+            var pickable = Model.CanPickLeaveDay && day.Shift != null && day.Date >= Model.Today;
+            var picked = Model.DayCard?.Date == day.Date;
+            var editable = Model.CanEdit && !day.IsLeave && (day.Status == PlanDayStatus.Open || day.Status == PlanDayStatus.LessonDay);
             var title = day.Date.ToString("d MMMM dddd") + (day.HolidayName != null ? " · " + day.HolidayName : "") + (day.LessonText != "" ? " · Ders: " + day.LessonText : "");
 
-            <div class="plan-cell @color @(day.Shift != null ? "is-chosen" : "")" title="@title">
+            <div class="plan-cell @color @(day.Shift != null ? "is-chosen" : "") @(day.IsLeave ? "is-leave" : "") @(picked ? "is-picked" : "")" title="@title">
+                @if (pickable)
+                {
+                    @* Hücrenin tamamını kaplayan bağlantı: gün kartını açar *@
+                    <a class="plan-cell__pick" href="@Url.Action("Index", "StudentSelection", new { month = Model.IsNextMonth ? "next" : "current", day = day.Date.ToString("yyyy-MM-dd") })#dayCard"
+                       aria-label="@day.Date.ToString("d MMMM dddd"): @(day.IsLeave ? "izinli, izni geri al" : "izin al")" aria-current="@(picked ? "true" : null)"></a>
+                }
                 <span class="plan-cell__day">@day.Date.Day</span>
                 <span class="plan-cell__label">@label</span>
                 @if (editable)
