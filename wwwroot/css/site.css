@@ -996,6 +996,8 @@ a.profile-link:not([href]) { cursor: default; }
   font-size: 15px;
 }
 .settings-field select { padding: 0 12px; }
+/* Değiştirilemeyen ayar (İŞKUR boyunca en fazla gün) */
+.settings-field input:disabled { background: var(--color-muted-bg); color: var(--color-text-muted); cursor: not-allowed; }
 .settings-pair { display: flex; flex-wrap: wrap; gap: 12px; }
 /* Dikey kartta tek başına duran alan (Aktif dönem) yükseklik olarak 150px'e uzamasın */
 .settings-card > .settings-field { flex: none; }

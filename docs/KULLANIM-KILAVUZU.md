@@ -70,7 +70,7 @@ Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, İzinler, Pro
    - "Geçmiş" sekmesi önceki ayların planlarını (geçmiş yıllar dahil) listeler; bir aya dokununca o ayın takvimi değiştirilemez biçimde açılır.
    - Her gün için açılır listeden Tam gün, Öğleden önce ya da Öğleden sonra seçilir. Haftada en az 1, en fazla 3 gün; yarım gün 0,5 sayılır.
    - Kırmızı günler (tatil, kontenjanı dolu) seçilemez. Sarı (dersli) bir gün seçtiyseniz nedenini açıklama alanına yazın.
-   - İŞKUR boyunca en fazla 140 gün çalışılır (sınır Ayarlar'dan); kartta kalan gün yazar (gerçekleşen ve planlı günler, önceki yıllar dahil). Sınırı aşan plan gönderilemez.
+   - İŞKUR boyunca en fazla 140 gün çalışılır (sabit İŞKUR kuralı); kartta kalan gün yazar (gerçekleşen ve planlı günler, önceki yıllar dahil). Sınırı aşan plan gönderilemez.
    - "Planı Onaya Gönder" ile plan onaya gider. Reddedilirse gerekçe sayfada görünür; planı düzeltip yeniden gönderin. Reddedilen plan plan girme günlerinin dışında da düzeltilebilir.
 4. **QR ile giriş/çıkış:** alt menüde **QR** → **Kamerayı Aç**'a basın, birimdeki ekranda gösterilen kodun fotoğrafını çekin ve açılan özette işlemi onaylayın (telefonun kendi kamera uygulamasıyla okutmak da olur). İlk okutma giriş, sonraki çıkıştır; kod 30 saniyede bir yenilenir. Yalnız onaylı plan gününüzde ve çalışma saatlerinde çalışır.
 5. **İzin:**
@@ -123,7 +123,7 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
     - Bu iki raporun indirilmesi işlem kaydına yazılır.
 12. **Ayarlar:**
     - aktif dönem ve tarihleri, vize/final tarihleri,
-    - haftalık gün sınırları, çalışma saatleri, yarım gün ayrımı, plan girme günleri, günlük ücret (tam gün, ödeme listesi için, varsayılan 1375 TL), İŞKUR boyunca en fazla gün (varsayılan 140),
+    - haftalık gün sınırları, çalışma saatleri, yarım gün ayrımı, plan girme günleri, günlük ücret (tam gün, ödeme listesi için, varsayılan 1375 TL), İŞKUR boyunca en fazla gün (140; yalnız gösterilir, değiştirilemez),
     - QR yenileme süresi, geç giriş toleransı,
     - izin hakkı (uzun dönem 10 gün, kısa dönem 6 gün, sınır 4 ay: katılım dönemi bu süreden kısaysa kısa dönem hakkı geçerli) ve devamsızlık sınırı (uyarı eşikleriyle),
     - tatil ve muafiyet günleri, bildirim anahtarları.

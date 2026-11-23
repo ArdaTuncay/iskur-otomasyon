@@ -79,11 +79,11 @@ public class StaffPlanEditController : Controller
         var hasPastDays = plan.Days.Any(d => d.WorkDate <= today);
         error ??= PlanRules.Validate(data.Days, reason, fixedWeights, data.Rules, allowEmpty: hasPastDays);
         if (error == null && working == 0) error = "Ayda izinli olmayan en az 1 çalışma günü kalmalı (sigorta).";
-        if (error == null)   // İŞKUR boyunca en fazla gün (140, Ayarlar'dan; 19 Kasım): bu planın geçmiş/bugünkü günleri olduğu gibi, ileri günleri formdaki hâliyle sayılır
+        if (error == null)   // 140 gün (19 Kasım): bu planın geçmiş/bugünkü günleri olduğu gibi, ileri günleri formdaki hâliyle sayılır
         {
             var thisPlan = ProgramDayRules.Count(plan.Days.Where(d => d.WorkDate <= today), leaveDates, today)
                 + data.Days.Where(d => d.Date > today && d.Shift != null && !leaveDates.Contains(d.Date)).Sum(d => PlanRules.Weight(d.Shift!.Value));
-            error = ProgramDayRules.Check(await ProgramDays.CountAsync(_db, studentId, today, plan.Id), thisPlan, data.Rules.ProgramMaxDays);
+            error = ProgramDayRules.Check(await ProgramDays.CountAsync(_db, studentId, today, plan.Id), thisPlan);
         }
         var changes = error == null ? PlanWriter.UpdateFutureDays(_db, plan, data, today) : new List<string>();
         if (error == null && changes.Count == 0) error = "Planda değişiklik yapılmadı.";

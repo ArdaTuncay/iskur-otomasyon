@@ -344,7 +344,6 @@ Anahtar–değer ayarları (Ayarlar sayfası): `Key` nvarchar(50) PK, `Value` nv
 | LeaveWarningDays | 2 | Kalan hak bu sayıya inince uyarı |
 | AbsenceLimitDays, AbsenceWarningDays | 5, 4 (katılım dönemi başına) | Devamsızlık sınırı ve uyarı eşiği |
 | DailyWage | 1375 | Günlük ücret, TL (tam gün, 7 saat); ödeme listesindeki tutar = çalışma saati ÷ 7 × ücret. Migration gerekmez: eksik anahtarı açılışta `SetupSeeder` ekler (4 Kasım'a kadar `HourlyWage`, saatlik 100 TL idi) |
-| ProgramMaxDays | 140 | İŞKUR boyunca en fazla çalışma günü (19 Kasım); gerçekleşen ve planlı günler, önceki yıllar dahil |
 | EmailNotifications, WorkDayReminders | true, true | |
 | LastReminderDate | (boş) | Sistem yazar |
 

@@ -14,7 +14,7 @@ public class SettingsAndTokenTests
     {
         TermId = 1, TermStart = ActiveTerm.StartDate, TermEnd = ActiveTerm.EndDate, MinDays = 1, MaxDays = 3,
         WorkStart = new TimeOnly(9, 0), WorkEnd = new TimeOnly(16, 0), QrSeconds = 30, LateTolerance = 15,
-        HalfDaySplit = new TimeOnly(12, 30), PlanOpenDay = 15, PlanCloseDay = 25, ProgramMaxDays = 140,
+        HalfDaySplit = new TimeOnly(12, 30), PlanOpenDay = 15, PlanCloseDay = 25,
         LeaveAllowance = 10, LeaveAllowanceShort = 6, LeaveLongMonths = 4, LeaveWarning = 2, AbsenceLimit = 5, AbsenceWarning = 4, DailyWage = 1375
     };
 
@@ -26,14 +26,6 @@ public class SettingsAndTokenTests
         var form = ValidForm();
         form.DailyWage = wage;
         Assert.Equal("Günlük ücret 1 ile 100000 TL arasında olmalı.", SettingsRules.Validate(form, ActiveTerm, Today));
-    }
-
-    [Fact]
-    public void Program_max_days_must_be_in_range()
-    {
-        var form = ValidForm();
-        form.ProgramMaxDays = SettingsRules.MaxProgramDays + 1;
-        Assert.Equal("İŞKUR boyunca en fazla gün 1 ile 365 arasında olmalı.", SettingsRules.Validate(form, ActiveTerm, Today));
     }
 
     [Fact]

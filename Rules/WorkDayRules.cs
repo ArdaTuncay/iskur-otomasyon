@@ -21,7 +21,6 @@ public class WorkDayRules
     public int LeaveWarningDays { get; }
     public int AbsenceLimitDays { get; }
     public int AbsenceWarningDays { get; }
-    public int ProgramMaxDays { get; }         // İŞKUR boyunca en fazla çalışma günü (140)
     public int DailyWage { get; }              // tam gün ücreti, TL; ödeme listesindeki tutar = saat ÷ tam gün saati × bu değer
 
     // Ayarlar > Bildirimler'deki genel anahtarlar (Settings'i okuyan tek yer burası olsun diye burada)
@@ -46,7 +45,6 @@ public class WorkDayRules
         LeaveWarningDays = int.Parse(GetValue(settings, SettingKeys.LeaveWarningDays));
         AbsenceLimitDays = int.Parse(GetValue(settings, SettingKeys.AbsenceLimitDays));
         AbsenceWarningDays = int.Parse(GetValue(settings, SettingKeys.AbsenceWarningDays));
-        ProgramMaxDays = int.Parse(GetValue(settings, SettingKeys.ProgramMaxDays));
         DailyWage = int.Parse(GetValue(settings, SettingKeys.DailyWage));
         EmailNotifications = bool.Parse(GetValue(settings, SettingKeys.EmailNotifications));
         WorkDayReminders = bool.Parse(GetValue(settings, SettingKeys.WorkDayReminders));

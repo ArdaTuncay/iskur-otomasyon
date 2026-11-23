@@ -32,9 +32,8 @@ public class ProgramDayRulesTests
     [Fact]
     public void Plan_cannot_go_over_140_days()
     {
-        Assert.Null(ProgramDayRules.Check(128, 12, 140));       // tam 140
-        Assert.Equal("İŞKUR boyunca en fazla 140 gün çalışılabilir: kalan 12 gün, bu plan 12,5 gün.", ProgramDayRules.Check(128, 12.5m, 140));
-        Assert.Equal("İŞKUR boyunca en fazla 140 gün çalışılabilir: kalan 0 gün, bu plan 1 gün.", ProgramDayRules.Check(141, 1, 140));
-        Assert.Null(ProgramDayRules.Check(141, 1, 150));    // sınır Ayarlar'dan: 150 yapılınca geçer
+        Assert.Null(ProgramDayRules.Check(128, 12));       // tam 140
+        Assert.Equal("İŞKUR boyunca en fazla 140 gün çalışılabilir: kalan 12 gün, bu plan 12,5 gün.", ProgramDayRules.Check(128, 12.5m));
+        Assert.Equal("İŞKUR boyunca en fazla 140 gün çalışılabilir: kalan 0 gün, bu plan 1 gün.", ProgramDayRules.Check(141, 1));
     }
 }

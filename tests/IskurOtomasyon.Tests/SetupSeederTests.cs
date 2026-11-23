@@ -25,7 +25,7 @@ public class SetupSeederTests : IDisposable
         var first = Counts();
         SetupSeeder.Run(_db, config, NullLogger.Instance);
 
-        Assert.Equal((20, 5, 22, 1, 1), first);   // ayar, bölüm, birim, dönem, personel
+        Assert.Equal((19, 5, 22, 1, 1), first);   // ayar, bölüm, birim, dönem, personel
         Assert.Equal(first, Counts());
         // 2026–2027 Güz dönemine düşen sabit resmî tatiller bir kez eklenir
         Assert.Equal(new[] { "Cumhuriyet Bayramı", "Yılbaşı" }, _db.Holidays.OrderBy(h => h.StartDate).Select(h => h.Name).ToArray());
@@ -48,10 +48,10 @@ public class SetupSeederTests : IDisposable
     {
         SetupSeeder.Run(_db, Config(null), NullLogger.Instance);       // şifre yok
         SetupSeeder.Run(_db, Config("abc"), NullLogger.Instance);      // 4 karakterden kısa
-        Assert.Equal((20, 5, 22, 1, 0), Counts());
+        Assert.Equal((19, 5, 22, 1, 0), Counts());
 
         SetupSeeder.Run(_db, Config("Deneme12345"), NullLogger.Instance);
-        Assert.Equal((20, 5, 22, 1, 1), Counts());
+        Assert.Equal((19, 5, 22, 1, 1), Counts());
     }
 
     private static IConfiguration Config(string? staffPassword)

@@ -103,14 +103,14 @@
                 </div>
             </div>
             <p class="settings-muted">Sonraki ayın planı her ayın bu günleri arasında girilir ve düzeltilir (ayın günü).</p>
-            @* 19 Kasım: İŞKUR boyunca en fazla çalışma günü (tasarımda yok, gereksinim) *@
+            @* 19 Kasım: İŞKUR boyunca en fazla çalışma günü (tasarımda yok, gereksinim). Sabittir: alanın adı yok, forma gönderilmez *@
             <div class="settings-pair settings-line">
                 <div class="settings-field">
                     <label for="programMaxDays">İŞKUR boyunca en fazla gün</label>
-                    <input id="programMaxDays" type="number" min="1" max="@SettingsRules.MaxProgramDays" name="Form.ProgramMaxDays" value="@form.ProgramMaxDays" />
+                    <input id="programMaxDays" type="number" value="@ProgramDayRules.MaxDays" disabled />
                 </div>
             </div>
-            <p class="settings-muted">Önceki yıllar dahil gerçekleşen ve planlı günler sayılır, yarım gün 0,5. Bu sınırı aşan plan gönderilemez.</p>
+            <p class="settings-muted">Sabit İŞKUR kuralıdır, değiştirilemez. Önceki yıllar dahil gerçekleşen ve planlı günler sayılır, yarım gün 0,5. Bu sınırı aşan plan gönderilemez.</p>
         </section>
 
         <partial name="~/Views/StaffSettings/_Limits.cshtml" model="Model" />
