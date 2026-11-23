@@ -134,7 +134,7 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
 
 Yan menü: Öğrenciler, Aylık planlar, Bildirimler, Filtreli raporlar. Yalnız kendi bölümünüzün öğrencilerini görürsünüz.
 
-1. **Öğrenciler:** detay panelinde çalışma günleri, saat, devamsızlık ve izin hakkı görünür. "Sorumlu personel ata" ya da "Sorumlu personeli değiştir" ile sorumlu personel atanır; sorumlu personel geçmişi saklanır. "Devam kayıtları", "İzin talepleri" ve "Görevler ve notlar" salt okunurdur.
+1. **Öğrenciler:** detay panelinde çalışma günleri, saat, devamsızlık ve izin hakkı görünür. "Sorumlu personel ata" ya da "Sorumlu personeli değiştir" ile sorumlu personel atanır; sorumlu personel geçmişi saklanır. "Devam kayıtları", "İzinler" ve "Görevler ve notlar" salt okunurdur.
 2. **Aylık planlar:** bölümünüzdeki öğrencilerin seçilen aydaki plan günleri ve durumları (salt okunur).
 3. **Bildirimler:** sorumlu personelden gelen devamsızlık bildirimleri. "Dekanlığa ilet" (not isteğe bağlı; Fakülte Yönetimi'ne e-posta gider) ya da sonuç notuyla "Kapat".
 4. **Filtreli raporlar:** örneğin "Öğrenci bazında yıllık çalışma" ile bölümünüzün yıllık saatlerini karşılaştırın.

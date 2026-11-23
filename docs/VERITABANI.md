@@ -13,7 +13,7 @@ Gereksinimlere (`docs/GEREKSINIMLER.md` §9) göre şemanın son hâli. SQL Serv
   1. Atama ve katılım tabloları başlangıç–bitiş tarihlidir; değişince eski satır kapanır, yenisi açılır, eski satır silinmez.
   2. Düzeltme ve değerlendirmeler kendi tablolarında satır satır birikir (`AttendanceCorrections`, `TaskUpdates`).
   3. Diğer bütün değişiklikler `AuditLogs`'a, ilgili öğrenciye bağlı olarak yazılır.
-- Hesaplanabilen bilgi saklanmaz: devamsızlık, kalan izin hakkı, aktif/pasif durumu ve raporlar sorguyla üretilir. İstisna olarak, sonradan değişmemesi gereken değerler kayıt anında yazılır: `PlanDays.UnitId`, `Attendances.Hours`, `AbsenceRequests.DurationDays`.
+- Hesaplanabilen bilgi saklanmaz: devamsızlık, kalan izin hakkı, aktif/pasif durumu ve raporlar sorguyla üretilir. İstisna olarak, sonradan değişmemesi gereken değerler kayıt anında yazılır: `PlanDays.UnitId`, `Attendances.Hours`, `Leaves.Days`.
 - "…ByUserId" alanları işlemi yapan kullanıcıyı tutar (FK → `Users`). Boşsa işlemi sistem yapmıştır (kurulum, geçiş).
 
 ## 2. İlişki diyagramı
@@ -28,8 +28,8 @@ erDiagram
     Students ||--o{ ProgramPeriods : "katılım dönemi"
     Students ||--o{ UnitAssignments : "birim ataması"
     Units ||--o{ UnitAssignments : "atanan birim"
-    Students ||--o{ AdvisorAssignments : "danışman ataması"
-    Users ||--o{ AdvisorAssignments : "danışman"
+    Students ||--o{ AdvisorAssignments : "sorumlu personel ataması"
+    Users ||--o{ AdvisorAssignments : "sorumlu personel"
     Students ||--o{ Lessons : "ders programı"
     Terms ||--o{ Lessons : "dönemin dersi"
     Terms ||--o{ Holidays : "dönemin tatili"
@@ -41,7 +41,7 @@ erDiagram
     Students ||--o{ Leaves : "izinli gün"
     Students ||--o{ StudentTasks : "görev"
     StudentTasks ||--o{ TaskUpdates : "değerlendirme"
-    Students ||--o{ StudentNotes : "danışman notu"
+    Students ||--o{ StudentNotes : "sorumlu personel notu"
     Students ||--o{ AbsenceReports : "devamsızlık bildirimi"
     Students |o--o{ AuditLogs : "işlem geçmişi"
     Users |o--o{ AuditLogs : "işlemi yapan"
@@ -183,7 +183,7 @@ erDiagram
 ### 3.1 Kullanıcılar ve öğrenciler
 
 #### Users
-Sisteme giriş yapan herkes: öğrenci, Fakülte Yönetimi, bölüm başkanı, danışman.
+Sisteme giriş yapan herkes: öğrenci, Fakülte Yönetimi, birim yetkilisi, sorumlu personel.
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|
@@ -194,7 +194,7 @@ Sisteme giriş yapan herkes: öğrenci, Fakülte Yönetimi, bölüm başkanı, d
 | FullName | nvarchar(100) | Hayır | Ad soyad |
 | Email | nvarchar(100) | Evet | |
 | Phone | nvarchar(20) | Evet | Öğrencide ilk kayıtta zorunlu |
-| DepartmentId | int | Evet | FK → Departments. Bölüm başkanı ve danışmanın bölümü (öğrencinin bölümü `Students`'ta) |
+| DepartmentId | int | Evet | FK → Departments. Birim yetkilisi ve sorumlu personelin bölümü (öğrencinin bölümü `Students`'ta) |
 
 Kurallar:
 - Öğrenci numarası öğrenciler arasında, sicil numarası personel (Staff, DepartmentHead, Advisor) arasında benzersizdir; iki filtreli benzersiz indeks. Neden: giriş ekranındaki "Personel" sekmesi üç rolü birden kapsar.
@@ -224,7 +224,7 @@ Bölümler (kurulumda 5 tane). Fakülte Yönetimi Bölümler sayfasından ekler 
 |---|---|---|---|
 | Id | int | Hayır | PK |
 | UserId | int | Hayır | FK → Users, benzersiz |
-| DepartmentId | int | Hayır | FK → Departments. Öğrenciyi ekleyen Fakülte Yönetimi seçer, çünkü bölüm başkanının hangi öğrencileri göreceğini bu alan belirler |
+| DepartmentId | int | Hayır | FK → Departments. Öğrenciyi ekleyen Fakülte Yönetimi seçer, çünkü birim yetkilisinin hangi öğrencileri göreceğini bu alan belirler |
 | EducationType | int | Hayır | 1. / 2. Öğretim |
 | NationalId | nvarchar(11) | Evet | T.C. kimlik no. İlk kayıtta zorunlu; 11 hane ve kontrol haneleri doğrulanır |
 | Iban | nvarchar(26) | Evet | Boşluksuz "TR" + 24 hane; kontrol hanesi doğrulanır |
@@ -273,7 +273,7 @@ Kurallar:
 Kural: öğrencinin tek güncel birimi olur (`StudentId` benzersiz, `EndDate` boş satırlarda). Birim değişince eski satırın `EndDate`'i dolar, yeni satır açılır.
 
 #### AdvisorAssignments
-Öğrencinin danışmanı ve danışman geçmişi (doküman §9, ilke 3).
+Öğrencinin sorumlu personeli ve sorumlu personel geçmişi (doküman §9, ilke 3).
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|
@@ -281,13 +281,13 @@ Kural: öğrencinin tek güncel birimi olur (`StudentId` benzersiz, `EndDate` bo
 | StudentId | int | Hayır | FK → Students |
 | AdvisorUserId | int | Hayır | FK → Users (rolü Advisor ya da DepartmentHead) |
 | StartDate | date | Hayır | |
-| EndDate | date | Evet | Boşsa güncel danışman |
-| AssignedByUserId | int | Evet | FK → Users: atayan bölüm başkanı |
+| EndDate | date | Evet | Boşsa güncel sorumlu personel |
+| AssignedByUserId | int | Evet | FK → Users: atayan birim yetkilisi |
 | CreatedAt | datetime2 | Hayır | |
 
 Kurallar:
-- Öğrencinin tek güncel danışmanı olur (`StudentId` benzersiz, `EndDate` boş satırlarda).
-- Danışman öğrencinin bölümünden olmalıdır (`Users.DepartmentId` = `Students.DepartmentId`); bu kontrol kodda yapılır.
+- Öğrencinin tek güncel sorumlu personeli olur (`StudentId` benzersiz, `EndDate` boş satırlarda).
+- Sorumlu personel öğrencinin bölümünden olmalıdır (`Users.DepartmentId` = `Students.DepartmentId`); bu kontrol kodda yapılır.
 
 ### 3.2 Dönem ve takvim
 
@@ -443,16 +443,16 @@ Benzersizlik: `IX_Leaves_Active` (StudentId, Date), filtre `[CancelledAt] IS NUL
 - **Kullanılan:** katılım dönemindeki geri alınmamış izinlerin `Days` toplamı.
 - **Kalan:** `LeaveAllowanceDays` − kullanılan. Kalan hak yetmeyen gün için izin alınamaz.
 
-### 3.5 Danışman ve görev
+### 3.5 Sorumlu personel ve görev
 
 #### StudentTasks
-Danışmanın öğrenciye verdiği görevler.
+Sorumlu personelin öğrenciye verdiği görevler.
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|
 | Id | int | Hayır | PK |
 | StudentId | int | Hayır | FK → Students |
-| AdvisorUserId | int | Hayır | FK → Users: görevi atayan danışman |
+| AdvisorUserId | int | Hayır | FK → Users: görevi atayan sorumlu personel |
 | Title | nvarchar(100) | Hayır | |
 | Description | nvarchar(1000) | Evet | Görevin açıklaması |
 | AssignedAt | date | Hayır | Atanma tarihi |
@@ -477,7 +477,7 @@ Görevle ilgili her değerlendirme ve durum değişikliği.
 Her not ve durum değişikliği yeni bir satırdır; eski değerlendirmeler düzenlenmez, silinmez.
 
 #### StudentNotes
-Danışmanın öğrenci hakkındaki, göreve bağlı olmayan notları. Bölüm başkanı görür.
+Sorumlu personelin öğrenci hakkındaki, göreve bağlı olmayan notları. Birim yetkilisi görür.
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|
@@ -488,25 +488,25 @@ Danışmanın öğrenci hakkındaki, göreve bağlı olmayan notları. Bölüm b
 | CreatedAt | datetime2 | Hayır | |
 
 #### AbsenceReports
-Danışmanın devamsızlık bildirimi ve izlediği yol: danışman → bölüm başkanı → dekanlık.
+Sorumlu personelin devamsızlık bildirimi ve izlediği yol: sorumlu personel → birim yetkilisi → dekanlık.
 
 | Alan | Tür | Boş? | Açıklama |
 |---|---|---|---|
 | Id | int | Hayır | PK |
 | StudentId | int | Hayır | FK → Students |
-| ReportedByUserId | int | Hayır | FK → Users: bildiren danışman |
+| ReportedByUserId | int | Hayır | FK → Users: bildiren sorumlu personel |
 | StartDate, EndDate | date | Hayır | Sorunlu günler |
 | Description | nvarchar(1000) | Hayır | |
-| Status | int (ReportStatus) | Hayır | Bölüm başkanında / Dekanlıkta / Kapatıldı |
+| Status | int (ReportStatus) | Hayır | Birim yetkilisinde / Dekanlıkta / Kapatıldı |
 | CreatedAt | datetime2 | Hayır | |
-| ForwardedByUserId | int | Evet | FK → Users: dekanlığa ileten bölüm başkanı |
+| ForwardedByUserId | int | Evet | FK → Users: dekanlığa ileten birim yetkilisi |
 | ForwardedAt | datetime2 | Evet | |
 | ForwardNote | nvarchar(500) | Evet | |
 | ClosedByUserId | int | Evet | FK → Users: kapatan |
 | ClosedAt | datetime2 | Evet | |
 | CloseNote | nvarchar(500) | Evet | |
 
-Bölüm başkanının ve dekanlığın "Bildirimler" listesi bu tablodur; ayrı bir bildirim tablosu yoktur. E-posta da ayrıca gider.
+Birim yetkilisinin ve dekanlığın "Bildirimler" listesi bu tablodur; ayrı bir bildirim tablosu yoktur. E-posta da ayrıca gider.
 
 ### 3.6 İşlem geçmişi
 

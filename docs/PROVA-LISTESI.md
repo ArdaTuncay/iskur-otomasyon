@@ -2,7 +2,7 @@
 
 Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda **Yap** (tıklanacak yerler), **Görmelisin** (doğru sonuç), gerekiyorsa **Veritabanı** (SSMS'te kontrol) ve **Söyle** (sunumda anlatılacak cümle) var. Gösterim sırası [vizesunum/5-sunum-senaryosu.md](../vizesunum/5-sunum-senaryosu.md), hazırlık notları ve hocanın olası soruları [SUNUMDA-DIKKAT.md](SUNUMDA-DIKKAT.md)'de.
 
-**Durum (4 Kasım 2026):** 0 ve 1 tamam. Sıradaki: Adım 2. Telefon gerektiren Adım 12 hotspot'a bağlıyken yapılacak.
+**Durum (23 Kasım 2026):** 19 Kasım değişiklikleriyle metinler değişti (rol adları, izin, 140 gün); prova Adım 0'dan baştan yapılacak. Telefon gerektiren Adım 12 hotspot'a bağlıyken yapılacak.
 
 **Başka bir gün devam edilirse:** Önce Adım 1'i (kurulum) yeniden çalıştır. Örnek verinin tarihleri kurulum gününe göredir; ertesi gün Elif'in "bugün"ü kayar ve aradaki gün herkese devamsızlık yazar.
 
@@ -33,27 +33,27 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 
 ---
 
-## [x] Adım 0: Testler
+## [ ] Adım 0: Testler
 
 - **Yap:** VS Code → Terminal → New Terminal → `dotnet test tests/IskurOtomasyon.Tests`
-- **Görmelisin:** "toplam: 186; başarısız: 0; başarılı: 186". Uygulama açıkken çalıştırma (dosya kilitli hatası verir).
+- **Görmelisin:** "toplam: 196; başarısız: 0; başarılı: 196". Uygulama açıkken çalıştırma (dosya kilitli hatası verir).
 
-## [x] Adım 1: Kurulum
+## [ ] Adım 1: Kurulum
 
 - **Yap:** `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1`. Telefon kullanılacaksa önce hotspot'a bağlan.
 - **Görmelisin:** dört "Kurulum: ..." satırı; "Sunum bilgileri" kutusunda telefon adresi; en sonda `Now listening on: http://0.0.0.0:5166` ve `Hosting environment: Production`. Güvenlik duvarı sorarsa **İzin ver**. Bu terminali kapatma.
 
-## [x] Adım 2: Personel girişi ve Genel Bakış
+## [ ] Adım 2: Personel girişi ve Genel Bakış
 
 - **Yap:** `http://localhost:5166` → **Personel** → 1001 ve şifresi → giriş.
 - **Görmelisin:**
   - Sol menüde 12 sayfa: Genel Bakış … Ayarlar.
   - Kartlar: "Bugün çalışacak" en az 1, "Çalışıyor" 0, "Henüz gelmedi" ve "Bekleyen onay" dolu.
   - "Bugünün çalışma listesi"nde Elif Kaya (Öğrenci İşleri); "Uyarılar"da Kerem Polat.
-  - Ayarlar'da "Günlük ücret (tam gün, TL)" 1375.
+  - Ayarlar'da "Günlük ücret (tam gün, TL)" 1375, "İŞKUR boyunca en fazla gün" 140.
 - **Söyle:** "Her kullanıcı tek rolle girer. Fakülte Yönetimi bütün fakülteyi, birim yetkilisi kendi bölümünü, sorumlu personel kendi öğrencilerini görür."
 
-## [x] Adım 3: Veritabanına bağlanma (SSMS)
+## [ ] Adım 3: Veritabanına bağlanma (SSMS)
 
 - **Yap:**
   1. SQL Server Management Studio'yu aç. Server name: `(localdb)\MSSQLLocalDB`, Authentication: Windows Authentication → Connect.
@@ -64,13 +64,13 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 - **Dikkat:** Tek bir sorguyu seçip çalıştırırsan dosyanın başındaki `DECLARE @Yil`, `@Ay` satırlarını da seç; yoksa "must declare the scalar variable" hatası verir. En kolayı bütün dosyayı F5 ile çalıştırmak.
 - **Söyle:** "21 tablo var; birincil ve yabancı anahtarlar tanımlı. Aylık planda öğrenci, yıl ve ay birlikte benzersiz; her ay ayrı satırda, günler gerçek tarihle tutulur." (ER resmi: `vizesunum/diyagramlar/er-iliskiler.png`)
 
-## [x] Adım 4: Öğrenci listesi ve filtre
+## [ ] Adım 4: Öğrenci listesi ve filtre
 
 - **Yap:** 1001 → **Öğrenciler** → bölüm listesinden **Bilgisayar Mühendisliği**, sorumlu personel listesinden **Ayşe Şahin** → **Ara**. Bir öğrencinin adına tıkla. Sonra bir satırda **Çalışma tablosunu göster** → **Öğrencilere dön**.
 - **Görmelisin:** dört öğrenci kalır. Ada tıklayınca detay paneli açılır; T.C. ve IBAN maskeli (`*******1234`). Çalışma tablosu öğrencinin bu ayki takvimini açar; dönünce filtreler duruyor.
 - **Söyle:** "Bölüm ve sorumlu personele göre süzüyorum; kişisel veriler listede maskeli, tam hâlini görmek işlem kaydına yazılır."
 
-## [x] Adım 5: Kayıt ekleme ve veritabanında görme
+## [ ] Adım 5: Kayıt ekleme ve veritabanında görme
 
 - **Yap:**
   1. Öğrenciler → **Yeni öğrenci**. Öğrenci numarası `121`, ad soyad `Deniz Acar`, e-posta `ogrenci121@example.com`, bölüm Bilgisayar Mühendisliği, öğrenim türü 1. Öğretim → **Kaydet**.
@@ -80,7 +80,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 - **Görmelisin:** Deniz Acar listede ve detayda; SSMS 6. sonucun ilk satırında 121 ve son işlem kayıtlarında "öğrenci olarak eklendi".
 - **Söyle:** "Arayüzden eklediğim kayıt veritabanına yazıldı; ekleme işlem kaydında da görünüyor."
 
-## [x] Adım 6: Güncelleme
+## [ ] Adım 6: Güncelleme
 
 - **Yap:**
   1. Deniz Acar'ın detayında **Birim ata** → bir birim seç → **Kaydet**.
@@ -169,7 +169,7 @@ Sunumu yapan için prova listesi; hocaya verilecek belge değildir. Her adımda 
 
 ---
 
-## Cuma sabahı (6 Kasım) kısa kontrol
+## Sunum sabahı kısa kontrol
 
 1. Hotspot'a bağlan, bilgisayarı şarja tak, uykuyu kapat.
 2. Adım 0 (testler), sonra Adım 1 (kurulum). Kurulum 09:30'dan önce bitmeli.

@@ -27,3 +27,6 @@ yedekler/
 
 # Demo hesaplarının giriş bilgileri (şifre içerir)
 hesaplar.txt
+
+# Teslim için hazırlanan PDF (repoya girmez)
+/İŞKUR Öğrenci Çalışma Otomasyon.pdf

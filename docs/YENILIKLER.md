@@ -1,6 +1,6 @@
 # Yenilikler (19 Kasım 2026 toplantısı)
 
-Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde sırayla, onay alınarak yapılacak.
+Toplantıda kararlaştırılan değişiklikler. 1–8. maddeler 23 Kasım'da uygulandı (her biri ayrı commit; API öncesi son hâl `v2-yerel-sifre` etiketinde). 9. madde (okul API'si) aşağıdaki 9–13. soruların cevabını bekliyor.
 
 ## 1. IBAN öğrencinin kendisine ait olmalı ✔ (23 Kasım)
 - Kayıt formunda ve IBAN değiştirme ekranında IBAN alanının yanında, IBAN'ın öğrencinin kendi adına olması gerektiği yazacak.
@@ -69,7 +69,7 @@ Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde s
 13. **Geliştirme ve sunum:** API'ye erişim yokken ya da API çökerse ne olacak? Geliştirme ve sunum için örnek veri döndüren sahte bir API mi kullanılsın? Bilgiler kaydedilirken API'den bir kez mi alınacak, yoksa her girişte güncellenecek mi?
 
 ## Eski kararlarla çelişenler (uygulanınca güncellenecek)
-- `CLAUDE.md` ve `docs/PLAN.md`: izin türleri, Fakülte Yönetimi onayı ve sabit 10 günlük izin hakkı.
+- ~~`CLAUDE.md` ve `docs/PLAN.md`: izin türleri, Fakülte Yönetimi onayı ve sabit 10 günlük izin hakkı.~~ Güncellendi (23 Kasım): tek tür izin, onaysız; hak 6/10 gün, Ayarlar'da.
 - ~~5 Kasım kararı "ödeme listesinde T.C. yok" ifadesi Madde 7 ile değişiyor.~~ Güncellendi (23 Kasım): ekranda maskeli, CSV/Excel'de tam.
-- Rol adları: arayüz metinleri, belgeler (`docs/`, `vizesunum/`) ve kullanım kılavuzu.
+- ~~Rol adları: arayüz metinleri, belgeler (`docs/`, `vizesunum/`) ve kullanım kılavuzu.~~ Güncellendi (23 Kasım): arayüz, `docs/` ve kullanım kılavuzu. `vizesunum/` teslim edildiği için eski adlarla kaldı; koddaki yorumlar da eski adları kullanabilir (`CLAUDE.md`).
 - `CLAUDE.md` > Kayıt ve atama: geçici şifrenin ekranda bir kez gösterilmesi ve öğrencinin ilk girişte kayıt formunu doldurmak zorunda olması Madde 9 ile değişiyor. Bölümün Fakülte Yönetimi tarafından seçilmesi de değişebilir (API'den gelebilir).
