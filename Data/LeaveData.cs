@@ -53,7 +53,12 @@ public static class LeaveData
             Leave = await SummaryAsync(db, studentId, rules)
         };
         if (leave != null) card.Blocked = LeaveRules.CanCancel(leave, today);
-        else card.Blocked = LeaveRules.CanTake(planDay, await db.Holidays.ToListAsync(), activeLeaves, card.Leave, today);
+        else
+        {
+            var monthDays = await PlanDayQueries.Approved(db).Include(d => d.Attendance)
+                .Where(d => d.MonthlyPlan.StudentId == studentId && d.WorkDate.Year == date.Year && d.WorkDate.Month == date.Month).ToListAsync();
+            card.Blocked = LeaveRules.CanTake(planDay, monthDays, await db.Holidays.ToListAsync(), activeLeaves, card.Leave, today);
+        }
         return card;
     }
 

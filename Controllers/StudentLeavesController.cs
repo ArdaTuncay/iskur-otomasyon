@@ -47,11 +47,13 @@ public class StudentLeavesController : Controller
         var rules = new WorkDayRules(await _db.Settings.ToListAsync());
         var planDay = await PlanDayQueries.Approved(_db).Include(d => d.Attendance)
             .FirstOrDefaultAsync(d => d.MonthlyPlan.StudentId == student.Id && d.WorkDate == date);
+        var monthDays = await PlanDayQueries.Approved(_db).Include(d => d.Attendance)
+            .Where(d => d.MonthlyPlan.StudentId == student.Id && d.WorkDate.Year == date.Year && d.WorkDate.Month == date.Month).ToListAsync();
         var holidays = await _db.Holidays.ToListAsync();
         var activeLeaves = await LeaveData.Active(_db).Where(l => l.StudentId == student.Id).ToListAsync();
         var summary = await LeaveData.SummaryAsync(_db, student.Id, rules);
         var error = await ProgramStatus.IsActiveAsync(_db, student.Id) ? null : "Programa katılımınız sona erdi; izin alamazsınız.";
-        error ??= LeaveRules.CanTake(planDay, holidays, activeLeaves, summary, today);
+        error ??= LeaveRules.CanTake(planDay, monthDays, holidays, activeLeaves, summary, today);
         if (error != null) return Back(date, today, error, null);
 
         var days = PlanRules.Weight(planDay!.Shift);

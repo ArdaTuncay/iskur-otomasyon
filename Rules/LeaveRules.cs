@@ -4,12 +4,13 @@ namespace IskurOtomasyon.Rules;
 
 // İzin kuralları (19 Kasım toplantısı). İzin tek türdür, onaylı plandaki bir çalışma günü için alınır; gerekçe ve onay yoktur,
 // hemen haktan düşer (tam gün 1, yarım gün 0,5). Bugün ve sonraki günler için alınır, gün gelmeden geri alınabilir
-// (kullanıcı kararları, 23 Kasım). Hak katılım dönemi başınadır; geri alınan izin haktan düşmez.
+// (kullanıcı kararları, 23 Kasım). Hak katılım dönemi başınadır; geri alınan izin haktan düşmez. Sigorta için ayda en az
+// 1 gün çalışılır: ayın izinsiz kalan son çalışma günü için izin alınamaz (sınav döneminde de).
 public static class LeaveRules
 {
     // İzin alınabilir mi? Hata varsa mesajı, yoksa null. planDay: o tarihteki onaylı plan günü (yoksa null), Attendance yüklü
-    // olmalı. activeLeaves: öğrencinin geri alınmamış izinleri.
-    public static string? CanTake(PlanDay? planDay, List<Holiday> holidays, List<Leave> activeLeaves, LeaveSummary summary, DateOnly today)
+    // olmalı. monthDays: öğrencinin o ayki onaylı plan günleri (Attendance yüklü). activeLeaves: öğrencinin geri alınmamış izinleri.
+    public static string? CanTake(PlanDay? planDay, List<PlanDay> monthDays, List<Holiday> holidays, List<Leave> activeLeaves, LeaveSummary summary, DateOnly today)
     {
         if (planDay == null) return "İzin yalnız onaylı planınızdaki bir çalışma günü için alınabilir.";
         var date = planDay.WorkDate;
@@ -19,7 +20,24 @@ public static class LeaveRules
         if (planDay.Attendance != null) return "Giriş yaptığınız gün için izin alınamaz.";
         var weight = PlanRules.Weight(planDay.Shift);
         if (summary.Remaining < weight) return $"İzin hakkınız yetmiyor: kalan {summary.Remaining:0.#} gün, bu gün {weight:0.#} gün.";
+        if (WorkingDaysLeft(monthDays, holidays, activeLeaves, date, today) == 0) return "Ayın son çalışma gününe izin alınamaz: sigorta için her ay en az 1 gün çalışılır.";
         return null;
+    }
+
+    // Bu gün izinli olursa ayda kaç çalışma günü kalır: plandaki, tatil ve izinli olmayan diğer günler. Geçmiş gün ancak
+    // giriş yapılmışsa sayılır (gelinmeyen gün çalışılmış sayılmaz). monthDays'in Attendance bilgisi yüklü olmalı.
+    public static int WorkingDaysLeft(List<PlanDay> monthDays, List<Holiday> holidays, List<Leave> activeLeaves, DateOnly date, DateOnly today)
+    {
+        var count = 0;
+        foreach (var day in monthDays)
+        {
+            if (day.WorkDate == date) continue;
+            if (WorkDayRules.FindHoliday(day.WorkDate, holidays) != null) continue;
+            if (activeLeaves.Any(l => l.Date == day.WorkDate)) continue;
+            if (day.WorkDate < today && day.Attendance == null) continue;
+            count++;
+        }
+        return count;
     }
 
     // Geri alma: yalnız gün gelmeden, yani yarından sonraki izinler

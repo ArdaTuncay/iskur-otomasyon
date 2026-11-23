@@ -98,7 +98,7 @@ public static class PlanRules
     public static string? Validate(List<PlanCalendarDay> days, string? note, Dictionary<DateOnly, decimal> fixedWeights, WorkDayRules rules, bool allowEmpty = false)
     {
         var chosen = days.Where(d => d.Shift != null).ToList();
-        if (chosen.Count == 0 && !allowEmpty) return "En az bir çalışma günü seçin.";
+        if (chosen.Count == 0 && !allowEmpty) return "En az bir çalışma günü seçin: sigorta için her ay en az 1 gün çalışılır.";   // sınav döneminde de (19 Kasım)
 
         foreach (var day in chosen)
         {

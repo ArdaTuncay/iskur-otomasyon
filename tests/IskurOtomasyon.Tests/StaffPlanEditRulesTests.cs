@@ -40,7 +40,7 @@ public class StaffPlanEditRulesTests
     {
         var past = new Dictionary<DateOnly, decimal> { [new(2026, 11, 9)] = 1 };
         var days = EditedOn11th(new());
-        Assert.Equal("En az bir çalışma günü seçin.", PlanRules.Validate(days, "neden", past, Rules));
+        Assert.Equal("En az bir çalışma günü seçin: sigorta için her ay en az 1 gün çalışılır.", PlanRules.Validate(days, "neden", past, Rules));
         Assert.Equal("16 – 20 Kasım haftası: haftada en az 1 gün çalışılmalı.", PlanRules.Validate(days, "neden", past, Rules, allowEmpty: true));
     }
 }

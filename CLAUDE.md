@@ -59,7 +59,7 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 
 **Aylık plan**
 - Her ay ayrı plan; plan girme ve düzeltme tarihleri Ayarlar'dan.
-- Haftada en az 1, en fazla 3 gün (sınırlar Ayarlar'dan); yarım gün 0,5 sayılır. Sınav döneminde (Ayarlar'da tanımlı) en az gün kuralı aranmaz.
+- Haftada en az 1, en fazla 3 gün (sınırlar Ayarlar'dan); yarım gün 0,5 sayılır. Sınav döneminde (Ayarlar'da tanımlı) haftalık en az gün kuralı aranmaz; ayda en az 1 gün (sigorta, 19 Kasım) her zaman aranır.
 - Tam gün 09:00–16:00 (7 saat). Yarım gün: öğleden önce 09:00–12:30, öğleden sonra 12:30–16:00 (3,5 saat). Saatler Ayarlar'dan.
 - Resmî tatil seçilemez. Birimin günlük kontenjanı dolan gün seçilemez (gönderilmiş ve onaylı planlar sayılır).
 - Dersi çalışma saatiyle çakışan gün kilitli değildir: sarı görünür, öğrenci not yazmadan seçemez. Dersler öğrencinin yüklediği ders programından gelir.
@@ -75,7 +75,7 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 - Yetkilinin yaptığı düzeltme, nedeni ve düzelten kullanıcıyla saklanır.
 
 **İzin ve devamsızlık**
-- Tek tür: İzin (19 Kasım; mazeret ve sağlık raporu kalktı). Gerekçe ve onay yok. Öğrenci Çalışma Planı'nda onaylı planının bugünkü ya da sonraki bir gününe dokunup "İzin al" der; izin hemen haktan düşer (tam gün 1, yarım gün 0,5). Gün gelmeden "İzni geri al" yapılabilir; geri alınan izin silinmez, haktan düşmez. Kalan hakkı yetmeyen gün için izin alınamaz. İzinli gün personel planı düzenlerken değiştirilemez.
+- Tek tür: İzin (19 Kasım; mazeret ve sağlık raporu kalktı). Gerekçe ve onay yok. Öğrenci Çalışma Planı'nda onaylı planının bugünkü ya da sonraki bir gününe dokunup "İzin al" der; izin hemen haktan düşer (tam gün 1, yarım gün 0,5). Gün gelmeden "İzni geri al" yapılabilir; geri alınan izin silinmez, haktan düşmez. Kalan hakkı yetmeyen gün için izin alınamaz. Sigorta için ayda en az 1 gün çalışılır: ayın izinsiz kalan son çalışma günü için izin alınamaz (geçmiş gün ancak giriş yapılmışsa çalışılmış sayılır). İzinli gün personel planı düzenlerken değiştirilemez.
 - İzin hakkı Ayarlar'da (varsayılan 10 gün), katılım dönemi başına.
 - Devamsızlık tabloda tutulmaz, hesaplanır: onaylı planlı gün, giriş yok, tatil ya da onaylı izin değil.
 - İzin hakkına ya da devamsızlık sınırına yaklaşan/aşan öğrenci uyarıyla gösterilir (eşikler Ayarlar'da). Sistem yalnızca uyarır; ilişik kesme kararını Fakülte Yönetimi verir ve kaydeder.

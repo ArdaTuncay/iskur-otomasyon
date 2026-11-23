@@ -11,6 +11,9 @@ public class LeaveRulesTests
 
     private static PlanDay Day(DateOnly date, WorkShift shift = WorkShift.Full) => new() { WorkDate = date, Shift = shift };
 
+    // Ayın başka bir planlı günü (izinsiz): "ayın son çalışma günü" kuralına takılmasın diye
+    private static readonly List<PlanDay> OtherDays = new() { Day(Today.AddDays(7)) };
+
     private static LeaveSummary Summary(decimal used = 0)
     {
         var leaves = used == 0 ? new List<Leave>() : new List<Leave> { new() { Date = Today.AddDays(-7), Days = used } };
@@ -20,10 +23,10 @@ public class LeaveRulesTests
     [Fact]
     public void Leave_is_taken_for_an_approved_plan_day_today_or_later()
     {
-        Assert.Null(LeaveRules.CanTake(Day(Today), new(), new(), Summary(), Today));
-        Assert.Null(LeaveRules.CanTake(Day(Today.AddDays(2)), new(), new(), Summary(), Today));
-        Assert.Equal("Geçmiş bir gün için izin alınamaz.", LeaveRules.CanTake(Day(Today.AddDays(-1)), new(), new(), Summary(), Today));
-        Assert.Equal("İzin yalnız onaylı planınızdaki bir çalışma günü için alınabilir.", LeaveRules.CanTake(null, new(), new(), Summary(), Today));
+        Assert.Null(LeaveRules.CanTake(Day(Today), OtherDays, new(), new(), Summary(), Today));
+        Assert.Null(LeaveRules.CanTake(Day(Today.AddDays(2)), OtherDays, new(), new(), Summary(), Today));
+        Assert.Equal("Geçmiş bir gün için izin alınamaz.", LeaveRules.CanTake(Day(Today.AddDays(-1)), OtherDays, new(), new(), Summary(), Today));
+        Assert.Equal("İzin yalnız onaylı planınızdaki bir çalışma günü için alınabilir.", LeaveRules.CanTake(null, OtherDays, new(), new(), Summary(), Today));
     }
 
     [Fact]
@@ -31,21 +34,43 @@ public class LeaveRulesTests
     {
         var date = Today.AddDays(1);
         var taken = new List<Leave> { new() { Date = date, Days = 1 } };
-        Assert.Equal("Bu gün için zaten izin aldınız.", LeaveRules.CanTake(Day(date), new(), taken, Summary(), Today));
+        Assert.Equal("Bu gün için zaten izin aldınız.", LeaveRules.CanTake(Day(date), OtherDays, new(), taken, Summary(), Today));
 
         var holiday = new List<Holiday> { new() { StartDate = date, EndDate = date } };
-        Assert.Equal("Bu gün tatil; izin almanıza gerek yok.", LeaveRules.CanTake(Day(date), holiday, new(), Summary(), Today));
+        Assert.Equal("Bu gün tatil; izin almanıza gerek yok.", LeaveRules.CanTake(Day(date), OtherDays, holiday, new(), Summary(), Today));
 
         var attended = Day(Today);
         attended.Attendance = new Attendance();
-        Assert.Equal("Giriş yaptığınız gün için izin alınamaz.", LeaveRules.CanTake(attended, new(), new(), Summary(), Today));
+        Assert.Equal("Giriş yaptığınız gün için izin alınamaz.", LeaveRules.CanTake(attended, OtherDays, new(), new(), Summary(), Today));
     }
 
     [Fact]
     public void Remaining_allowance_must_cover_the_day()
     {
-        Assert.NotNull(LeaveRules.CanTake(Day(Today), new(), new(), Summary(used: 9.5m), Today));                       // tam gün, kalan 0,5
-        Assert.Null(LeaveRules.CanTake(Day(Today, WorkShift.Morning), new(), new(), Summary(used: 9.5m), Today));       // yarım gün sığar
+        Assert.NotNull(LeaveRules.CanTake(Day(Today), OtherDays, new(), new(), Summary(used: 9.5m), Today));                       // tam gün, kalan 0,5
+        Assert.Null(LeaveRules.CanTake(Day(Today, WorkShift.Morning), OtherDays, new(), new(), Summary(used: 9.5m), Today));       // yarım gün sığar
+    }
+
+    // Sigorta için ayda en az 1 gün (19 Kasım): ayın izinsiz kalan son çalışma günü için izin alınamaz
+    [Fact]
+    public void Last_working_day_of_the_month_cannot_be_taken()
+    {
+        var date = Today.AddDays(1);
+        var other = Today.AddDays(7);
+        const string error = "Ayın son çalışma gününe izin alınamaz: sigorta için her ay en az 1 gün çalışılır.";
+        Assert.Equal(error, LeaveRules.CanTake(Day(date), new() { Day(date) }, new(), new(), Summary(), Today));
+        Assert.Null(LeaveRules.CanTake(Day(date), new() { Day(date), Day(other) }, new(), new(), Summary(), Today));
+
+        var otherOnLeave = new List<Leave> { new() { Date = other, Days = 1 } };
+        Assert.Equal(error, LeaveRules.CanTake(Day(date), new() { Day(date), Day(other) }, new(), otherOnLeave, Summary(), Today));
+        var otherHoliday = new List<Holiday> { new() { StartDate = other, EndDate = other } };
+        Assert.Equal(error, LeaveRules.CanTake(Day(date), new() { Day(date), Day(other) }, otherHoliday, new(), Summary(), Today));
+
+        // Ayın geçmiş günü: giriş yapıldıysa çalışılmış sayılır, gelinmediyse sayılmaz
+        var worked = Day(Today.AddDays(-1));
+        worked.Attendance = new Attendance();
+        Assert.Null(LeaveRules.CanTake(Day(date), new() { worked, Day(date) }, new(), new(), Summary(), Today));
+        Assert.Equal(error, LeaveRules.CanTake(Day(date), new() { Day(Today.AddDays(-1)), Day(date) }, new(), new(), Summary(), Today));
     }
 
     [Fact]

@@ -67,14 +67,18 @@ public class StaffPlanEditController : Controller
         foreach (var day in plan.Days.Where(d => d.WorkDate <= today)) fixedWeights[day.WorkDate] = PlanRules.Weight(day.Shift);
         PlanRules.ApplyChoices(data.Days, days);
         // İzinli günler değiştirilemez (önce öğrenci izni geri almalı): takvimde seçim kutusu yok, plandaki hâliyle kalır
-        var leaveDates = await LeaveData.Active(_db).Where(l => l.StudentId == studentId && l.Date > today).Select(l => l.Date).ToListAsync();
-        foreach (var day in data.Days.Where(d => leaveDates.Contains(d.Date))) day.Shift = plan.Days.FirstOrDefault(p => p.WorkDate == day.Date)?.Shift;
+        var leaveDates = await LeaveData.Active(_db).Where(l => l.StudentId == studentId && l.Date.Year == year && l.Date.Month == month).Select(l => l.Date).ToListAsync();
+        foreach (var day in data.Days.Where(d => d.Date > today && leaveDates.Contains(d.Date))) day.Shift = plan.Days.FirstOrDefault(p => p.WorkDate == day.Date)?.Shift;
+        // Sigorta için ayda en az 1 gün (19 Kasım): geçmiş ve ileri günlerden izinli olmayan en az biri kalmalı
+        var working = plan.Days.Count(d => d.WorkDate <= today && !leaveDates.Contains(d.WorkDate))
+            + data.Days.Count(d => d.Date > today && d.Shift != null && !leaveDates.Contains(d.Date));
 
         string? error = null;
         if (string.IsNullOrWhiteSpace(reason)) error = "Değişiklik nedenini yazın.";
         else if (reason.Trim().Length > 500) error = "Neden en fazla 500 karakter olabilir.";
         var hasPastDays = plan.Days.Any(d => d.WorkDate <= today);
         error ??= PlanRules.Validate(data.Days, reason, fixedWeights, data.Rules, allowEmpty: hasPastDays);
+        if (error == null && working == 0) error = "Ayda izinli olmayan en az 1 çalışma günü kalmalı (sigorta).";
         var changes = error == null ? PlanWriter.UpdateFutureDays(_db, plan, data, today) : new List<string>();
         if (error == null && changes.Count == 0) error = "Planda değişiklik yapılmadı.";
         if (error != null)

@@ -13,9 +13,10 @@ Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde s
 - Fakülte Yönetimi onayı yok: izin **otomatik onaylanır** ve hemen haktan düşer.
 - **Yapıldı:** Çalışma Planı'nda onaylı planın bugünkü ve sonraki günlerine dokunulur, altta gün kartı açılır (**İzin al** / **İzni geri al**; yerleşim onaylı). Gün gelmeden geri alınabilir; geri alınan izin silinmez, haktan düşmez. Kalan hakkı yetmeyen gün için izin alınamaz. Alt menüdeki "Talepler" → "İzinler" (hak ve izin listesi); personelde "İzin talepleri" → "İzinler" (salt okunur); Onaylar'daki İzin / Mazeret sekmesi, Genel Bakış'taki bekleyen izin/mazeret/rapor sayıları ve belge yükleme kalktı. `AbsenceRequests` tablosu silindi, yerine `Leaves` (migration `IzinGunleri`).
 
-## 3. Ayda en az 1 gün çalışma zorunlu
+## 3. Ayda en az 1 gün çalışma zorunlu ✔ (23 Kasım)
 - Öğrenci her ay en az 1 gün çalışmalı (sigorta için). Örnek: haziranda 2 haftalık çalışma varsa ikisini de tamamen izinle geçiremez.
 - Ayın son kalan çalışma günü için izin alınamaz.
+- **Yapıldı:** plan en az 1 gün olmadan gönderilemez (zaten vardı; mesajına neden eklendi, sınav döneminde de geçerli). İzin alırken ayda izinsiz başka çalışma günü kalmıyorsa izin alınamaz (`LeaveRules.WorkingDaysLeft`): plandaki, tatil ve izinli olmayan günler sayılır; geçmiş gün ancak giriş yapılmışsa sayılır. Fakülte Yönetimi planı düzenlerken de ayın bütün günleri izinli kalamaz.
 
 ## 4. İzin hakkı programın süresine göre
 - Toplam çalışma süresi **4 aydan az** ise izin hakkı **6 gün**.
@@ -54,7 +55,7 @@ Toplantıda kararlaştırılan değişiklikler. Henüz uygulanmadı; her madde s
 1. ~~**IBAN:**~~ **Cevap: yalnız metin.** Yalnızca uyarı metni mi olacak, yoksa "IBAN'ın bana ait olduğunu onaylıyorum" kutusu ya da "aynı IBAN iki öğrencide olamaz" kontrolü de eklenecek mi?
 2. ~~**İzin geri alma:**~~ **Cevap: gün gelmeden geri alınır; izin bugün ve sonraki günler için alınır; yarım gün planlı günde 0,5 düşer.** Öğrenci aldığı izni iptal edebilecek mi? Yarım gün izin olacak mı? İzin en geç kaç gün önceden (ya da aynı gün) alınabilir?
 3. ~~**Eski izin kayıtları:**~~ **Cevap: türler koddan da kalktı, her şey İzin; eski veri gerçek olmadığı için dönüştürülmedi.** Var olan mazeret ve sağlık raporu kayıtları "İzin" olarak mı görünecek? Sağlık raporu bundan sonra da haktan düşecek mi? (Şu anda düşmüyor.)
-4. **Ayda en az 1 gün:** Sınav döneminde de geçerli mi? Şu anda sınav döneminde en az gün kuralı aranmıyor.
+4. ~~**Ayda en az 1 gün:**~~ **Cevap: sınav döneminde de geçerli.** Sınav döneminde de geçerli mi? Şu anda sınav döneminde en az gün kuralı aranmıyor.
 5. **6/10 gün:** "Toplam çalışma süresi" katılım döneminin başlangıç–bitiş tarihleri arasından mı hesaplanacak? Her yıl (dönem) için ayrı mı hesaplanacak?
 6. **140 gün:** Planlanan günler mi sayılacak, gerçekleşen günler mi? Yarım gün 0,5 mi sayılacak? Sınıra ulaşınca plan girişi engellenecek mi, yoksa sadece uyarı mı verilecek? Sistemden önceki yılların günleri elle mi girilecek?
 7. ~~**Birim Yetkilisi:**~~ **Cevap: yalnız ad.** Yalnızca adı mı değişiyor, yoksa yetki kapsamı da değişiyor mu? Şu anda bölüm başkanı kendi **bölümünün** öğrencilerini görüyor. Birim yetkilisi kendi **biriminin** öğrencilerini mi görecek?

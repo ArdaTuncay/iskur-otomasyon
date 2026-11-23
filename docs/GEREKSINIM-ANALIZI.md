@@ -73,7 +73,7 @@ Uygulama:
 - **İzin alma (19 Kasım toplantısı; önceki talep formunun yerine):**
   - Tek tür: İzin (mazeret ve sağlık raporu kalktı). Gerekçe, açıklama, belge ve onay yok.
   - Öğrenci Çalışma Planı'nda onaylı planının bugünkü ya da sonraki bir çalışma gününe dokunur, açılan kartta "İzin al" der. İzin hemen kaydedilir ve haktan düşer: tam gün 1, yarım gün 0,5 (plan gününden).
-  - Alınamaz: geçmiş gün, aynı güne ikinci izin, tatil, giriş yapılmış gün, kalan hakkı yetmeyen gün.
+  - Alınamaz: geçmiş gün, aynı güne ikinci izin, tatil, giriş yapılmış gün, kalan hakkı yetmeyen gün, ayın izinsiz kalan son çalışma günü (sigorta için ayda en az 1 gün; sınav döneminde de).
   - Gün gelmeden "İzni geri al" yapılabilir; geri alınan izin silinmez, haktan düşmez.
   - Öğrencinin İzinler sayfası geçmiş yıllar dahil bütün izinleri gösterir: tarih, gün, alındığı ve geri alındığı tarih.
 - **İzin hakkı (§5.1):** katılım dönemi başına, Ayarlar'da bir parametredir (varsayılan 10 gün).

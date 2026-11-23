@@ -75,7 +75,7 @@ Alt menü sekmeleri: Ana Sayfa, Günlerim (Çalışma Planı), QR, İzinler, Pro
 5. **İzin:**
    - Günlerim'de onaylı planınızın bugünkü ya da sonraki bir çalışma gününe dokunun; takvimin altında o günün kartı açılır → **İzin al**. İzin onay beklemez, hemen hakkınızdan düşer (tam gün 1, yarım gün 0,5).
    - İzinli gün takvimde gri ve kesik çerçeveli "İzinli" yazar. Gün gelmeden aynı güne dokunup **İzni geri al** diyebilirsiniz.
-   - Kalan hakkınız yetmiyorsa, gün geçmişse ya da o gün giriş yaptıysanız izin alınamaz; kart nedenini yazar.
+   - Kalan hakkınız yetmiyorsa, gün geçmişse, o gün giriş yaptıysanız ya da ayın izinsiz kalan son çalışma günüyse (sigorta için ayda en az 1 gün çalışılır) izin alınamaz; kart nedenini yazar.
    - **İzinler** sekmesi: izin hakkı (hak, kullanılan, kalan) ve bütün izinleriniz, geri alınanlar dahil.
 6. **Profil:** bilgileriniz, birim ve sorumlu personeliniz. "Bilgilerimi düzenle" ile telefon, e-posta ve IBAN'ı değiştirebilirsiniz. Ayrıca:
    - **Görevlerim:** sorumlu personelinizin verdiği görevler ve durumu.
