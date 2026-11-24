@@ -1,0 +1,17 @@
+@model IskurOtomasyon.Obis.ObisPerson
+@using IskurOtomasyon.Rules
+@* OBİS'ten gelen kişinin bilgileri (OBİS'li modda kişi ekleme; 24 Kasım). Salt okunur; T.C. maskeli (listelerdeki gibi).
+   Satırlar Genel Bakış ve Çalışma tablosundaki bilgi satırlarıyla aynı (dashboard-line). *@
+<div class="obis-person">
+    <div class="dashboard-line"><span>Ad soyad</span><strong>@Model.FullName</strong></div>
+    <div class="dashboard-line"><span>@(Model.IsStudent ? "Öğrenci numarası" : "Sicil numarası")</span><strong>@Model.LoginNo</strong></div>
+    <div class="dashboard-line"><span>E-posta</span><strong>@(Model.Email ?? "—")</strong></div>
+    <div class="dashboard-line"><span>Bölüm (OBİS)</span><strong>@(Model.DepartmentName ?? "—")</strong></div>
+    @if (Model.IsStudent)
+    {
+        <div class="dashboard-line"><span>Öğrenim türü</span><strong>@(Model.EducationType == EducationType.Second ? "2. Öğretim" : "1. Öğretim")</strong></div>
+        <div class="dashboard-line"><span>Cep telefonu</span><strong>@(Model.Phone ?? "—")</strong></div>
+        <div class="dashboard-line"><span>T.C. kimlik no</span><strong>@PersonalDataRules.MaskNationalId(Model.NationalId)</strong></div>
+        <div class="dashboard-line"><span>Üniversiteye kayıt yılı</span><strong>@(Model.EnrollmentYear?.ToString() ?? "—")</strong></div>
+    }
+</div>

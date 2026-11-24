@@ -1,0 +1,73 @@
+@model ObisAddViewModel
+@using IskurOtomasyon.Rules
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Yeni kullanıcı";
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Yeni kullanıcı</h1>
+        <p>Sicil numarasını yazın, bilgiler Selçuk OBİS'ten gelir. Kişi OBİS şifresiyle girer.</p>
+    </div>
+</header>
+
+@* OBİS'li mod (24 Kasım, kullanıcı onaylı yerleşim): öğrenci ekleme ekranıyla aynı düzen; ayrıca rol seçilir.
+   Kayıtlı moddaki kullanıcı formuyla aynı bileşenler. *@
+<form asp-controller="StaffObisUserForm" asp-action="Index" method="get" class="card student-form">
+    <div class="settings-pair obis-fetch">
+        <div class="settings-field">
+            <label for="no">Sicil numarası</label>
+            <input id="no" type="text" name="no" maxlength="20" inputmode="numeric" value="@Model.LoginNo" required />
+        </div>
+        <button type="submit" class="btn btn--outline">OBİS'ten getir</button>
+    </div>
+    @if (Model.Error != null)
+    {
+        <div class="form-message form-message--error" role="alert">@Model.Error</div>
+    }
+</form>
+
+@if (Model.Person != null && Model.CanAdd)
+{
+    <form asp-controller="StaffObisUserForm" asp-action="Add" method="post" class="card student-form">
+        <h2 class="card-title">OBİS bilgileri</h2>
+        <partial name="_ObisPersonCard" model="Model.Person" />
+        <input type="hidden" name="loginNo" value="@Model.Person.LoginNo" />
+        <div class="settings-pair">
+            <div class="settings-field">
+                <label for="role">Rol</label>
+                <select id="role" name="role">
+                    @foreach (var role in UserFormRules.PersonnelRoles)
+                    {
+                        <option value="@role" selected="@(role == Model.Role)">@UserFormRules.RoleName(role)</option>
+                    }
+                </select>
+            </div>
+            <div class="settings-field student-form__wide">
+                <label for="department">Bölüm</label>
+                <select id="department" name="departmentId">
+                    <option value="0">—</option>
+                    @foreach (var department in Model.Departments)
+                    {
+                        <option value="@department.Id" selected="@(department.Id == Model.DepartmentId)">@department.Name</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <p class="settings-muted">
+            @(Model.DepartmentMatched ? "Bölüm OBİS'teki bölümden seçildi." : "OBİS'teki bölüm listemizde yok.")
+            Bölüm, birim yetkilisi ve sorumlu personel için zorunludur; Fakülte Yönetimi'nde boş kalır. Bir bölümün tek birim yetkilisi olur.
+        </p>
+        <div class="student-form__actions">
+            <a class="btn btn--outline" asp-controller="StaffUsers" asp-action="Index">Vazgeç</a>
+            <button type="submit" class="btn">Kullanıcıyı ekle</button>
+        </div>
+    </form>
+}
+else
+{
+    <div class="student-form__actions obis-cancel">
+        <a class="btn btn--outline" asp-controller="StaffUsers" asp-action="Index">Kullanıcılara dön</a>
+    </div>
+}

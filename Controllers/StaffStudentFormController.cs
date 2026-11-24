@@ -1,4 +1,5 @@
 using IskurOtomasyon.Data;
+using IskurOtomasyon.Filters;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
 using Microsoft.AspNetCore.Authorization;
@@ -22,6 +23,7 @@ public class StaffStudentFormController : Controller
     }
 
     [HttpGet("New")]
+    [LocalModeOnly]   // OBİS'li modda kişi OBİS'ten getirilerek eklenir (StaffObis...FormController)
     public async Task<IActionResult> New()
     {
         return View("Form", await FillListsAsync(new StudentFormViewModel()));
@@ -29,6 +31,7 @@ public class StaffStudentFormController : Controller
 
     // NoStore: geçici şifrenin göründüğü cevap tarayıcı geçmişinde/önbellekte saklanmasın
     [HttpPost("New")]
+    [LocalModeOnly]
     [ValidateAntiForgeryToken]
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> New(StudentFormViewModel form)

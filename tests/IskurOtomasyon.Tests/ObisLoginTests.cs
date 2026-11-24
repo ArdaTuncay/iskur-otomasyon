@@ -74,6 +74,14 @@ public class ObisLoginTests : IDisposable
     }
 
     [Fact]
+    public async Task Obis_department_name_matches_ignoring_case_and_spaces()
+    {
+        Assert.Equal("Bilgisayar Mühendisliği", (await ObisDepartments.MatchAsync(_db, "  BİLGİSAYAR MÜHENDİSLİĞİ "))?.Name);
+        Assert.Null(await ObisDepartments.MatchAsync(_db, "Tıp Fakültesi"));
+        Assert.Null(await ObisDepartments.MatchAsync(_db, null));
+    }
+
+    [Fact]
     public async Task Unreachable_obis_gives_a_clear_message()
     {
         var result = await ObisLogin.CheckAsync(_db, new DownObis(), UserRole.Student, "101", "Ornek12345");

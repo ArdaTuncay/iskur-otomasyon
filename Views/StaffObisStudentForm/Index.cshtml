@@ -1,0 +1,63 @@
+@model ObisAddViewModel
+@{
+    Layout = "_StaffLayout";
+    ViewData["Title"] = "Yeni öğrenci";
+}
+
+<header class="units-header">
+    <div class="units-header__text">
+        <h1 class="page-title">Yeni öğrenci</h1>
+        <p>Öğrenci numarasını yazın, bilgiler Selçuk OBİS'ten gelir. Öğrenci OBİS şifresiyle girer.</p>
+    </div>
+</header>
+
+@* OBİS'li mod (24 Kasım, kullanıcı onaylı yerleşim): 1) numara + "OBİS'ten getir", 2) OBİS bilgileri kartı, bölüm ve
+   "Öğrenciyi ekle". Kayıtlı moddaki öğrenci formuyla aynı bileşenler (card student-form, settings-pair). *@
+<form asp-controller="StaffObisStudentForm" asp-action="Index" method="get" class="card student-form">
+    <div class="settings-pair obis-fetch">
+        <div class="settings-field">
+            <label for="no">Öğrenci numarası</label>
+            <input id="no" type="text" name="no" maxlength="20" inputmode="numeric" value="@Model.LoginNo" required />
+        </div>
+        <button type="submit" class="btn btn--outline">OBİS'ten getir</button>
+    </div>
+    @if (Model.Error != null)
+    {
+        <div class="form-message form-message--error" role="alert">@Model.Error</div>
+    }
+</form>
+
+@if (Model.Person != null && Model.CanAdd)
+{
+    <form asp-controller="StaffObisStudentForm" asp-action="Add" method="post" class="card student-form">
+        <h2 class="card-title">OBİS bilgileri</h2>
+        <partial name="_ObisPersonCard" model="Model.Person" />
+        <input type="hidden" name="loginNo" value="@Model.Person.LoginNo" />
+        <div class="settings-pair">
+            <div class="settings-field student-form__wide">
+                <label for="department">Bölüm</label>
+                <select id="department" name="departmentId">
+                    <option value="0">Seçin</option>
+                    @foreach (var department in Model.Departments)
+                    {
+                        <option value="@department.Id" selected="@(department.Id == Model.DepartmentId)">@department.Name</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <p class="settings-muted">
+            @(Model.DepartmentMatched ? "Bölüm OBİS'teki bölümden seçildi." : "OBİS'teki bölüm listemizde yok; bölümü seçin.")
+            IBAN'ı öğrenci ilk girişte yazar. Çalışacağı birim, öğrenci eklendikten sonra öğrencinin detayından atanır.
+        </p>
+        <div class="student-form__actions">
+            <a class="btn btn--outline" asp-controller="StaffStudents" asp-action="Index">Vazgeç</a>
+            <button type="submit" class="btn">Öğrenciyi ekle</button>
+        </div>
+    </form>
+}
+else
+{
+    <div class="student-form__actions obis-cancel">
+        <a class="btn btn--outline" asp-controller="StaffStudents" asp-action="Index">Öğrencilere dön</a>
+    </div>
+}

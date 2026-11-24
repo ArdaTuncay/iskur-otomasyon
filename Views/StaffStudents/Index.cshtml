@@ -26,7 +26,7 @@
         {
             <div class="units-header__actions">
                 <a class="btn btn--outline units-header__add" href="@selectUrl">Seç</a>
-                <a class="btn btn--outline units-header__add" asp-controller="StaffStudentForm" asp-action="New">Yeni öğrenci</a>
+                <a class="btn btn--outline units-header__add" asp-controller="@(AuthMode.IsObis ? "StaffObisStudentForm" : "StaffStudentForm")" asp-action="@(AuthMode.IsObis ? "Index" : "New")">Yeni öğrenci</a>
             </div>
         }
     </header>

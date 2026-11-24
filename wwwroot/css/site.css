@@ -738,6 +738,11 @@ a.profile-link:not([href]) { cursor: default; }
 .student-form__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
 .student-form__fields { display: flex; flex-direction: column; gap: 16px; }   /* kart içindeki ikinci form (Katılım durumu) */
 .student-form__actions .btn { padding: 0 18px; }
+/* OBİS'li modda kişi ekleme (24 Kasım): numara alanı ve "OBİS'ten getir" yan yana, düğme alanın hizasında */
+.obis-fetch { align-items: flex-end; }
+.obis-fetch .btn { padding: 0 18px; }
+.obis-person { display: flex; flex-direction: column; }
+.obis-cancel { max-width: 720px; margin-top: 16px; }
 .student-password { font-family: Consolas, "Courier New", monospace; font-size: 18px; letter-spacing: 1px; }
 
 /* Şifre değiştir formu (öğrenci ve personel düzeninde aynı kart) */
