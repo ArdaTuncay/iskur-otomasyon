@@ -1,6 +1,6 @@
 # Yenilikler (19 Kasım 2026 toplantısı)
 
-Toplantıda kararlaştırılan değişiklikler. 1–8. maddeler 23 Kasım'da uygulandı (her biri ayrı commit; API öncesi son hâl `v2-yerel-sifre` etiketinde). 9. madde (okul API'si) aşağıdaki 9–13. soruların cevabını bekliyor.
+Toplantıda kararlaştırılan değişiklikler. 1–8. maddeler 23 Kasım'da uygulandı (her biri ayrı commit; API öncesi son hâl `v2-yerel-sifre` etiketinde). 9. madde (okul API'si) 24 Kasım'da sahte OBİS'le uygulandı (iki giriş modu: Kayıtlı ve OBİS'li); gerçek API'nin bilgileri (9. ve 10. soruların açık kısmı) bekleniyor.
 
 ## 1. IBAN öğrencinin kendisine ait olmalı ✔ (23 Kasım)
 - Kayıt formunda ve IBAN değiştirme ekranında IBAN alanının yanında, IBAN'ın öğrencinin kendi adına olması gerektiği yazacak.
@@ -50,6 +50,7 @@ Toplantıda kararlaştırılan değişiklikler. 1–8. maddeler 23 Kasım'da uyg
 - **"Kayıt ol" adımı kalkacak.** Kişi öğrenci numarası ya da sicil numarasıyla kaydedilince bilgilerinin hepsi gelir. Şu anda öğrenci ilk girişte kayıt formunu doldurmak zorunda (`StudentRegistrationController`, `RegistrationRequiredFilter`).
 - Herkes sisteme **sicil numarası** (personel) ya da **öğrenci numarası** (öğrenci) ile girecek; bu zorunlu olacak.
 - **Şifre: Selçuk OBİS şifresi.** Kişi numarasını ve OBİS şifresini yazar; şifre üniversitenin API'si üzerinden doğrulanır. Sistem kendi şifresini tutmaz.
+- **Yapıldı (24 Kasım, sahte OBİS ile):** iki giriş modu, sunumda hangisi istenirse: **Kayıtlı** (bugünkü sistem, `v2-yerel-sifre` ile aynı davranış) ve **OBİS'li**. OBİS'li modda giriş OBİS şifresiyle, kişi numarasıyla OBİS'ten getirilip eklenir, geçici şifre/Şifre değiştir/Şifremi unuttum yok, ilk girişte yalnız IBAN. Kullanıcı kararları: modların veritabanı ayrı; Fakülte Yönetimi de OBİS ile girer; sahte OBİS IBAN dışında her şeyi verir; giriş ekranı bizde kalır (SSO çıkarsa yalnız giriş değişir). Gerçek API gelince yalnız `HttpObisClient` yazılır. Ayrıntı: `PROJE-REHBERI.md` > İki giriş modu.
 
 ## Sonradan: yarım gün kalktı ✔ (23 Kasım)
 - Hocayla toplantıda konuşuldu: sistemde yarım gün çalışma olmayacak, her gün tam gün (09:00–16:00, 7 saat). Gereksinim §4.1 madde 7 (öğleden önce / öğleden sonra) kalktı.
@@ -68,12 +69,12 @@ Toplantıda kararlaştırılan değişiklikler. 1–8. maddeler 23 Kasım'da uyg
 8. ~~**Sorumlu Personel:**~~ **Cevap: yalnız ad, işlevler aynı.** Görevler, notlar ve devamsızlık bildirimi aynı kalıyor mu, yoksa sadece ad mı değişiyor?
 9. **Okul API'si:** Adresi, erişim yöntemi (anahtar ya da token) ve belgeleri ne zaman gelecek? Öğrenci için hangi alanlar dönüyor (ad, e-posta, bölüm, öğrenim türü, telefon, T.C., kayıt yılı)? Hoca için hangileri (ad, e-posta, birim)?
 10. ~~**Şifre:** Kişi numarasıyla girerken neyle doğrulanacak?~~ **Cevap:** Selçuk OBİS şifresi, üniversite API'si üzerinden. Hâlâ açık: API'nin bir şifre doğrulama ucu var mı, yoksa giriş OBİS'in kendi sayfasına yönlendirilerek mi yapılacak (SSO)? Bu, giriş ekranının bizde kalıp kalmayacağını belirler. Fakülte Yönetimi hesapları da OBİS ile mi girecek?
-11. **API'de olmayan bilgiler:** IBAN okuldan gelmez. Öğrenci IBAN'ı (ve API vermiyorsa telefonu) nerede girecek? İlk girişte yalnızca IBAN soran kısa bir form mu olacak?
-12. **Diğer roller:** Fakülte Yönetimi ve Sorumlu Personel de sicil numarasıyla mı eklenecek? Sorumlu Personeli kim ekleyecek?
-13. **Geliştirme ve sunum:** API'ye erişim yokken ya da API çökerse ne olacak? Geliştirme ve sunum için örnek veri döndüren sahte bir API mi kullanılsın? Bilgiler kaydedilirken API'den bir kez mi alınacak, yoksa her girişte güncellenecek mi?
+11. ~~**API'de olmayan bilgiler:**~~ **Cevap (24 Kasım):** ilk girişte yalnız IBAN soran form (telefon/e-posta API'de yoksa onlar da). **API'de olmayan bilgiler:** IBAN okuldan gelmez. Öğrenci IBAN'ı (ve API vermiyorsa telefonu) nerede girecek? İlk girişte yalnızca IBAN soran kısa bir form mu olacak?
+12. ~~**Diğer roller:**~~ **Cevap (24 Kasım):** bütün personel (Fakülte Yönetimi dahil) sicil numarasıyla OBİS'ten eklenir ve OBİS ile girer; ekleyen Fakülte Yönetimi (Kullanıcılar sayfası, bugünkü gibi). **Diğer roller:** Fakülte Yönetimi ve Sorumlu Personel de sicil numarasıyla mı eklenecek? Sorumlu Personeli kim ekleyecek?
+13. ~~**Geliştirme ve sunum:**~~ **Cevap (24 Kasım, kullanıcı):** sahte OBİS; iki mod da hazır, ayrı veritabanlarıyla. Bilgiler eklerken bir kez alınır, ad/e-posta/bölüm her girişte tazelenir; OBİS'e ulaşılamazsa giriş yapılamaz, ekleme yapılamaz (anlaşılır mesaj). **Geliştirme ve sunum:** API'ye erişim yokken ya da API çökerse ne olacak? Geliştirme ve sunum için örnek veri döndüren sahte bir API mi kullanılsın? Bilgiler kaydedilirken API'den bir kez mi alınacak, yoksa her girişte güncellenecek mi?
 
 ## Eski kararlarla çelişenler (uygulanınca güncellenecek)
 - ~~`CLAUDE.md` ve `docs/PLAN.md`: izin türleri, Fakülte Yönetimi onayı ve sabit 10 günlük izin hakkı.~~ Güncellendi (23 Kasım): tek tür izin, onaysız; hak 6/10 gün, Ayarlar'da.
 - ~~5 Kasım kararı "ödeme listesinde T.C. yok" ifadesi Madde 7 ile değişiyor.~~ Güncellendi (23 Kasım): ekranda maskeli, CSV/Excel'de tam.
 - ~~Rol adları: arayüz metinleri, belgeler (`docs/`, `vizesunum/`) ve kullanım kılavuzu.~~ Güncellendi (23 Kasım): arayüz, `docs/` ve kullanım kılavuzu. `vizesunum/` teslim edildiği için eski adlarla kaldı; koddaki yorumlar da eski adları kullanabilir (`CLAUDE.md`).
-- `CLAUDE.md` > Kayıt ve atama: geçici şifrenin ekranda bir kez gösterilmesi ve öğrencinin ilk girişte kayıt formunu doldurmak zorunda olması Madde 9 ile değişiyor. Bölümün Fakülte Yönetimi tarafından seçilmesi de değişebilir (API'den gelebilir).
+- ~~`CLAUDE.md` > Kayıt ve atama: geçici şifrenin ekranda bir kez gösterilmesi ve öğrencinin ilk girişte kayıt formunu doldurmak zorunda olması Madde 9 ile değişiyor.~~ Güncellendi (24 Kasım): iki mod ayrı ayrı yazıldı; OBİS'li modda bölüm OBİS'ten eşleşirse seçili gelir, Fakülte Yönetimi değiştirebilir.

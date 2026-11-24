@@ -6,6 +6,7 @@ Selçuk Üniversitesi Teknoloji Fakültesi'nde İŞKUR programındaki öğrencil
 - Gereksinimler `docs/GEREKSINIMLER.md`'de (20 Ekim 2026'da geldi, proje buna göre değiştirildi). Vize teslim esasları: `docs/VIZE-ESASLARI.md`.
 - İlk sürüm (iki rol, haftalık gün seçimi) `v1-haftalik` git etiketinde durur.
 - 19 Kasım toplantısı değişiklikleri `docs/YENILIKLER.md`'de. OBİS/okul API'sine geçmeden önceki son hâl (yerel şifre, geçici şifre, kayıt formu; 1–8. maddeler uygulanmış) `v2-yerel-sifre` etiketinde durur. API işi bozulursa `git checkout v2-yerel-sifre` ile o hâle dönülür.
+- **İki giriş modu (24 Kasım, kullanıcı isteği; sunumda ikisi de hazır olmalı):** **Kayıtlı** (`Auth:Mode = Local`; yerel şifre, geçici şifre, kayıt formu; bugünkü sistem) ve **OBİS'li** (`Auth:Mode = Obis`; şifre Selçuk OBİS'te doğrulanır, kişi numarasıyla OBİS'ten getirilip eklenir, ilk girişte yalnız IBAN). Gerçek OBİS API'si henüz yok: OBİS'li mod sahte OBİS'le (`Obis/FakeObisClient.cs`) çalışır; API gelince `HttpObisClient` yazılıp `Obis:Client = Http` yapılır. Her modun kendi veritabanı var (`DefaultConnection` / `ObisConnection`). Kod `Obis/` klasöründe; ayrıntı `PROJE-REHBERI.md`.
 - Kaynaklar çelişirse öncelik: bu dosya ve `docs/PLAN.md` > Kararlar → `docs/GEREKSINIMLER.md` → `design/README.md`. `design/README.md`'deki bazı ekran kuralları (haftalık seçim, dersli günün kilitlenmesi) ilk sürüme aittir.
 
 ## Teknoloji
@@ -53,8 +54,9 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 
 ## İş kuralları (özet; kararların nedenleri `docs/PLAN.md` > Kararlar'da)
 **Kayıt ve atama**
-- Fakülte Yönetimi öğrenciyi temel bilgileriyle (numara, ad, e-posta, bölüm, öğrenim türü) ekler; geçici şifre ekranda bir kez gösterilir. Bölümü Fakülte Yönetimi seçer, çünkü birim yetkilisinin hangi öğrencileri göreceğini bu belirler.
-- Öğrenci ilk girişte kayıt formunu (T.C., IBAN, telefon, kayıt yılı) doldurmadan başka sayfaya geçemez.
+- Kayıtlı mod: Fakülte Yönetimi öğrenciyi temel bilgileriyle (numara, ad, e-posta, bölüm, öğrenim türü) ekler; geçici şifre ekranda bir kez gösterilir. Bölümü Fakülte Yönetimi seçer, çünkü birim yetkilisinin hangi öğrencileri göreceğini bu belirler.
+- OBİS'li mod: yalnız öğrenci numarası / sicil numarası yazılır, bilgiler OBİS'ten gelir (IBAN hariç); bölüm OBİS'teki bölümle eşleşirse seçili gelir. Geçici şifre, Şifre değiştir ve Şifremi unuttum yok. Girişte ad, e-posta ve bölüm OBİS'ten tazelenir; OBİS'te olup sistemde kaydı olmayan giremez.
+- Öğrenci ilk girişte kayıt formunu (Kayıtlı: T.C., IBAN, telefon, kayıt yılı; OBİS'li: yalnız IBAN) doldurmadan başka sayfaya geçemez.
 - Birimi Fakülte Yönetimi, sorumlu personeli birim yetkilisi sonradan atar. Birim yetkilisi sorumlu personel olarak da atanabilir.
 - Öğrencinin programa katılım dönemleri (başlangıç, bitiş) ve aktif/pasif durumu tutulur.
 
@@ -96,13 +98,15 @@ Proje kökünde çalıştır (proje adı `IskurOtomasyon`, .NET 10).
 
 - Derle: `dotnet build`
 - Çalıştır: `dotnet run --launch-profile http` → http://localhost:5166
-- Veritabanları (LocalDB): `IskurOtomasyon_Dev` geliştirme (eski örnek veri), `IskurOtomasyon_Deneme` elle deneme/test notları (onaylı planlar burada), `IskurOtomasyon` Production/sunum. "Sistemi başlat" denince deneme veritabanıyla başlat: `$env:ConnectionStrings__DefaultConnection = 'Server=(localdb)\MSSQLLocalDB;Database=IskurOtomasyon_Deneme;Trusted_Connection=True;TrustServerCertificate=True'; dotnet run --launch-profile http`
+- Veritabanları (LocalDB): Kayıtlı mod: `IskurOtomasyon_Dev` geliştirme (eski örnek veri), `IskurOtomasyon_Deneme` elle deneme/test notları (onaylı planlar burada), `IskurOtomasyon` Production/sunum. OBİS'li mod: `IskurOtomasyon_Obis_Deneme` (Development'ta `ObisConnection`), `IskurOtomasyon_Obis` Production/sunum.
+- **"Kayıtlı başlat"** (ya da yalnız "sistemi başlat"): `$env:ConnectionStrings__DefaultConnection = 'Server=(localdb)\MSSQLLocalDB;Database=IskurOtomasyon_Deneme;Trusted_Connection=True;TrustServerCertificate=True'; dotnet run --launch-profile http`
+- **"OBİS'li başlat"**: `$env:Auth__Mode = 'Obis'; dotnet run --launch-profile http` (veritabanı `IskurOtomasyon_Obis_Deneme`; yoksa önce `$env:Auth__Mode = 'Obis'; dotnet ef database update`). Sahte OBİS şifresi herkes için `Obis:FakePassword`, yoksa `Setup:SamplePassword`. OBİS'ten eklenebilecek uydurma kişiler: öğrenci 121–125, personel 3001–3002.
 - Yerel ayar: `appsettings.Development.example.json` dosyasını `appsettings.Development.json` olarak kopyala (bağlantı dizesi LocalDB için hazır, dosya .gitignore'da).
 - Production (demo/sunum) ayarı: `appsettings.Production.example.json` → `appsettings.Production.json` (gitignore'da); `BURAYA-...` yer tutucularını doldur (QR anahtarı, personel ve örnek öğrenci şifreleri en az 4 karakter). Production'da ağa açık çalıştırma: `$env:ASPNETCORE_ENVIRONMENT = "Production"; dotnet run --no-launch-profile --urls "http://0.0.0.0:5166"`
 - Migration ekle: `dotnet ef migrations add <Ad>` (dotnet-ef projeye yerel araç olarak ekli: `dotnet-tools.json`)
 - Veritabanını güncelle: `dotnet ef database update`
-- Sıfırdan kurulum (sunum günü sabahı; örnek öğrencinin "bugün" onaylı günü kurulum gününe göre hesaplanır): `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1` (uygulamayı durdurur, veritabanını Production ayarlarıyla silip kurar, App_Data'yı temizler, telefon adreslerini yazar, uygulamayı Production'da `http://0.0.0.0:5166` ile başlatır). Kurulum verisi açılışta `SetupSeeder` / `SampleStudentsSeeder` ile eklenir.
-- Yedek: `powershell -ExecutionPolicy Bypass -File .\yedekle.ps1 [-Ortam Development]` → `yedekler\<veritabanı>-<tarih>.bak` (gitignore'da, App_Data dışında). Geri yükleme: `.\geri-yukle.ps1 -Yedek <dosya> [-Ortam Development] [-Hedef YeniAd]` (hedef verilmezse asıl veritabanının üzerine yazar, EVET onayı ister).
+- Sıfırdan kurulum (sunum günü sabahı; örnek öğrencinin "bugün" onaylı günü kurulum gününe göre hesaplanır): `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1 [-Mod Kayitli|Obis]` (varsayılan Kayitli; uygulamayı durdurur, veritabanını Production ayarlarıyla silip kurar, App_Data'yı temizler, telefon adreslerini yazar, uygulamayı Production'da `http://0.0.0.0:5166` ile başlatır). Kurulum verisi açılışta `SetupSeeder` / `SampleStudentsSeeder` ile eklenir.
+- Yedek: `powershell -ExecutionPolicy Bypass -File .\yedekle.ps1 [-Ortam Development] [-Mod Obis]` → `yedekler\<veritabanı>-<tarih>.bak` (gitignore'da, App_Data dışında). Geri yükleme: `.\geri-yukle.ps1 -Yedek <dosya> [-Ortam Development] [-Mod Obis] [-Hedef YeniAd]` (hedef verilmezse asıl veritabanının üzerine yazar, EVET onayı ister).
 - Test: `dotnet test tests/IskurOtomasyon.Tests` (xUnit; kural testleri veritabanı istemez, kurulum ve veri kapsamı testleri LocalDB'de geçici veritabanı açıp siler)
 
 ## Planlar

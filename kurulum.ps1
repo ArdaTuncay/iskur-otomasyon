@@ -2,7 +2,11 @@
 # (yüklenen belgeler, mailler) temizler ve uygulamayı Production ortamında ağa açık (telefondan erişilebilir) başlatır.
 # Kurulum verisi (ayarlar, bölümler, birimler, dönem, ilk personel, örnek öğrenciler) uygulama açılırken
 # appsettings.Production.json > "Setup" bölümünden eklenir. Örnek öğrencinin "bugün" onaylı günü olduğu için sunum günü çalıştırın.
-# Çalıştırma (proje kökünde): powershell -ExecutionPolicy Bypass -File .\kurulum.ps1
+# Çalıştırma (proje kökünde): powershell -ExecutionPolicy Bypass -File .\kurulum.ps1 [-Mod Kayitli|Obis]
+# -Mod (24 Kasım): Kayitli (varsayılan; yerel şifre, veritabanı ConnectionStrings:DefaultConnection) ya da Obis (OBİS şifresi,
+# sahte OBİS; veritabanı ConnectionStrings:ObisConnection). İki modun veritabanı ayrıdır; biri kurulunca öteki bozulmaz.
+# App_Data (yüklenen belgeler, mailler) ise ortaktır ve her kurulumda temizlenir.
+param([ValidateSet("Kayitli", "Obis")][string]$Mod = "Kayitli")
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
@@ -27,6 +31,8 @@ if ($connection) {
 
 # 3. Veritabanını Production ayarlarıyla sil ve migration'larla yeniden kur
 $env:ASPNETCORE_ENVIRONMENT = "Production"
+$env:Auth__Mode = if ($Mod -eq "Obis") { "Obis" } else { "Local" }   # ef ve uygulama moda göre veritabanını seçer
+Write-Host "Mod: $Mod"
 dotnet tool restore | Out-Null
 dotnet ef database drop --force
 if ($LASTEXITCODE -ne 0) { throw "Veritabanı silinemedi." }
@@ -57,10 +63,16 @@ if ($wifi) {
         ForEach-Object { Write-Host ("  {0}: http://{1}:5166" -f $_.InterfaceAlias, $_.IPAddress) }
 }
 Write-Host "Şifreler appsettings.Production.json dosyasında (değerleri burada yazılmaz):"
-Write-Host ("  {0,-24} -> Setup:StaffPassword" -f "Personel $($config.Setup.StaffLoginNo)")
-if ($config.Setup.SampleStudents) {
-    Write-Host ("  {0,-24} -> Setup:SamplePassword" -f "Örnek öğrenciler 101-120")
-    Write-Host ("  {0,-24} -> Setup:SamplePassword" -f "Bölüm başk. 2001, danışman 2002")
+if ($Mod -eq "Obis") {
+    # Sahte OBİS: herkesin OBİS şifresi Obis:FakePassword, o yoksa Setup:SamplePassword
+    Write-Host ("  {0,-24} -> Obis:FakePassword (yoksa Setup:SamplePassword)" -f "Herkes (OBİS şifresi)")
+    Write-Host "  OBİS'ten eklenebilecek: öğrenci 121-125, personel 3001-3002"
+} else {
+    Write-Host ("  {0,-24} -> Setup:StaffPassword" -f "Personel $($config.Setup.StaffLoginNo)")
+    if ($config.Setup.SampleStudents) {
+        Write-Host ("  {0,-24} -> Setup:SamplePassword" -f "Örnek öğrenciler 101-120")
+        Write-Host ("  {0,-24} -> Setup:SamplePassword" -f "Bölüm başk. 2001, danışman 2002")
+    }
 }
 Write-Host "========================================================="
 Write-Host ""

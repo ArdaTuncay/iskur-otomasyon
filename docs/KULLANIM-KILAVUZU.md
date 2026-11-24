@@ -48,11 +48,15 @@ Bütün komutlar proje kökünde (`IskurOtomasyon` klasörü) çalıştırılır
 
    Örnek öğrencinin "bugün" onaylı günü kurulum gününe göre hesaplanır.
 
+   OBİS'li mod için: `powershell -ExecutionPolicy Bypass -File .\kurulum.ps1 -Mod Obis`. İki modun veritabanı ayrıdır; biri kurulunca öteki bozulmaz. OBİS'li modda herkesin şifresi sahte OBİS şifresidir (`Obis:FakePassword`, yoksa örnek öğrenci şifresi).
+
 Şifreler ve QR anahtarı yalnız bu iki ayar dosyasındadır. İki dosya da `.gitignore`'dadır, repoya girmez.
 
 **Testler:** `dotnet test tests/IskurOtomasyon.Tests`. Veritabanı testleri LocalDB'de geçici veritabanı açıp siler.
 
 ## 2. Giriş
+
+Sistem iki modda çalışabilir (24 Kasım). **Kayıtlı mod**da şifreler sistemdedir (aşağıdaki maddeler). **OBİS'li mod**da herkes numarası ve **Selçuk OBİS şifresiyle** girer: Şifremi unuttum ve Şifre değiştir yoktur (şifre OBİS'te değişir); Fakülte Yönetimi kişiyi yalnız numarasını yazıp **OBİS'ten getir** ile ekler; öğrenci ilk girişte yalnız IBAN'ını yazar. Gerçek OBİS bağlantısı gelene kadar OBİS'li mod örnek (sahte) OBİS verisiyle çalışır.
 
 - Giriş sayfasında **Öğrenci** ya da **Personel** seçilir. Fakülte Yönetimi, birim yetkilisi ve sorumlu personel "Personel" ile girer; rol hesaptan anlaşılır.
 - Öğrenci, öğrenci numarası ve geçici şifresiyle ilk kez girdiğinde **kayıt formunu** doldurmadan başka sayfaya geçemez.

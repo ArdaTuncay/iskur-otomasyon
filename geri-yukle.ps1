@@ -1,10 +1,12 @@
 ﻿# Yedekten geri yükler. Varsayılan hedef appsettings.<Ortam>.json'daki veritabanıdır ve ÜZERİNE YAZILIR (onay sorulur).
 # -Hedef ile başka bir adla (örn. denemek için IskurOtomasyon_Kopya) yeni veritabanı olarak açılabilir; o zaman dosyalar
 # sunucunun veri klasörüne yeni adla taşınır, asıl veritabanına dokunulmaz.
-# Çalıştırma: powershell -ExecutionPolicy Bypass -File .\geri-yukle.ps1 -Yedek .\yedekler\IskurOtomasyon-2026-10-20-1530.bak [-Ortam Development] [-Hedef Ad]
+# Çalıştırma: powershell -ExecutionPolicy Bypass -File .\geri-yukle.ps1 -Yedek .\yedekler\IskurOtomasyon-2026-10-20-1530.bak [-Ortam Development] [-Mod Kayitli|Obis] [-Hedef Ad]
+# -Mod Obis: hedef OBİS'li modun veritabanıdır (ConnectionStrings:ObisConnection).
 param(
     [Parameter(Mandatory = $true)][string]$Yedek,
     [string]$Ortam = "Production",
+    [ValidateSet("Kayitli", "Obis")][string]$Mod = "Kayitli",
     [string]$Hedef = ""
 )
 $ErrorActionPreference = "Stop"
@@ -13,7 +15,7 @@ Set-Location $PSScriptRoot
 $file = (Resolve-Path $Yedek).Path
 $settingsFile = "appsettings.$Ortam.json"
 if (-not (Test-Path $settingsFile)) { throw "$settingsFile yok." }
-$builder = New-Object System.Data.SqlClient.SqlConnectionStringBuilder ((Get-Content $settingsFile -Raw -Encoding UTF8 | ConvertFrom-Json).ConnectionStrings.DefaultConnection)
+$builder = New-Object System.Data.SqlClient.SqlConnectionStringBuilder ((Get-Content $settingsFile -Raw -Encoding UTF8 | ConvertFrom-Json).ConnectionStrings.$(if ($Mod -eq "Obis") { "ObisConnection" } else { "DefaultConnection" }))
 $database = if ($Hedef -ne "") { $Hedef } else { $builder["Initial Catalog"] }
 $builder["Initial Catalog"] = "master"
 

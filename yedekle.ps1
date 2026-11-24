@@ -1,14 +1,15 @@
 ﻿# Veritabanı yedeği alır: yedekler\<veritabanı>-<yıl-ay-gün-saat>.bak (SQL Server'ın kendi BACKUP komutu, ek araç yok).
 # Bağlantı dizesi appsettings.<Ortam>.json dosyasından okunur. Yedek gerçek kişi verisi içerir: yedekler\ klasörü
 # .gitignore'dadır, repoya girmez; kurulum.ps1 App_Data'yı temizlediği için yedekler onun dışında tutulur.
-# Çalıştırma (proje kökünde): powershell -ExecutionPolicy Bypass -File .\yedekle.ps1 [-Ortam Development]
-param([string]$Ortam = "Production")
+# Çalıştırma (proje kökünde): powershell -ExecutionPolicy Bypass -File .\yedekle.ps1 [-Ortam Development] [-Mod Kayitli|Obis]
+# -Mod Obis: OBİS'li modun veritabanı (ConnectionStrings:ObisConnection) yedeklenir.
+param([string]$Ortam = "Production", [ValidateSet("Kayitli", "Obis")][string]$Mod = "Kayitli")
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
 $settingsFile = "appsettings.$Ortam.json"
 if (-not (Test-Path $settingsFile)) { throw "$settingsFile yok." }
-$connectionString = (Get-Content $settingsFile -Raw -Encoding UTF8 | ConvertFrom-Json).ConnectionStrings.DefaultConnection
+$connectionString = (Get-Content $settingsFile -Raw -Encoding UTF8 | ConvertFrom-Json).ConnectionStrings.$(if ($Mod -eq "Obis") { "ObisConnection" } else { "DefaultConnection" })
 $builder = New-Object System.Data.SqlClient.SqlConnectionStringBuilder $connectionString
 $database = $builder["Initial Catalog"]
 $builder["Initial Catalog"] = "master"
