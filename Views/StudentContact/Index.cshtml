@@ -25,7 +25,16 @@
         </div>
         <div class="field">
             <label for="email">E-posta</label>
-            <input id="email" type="email" name="Email" value="@Model.Email" maxlength="100" required />
+            @if (AuthMode.IsObis)
+            {
+                @* OBİS'li modda e-posta OBİS'ten gelir, burada değişmez (24 Kasım) *@
+                <input id="email" type="email" value="@Model.Email" disabled aria-describedby="emailHint" />
+                <p class="field__hint" id="emailHint">E-posta Selçuk OBİS'ten alınır.</p>
+            }
+            else
+            {
+                <input id="email" type="email" name="Email" value="@Model.Email" maxlength="100" required />
+            }
         </div>
         @if (Model.Error != null)
         {

@@ -14,7 +14,7 @@
 @* Tasarımda yok (kullanıcı onayıyla): Profil'in satırları ve İzin / Mazeret formunun alanlarıyla yapıldı *@
 <div class="selection-header">
     <h1 class="page-title">Kayıt formu</h1>
-    <p>Devam etmeden önce bilgilerinizi tamamlayın.</p>
+    <p>@(AuthMode.IsObis ? "Bilgileriniz Selçuk OBİS'ten alındı. Devam etmeden önce IBAN'ınızı girin." : "Devam etmeden önce bilgilerinizi tamamlayın.")</p>
 </div>
 
 <section class="card profile-list">
@@ -30,27 +30,40 @@
 <form asp-controller="StudentRegistration" asp-action="Index" method="post" class="request-page">
     <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
     <section class="card request-card">
-        <div class="field">
-            <label for="nationalId">T.C. kimlik no</label>
-            <input id="nationalId" type="text" name="NationalId" value="@Model.NationalId" maxlength="11" inputmode="numeric" autocomplete="off" required />
-        </div>
+        @* OBİS'li modda T.C. ve kayıt yılı OBİS'ten gelir; telefon ve e-posta yalnız OBİS'te yoksa sorulur (24 Kasım) *@
+        @if (!AuthMode.IsObis)
+        {
+            <div class="field">
+                <label for="nationalId">T.C. kimlik no</label>
+                <input id="nationalId" type="text" name="NationalId" value="@Model.NationalId" maxlength="11" inputmode="numeric" autocomplete="off" required />
+            </div>
+        }
         <div class="field">
             <label for="iban">IBAN</label>
             <input id="iban" type="text" name="Iban" value="@Model.Iban" maxlength="34" placeholder="TR00 0000 0000 0000 0000 0000 00" autocomplete="off" aria-describedby="ibanHint" required />
             <p class="field__hint" id="ibanHint">IBAN kendi adınıza açılmış bir hesaba ait olmalıdır.</p>
         </div>
-        <div class="field">
-            <label for="phone">Cep telefonu</label>
-            <input id="phone" type="tel" name="Phone" value="@Model.Phone" maxlength="20" placeholder="05XX XXX XX XX" required />
-        </div>
-        <div class="field">
-            <label for="email">E-posta</label>
-            <input id="email" type="email" name="Email" value="@Model.Email" maxlength="100" required />
-        </div>
-        <div class="field">
-            <label for="enrollmentYear">Üniversiteye kayıt yılı</label>
-            <input id="enrollmentYear" type="number" name="EnrollmentYear" value="@Model.EnrollmentYear" min="1990" max="@DateTime.Now.Year" required />
-        </div>
+        @if (Model.AskPhone)
+        {
+            <div class="field">
+                <label for="phone">Cep telefonu</label>
+                <input id="phone" type="tel" name="Phone" value="@Model.Phone" maxlength="20" placeholder="05XX XXX XX XX" required />
+            </div>
+        }
+        @if (Model.AskEmail)
+        {
+            <div class="field">
+                <label for="email">E-posta</label>
+                <input id="email" type="email" name="Email" value="@Model.Email" maxlength="100" required />
+            </div>
+        }
+        @if (!AuthMode.IsObis)
+        {
+            <div class="field">
+                <label for="enrollmentYear">Üniversiteye kayıt yılı</label>
+                <input id="enrollmentYear" type="number" name="EnrollmentYear" value="@Model.EnrollmentYear" min="1990" max="@DateTime.Now.Year" required />
+            </div>
+        }
         @if (Model.Error != null)
         {
             <div class="notice notice--error" role="alert">@Model.Error</div>

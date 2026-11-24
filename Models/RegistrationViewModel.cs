@@ -16,6 +16,10 @@ public class RegistrationViewModel
     public string? Email { get; set; }
     public int? EnrollmentYear { get; set; }
 
+    // OBİS'li mod (24 Kasım): yalnız IBAN sorulur; telefon ve e-posta yalnız OBİS'ten gelmediyse sorulur
+    public bool AskPhone { get; set; } = true;
+    public bool AskEmail { get; set; } = true;
+
     public string? ReturnUrl { get; set; }   // kayıttan sonra dönülecek yerel adres (örn. QR bağlantısı)
     public string? Error { get; set; }
 }

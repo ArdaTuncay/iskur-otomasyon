@@ -1,5 +1,6 @@
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
+using IskurOtomasyon.Obis;
 using IskurOtomasyon.Rules;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -10,15 +11,18 @@ namespace IskurOtomasyon.Controllers;
 // Profil > Bilgilerimi düzenle (/Student/Profile/Edit): öğrenci IBAN, cep telefonu ve e-postasını değiştirir.
 // T.C., ad, numara, bölüm ve kayıt yılını yalnız Fakülte Yönetimi düzeltir (kullanıcı kararı). Tasarımda yok,
 // kayıt formunun alanlarıyla yapıldı (kullanıcı onayıyla). Her değişiklik öğrenciye bağlı işlem kaydına yazılır.
+// OBİS'li modda e-posta OBİS'ten gelir ve her girişte tazelenir; burada değiştirilmez (24 Kasım).
 [Authorize(Roles = "Student")]
 [Route("Student/Profile/Edit")]
 public class StudentContactController : Controller
 {
     private readonly AppDbContext _db;
+    private readonly AuthMode _mode;
 
-    public StudentContactController(AppDbContext db)
+    public StudentContactController(AppDbContext db, AuthMode mode)
     {
         _db = db;
+        _mode = mode;
     }
 
     [HttpGet("")]
@@ -43,6 +47,7 @@ public class StudentContactController : Controller
         var student = await GetStudentAsync();
         if (student == null) return Forbid();
 
+        if (_mode.IsObis) form.Email = student.User.Email;   // OBİS'ten gelen e-posta korunur
         form.Error = RegistrationRules.ValidateContact(form.Iban, form.Phone, form.Email);
         if (form.Error != null) return View(form);
 

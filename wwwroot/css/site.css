@@ -1166,6 +1166,7 @@ a.profile-link:not([href]) { cursor: default; }
   color: var(--color-text);
   font-size: 16px;
 }
+.field input:disabled { background: var(--color-muted-bg); color: var(--color-text-muted); cursor: not-allowed; }   /* OBİS'ten gelen, değişmeyen alan */
 
 /* Bilgi kutusu (tasarımdaki uyarı şeritleri); şimdilik sadece hata rengi kullanılıyor */
 .notice { padding: 12px 14px; border-radius: var(--radius-control-lg); font-size: 13px; line-height: 1.5; }
