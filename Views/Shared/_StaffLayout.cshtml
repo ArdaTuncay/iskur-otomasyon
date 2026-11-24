@@ -57,7 +57,10 @@
             @* Tasarımda "Personel Girişi" yazıyordu; dört rol gelince yerine giriş yapanın rolü yazıldı (kullanıcı onayıyla) *@
             <span>@roleText</span>
             @* "Şifre değiştir" tasarımda yok (kullanıcı onayıyla); Çıkış Yap ile aynı görünüm *@
-            <a class="staff-logout" asp-controller="PasswordChange" asp-action="Index">Şifre değiştir</a>
+            @if (!AuthMode.IsObis)   // OBİS'li modda şifre OBİS'te değişir
+            {
+                <a class="staff-logout" asp-controller="PasswordChange" asp-action="Index">Şifre değiştir</a>
+            }
             <partial name="_LogoutForm" model='"staff-logout"' />
         </div>
     </aside>

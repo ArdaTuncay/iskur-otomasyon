@@ -1,3 +1,4 @@
+using IskurOtomasyon.Filters;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
@@ -13,6 +14,7 @@ namespace IskurOtomasyon.Controllers;
 // belirler. Tasarımda yok, kullanıcı onayıyla eklendi. Yeni şifre kuralı PasswordRules'ta ("Yeni şifre" ile aynı).
 [Authorize]
 [Route("Account/ChangePassword")]
+[LocalModeOnly]   // OBİS'li modda şifre OBİS'te değişir
 public class PasswordChangeController : Controller
 {
     private readonly AppDbContext _db;

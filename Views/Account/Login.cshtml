@@ -24,12 +24,20 @@
                 <label asp-for="LoginNo" id="idLabel">@idLabel</label>
                 <input asp-for="LoginNo" type="text" placeholder="Numaranızı girin" autocomplete="username" required />
             </div>
+            @* OBİS'li modda şifre OBİS şifresidir; şifre OBİS'te yenilendiği için "Şifremi unuttum" yerine bilgi yazısı *@
             <div class="field">
-                <label asp-for="Password">Şifre</label>
-                <input asp-for="Password" type="password" placeholder="Şifrenizi girin" autocomplete="current-password" required />
+                <label asp-for="Password">@(AuthMode.IsObis ? "OBİS şifresi" : "Şifre")</label>
+                <input asp-for="Password" type="password" placeholder="@(AuthMode.IsObis ? "OBİS şifrenizi girin" : "Şifrenizi girin")" autocomplete="current-password" required />
             </div>
 
-            <a class="login-link" asp-controller="PasswordReset" asp-action="Forgot">Şifremi unuttum</a>
+            @if (AuthMode.IsObis)
+            {
+                <p class="settings-muted">Şifrenizi unuttuysanız Selçuk OBİS üzerinden yenileyin.</p>
+            }
+            else
+            {
+                <a class="login-link" asp-controller="PasswordReset" asp-action="Forgot">Şifremi unuttum</a>
+            }
 
             @* Şifre yenilendikten sonra bir kez gösterilen mesaj *@
             @if (TempData["LoginNotice"] is string notice)

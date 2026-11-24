@@ -1,3 +1,4 @@
+using IskurOtomasyon.Filters;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
 using IskurOtomasyon.Rules;
@@ -13,6 +14,7 @@ namespace IskurOtomasyon.Controllers;
 // bağlantıdan yeni şifre belirlenir. Bağlantının değeri PasswordResetToken'dadır; tablo gerekmez.
 // İki POST da giriş gibi deneme sınırına tabidir (Program.cs'teki "login" kuralı).
 [Route("Account")]
+[LocalModeOnly]   // OBİS'li modda şifre OBİS'te yenilenir
 public class PasswordResetController : Controller
 {
     private readonly AppDbContext _db;

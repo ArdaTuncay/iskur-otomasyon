@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Models;
+using IskurOtomasyon.Obis;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
@@ -11,6 +12,7 @@ namespace IskurOtomasyon.Controllers;
 
 // Giriş ve çıkış. Giriş doğruysa tarayıcıya kimlik bilgisini taşıyan bir cookie verilir
 // (cookie authentication: kullanıcı her istekte şifre girmeden, bu cookie ile tanınır).
+// Kayıtlı modda şifre bizim veritabanımızdaki hash'le, OBİS'li modda OBİS'te doğrulanır (Obis/ObisLogin.cs).
 public class AccountController : Controller
 {
     // Şifreleri hash'lemek ve doğrulamak için seed'de kullandığımız aynı sınıf
@@ -18,10 +20,14 @@ public class AccountController : Controller
     private static readonly string DummyHash = Hasher.HashPassword(new User(), "dummy");
 
     private readonly AppDbContext _db;
+    private readonly AuthMode _mode;
+    private readonly IObisClient _obis;
 
-    public AccountController(AppDbContext db)
+    public AccountController(AppDbContext db, AuthMode mode, IObisClient obis)
     {
         _db = db;
+        _mode = mode;
+        _obis = obis;
     }
 
     [HttpGet]
@@ -41,18 +47,19 @@ public class AccountController : Controller
         var loginNo = model.LoginNo?.Trim() ?? "";
         var password = model.Password ?? "";
 
-        var user = await UserLookup.FindAsync(_db, model.Role, loginNo);   // "Personel" sekmesi üç personel rolünü arar
-
-        // Kullanıcı bulunamasa bile bir şifre doğrulaması yapılır: yanıt süresinden numaranın kayıtlı olup olmadığı anlaşılmasın
-        var passwordHash = user?.PasswordHash ?? DummyHash;
-        var result = Hasher.VerifyHashedPassword(user ?? new User(), passwordHash, password);
-
-        if (user == null || result == PasswordVerificationResult.Failed)
+        User? user;
+        if (_mode.IsObis)
         {
-            // Numara mı şifre mi yanlış olduğunu söylemiyoruz, tek mesaj
-            ViewData["Error"] = "Numara veya şifre hatalı";
-            return View(model);
+            var obisResult = await ObisLogin.CheckAsync(_db, _obis, model.Role, loginNo, password);
+            ViewData["Error"] = obisResult.Error;
+            user = obisResult.User;
         }
+        else
+        {
+            user = await CheckLocalPasswordAsync(model.Role, loginNo, password);
+            if (user == null) ViewData["Error"] = "Numara veya şifre hatalı";   // numara mı şifre mi yanlış, söylenmez
+        }
+        if (user == null) return View(model);
 
         await SignInUser(user);
 
@@ -62,6 +69,17 @@ public class AccountController : Controller
             return LocalRedirect(model.ReturnUrl);
         }
         return RedirectToAction("Index", "Home");   // Home, rolüne uygun sayfaya yönlendirir
+    }
+
+    // Kayıtlı mod: şifre veritabanındaki hash'le doğrulanır. Kullanıcı bulunamasa bile bir doğrulama yapılır:
+    // yanıt süresinden numaranın kayıtlı olup olmadığı anlaşılmasın. "Personel" sekmesi üç personel rolünü arar.
+    private async Task<User?> CheckLocalPasswordAsync(UserRole tab, string loginNo, string password)
+    {
+        var user = await UserLookup.FindAsync(_db, tab, loginNo);
+        var passwordHash = user?.PasswordHash ?? DummyHash;
+        var result = Hasher.VerifyHashedPassword(user ?? new User(), passwordHash, password);
+        if (user == null || result == PasswordVerificationResult.Failed) return null;
+        return user;
     }
 
     // Çıkış POST ile yapılır: bir bağlantıya tıklatılarak (GET) kullanıcı istemeden çıkarılamasın
