@@ -2,6 +2,7 @@
 using System.Threading.RateLimiting;
 using IskurOtomasyon.Data;
 using IskurOtomasyon.Filters;
+using IskurOtomasyon.Obis;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,9 +17,19 @@ builder.WebHost.UseStaticWebAssets();
 // kayıt formuna yönlendirilir (Filters/RegistrationRequiredFilter.cs)
 builder.Services.AddControllersWithViews(options => options.Filters.Add<RegistrationRequiredFilter>());
 
-// Veritabanı bağlantısı: bağlantı dizesi appsettings.Development.json'dan okunur
+// Giriş modu (Obis/AuthMode.cs): "Kayıtlı" (yerel şifre) ya da "OBİS'li". Her modun kendi veritabanı vardır, birbirini bozmaz.
+var authMode = AuthMode.From(builder.Configuration);
+builder.Services.AddSingleton(authMode);
+
+// Veritabanı bağlantısı: bağlantı dizesi appsettings.{Ortam}.json'dan, moda göre (DefaultConnection / ObisConnection)
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(builder.Configuration.GetConnectionString(authMode.ConnectionName)));
+
+// OBİS bağlantısı: gerçek API gelene kadar sahte OBİS (Obis:Client = "Fake"). Gerçek API'nin belgeleri gelince
+// HttpObisClient yazılıp "Http" ile seçilecek; şimdilik "Http" seçilirse uygulama açılışta açıklayan bir hatayla durur.
+var obisClient = builder.Configuration["Obis:Client"] ?? "Fake";
+if (obisClient != "Fake") throw new InvalidOperationException($"Obis:Client \"{obisClient}\" henüz yok; gerçek OBİS API'si gelene kadar \"Fake\" kullanılır.");
+builder.Services.AddSingleton<IObisClient, FakeObisClient>();
 
 // Giriş: cookie authentication. Girişsiz ya da yetkisiz kullanıcı giriş sayfasına yönlendirilir.
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)

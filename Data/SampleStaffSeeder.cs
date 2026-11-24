@@ -11,7 +11,7 @@ namespace IskurOtomasyon.Data;
 // Şifre Setup:SamplePassword (örnek öğrencilerle aynı).
 public static class SampleStaffSeeder
 {
-    private static readonly (string Department, string HeadNo, string HeadName, string AdvisorNo, string AdvisorName, string[] AdvisorStudents, string[] HeadStudents)[] Departments =
+    public static readonly (string Department, string HeadNo, string HeadName, string AdvisorNo, string AdvisorName, string[] AdvisorStudents, string[] HeadStudents)[] Departments =
     {
         ("Bilgisayar Mühendisliği", "2001", "Ahmet Demir", "2002", "Ayşe Şahin", new[] { "101", "103", "104", "108" }, new[] { "113" }),
         ("Mekatronik Mühendisliği", "2003", "Mustafa Koçak", "2004", "Zehra Yıldırım", new[] { "107", "112", "117" }, new string[0]),
