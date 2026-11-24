@@ -96,6 +96,7 @@ Proje kökünde çalıştır (proje adı `IskurOtomasyon`, .NET 10).
 
 - Derle: `dotnet build`
 - Çalıştır: `dotnet run --launch-profile http` → http://localhost:5166
+- Veritabanları (LocalDB): `IskurOtomasyon_Dev` geliştirme (eski örnek veri), `IskurOtomasyon_Deneme` elle deneme/test notları (onaylı planlar burada), `IskurOtomasyon` Production/sunum. "Sistemi başlat" denince deneme veritabanıyla başlat: `$env:ConnectionStrings__DefaultConnection = 'Server=(localdb)\MSSQLLocalDB;Database=IskurOtomasyon_Deneme;Trusted_Connection=True;TrustServerCertificate=True'; dotnet run --launch-profile http`
 - Yerel ayar: `appsettings.Development.example.json` dosyasını `appsettings.Development.json` olarak kopyala (bağlantı dizesi LocalDB için hazır, dosya .gitignore'da).
 - Production (demo/sunum) ayarı: `appsettings.Production.example.json` → `appsettings.Production.json` (gitignore'da); `BURAYA-...` yer tutucularını doldur (QR anahtarı, personel ve örnek öğrenci şifreleri en az 4 karakter). Production'da ağa açık çalıştırma: `$env:ASPNETCORE_ENVIRONMENT = "Production"; dotnet run --no-launch-profile --urls "http://0.0.0.0:5166"`
 - Migration ekle: `dotnet ef migrations add <Ad>` (dotnet-ef projeye yerel araç olarak ekli: `dotnet-tools.json`)
