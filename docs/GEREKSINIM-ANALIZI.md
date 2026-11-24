@@ -78,7 +78,7 @@ Uygulama:
   - Alınamaz: geçmiş gün, aynı güne ikinci izin, tatil, giriş yapılmış gün, kalan hakkı yetmeyen gün, ayın izinsiz kalan son çalışma günü (sigorta için ayda en az 1 gün; sınav döneminde de).
   - Gün gelmeden "İzni geri al" yapılabilir; geri alınan izin silinmez, haktan düşmez.
   - Öğrencinin İzinler sayfası geçmiş yıllar dahil bütün izinleri gösterir: tarih, gün, alındığı ve geri alındığı tarih.
-- **İzin hakkı (§5.1):** katılım dönemi başına; dönem 4 aydan kısaysa 6, 4 ay ya da daha uzunsa 10 gün (19 Kasım). Üç değer de Ayarlar'dadır. Açık dönemin bitişi akademik dönemin sonudur.
+- **İzin hakkı (§5.1):** katılım dönemi başına; dönem 4 aydan kısaysa 4, 4 ay ya da daha uzunsa 10 gün (19 Kasım). Üç değer de Ayarlar'dadır. Açık dönemin bitişi akademik dönemin sonudur.
   - Ayrı ayrı gösterilir: hak, kullanılan, kalan.
   - Kalan hak uyarı eşiğine (2 gün) inince öğrenciye, Genel Bakış'a ve Öğrenciler listesine belirgin uyarı düşer. Kalan hakkı yetmeyen gün için izin alınamaz.
 - **Görüntüleme (§2.1–2.3):** öğrencinin izin hakkı özeti ve bütün izinleri (geri alınanlar dahil) Öğrenciler > İzinler sayfasındadır. Üç personel rolü kendi kapsamıyla açar; sayfa salt okunurdur.
@@ -155,7 +155,7 @@ Uygulama:
 | Yarım gün | Yok (23 Kasım, toplantı kararı): her gün tam gün, 7 saat |
 | Dersli gün | Kilitli değil; sarı görünür, not zorunlu |
 | Takvim renkleri | Gereksinimdeki dört renk kullanılır. Gri, bu plan için durumu belirlenmeyen gündür: dönem dışı ve geçmiş günler. Uygun ama seçilmemiş gün gereksinimdeki gibi yeşildir ("Uygun"), seçilen gün yeşil ve "Çalışma" yazısıyla (düzenlenebilen günde işaretli kutuyla) görünür |
-| İzin hakkı | Katılım dönemi başına; dönem 4 aydan kısaysa 6, değilse 10 gün; tek tür izin, onaysız, haktan hemen düşer (19 Kasım) |
+| İzin hakkı | Katılım dönemi başına; dönem 4 aydan kısaysa 4, değilse 10 gün; tek tür izin, onaysız, haktan hemen düşer (19 Kasım) |
 | Devamsızlık sınırı | Katılım dönemi başına 5 gün; uyarı 4. günde |
 | Kişisel veri | T.C. ve IBAN'ın tam hâlini yalnız öğrencinin kendisi ve Fakülte Yönetimi görür; listelerde maskeli. Veritabanında düz metin, erişim kayıtlı |
 | Bildirim | Sistem içi liste ve e-posta; SMS yok |

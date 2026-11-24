@@ -98,12 +98,12 @@ public class LeaveRulesTests
         Assert.False(summary.IsExceeded);
     }
 
-    // 19 Kasım, madde 4: katılım dönemi 4 aydan kısaysa 6, 4 ay ya da daha uzunsa 10 gün; açık dönemin bitişi akademik dönemin sonu
+    // 19 Kasım, madde 4: katılım dönemi 4 aydan kısaysa 4, 4 ay ya da daha uzunsa 10 gün; açık dönemin bitişi akademik dönemin sonu
     [Theory]
     [InlineData("2026-09-21", "2027-01-31", 10)]   // güz dönemi boyunca
     [InlineData("2026-09-01", "2026-12-31", 10)]   // tam 4 ay
-    [InlineData("2026-09-01", "2026-12-30", 6)]    // 4 aydan bir gün kısa
-    [InlineData("2026-11-23", "2027-01-31", 6)]    // geç başlayan (ör. 140 günden azı kalan) öğrenci
+    [InlineData("2026-09-01", "2026-12-30", 4)]    // 4 aydan bir gün kısa
+    [InlineData("2026-11-23", "2027-01-31", 4)]    // geç başlayan (ör. 140 günden azı kalan) öğrenci
     public void Allowance_depends_on_the_participation_period_length(string start, string end, int expected)
     {
         var period = new ProgramPeriod { StartDate = DateOnly.Parse(start), EndDate = DateOnly.Parse(end) };
@@ -116,7 +116,7 @@ public class LeaveRulesTests
         var rules = WorkDayRulesTests.DefaultRules();
         var terms = new List<Term> { new() { StartDate = new(2026, 9, 21), EndDate = new(2027, 1, 31), IsActive = true } };
         Assert.Equal(10, LeaveRules.Allowance(new ProgramPeriod { StartDate = new(2026, 9, 21) }, terms, rules));
-        Assert.Equal(6, LeaveRules.Allowance(new ProgramPeriod { StartDate = new(2026, 12, 1) }, terms, rules));
+        Assert.Equal(4, LeaveRules.Allowance(new ProgramPeriod { StartDate = new(2026, 12, 1) }, terms, rules));
         Assert.Equal(10, LeaveRules.Allowance(null, terms, rules));
     }
 

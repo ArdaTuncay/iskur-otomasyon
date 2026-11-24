@@ -125,7 +125,7 @@ Yan menü: Genel Bakış, Öğrenciler, Kullanıcılar, Birimler, Bölümler, On
     - aktif dönem ve tarihleri, vize/final tarihleri,
     - haftalık gün sınırları, çalışma saatleri, plan girme günleri, günlük ücret (ödeme listesi için, varsayılan 1375 TL), İŞKUR boyunca en fazla gün (140; yalnız gösterilir, değiştirilemez),
     - QR yenileme süresi, geç giriş toleransı,
-    - izin hakkı (uzun dönem 10 gün, kısa dönem 6 gün, sınır 4 ay: katılım dönemi bu süreden kısaysa kısa dönem hakkı geçerli) ve devamsızlık sınırı (uyarı eşikleriyle),
+    - izin hakkı (uzun dönem 10 gün, kısa dönem 4 gün, sınır 4 ay: katılım dönemi bu süreden kısaysa kısa dönem hakkı geçerli) ve devamsızlık sınırı (uyarı eşikleriyle),
     - tatil ve muafiyet günleri, bildirim anahtarları.
 
     Altta son işlem kayıtları listelenir.

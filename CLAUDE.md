@@ -78,7 +78,7 @@ Bu proje sunulacak, her parçasını ben anlatabilmeliyim.
 
 **İzin ve devamsızlık**
 - Tek tür: İzin (19 Kasım; mazeret ve sağlık raporu kalktı). Gerekçe ve onay yok. Öğrenci Çalışma Planı'nda onaylı planının bugünkü ya da sonraki bir gününe dokunup "İzin al" der; izin hemen haktan 1 gün düşer. Gün gelmeden "İzni geri al" yapılabilir; geri alınan izin silinmez, haktan düşmez. Kalan hakkı yetmeyen gün için izin alınamaz. Sigorta için ayda en az 1 gün çalışılır: ayın izinsiz kalan son çalışma günü için izin alınamaz (geçmiş gün ancak giriş yapılmışsa çalışılmış sayılır). İzinli gün personel planı düzenlerken değiştirilemez.
-- İzin hakkı katılım dönemi başına ve dönemin uzunluğuna göre (19 Kasım): dönem 4 aydan kısaysa 6, 4 ay ya da daha uzunsa 10 gün (üç değer de Ayarlar'da). Uzunluk katılım döneminin başlangıç–bitişinden; açık dönemde bitiş, başladığı akademik dönemin sonudur. Geçen yıl çalışıp yeniden gelen öğrenciye 140 günden kalan kadar kısa bir dönem açılırsa hak 6 gün olur.
+- İzin hakkı katılım dönemi başına ve dönemin uzunluğuna göre (19 Kasım): dönem 4 aydan kısaysa 4 (24 Kasım; önce 6), 4 ay ya da daha uzunsa 10 gün (üç değer de Ayarlar'da). Uzunluk katılım döneminin başlangıç–bitişinden; açık dönemde bitiş, başladığı akademik dönemin sonudur. Geçen yıl çalışıp yeniden gelen öğrenciye 140 günden kalan kadar kısa bir dönem açılırsa hak 4 gün olur.
 - Devamsızlık tabloda tutulmaz, hesaplanır: onaylı planlı gün, giriş yok, tatil ya da onaylı izin değil.
 - İzin hakkına ya da devamsızlık sınırına yaklaşan/aşan öğrenci uyarıyla gösterilir (eşikler Ayarlar'da). Sistem yalnızca uyarır; ilişik kesme kararını Fakülte Yönetimi verir ve kaydeder.
 

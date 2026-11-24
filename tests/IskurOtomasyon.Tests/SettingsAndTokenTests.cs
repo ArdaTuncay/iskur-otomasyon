@@ -15,7 +15,7 @@ public class SettingsAndTokenTests
         TermId = 1, TermStart = ActiveTerm.StartDate, TermEnd = ActiveTerm.EndDate, MinDays = 1, MaxDays = 3,
         WorkStart = new TimeOnly(9, 0), WorkEnd = new TimeOnly(16, 0), QrSeconds = 30, LateTolerance = 15,
         PlanOpenDay = 15, PlanCloseDay = 25,
-        LeaveAllowance = 10, LeaveAllowanceShort = 6, LeaveLongMonths = 4, LeaveWarning = 2, AbsenceLimit = 5, AbsenceWarning = 4, DailyWage = 1375
+        LeaveAllowance = 10, LeaveAllowanceShort = 4, LeaveLongMonths = 4, LeaveWarning = 2, AbsenceLimit = 5, AbsenceWarning = 4, DailyWage = 1375
     };
 
     [Theory]
@@ -32,7 +32,7 @@ public class SettingsAndTokenTests
     public void Warning_thresholds_must_be_below_the_limits()
     {
         var form = ValidForm();
-        form.LeaveWarning = 6;   // kısa dönem hakkına (6) eşit
+        form.LeaveWarning = 4;   // kısa dönem hakkına (4) eşit
         Assert.Equal("İzin uyarısı (kalan gün) iki izin hakkından da küçük olmalı.", SettingsRules.Validate(form, ActiveTerm, Today));
         form = ValidForm();
         form.LeaveAllowanceShort = 11;   // uzun dönem hakkından (10) büyük

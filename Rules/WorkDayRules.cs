@@ -15,7 +15,7 @@ public class WorkDayRules
     public int QrRefreshSeconds { get; }
     public int LateToleranceMinutes { get; }
     public int LeaveAllowanceDays { get; }        // katılım dönemi LeaveLongPeriodMonths ay ya da daha uzunsa (10)
-    public int LeaveAllowanceShortDays { get; }   // daha kısaysa (6)
+    public int LeaveAllowanceShortDays { get; }   // daha kısaysa (4)
     public int LeaveLongPeriodMonths { get; }     // 4
     public int LeaveWarningDays { get; }
     public int AbsenceLimitDays { get; }

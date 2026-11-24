@@ -34,7 +34,7 @@ public class SettingsForm
 
     // İzin hakkı ve devamsızlık sınırı (katılım dönemi başına) ile uyarı eşikleri
     public int LeaveAllowance { get; set; }         // katılım dönemi uzunsa (10)
-    public int LeaveAllowanceShort { get; set; }    // kısaysa (6)
+    public int LeaveAllowanceShort { get; set; }    // kısaysa (4)
     public int LeaveLongMonths { get; set; }        // uzun dönem sınırı, ay (4)
     public int LeaveWarning { get; set; }           // kalan hak bu sayıya inince uyarı
     public int AbsenceLimit { get; set; }

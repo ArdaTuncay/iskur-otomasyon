@@ -47,7 +47,7 @@ public static class LeaveRules
         return null;
     }
 
-    // İzin hakkı katılım döneminin uzunluğuna göre (19 Kasım, madde 4): dönem 4 aydan (Ayarlar) kısaysa 6, değilse 10 gün.
+    // İzin hakkı katılım döneminin uzunluğuna göre (19 Kasım, madde 4): dönem 4 aydan (Ayarlar) kısaysa 4 (24 Kasım; önce 6), değilse 10 gün.
     // Açık dönemin bitişi başladığı akademik dönemin sonudur (yoksa aktif dönemin). Dönem yoksa (eski kayıt) uzun dönem hakkı.
     // Örnek: 21 Eylül–31 Ocak 10 gün; geçen yıl çalışıp 140 günden azı kalan öğrenciye açılan 2 aylık dönem 6 gün.
     public static int Allowance(ProgramPeriod? period, List<Term> terms, WorkDayRules rules)

@@ -1214,9 +1214,16 @@ a.profile-link:not([href]) { cursor: default; }
 .plan-summary { display: flex; flex-direction: column; gap: 10px; flex: 2 1 420px; min-width: 0; }
 .plan-summary__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .plan-summary__head { font-size: 12px; font-weight: 600; text-align: center; color: var(--color-text-muted); }
-.plan-summary__day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 60px; border-radius: 8px; background: var(--color-muted-bg); color: var(--color-text-muted); font-size: 15px; }
-.plan-summary__day.is-work { background: var(--color-primary); color: #fff; }
-.plan-summary__day.is-leave { background: var(--color-success-bg); color: var(--color-success-text); border: 2px dashed var(--color-primary); }
+/* Çalışma tablosu (24 Kasım): sarı izinli, yeşil geldi, kırmızı devamsız, beyaz + yeşil çerçeve planlı, beyaz seçilmeyen */
+.plan-summary__day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 60px; border: 1px solid var(--color-control-border); border-radius: 8px; background: #fff; color: var(--color-text-muted); font-size: 15px; }
+.plan-summary__day.is-leave { background: var(--color-warning-bg); color: var(--color-warning-text); border-color: transparent; }
+.plan-summary__day.is-attended { background: var(--color-success-bg); color: var(--color-success-text); border-color: transparent; }
+.plan-summary__day.is-absent { background: var(--color-error-bg); color: var(--color-error-text); border-color: transparent; }
+.plan-summary__day.is-planned { color: var(--color-success-text); border: 2px solid var(--color-success-text); }
 .plan-summary__num { font-weight: 700; }
 .plan-summary__shift { font-size: 12px; font-weight: 700; }
-.plan-summary__dot { background: var(--color-primary); border-color: var(--color-primary); }
+.plan-summary__dot--leave { background: var(--color-warning-bg); }
+.plan-summary__dot--attended { background: var(--color-success-bg); }
+.plan-summary__dot--absent { background: var(--color-error-bg); }
+.plan-summary__dot--planned { background: #fff; border: 2px solid var(--color-success-text); }
+.plan-summary__dot--empty { background: #fff; border: 1px solid var(--color-control-border); }

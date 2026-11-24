@@ -13,15 +13,21 @@ public static class AbsenceRules
         var count = 0;
         foreach (var planDay in approvedDays)
         {
-            var day = planDay.WorkDate;
-            if (day >= today) continue;
-            if (planDay.Attendance != null) continue;
-            if (planDay.MonthlyPlan.DecidedAt != null && day < DateOnly.FromDateTime(planDay.MonthlyPlan.DecidedAt.Value.ToLocalTime())) continue;
-            if (WorkDayRules.FindHoliday(day, holidays) != null) continue;
-            if (leaveDates.Contains(day)) continue;
-            count++;
+            if (IsAbsent(planDay, holidays, leaveDates, today)) count++;
         }
         return count;
+    }
+
+    // Onaylı planın tek günü devamsız mı (Çalışma tablosunda kırmızı gün de bununla bulunur)
+    public static bool IsAbsent(PlanDay planDay, List<Holiday> holidays, List<DateOnly> leaveDates, DateOnly today)
+    {
+        var day = planDay.WorkDate;
+        if (day >= today) return false;
+        if (planDay.Attendance != null) return false;
+        if (planDay.MonthlyPlan.DecidedAt != null && day < DateOnly.FromDateTime(planDay.MonthlyPlan.DecidedAt.Value.ToLocalTime())) return false;
+        if (WorkDayRules.FindHoliday(day, holidays) != null) return false;
+        if (leaveDates.Contains(day)) return false;
+        return true;
     }
 
     // Öğrencinin durumu ve uyarısı. Sistem yalnızca uyarır; ilişik kesme kararını Fakülte Yönetimi verir.

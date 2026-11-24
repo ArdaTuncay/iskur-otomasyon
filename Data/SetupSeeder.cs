@@ -48,7 +48,7 @@ public static class SetupSeeder
             (SettingKeys.WorkStart, "09:00"), (SettingKeys.WorkEnd, "16:00"),
             (SettingKeys.PlanOpenDay, "15"), (SettingKeys.PlanCloseDay, "25"),
             (SettingKeys.QrRefreshSeconds, "30"), (SettingKeys.LateToleranceMinutes, "15"),
-            (SettingKeys.LeaveAllowanceDays, "10"), (SettingKeys.LeaveAllowanceShortDays, "6"), (SettingKeys.LeaveLongPeriodMonths, "4"),
+            (SettingKeys.LeaveAllowanceDays, "10"), (SettingKeys.LeaveAllowanceShortDays, "4"), (SettingKeys.LeaveLongPeriodMonths, "4"),
             (SettingKeys.LeaveWarningDays, "2"),
             (SettingKeys.AbsenceLimitDays, "5"), (SettingKeys.AbsenceWarningDays, "4"), (SettingKeys.DailyWage, "1375"),
             (SettingKeys.EmailNotifications, "true"), (SettingKeys.WorkDayReminders, "true"),

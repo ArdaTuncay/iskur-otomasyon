@@ -27,7 +27,8 @@ public class StaffPlanViewController : Controller
     {
         var visible = await StudentScope.ForAsync(_db, User);
         var student = await visible.Include(s => s.User).FirstOrDefaultAsync(s => s.Id == studentId);
-        var plan = await _db.MonthlyPlans.Include(p => p.Days).ThenInclude(d => d.Unit).Include(p => p.DecidedByUser)
+        var plan = await _db.MonthlyPlans.Include(p => p.Days).ThenInclude(d => d.Unit)
+            .Include(p => p.Days).ThenInclude(d => d.Attendance).Include(p => p.DecidedByUser)
             .FirstOrDefaultAsync(p => p.StudentId == studentId && p.Year == year && p.Month == month);
         if (student == null || plan == null || plan.Days.Count == 0) return NotFound();
 
@@ -35,6 +36,7 @@ public class StaffPlanViewController : Controller
         var unit = plan.Days.OrderBy(d => d.WorkDate).Last().Unit;
         var data = await new PlanMonthLoader(_db).LoadAsync(student, unit, year, month, DateOnly.FromDateTime(DateTime.Now));
         var rules = data.Rules;
+        await MarkAttendanceAsync(plan, data.Days);
         var status = ApprovalChip.For(plan.Status);   // Bekliyor / Onaylandı / Reddedildi
         var days = plan.Days.Count;
         var hours = days * PlanRules.Hours(rules);
@@ -62,5 +64,20 @@ public class StaffPlanViewController : Controller
             }
         };
         return View(model);
+    }
+
+    // 24 Kasım (kullanıcı isteği): takvimde gelinen gün yeşil, devamsız gün kırmızı. Devamsızlık yalnız onaylı planda aranır.
+    private async Task MarkAttendanceAsync(MonthlyPlan plan, List<PlanCalendarDay> days)
+    {
+        var holidays = await _db.Holidays.ToListAsync();
+        var leaveDates = days.Where(d => d.IsLeave).Select(d => d.Date).ToList();
+        var today = DateOnly.FromDateTime(DateTime.Now);
+        foreach (var planDay in plan.Days)
+        {
+            var day = days.FirstOrDefault(d => d.Date == planDay.WorkDate);
+            if (day == null) continue;
+            day.Attended = planDay.Attendance != null;
+            day.IsAbsent = plan.Status == ApprovalStatus.Approved && AbsenceRules.IsAbsent(planDay, holidays, leaveDates, today);
+        }
     }
 }

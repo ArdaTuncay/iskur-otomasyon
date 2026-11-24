@@ -24,7 +24,7 @@ public static class SettingKeys
     public const string QrRefreshSeconds = "QrRefreshSeconds";
     public const string LateToleranceMinutes = "LateToleranceMinutes";
     public const string LeaveAllowanceDays = "LeaveAllowanceDays";   // izin hakkı: katılım dönemi 4 ay ya da daha uzunsa (10)
-    public const string LeaveAllowanceShortDays = "LeaveAllowanceShortDays";   // izin hakkı: dönem 4 aydan kısaysa (6; 19 Kasım)
+    public const string LeaveAllowanceShortDays = "LeaveAllowanceShortDays";   // izin hakkı: dönem 4 aydan kısaysa (4; 19 Kasım, 24 Kasım’da 6 → 4)
     public const string LeaveLongPeriodMonths = "LeaveLongPeriodMonths";       // uzun dönem sınırı, ay (4)
     public const string LeaveWarningDays = "LeaveWarningDays";       // kalan hak bu sayıya inince uyarı (2)
     public const string AbsenceLimitDays = "AbsenceLimitDays";       // katılım dönemi başına devamsızlık sınırı (5)

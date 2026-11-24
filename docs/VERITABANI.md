@@ -336,7 +336,7 @@ Anahtar–değer ayarları (Ayarlar sayfası): `Key` nvarchar(50) PK, `Value` nv
 | PlanOpenDay, PlanCloseDay | 15, 25 | Sonraki ayın planı her ayın bu günleri arasında girilir ve düzeltilir |
 | QrRefreshSeconds | 30 | 15/30/60 seçilebilir |
 | LateToleranceMinutes | 15 | |
-| LeaveAllowanceDays, LeaveAllowanceShortDays | 10, 6 | İzin hakkı: katılım dönemi uzun dönem sınırından kısaysa kısa dönem hakkı (19 Kasım) |
+| LeaveAllowanceDays, LeaveAllowanceShortDays | 10, 4 | İzin hakkı: katılım dönemi uzun dönem sınırından kısaysa kısa dönem hakkı (19 Kasım) |
 | LeaveLongPeriodMonths | 4 | Uzun dönem sınırı, ay |
 | LeaveWarningDays | 2 | Kalan hak bu sayıya inince uyarı |
 | AbsenceLimitDays, AbsenceWarningDays | 5, 4 (katılım dönemi başına) | Devamsızlık sınırı ve uyarı eşiği |

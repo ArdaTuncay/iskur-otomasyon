@@ -54,6 +54,8 @@ public class PlanCalendarDay
     public string? HolidayName { get; set; }
     public bool IsExamDay { get; set; }
     public bool IsLeave { get; set; }              // öğrenci bu gün izinli (19 Kasım; takvimde "İzinli")
+    public bool Attended { get; set; }             // giriş kaydı var (yalnız Çalışma tablosu doldurur; yeşil "Geldi")
+    public bool IsAbsent { get; set; }             // devamsız (AbsenceRules; yalnız Çalışma tablosu doldurur; kırmızı)
 
     // Dersi çalışma saatiyle çakışıyor (sarı gün; seçilirse açıklama gerekir)
     public bool HasConflict { get; set; }
