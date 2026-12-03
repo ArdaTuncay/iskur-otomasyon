@@ -30,3 +30,7 @@ hesaplar.txt
 
 # Teslim için hazırlanan PDF (repoya girmez)
 /İŞKUR Öğrenci Çalışma Otomasyon.pdf
+
+# Vize raporu kişisel bilgi (özgeçmiş) içerir, yalnızca yerelde tutulur
+vizesunum/6-vize-raporu.docx
+vizesunum/6-vize-raporu.pdf

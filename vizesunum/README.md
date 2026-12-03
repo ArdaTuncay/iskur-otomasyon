@@ -5,7 +5,7 @@ Selçuk Üniversitesi Teknoloji Fakültesi · 2026–2027 Güz · Arda Tuncay
 
 Bu klasör, "Vizeye Kadar Tamamlanması Gereken Çalışmalar ve Teslim Esasları" belgesinde ([docs/VIZE-ESASLARI.md](../docs/VIZE-ESASLARI.md)) istenen belge ve dosyaları içerir. Uygulamanın kendisi projenin kök klasöründedir (ASP.NET Core MVC, SQL Server). Buradaki ekran görüntüleri çalışan uygulamadan, örnek test verisiyle alınmıştır.
 
-**Vize raporu:** [6-vize-raporu.docx](6-vize-raporu.docx) ve [6-vize-raporu.pdf](6-vize-raporu.pdf). Raporu hoca istedi: bitirme projesi şablonunda ve yazım kılavuzuna göre hazırlandı. Başlıklar Giriş, Kaynak Araştırması, Materyal ve Yöntem, Geliştirilen Uygulama, Sonuçlar ve Öneriler ile Kaynaklar. Raporda kod yoktur. Sarı vurgulu yerler (danışman ve jüri adları, özgeçmiş bilgileri) elle doldurulacaktır.
+**Vize raporu:** Word ve PDF dosyaları kişisel bilgi (özgeçmiş) içerdiği için bu public repoda yer almıyor; içeriği bu klasördeki belgelerde (1–5) bulunur. Raporu hoca istedi: bitirme projesi şablonunda ve yazım kılavuzuna göre hazırlandı. Başlıklar Giriş, Kaynak Araştırması, Materyal ve Yöntem, Geliştirilen Uygulama, Sonuçlar ve Öneriler ile Kaynaklar. Raporda kod yoktur. Sarı vurgulu yerler (danışman ve jüri adları, özgeçmiş bilgileri) elle doldurulacaktır.
 
 ## Vize maddeleri ve karşılayan dosyalar
 
